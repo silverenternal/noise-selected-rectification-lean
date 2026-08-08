@@ -1,0 +1,57 @@
+{
+  "schema": "focused_mathematical_route_plan",
+  "updated_at": "2026-08-03",
+  "route": "soft_branch_wall_crossing",
+  "portfolio_status": "n1_complete_entropic_lp_calibration_parked",
+  "completed_steps": [
+    {
+      "id": "N0_FINITE_BRANCH_STABILITY",
+      "result": "On the smallest integral transport polytope, a positive objective gap stabilizes the selected branch number and every zero-gap neighbourhood contains a branch-number switch.",
+      "lean_artifact": "Formal/FiniteBranchStability.lean",
+      "novelty_status": "standard finite LP sensitivity calibration"
+    },
+    {
+      "id": "N1_ENTROPIC_BRANCH_WALL_CALIBRATION",
+      "status": "completed",
+      "lean_artifact": "Formal/EntropicBranchWall.lean",
+      "proved": [
+        "The two exact transport costs induce strictly positive normalized Gibbs branch weights for every positive temperature.",
+        "The two weights sum exactly to one.",
+        "Relabeling branches and observables leaves the induced unlabeled expectation invariant.",
+        "For a fixed positive gap, the split-to-Monge ratio is exp(-tau/epsilon), the split weight is bounded by that exponential, and it tends to zero as temperature tends to zero from above.",
+        "For a fixed negative gap, the symmetric Monge suppression bound and zero-temperature limit hold.",
+        "At tau=0 both branches have weight one half.",
+        "Along tau=scale*epsilon the weights are exactly the nontrivial logistic boundary profile for every positive epsilon.",
+        "The hard Monge indicator is not uniformly continuous across tau=0."
+      ],
+      "acceptance": {
+        "exact_weight_identities": "passed",
+        "fixed_gap_and_boundary_layer_separated": "passed",
+        "unlabeled_relabel_invariance": "passed",
+        "hard_wall_counterexample": "passed",
+        "no_sorry_custom_axiom_or_opaque": "passed",
+        "prior_identity_gate": "fully covered as a two-state entropic-LP instance by Cominetti-San Martin and Weed"
+      },
+      "novelty_status": "calibration_only_not_a_pure_math_contribution"
+    }
+  ],
+  "locked_step": {
+    "id": "N2_MIXED_DIMENSIONAL_JUNCTION_LIMIT",
+    "status": "not_started",
+    "unlock": "Fix a continuous Y-junction measure model and exhibit an intrinsic branch law not representable as an LP basis statistic or finite Gibbs softmax.",
+    "reason": "N1 produced the exact canonical finite boundary layer but no non-polyhedral invariant."
+  },
+  "project_meaning": {
+    "object": "Competing semantic-decoder graph candidates near an uncertain bond, aromaticity, or valence decision.",
+    "falsifiable_transfer": "Replace hard early pruning by normalized branch weights with temperature calibrated from held-out score error; measure whether retained branch mass predicts recovery of chemically valid molecules on a fixed denominator.",
+    "decision_use": "Use objective gap divided by calibrated score uncertainty as the branch-retention scale. Fixed large ratios justify pruning; order-one ratios remain in the logistic boundary layer.",
+    "claim_boundary": "This is a mathematically exact decoder policy derived from finite entropic LP. Empirical gains would not prove continuous stratified OT."
+  },
+  "verified_prior_art": [
+    "https://doi.org/10.1007/BF01582220",
+    "https://proceedings.mlr.press/v75/weed18a.html",
+    "https://doi.org/10.1287/opre.25.3.435",
+    "https://arxiv.org/abs/2404.13616"
+  ],
+  "route_completion": "N1 is terminally complete and classified as entropic-LP calibration. Do not start N2 unless its non-polyhedral unlock condition is met."
+}

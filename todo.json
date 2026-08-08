@@ -1,0 +1,24 @@
+{
+  "schema": "lean_research_index",
+  "updated_at": "2026-08-05",
+  "status": "one_active_pure_mathematics_submission_route",
+  "active_route": {
+    "directory": "Research/NoiseSelectedRectification",
+    "todo": "Research/NoiseSelectedRectification/todo.json",
+    "scope": "A self-contained probability/analysis/transport theorem about conditional barycentric fields under OU regularization of a noninjective Gaussian transport. It is not an AI or application manuscript.",
+    "current_gate": "O2_SELECTED_THEOREM_CLOSURE",
+    "current_state": "The radial witness has an actual bounded-continuous posterior-law limit, an explicit limiting probability measure, a realised escaping sharpness witness, and a fixed-atlas positive-refresh source/Jacobian/residual budget. The arbitrary countably clean-fibre theorem and its two-scale assembly remain open.",
+    "promotion_rule": "No general Flow Theory, generator, nonlinear semigroup, Brenier-selection statement, or publication claim may be promoted before the active route closes its exact countable clean-fibre posterior-law theorem, theorem-level prior-art exclusion, and any claimed dynamic consequence."
+  },
+  "research_hygiene": [
+    "Completed lemmas are retained in their Lean files and supporting records, not duplicated as current tasks.",
+    "The other research directories are exploratory/calibration branches, not parallel submission claims. They may supply counterexamples or techniques only after theorem-level prior-art review.",
+    "Lean compilation validates proof terms. Each external analytic theorem remains a named source boundary with its hypotheses instantiated in the human proof.",
+    "All publication-facing material must use standalone mathematical definitions and must remain valid after removing all project, AI, and empirical terminology."
+  ],
+  "publication_decision": {
+    "first_paper": "Proceed only if M1--M4 yield a theorem that survives the prior-art gate as nonstandard. A deterministic RLF is optional only if M5 certifies it; it cannot be asserted otherwise.",
+    "second_paper": "Generator, dissipation, polar selection, and annealing belong to a later paper and require M6 plus a fresh operator-level comparison to established polar and viscosity flows.",
+    "journal_policy": "Choose journals only after the theorem is fixed and verify current scope and current JCR from primary sources; no quartile is stored as a project fact."
+  }
+}

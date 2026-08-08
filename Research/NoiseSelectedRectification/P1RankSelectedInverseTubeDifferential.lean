@@ -1,0 +1,195 @@
+import Research.NoiseSelectedRectification.P1CleanStratumProductTube
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+
+/-!
+# Strict differential of the rank-selected local product tube
+
+The rank-selected product chart already gives a local *topological* tube once
+the original-fibre recognition data have been supplied.  A later
+change-of-variables argument also needs the differential of its inverse at
+the base point.  This file proves that fact directly from Mathlib's strict
+inverse-function theorem.
+
+The result is deliberately local.  It does not manufacture a smooth normal
+bundle on a whole clean stratum, a uniform tube radius, or a coarea formula.
+What it does settle is the algebraic normal block that any supplied smooth
+tube must agree with at its base point: the inverse chart sends
+`(DF(x)|_N n, 0)` back to the literal normal vector `n`.
+-/
+
+namespace VPSP.P1RankSelectedInverseTubeDifferential
+
+open Filter Topology Set
+open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1FiniteDimensionalSubmersionNormal
+open VPSP.P1OrthogonalSubmersionProductChart
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1CleanStratumLocalRecognition
+open VPSP.P1CleanStratumProductTube
+
+noncomputable section
+
+variable {E F : Type*}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+
+/-- The literal coordinate map underlying the rank-selected product chart.
+Naming it separately makes the strict inverse-function theorem applicable
+without treating an `OpenPartialHomeomorph` as differentiable data by fiat. -/
+def rankSelectedProductCoordinate
+    (f : E → F) (_hf : ContDiff ℝ 1 f) (x : E) :
+    E → ((fderiv ℝ f x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :=
+  fun z => (derivativeRangeResidual f x z,
+    orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (z - x))
+
+omit [FiniteDimensional ℝ F] in
+/-- The named coordinate map is pointwise the actual rank-selected IFT chart,
+not a parallel parametrization. -/
+theorem rankSelectedProductCoordinate_eq_chart
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    rankSelectedProductCoordinate f hf x = rankSelectedOrthogonalProductChart f hf x := by
+  funext z
+  apply Prod.ext
+  · exact (rankSelectedOrthogonalProductChart_fst f hf x z).symm
+  · exact (rankSelectedOrthogonalProductChart_snd f hf x z).symm
+
+omit [FiniteDimensional ℝ F] in
+/-- Its strict derivative is the explicit product equivalence already built
+from the true normal derivative and orthogonal tangent projection. -/
+theorem hasStrictFDerivAt_rankSelectedProductCoordinate
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    HasStrictFDerivAt (rankSelectedProductCoordinate f hf x)
+      (rankSelectedOrthogonalProductDerivativeEquiv f hf x).toContinuousLinearMap x := by
+  change HasStrictFDerivAt
+    (fun z => (derivativeRangeResidual f x z,
+      orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (z - x)))
+    (rankSelectedOrthogonalProductDerivativeEquiv f hf x).toContinuousLinearMap x
+  exact hasStrictFDerivAt_rankSelectedOrthogonalProductCoordinate_with_equiv f hf x
+
+omit [FiniteDimensional ℝ F] in
+/-- The literal rank-selected product coordinate is `C¹` at its base point.
+This is stronger than merely having a strict derivative and is what permits
+the inverse-function theorem to transfer the same local regularity to the
+actual inverse chart. -/
+theorem contDiffAt_rankSelectedProductCoordinate
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ContDiffAt ℝ 1 (rankSelectedProductCoordinate f hf x) x := by
+  change ContDiffAt ℝ 1
+    (fun z => (derivativeRangeResidual f x z,
+      orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (z - x))) x
+  apply ContDiffAt.prodMk
+  · exact (contDiff_derivativeRangeResidual f hf x).contDiffAt
+  · have hnormal : ContDiff ℝ 1 (fun z : E =>
+        orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (z - x)) := by
+      convert
+        ((orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x)).contDiff.comp
+          (contDiff_id.sub contDiff_const)) using 1
+      ext z
+      rfl
+    exact hnormal.contDiffAt
+
+/-- The strict-IFT local inverse of the literal product coordinate.  The
+following theorem identifies this germ with the inverse of the existing
+product chart, so no second tube is introduced. -/
+noncomputable def rankSelectedProductCoordinateLocalInverse
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ((fderiv ℝ f x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) → E :=
+  (hasStrictFDerivAt_rankSelectedProductCoordinate f hf x).localInverse
+    (rankSelectedProductCoordinate f hf x)
+    (rankSelectedOrthogonalProductDerivativeEquiv f hf x) x
+
+omit [FiniteDimensional ℝ F] in
+/-- The strict local inverse and the existing rank-selected chart inverse
+agree as germs at the base coordinate.  This is the interface that upgrades
+the previously topological product tube to a genuinely differentiable local
+parametrization. -/
+theorem eventuallyEq_rankSelectedProductCoordinateLocalInverse_chart_symm
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    rankSelectedProductCoordinateLocalInverse f hf x =ᶠ[
+      𝓝 (rankSelectedProductCoordinate f hf x x)]
+      (rankSelectedOrthogonalProductChart f hf x).symm := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  have hx : x ∈ chart.source :=
+    mem_rankSelectedOrthogonalProductChart_source f hf x
+  have hleft : ∀ᶠ z in 𝓝 x,
+      chart.symm (rankSelectedProductCoordinate f hf x z) = z := by
+    filter_upwards [chart.eventually_left_inverse hx] with z hz
+    rw [rankSelectedProductCoordinate_eq_chart f hf x]
+    exact hz
+  have hunique :=
+    (hasStrictFDerivAt_rankSelectedProductCoordinate f hf x).localInverse_unique hleft
+  simpa [rankSelectedProductCoordinateLocalInverse] using Filter.EventuallyEq.symm hunique
+
+omit [FiniteDimensional ℝ F] in
+/-- **Differentiable local product tube.**  The inverse of the actual
+rank-selected chart has strict derivative equal to the inverse of the literal
+normal--tangent product equivalence.  No smooth-frame or tubular-neighbourhood
+existence theorem is assumed here. -/
+theorem hasStrictFDerivAt_rankSelectedOrthogonalProductChart_symm
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    HasStrictFDerivAt (rankSelectedOrthogonalProductChart f hf x).symm
+      ((rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm).toContinuousLinearMap
+      (rankSelectedOrthogonalProductChart f hf x x) := by
+  have hinverse :=
+    (hasStrictFDerivAt_rankSelectedProductCoordinate f hf x).to_localInverse
+  have heq := eventuallyEq_rankSelectedProductCoordinateLocalInverse_chart_symm f hf x
+  rw [← rankSelectedProductCoordinate_eq_chart f hf x]
+  simpa [rankSelectedProductCoordinateLocalInverse] using
+    hinverse.congr_of_eventuallyEq heq
+
+omit [FiniteDimensional ℝ F] in
+/-- The actual inverse of the rank-selected IFT chart is `C¹` at its base
+coordinate.  The proof uses the differentiable inverse-function theorem and
+then identifies its local inverse with the existing chart inverse, so this is
+not a regularity claim about an unrelated auxiliary parametrization. -/
+theorem contDiffAt_rankSelectedOrthogonalProductChart_symm
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ContDiffAt ℝ 1 (rankSelectedOrthogonalProductChart f hf x).symm
+      (rankSelectedOrthogonalProductChart f hf x x) := by
+  have hcoordinate := contDiffAt_rankSelectedProductCoordinate f hf x
+  have hderivative : HasFDerivAt (rankSelectedProductCoordinate f hf x)
+      (rankSelectedOrthogonalProductDerivativeEquiv f hf x).toContinuousLinearMap x :=
+    (hasStrictFDerivAt_rankSelectedProductCoordinate f hf x).hasFDerivAt
+  have hinverse := hcoordinate.to_localInverse hderivative one_ne_zero
+  have hstrict := hcoordinate.hasStrictFDerivAt' hderivative one_ne_zero
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  have hx : x ∈ chart.source :=
+    mem_rankSelectedOrthogonalProductChart_source f hf x
+  have hleft : ∀ᶠ z in 𝓝 x,
+      chart.symm (rankSelectedProductCoordinate f hf x z) = z := by
+    filter_upwards [chart.eventually_left_inverse hx] with z hz
+    rw [rankSelectedProductCoordinate_eq_chart f hf x]
+    exact hz
+  have hunique := hstrict.localInverse_unique hleft
+  rw [← rankSelectedProductCoordinate_eq_chart f hf x]
+  apply hinverse.congr_of_eventuallyEq
+  change chart.symm =ᶠ[𝓝 (rankSelectedProductCoordinate f hf x x)] _
+  filter_upwards [hunique] with y hy
+  exact hy
+
+omit [FiniteDimensional ℝ F] in
+/-- On a true intrinsic normal vector, the inverse product tube has the
+correct base differential: feed it the genuine range-selected normal block
+and it returns that vector.  This is the exact non-arbitrary normal-block
+identity required before any Jacobian/coarea estimate can be attached. -/
+theorem rankSelectedOrthogonalProductChart_symm_derivative_apply_normal
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (n : submersionNormalSpace f x) :
+    (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm
+        (rankSelectedNormalRestriction f x n, 0) = n := by
+  rw [← rankSelectedOrthogonalProductDerivative_apply_originalNormal f hf x n]
+  exact (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm_apply_apply n
+
+end
+
+end VPSP.P1RankSelectedInverseTubeDifferential
+
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.rankSelectedProductCoordinate_eq_chart
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.hasStrictFDerivAt_rankSelectedProductCoordinate
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.eventuallyEq_rankSelectedProductCoordinateLocalInverse_chart_symm
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.hasStrictFDerivAt_rankSelectedOrthogonalProductChart_symm
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.contDiffAt_rankSelectedProductCoordinate
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.contDiffAt_rankSelectedOrthogonalProductChart_symm
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.rankSelectedOrthogonalProductChart_symm_derivative_apply_normal

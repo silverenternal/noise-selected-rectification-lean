@@ -1,0 +1,43 @@
+import Research.StratifiedChemicalTransport.Formal.Counterexamples
+import Research.StratifiedChemicalTransport.Formal.DimensionCollapse
+import Research.StratifiedChemicalTransport.Formal.FiniteBranching
+import Research.StratifiedChemicalTransport.Formal.FiniteBranchStability
+import Research.StratifiedChemicalTransport.Formal.EntropicBranchWall
+import Research.StratifiedChemicalTransport.Formal.RestrictedTree
+
+namespace Research.StratifiedChemicalTransport
+
+#print axioms balanced_split_has_no_monge_representation
+#print axioms balanced_split_is_optimal_for_every_cost
+#print axioms optimal_plan_need_not_be_monge
+#print axioms singularity_atom_must_split
+#print axioms unique_pair_paths_do_not_imply_monge
+#print axioms finite_dimension_collapse_is_monge
+#print axioms finite_dimension_collapse_is_optimal
+#print axioms restricted_tree_plan_is_monge
+#print axioms restricted_tree_plan_is_unique
+#print axioms sum_canonicalWeight_eq_one
+#print axioms canonicalWeight_ne_zero_iff
+#print axioms minimalBranchNumber_le_incidenceRank
+#print axioms minimalBranchNumber_le_iff_kGraphColoring
+#print axioms minimalBranchNumber_le_one_iff_monge
+#print axioms incidence_bound_is_sharp_on_balancedSplit
+#print axioms no_swap_equivariant_first_branch
+#print axioms stability_plan_classification
+#print axioms stability_exact_cost_gap
+#print axioms monge_branch_stable_inside_cost_gap
+#print axioms split_branch_stable_inside_cost_gap
+#print axioms arbitrarily_small_cost_change_switches_branch_number
+#print axioms branchGibbsWeight_pos
+#print axioms branchGibbsWeight_sum_one
+#print axioms relabel_invariant_unlabeled_expectation
+#print axioms split_weight_exponentially_suppressed
+#print axioms monge_weight_exponentially_suppressed
+#print axioms split_weight_fixed_gap_zero_temperature
+#print axioms monge_weight_fixed_gap_zero_temperature
+#print axioms zero_gap_gibbs_balanced
+#print axioms logistic_boundary_layer_monge
+#print axioms logistic_boundary_layer_split
+#print axioms hardMongeIndicator_not_uniformContinuous
+
+end Research.StratifiedChemicalTransport

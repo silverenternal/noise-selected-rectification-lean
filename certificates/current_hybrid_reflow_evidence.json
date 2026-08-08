@@ -1,0 +1,75 @@
+{
+  "current_route_endpoint_panel_present": false,
+  "current_route_panel_blocker_witnessed": true,
+  "gnina_guidance_calibration": {
+    "claim_ready": false,
+    "guidance_enabled": false,
+    "heldout_examples": 277,
+    "mae_threshold_x10000": 15000,
+    "mae_x10000": 17714,
+    "pair_count": 0,
+    "pairwise_available": false,
+    "target_disjoint": true,
+    "train_heldout_target_overlap_count": 0
+  },
+  "historical_endpoint": {
+    "attempts": 64,
+    "current_route": false,
+    "evaluator_ready": 61,
+    "gnina_mean_x10000": -7400,
+    "posebusters_pass": 58,
+    "qed_mean_x10000": 1751,
+    "raw_model_only": false,
+    "target_disjoint": false
+  },
+  "proof_boundary": "Generated facts preserve local artifact values and evidence classes. Lean proves structural implications and conditional attribution; it does not prove empirical drug efficacy.",
+  "ready": true,
+  "schema": "flowa_lean_hybrid_reflow_evidence_certificate_v1",
+  "semantic_decoder_subsystem": {
+    "aromatic_edge_f1_x10000": 9983,
+    "charged_atom_macro_f1_x10000": 5881,
+    "connected_pass_x10000": 10000,
+    "end_to_end_pocket_generation": false,
+    "five_state_macro_f1_x10000": 9326,
+    "pair_ece_x10000": 109,
+    "processed_rows": 255,
+    "sanitize_pass_x10000": 10000
+  },
+  "sources": {
+    "active_plan": {
+      "path": "todo.json",
+      "sha256": "d1b4ad679546e3673bdb07091882ce98eb0c43676793be0de475d0cb68d07b2e"
+    },
+    "gnina_calibration": {
+      "path": "artifacts/flowa_billion_scale_runs/throughput_probes/20260802_gpu1_hotpath_rework_scorer_v9/gnina_scorer_calibration_summary.json",
+      "sha256": "22da2c2d6af38ebd3c4d86587dc6730c86b36883d0bbf03d57b16483f716f0fb"
+    },
+    "historical_panel": {
+      "path": "artifacts/posebusters_clean_development_20260725/restore_saved_58of64_joint_metric_summary.json",
+      "sha256": "d2bb41418b0b65250c21a0f6bb01ae8cf8e139d63292853b396a6e47ebd85ee4"
+    },
+    "semantic_expert": {
+      "path": "artifacts/flowoe_experts/materialization.semantic_decoder/m1_semantic_decoder_midscale_chargetemplate_20260801/metrics.json",
+      "sha256": "2c3459cb6b7bcddce31dc30ec48c02d371b4fff87f0a4c96e75cdcf0d2720e8e"
+    },
+    "training_probe": {
+      "path": "artifacts/flowa_billion_scale_runs/throughput_probes/20260803_gpu1_model_owned_flowoe_graph_v27/training_summary.json",
+      "sha256": "ef58cded5d63d99fd374ccb5843cc6a40420b6f7d5c19a3b8e75dbbe0c3755cd"
+    }
+  },
+  "training_probe": {
+    "diagnostic_only": true,
+    "mechanism_adapter_consumed_effect_x10000": 10000,
+    "mechanism_adapter_count": 12,
+    "mechanism_adapter_enabled": true,
+    "missing_teacher_loss_count": 2,
+    "missing_teacher_loss_names": [
+      "admet_tox_flow_loss",
+      "pharma_guidance_loss"
+    ],
+    "optimizer_updates": 2,
+    "router_enabled": false,
+    "router_total_route_count": 0,
+    "router_update_coverage_x10000": 0
+  }
+}

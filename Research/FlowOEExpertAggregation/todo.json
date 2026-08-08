@@ -1,0 +1,58 @@
+{
+  "schema": "focused_mathematical_route_plan",
+  "updated_at": "2026-08-03",
+  "route": "approximate_predictive_phase_memory",
+  "portfolio_status": "n1_completed_prior_subsumed_n2_locked",
+  "completed_boundary": {
+    "n0": "Exact continuation equivalence gives the coarsest sufficient quotient; the cross needs two phase classes and the Y-junction needs three.",
+    "lean_artifact": "MinimalPhaseMemory.lean"
+  },
+  "completed": {
+    "id": "N1_FINITE_HORIZON_PREDICTIVE_ENTROPY",
+    "lean_artifact": "FiniteHorizonPredictiveEntropy.lean",
+    "acceptance_met": true,
+    "results": [
+      "Defined bounded input continuations of length at most H and a canonical fixed finite PMF codomain for branch-labelled traces.",
+      "Defined finite total variation from normalized PMF masses and proved the induced maximum-over-continuations predictive distance is a pseudometric.",
+      "Defined epsilon-sufficient encodings and proved every greater-than-epsilon packing injects into any sufficient memory.",
+      "Proved every partition with within-cell predictive diameter at most epsilon is sufficient.",
+      "Proved epsilon zero is exact horizon equivalence and that the intersection over all finite horizons recovers N0 continuation equivalence.",
+      "Constructed a delayed-phase system with identical one-step laws but different two-step laws.",
+      "Constructed perturbed non-Dirac Cross laws with exact TV distance one half: constant memory succeeds at epsilon one half and fails below it.",
+      "Verified independent Lean compilation with no sorry, sorryAx, custom axiom, or opaque declaration."
+    ]
+  },
+  "prior_art_decision": {
+    "verdict": "subsumed_as_abstract_finite_metric_entropy",
+    "reason": "Approximate trace equivalence, behavioural pseudometrics, causal-state minimality, and predictive rate-distortion already cover the general finite accuracy-memory framework.",
+    "verified_primary_sources": [
+      "Desharnais et al., Metrics for Labelled Markov Processes, TCS 2004",
+      "Bian and Abate, approximate probabilistic trace equivalence, FoSSaCS 2017",
+      "Shalizi and Crutchfield, causal-state predictive minimality, J. Stat. Phys. 2001",
+      "Marzen and Crutchfield, Predictive Rate-Distortion, J. Stat. Phys. 2016"
+    ]
+  },
+  "project_transfer": {
+    "status": "ready_for_measured_router_capacity_curve",
+    "object": "Flow-oE histories containing prior expert, frozen channels, first-improving metric family, and dwell time.",
+    "protocol": [
+      "Fix a real continuation horizon and metric-delta trajectory alphabet.",
+      "Estimate held-out PMF or calibrated empirical-law TV distances only among rows matched on current molecule, pocket, and controller state.",
+      "Construct an empirical greater-than-epsilon packing for a lower memory bound.",
+      "Compare the deployed router partition with the within-cell epsilon-diameter certificate.",
+      "Collapse history fields whose cells remain below tolerance; add capacity only when the packing lower bound requires it."
+    ],
+    "claim_boundary": "A successful router tradeoff validates predictive compression operationally; it is not a new singular-dynamics entropy theorem."
+  },
+  "locked": {
+    "id": "N2_VANISHING_NOISE_MEMORY_ENTROPY",
+    "status": "locked_do_not_start",
+    "unlock_requires": [
+      "One independently defined analytic Cross or Y-junction family with an explicit vanishing-noise parameter.",
+      "A declared joint regime for horizon growth and noise decay.",
+      "A candidate coordinate-invariant covering exponent with counterexamples against reparameterization.",
+      "Evidence that the exponent is not a direct instance of established predictive rate-distortion or approximate-bisimulation bounds."
+    ]
+  },
+  "route_completion": "N1 is complete and honestly calibrated as prior-subsumed. Stop here; do not enter N2 from the finite result alone."
+}

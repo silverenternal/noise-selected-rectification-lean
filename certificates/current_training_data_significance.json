@@ -1,0 +1,105 @@
+{
+  "blockers": [],
+  "dataset_config": "configs/datasets/pdbbindpp_enhanced_label_complete_current.json",
+  "dataset_id": "pdbbindpp_structural_scaffold_disjoint_enhanced_label_complete",
+  "dataset_summary": "artifacts/flowa_billion_scale_runs/data_manifests/pdbbindpp_enhanced_label_complete_20260729/dataset_summary.json",
+  "gates": {
+    "batch_loss_coverage": true,
+    "data_mechanism_coverage": true,
+    "data_quality": true,
+    "dataset_summary": true,
+    "expert_loop": true,
+    "foundation_package": true,
+    "mainline_consumption": true,
+    "mechanism_ready": true,
+    "readiness_pack": true,
+    "required_loss_ready": true,
+    "split_contract": true
+  },
+  "hard_negative": {
+    "low_qed": {
+      "row_count": 1805,
+      "unique_scaffolds": 828,
+      "unique_targets": 1805
+    },
+    "posebusters": {
+      "row_count": 217,
+      "unique_scaffolds": 152,
+      "unique_targets": 217
+    },
+    "weak_gnina": {
+      "row_count": 140,
+      "unique_scaffolds": 54,
+      "unique_targets": 140
+    }
+  },
+  "overlap_counts": {
+    "homology": 0,
+    "murcko_scaffold": 0,
+    "smiles": 0,
+    "target": 0
+  },
+  "positive_rows": {
+    "binding_positive_rows": 2929,
+    "druglike_positive_rows": 1264,
+    "pose_geometry_positive_rows": 2852
+  },
+  "proof_boundary": "Lean proves this certificate satisfies formal sufficient conditions for mechanism-backed unknown-pocket learnability evidence. It does not prove empirical generated-molecule endpoint success.",
+  "quality": {
+    "aromatic_sample_count": 93,
+    "artifact_paths_complete": true,
+    "charged_sample_count": 44,
+    "rdkit_problem_count": 0,
+    "sample_coordinate_failure_count": 0
+  },
+  "ready": true,
+  "required_loss_rows": {
+    "distilled_gnina_loss": {
+      "active": true,
+      "coverage_fraction": 1.0,
+      "covered_examples": 64
+    },
+    "druglikeness_loss": {
+      "active": true,
+      "coverage_fraction": 1.0,
+      "covered_examples": 64
+    },
+    "posebusters_teacher_loss": {
+      "active": true,
+      "coverage_fraction": 1.0,
+      "covered_examples": 64
+    },
+    "target_conditioned_reward_loss": {
+      "active": true,
+      "coverage_fraction": 1.0,
+      "covered_examples": 64
+    }
+  },
+  "required_mechanisms": [
+    "conditioning.chemistry_attention",
+    "conditioning.functional_group_tokens",
+    "conditioning.nci_contact",
+    "conditioning.pocket_spatial_envelope",
+    "flowoe.router",
+    "state.autoregressive_graph_policy",
+    "state.pair_chemistry",
+    "training.property_heads"
+  ],
+  "row_counts": {
+    "combined": 3069,
+    "dev": 277,
+    "train": 2792
+  },
+  "schema": "flowa_lean_training_data_significance_certificate_v1",
+  "split_contract": "artifacts/flowa_billion_scale_runs/data_manifests/pdbbindpp_enhanced_label_complete_20260729/technical_train_dev_contract.json",
+  "unique_counts": {
+    "dev_homology_clusters": 103,
+    "dev_scaffolds": 188,
+    "dev_smiles": 270,
+    "dev_targets": 277,
+    "train_homology_clusters": 859,
+    "train_scaffolds": 1299,
+    "train_smiles": 2350,
+    "train_targets": 2792
+  }
+}

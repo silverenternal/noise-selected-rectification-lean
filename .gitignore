@@ -1,0 +1,15 @@
+# Lake build products and vendored dependency checkouts are reproducible.
+.lake/
+
+# Lean editor/compiler products.
+*.olean
+*.ilean
+*.trace
+
+# Generated TeX artifacts; sources remain versioned.
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.pdf

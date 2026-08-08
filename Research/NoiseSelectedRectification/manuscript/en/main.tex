@@ -1,0 +1,1022 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BL}{\mathrm{BL}}
+
+\title{Gaussian Posterior Laws on Noncompact Uniformly Separated Clean Fibres}
+\author{YuGuo Li\thanks{China Jiliang University, 258 Xueyuan St, Xiasha Higher Education Park, China. ORCID: \href{https://orcid.org/0009-0000-5206-9403}{0009-0000-5206-9403}.}}
+\date{\today}
+\hypersetup{
+  hidelinks,
+  pdftitle={Gaussian Posterior Laws on Noncompact Uniformly Separated Clean Fibres},
+  pdfauthor={YuGuo Li},
+  pdfsubject={Small-noise Gaussian posterior limits on noncompact fibres},
+  pdfkeywords={Gaussian posterior, Laplace asymptotics, noncompact fibre, coarea, bounded-Lipschitz convergence}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a small-noise Gaussian posterior theorem for the nonlinear family
+\[
+ F_g(x,y)=\bigl(y g(x),y(y-1)\bigr),
+\]
+where $g$ is a $C^{3}$ function whose zero set is uniformly separated, whose
+zeros are uniformly simple, and whose residual has a positive gap outside
+fixed neighbourhoods of the zeros; no periodicity hypothesis is imposed.  Its zero fibre combines a noncompact
+codimension-one sheet with a countable family of codimension-two points.  The
+main theorem identifies the limiting \emph{ambient-space probability measure}, not
+merely an unnormalised Laplace coefficient: the posterior selects the sheet
+and has density proportional to $e^{-x^{2}/2}/\sqrt{1+g(x)^{2}}$ there.  Physical
+geometric allocation into disjoint cells, Gaussian summability of the countable family, and the
+explicit complement estimate are derived from the profile hypotheses and the
+prior, rather than inserted as an atlas summability assumption.  A smooth
+escaping example shows that local regularity alone cannot replace global
+control.
+\end{abstract}
+
+\noindent\textbf{Keywords:}\\ Gaussian posterior; Laplace asymptotics;
+noncompact fibre; coarea weight; bounded-Lipschitz convergence.
+
+\section{Introduction}
+
+Gaussian residual posteriors arise when an observation $F(z)=0$ is imposed
+with noise level $\eps>0$; see the Bayesian inverse-problem framework of
+Stuart~\cite{stuart}.  For a regular compact constraint set, the limiting
+surface law carries the familiar normal Jacobian (or Fixman/coarea) factor.
+Geometric Laplace expansions already provide a strong local benchmark
+\cite{legervialard}.  That local statement is not the contribution of the present work.  The issue
+addressed here is global: a smooth noncompact fibre can contain infinitely
+many locally regular pieces, and local Laplace calculations alone do not show
+that their contributions form a tight normalized posterior.
+
+We isolate a nonlinear family in which this global question has a checkable
+sharp answer.  The factor $y(y-1)$ is the minimal residual constraint that
+creates both a noncompact branch $y=0$ and a root-indexed isolated branch
+$y=1$; the family therefore serves as an analyzable testbed for posterior
+competition between normal codimensions.  Let $g:\R\to\R$ be $C^{3}$, let
+$Z_g=g^{-1}(0)$ be nonempty,
+and, for $x\in\R$, write
+\(\operatorname{dist}(x,Z_g):=\inf_{r\in Z_g}|x-r|\).  Suppose that there
+are $d,c,\rho,\eta>0$ with $\rho<d/4$ and $\rho\leq1/4$, such that
+\begin{align*}
+ |r-s|&\ge d &&(r,s\in Z_g,\ r\ne s),\\
+ |g(r+u)|&\ge c|u| &&(r\in Z_g,\ |u|\le\rho),\\
+ \operatorname{dist}(x,Z_g)&\ge\rho\quad\Longrightarrow\quad |g(x)|\ge\eta
+ &&(x\in\R).
+\end{align*}
+These are F-side hypotheses: they mention neither a chart atlas nor a
+posterior estimate.  The map $F_g$ has the exact fibre
+\[
+ F_g^{-1}(0)=\{(x,0):x\in\R\}\ \cup\ \{(z,1):z\in Z_g\}.
+\]
+Thus a codimension-one sheet competes with countably many codimension-two points.  The
+standard Gaussian prior makes this a genuinely noncompact problem.  The class
+is strictly broader than the periodic-function special case: a periodic
+profile with a nonempty finite set of regular roots per period satisfies these
+hypotheses, while neither the locations of the roots nor the profile need
+repeat here.
+
+Our result is intentionally narrower than an arbitrary clean-fibre theorem,
+but not a one-profile calculation.  It is a theorem for a
+periodicity-free, uniformly controlled class.  Every global estimate is traceable to uniform
+root separation, explicit residual coercivity, and Gaussian decay.  The Lean
+supplement verifies the exact fibre and energy identities; the analytic
+packing, integration, and probability-law argument are given in the text and
+companion proof files.
+
+\section{Verifiable profile hypotheses and their role}\label{sec:profiles}
+
+The hypotheses are imposed on the residual itself, rather than on a chosen
+atlas or on a prospective limiting law.  They have three distinct roles.
+Separation bounds the number of roots per unit interval and hence controls the
+Gaussian root sum.  Uniform simplicity provides a common quadratic
+normal-energy bound in every isolated cell.  The exterior gap rules out mass
+away from the sheet and the selected root cells at an exponential small-noise
+scale.  None of these three conclusions is assumed separately.
+
+\begin{lemma}[Periodic profiles are admissible]\label{lem:periodic-admissible}
+Let $g\in C^{3}(\R)$ be $L$-periodic.  If $g$ has a finite nonempty set of
+zeros in $[0,L)$ and every such zero is simple, then $g$ satisfies the three
+F-side hypotheses for some $d,c,\rho,\eta>0$.
+\end{lemma}
+
+\begin{proof}
+Distinct zeros in one period have a positive minimum separation; periodicity
+extends this to all of $Z_g$, yielding $d>0$.  Since $g'$ is nonzero at each
+of finitely many zeros, continuity gives a common neighbourhood radius and a
+common lower bound $|g(r+u)|\ge c|u|$.  Choose $\rho$ smaller than this radius
+and than $d/4$.  The complement in $[0,L]$ of the $\rho$-neighbourhoods of
+the finitely many zeros is compact and contains no zero of $g$.  The positive
+minimum of $|g|$ there is an admissible $\eta$, and periodicity extends the
+same gap to the real line.
+\end{proof}
+
+\begin{remark}[Why periodicity is absent from the theorem]
+The preceding lemma is only a convenient verification device.  The proof
+below uses neither a period nor a fundamental domain: it uses only the three
+displayed F-side conditions.  Thus any nonperiodic profile for which those
+literal conditions can be checked belongs to the same theorem class.
+\end{remark}
+
+\section{Concrete nonperiodic profiles and the scope of the hypotheses}
+\label{sec:examples}
+
+The periodic verification lemma is useful, but it does not describe the
+whole class in the theorem.  The following elementary family makes the
+periodicity-free content explicit and also records why the three F-side
+conditions are natural global hypotheses rather than notation for a local
+implicit-function argument.
+
+\begin{proposition}[A nonperiodic admissible family]
+\label{prop:aperiodic-family}
+Let $a\in C^3(\R)$ satisfy $0<m\leq a(x)\leq M<\infty$ for every $x$, and
+set
+\[
+ g_a(x)=a(x)\sin x.
+\]
+Then $g_a$ satisfies the F-side hypotheses.  In particular,
+\[
+ a(x)=1+\tfrac14\tanh x
+\]
+produces an admissible nonperiodic profile.
+\end{proposition}
+
+\begin{proof}
+The zero set is $Z_{g_a}=\pi\mathbb Z$, hence it is separated by $d=\pi$.
+Choose $0<\rho<\min\{\pi/4,1/4\}$.  For $r\in\pi\mathbb Z$ and
+$|u|\leq\rho$, the elementary inequality
+$|\sin u|\geq(2/\pi)|u|$ gives
+\[
+ |g_a(r+u)|=a(r+u)|\sin(r+u)|
+ \geq \frac{2m}{\pi}|u|.
+\]
+If $\operatorname{dist}(x,\pi\mathbb Z)\geq\rho$, periodicity of the
+sine factor gives $|\sin x|\geq\sin\rho$, and hence
+\[
+ |g_a(x)|\geq m\sin\rho.
+\]
+Thus $c=2m/\pi$ and $\eta=m\sin\rho$ work.  The displayed choice of $a$
+is smooth, bounded above and below by positive constants, and is not
+periodic because it has distinct limits at $-\infty$ and $+\infty$.
+\end{proof}
+
+This example is deliberately simple.  It shows that periodic root placement
+is not needed, and it isolates the genuinely relevant information: one
+physical radius which works at every root, plus a residual gap away from all
+of those root neighbourhoods.  Neither condition follows from the statement
+that each root is individually regular.  For example, a sequence of regular
+roots can have slopes tending to zero, leaving no shared coercivity constant;
+the escaping example in Section~\ref{sec:sharpness} exhibits exactly this
+phenomenon.  Likewise, a nonzero residual may become arbitrarily small far
+from its zero set, so a local chart calculation does not by itself control
+the posterior mass in the physical complement.
+
+There are two useful ways to read the theorem class.  First, it is a class of
+residuals: its assumptions can be verified before any posterior is formed,
+and do not contain a summable atlas weight, an enumeration of roots, or a
+tightness conclusion.  Second, it is a class of noncompact fibres with one
+globally selected codimension-one component and a countable set of competing
+codimension-two components.  The proof uses the standard Gaussian prior to
+derive a summable weight for the latter components.  Replacing the prior by a
+different tail profile would require rechecking that derived summability
+step; it is not hidden in the definition of an admissible profile.
+
+\section{Posterior and theorem}\label{sec:theorem}
+
+Let $\varphi_2(x,y)=(2\pi)^{-1}\exp[-(x^{2}+y^{2})/2]$.  For $\eps>0$, define the
+actual posterior probability measure
+\[
+ \mu_{g,\eps}(A)=\frac{1}{Z_{g,\eps}}
+ \int_A \varphi_2(z)\exp\!\left[-\frac{|F_g(z)|^{2}}{2\eps^{2}}\right]dz,
+ \qquad
+ Z_{g,\eps}=\int_{\R^{2}}\varphi_2(z)e^{-|F_g(z)|^{2}/(2\eps^{2})}dz.
+\]
+No branch label or surrogate measure occurs in this definition.
+
+Set
+\[
+ q_g(x)=\frac{e^{-x^{2}/2}}{\sqrt{1+g(x)^{2}}},\qquad
+ Q_g=\int_\R q_g(x)\,dx,
+\]
+and define $\nu_g$ by
+\[
+ \int\phi\,d\nu_g=Q_g^{-1}\int_\R\phi(x,0)q_g(x)\,dx.
+\]
+The integral is finite and positive because $0<(1+g^{2})^{-1/2}\leq1$.
+
+Let $\rho$ be the common physical radius in the hypotheses and write
+$I_z=(z-\rho,z+\rho)\times(1-\rho,1+\rho)$ for $z\in Z_g$.
+Write throughout
+\[
+ p_\eps(z)=\varphi_2(z)\exp[-|F_g(z)|^2/(2\eps^2)].
+\]
+
+\begin{theorem}[Uniformly-separated clean-fibre posterior selection]
+\label{thm:periodic-selection}
+For every $C^{3}$ profile $g$ satisfying the F-side hypotheses above (with no
+periodicity assumption), the
+associated cells can be chosen so that
+\[
+ \mu_{g,\eps}\xrightarrow[\eps\downarrow0]{\BL}\nu_g,
+\]
+and
+\[
+  \mu_{g,\eps}\!\left(\bigcup_{z\in Z_g} I_z\right)=O(\eps)
+  \qquad(\eps\downarrow0).
+\]
+Here the implicit constant and the small-noise threshold depend only on $g$.
+In particular, the countable codimension-two part of the fibre receives
+vanishing mass.
+Equivalently, for every bounded Lipschitz $\phi$,
+\[
+ \int\phi\,d\mu_{g,\eps}\longrightarrow
+ Q_g^{-1}\int_\R\phi(x,0)
+ \frac{e^{-x^{2}/2}}{\sqrt{1+g(x)^{2}}}\,dx.
+\]
+\end{theorem}
+
+\subsection{Proof architecture}
+The proof separates into four estimates, each at the natural evidence scale
+$\eps$.  First, the sheet tube has a rescaled ambient integral converging to
+the coarea-weighted line integral in (4).  Second, every root cell has mass
+$O(e^{-z^{2}/4}\eps^{2})$, uniformly in $z$, and Gaussian packing makes their
+sum $O(\eps^{2})$.  Third, the literal exterior gap makes the remaining
+physical complement exponentially small.  Fourth, the positive sheet limit
+normalizes the preceding estimates and yields both tightness and
+bounded-Lipschitz convergence.  The next two sections prove these statements
+in this order; recording the scale separation explicitly is essential because
+the fibre contains strata of different normal codimension.
+
+The four components are stated separately below so that the normalisation
+argument does not conceal a local or countable-family assumption.
+
+\begin{lemma}[Sheet-tube scaling]\label{lem:sheet-scaling}
+For every bounded continuous $\phi$ and $T=\{|y|\leq1/2\}$,
+\[
+ \eps^{-1}\int_T\phi\,p_\eps\longrightarrow
+ (2\pi)^{-1/2}\int_\R\phi(s,0)
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds.
+\]
+\end{lemma}
+
+\begin{lemma}[Countable root-cell contribution]\label{lem:root-cells}
+There is a constant $C_g>0$ such that, for every $z\in Z_g$ and every
+$\eps>0$,
+\[
+ \int_{I_z}p_\eps\leq C_g e^{-z^2/4}\eps^2.
+\]
+Consequently $\int_{\bigcup_{z\in Z_g}I_z}p_\eps=O(\eps^2)$.
+\end{lemma}
+
+\begin{lemma}[Physical-complement suppression]\label{lem:exterior-suppression}
+With $T=\{|y|\leq1/2\}$,
+\[
+ \int_{T^c\setminus\bigcup_{z\in Z_g}I_z}p_\eps
+ \leq e^{-e_\rho/(2\eps^2)}=o(\eps).
+\]
+The same estimate, up to multiplication by $\|\phi\|_\infty$, holds with a
+bounded test function in the integrand.
+\end{lemma}
+
+\begin{proposition}[Normalization, tightness, and posterior assembly]
+\label{prop:posterior-assembly}
+The three preceding estimates imply
+\[
+ \eps^{-1}Z_{g,\eps}\longrightarrow
+ A_g=(2\pi)^{-1/2}\int_\R
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds>0,
+\]
+and $\mu_{g,\eps}\to\nu_g$ weakly, hence in bounded-Lipschitz distance.
+Moreover $\{\mu_{g,\eps}:0<\eps\leq\eps_0\}$ is uniformly tight for every
+sufficiently small $\eps_0$, and
+\[
+ \mu_{g,\eps}\!\left(\bigcup_{z\in Z_g}I_z\right)=O(\eps).
+\]
+\end{proposition}
+
+\section{Geometry supplied by literal profile hypotheses}\label{sec:geometry}
+
+The exact identities underlying the proof are
+\begin{align}
+ |F_g(s,h)|^{2}&=h^{2}\bigl(g(s)^{2}+(h-1)^{2}\bigr), \label{eq:sheetenergy}\\
+ |F_g(z+u,1+v)|^{2}&=(1+v)^{2}\bigl(g(z+u)^{2}+v^{2}\bigr),\quad z\in Z_g. \label{eq:rootenergy}
+\end{align}
+For $|h|\leq1/2$, \eqref{eq:sheetenergy} is at least $h^{2}/4$.  Hence the
+sheet has a uniform physical normal scale even though its Jacobian weight is
+not constant.
+
+The following lemma records all global information used later.  It is the
+point at which physical root separation and the literal exterior condition
+replace a separately assumed countable-atlas majorant.
+Set
+\[
+ e_\rho=\min\{\rho^{4},(1-\rho)^{2}\eta^{2}\}>0.
+\]
+
+\begin{lemma}[Uniform cells, Gaussian packing, and physical exterior gap]
+\label{lem:periodic-geometry}
+The shared radius $\rho$ makes the cells $I_z$ pairwise disjoint, disjoint
+from $S=\R\times(-\rho,\rho)$, and
+\[
+ |g(z+u)|\geq c|u|\qquad(z\in Z_g,\ |u|\leq\rho).
+\]
+Moreover,
+\[
+ |F_g(x,y)|^{2}\geq e_\rho
+  \quad\text{for }(x,y)\notin S\cup\bigcup_{z\in Z_g}I_z.
+\]
+In addition, \(\sum_{z\in Z_g}e^{-z^{2}/4}<\infty\).
+\end{lemma}
+
+\begin{proof}
+The shared radius satisfies $\rho<d/4$, so the cells are disjoint, and the
+uniform coercivity is exactly the second F-side hypothesis.  Each interval $[k,k+1]$ contains at
+most $\lceil1/d\rceil+1$ roots.  Comparing root locations in that interval
+with $|k|$ yields
+\[
+ \sum_{z\in Z_g}e^{-z^{2}/4}
+ \leq (\lceil1/d\rceil+1)
+ \sum_{k\in\mathbb Z}e^{-((|k|-1)_+)^{2}/4}<\infty.
+\]
+This derives, rather than assumes, the only countable-family summability
+used below.
+For $(x,y)\in\bigl(S\cup\bigcup_{z\in Z_g}I_z\bigr)^{c}$, either
+$|y-1|\ge\rho$, in which case $|y(y-1)|^{2}\ge\rho^{4}$, or
+$|y-1|<\rho$.  In the latter case $|y|\ge1-\rho$, and membership in the
+displayed complement gives $|x-z|\ge\rho$ for every $z\in Z_g$; hence
+$|y g(x)|^{2}\ge(1-\rho)^{2}\eta^{2}$.  This proves the displayed exterior
+bound explicitly and produces a literal physical partition rather than a
+sum over overlapping charts.
+\end{proof}
+
+\paragraph{Role of uniform separation.}
+Uniform separation is the geometric input that yields the Gaussian packing
+bound \(\sum_{z\in Z_g}e^{-z^{2}/4}<\infty\).  It is not sufficient by
+itself: the uniform local coercivity and the exterior residual gap are the
+other two ingredients used above.  Proposition~\ref{prop:escaping-sharpness}
+shows how global posterior tightness can fail when this uniform residual
+control is lost, even though its integer zero set remains separated.
+
+\section{Normal Jacobians and evidence-scale selection}
+\label{sec:selection-mechanism}
+
+The limiting density in Theorem~\ref{thm:periodic-selection} is not inserted
+by a heuristic coarea prescription.  Its normal factor can be read directly
+from the residual.  The derivative is
+\[
+ DF_g(x,y)=
+ \begin{pmatrix}
+   y g'(x) & g(x)\\
+   0 & 2y-1
+ \end{pmatrix}.
+\]
+At a point $(s,0)$ of the sheet, this has rank one and its nonzero singular
+value is
+\[
+ J_S(s)=\sqrt{1+g(s)^2}.
+\]
+Thus the standard normal-coordinate calculation would suggest the density
+``prior divided by $J_S$''.  The sheet-tube lemma below proves precisely this
+suggestion for the actual ambient posterior, including its normalizing
+constant and the treatment of all competing regions.  In particular, the
+factor $J_S^{-1}$ is a conclusion of the rescaled integral and not an
+additional weighting rule.
+
+At an isolated fibre point $(z,1)$, $z\in Z_g$, the derivative instead has
+rank two and
+\[
+ \det DF_g(z,1)=g'(z).
+\]
+Under the F-side coercivity condition this full-rank local geometry yields a
+two-dimensional normal Gaussian integral, hence evidence of order
+$\eps^2$.  The sheet has only one normal direction and has evidence of order
+$\eps$.  This difference of normal dimension is the selection mechanism:
+after common normalization, the entire isolated family can survive only if
+its countable accumulation defeats the extra factor of $\eps$.  The Gaussian
+packing estimate rules that out in the present class.
+
+\begin{remark}[A scale comparison, not a pointwise comparison]
+It would be incorrect to decide selection by comparing the energy at points
+of the two fibre components, since both energies vanish.  The relevant
+quantities are the integrals over physical normal neighbourhoods.  The
+sheet-tube substitution has one Jacobian factor $\eps$, whereas an isolated
+cell has two.  The proof below additionally shows that these local scales can
+be summed over the entire noncompact fibre without a hidden overlap or
+enumeration convention.
+\end{remark}
+
+For later reference, set
+\[
+ B_g:=\sum_{z\in Z_g}e^{-z^2/4}<\infty,
+ \qquad
+ A_g:=(2\pi)^{-1/2}\int_\R
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds.
+\]
+The first constant is derived in Lemma~\ref{lem:periodic-geometry}; the
+second is strictly positive because its integrand is strictly positive.  They
+separate the global countable geometry from the selected sheet contribution.
+
+\begin{corollary}[Quantitative allocation after normalization]
+\label{cor:quantitative-allocation}
+For sufficiently small $\eps$, there are constants $C_1,C_2,C_3>0$, depending
+only on $g$, such that
+\[
+ Z_{g,\eps}\geq C_1\eps,
+ \qquad
+ \mu_{g,\eps}\!\left(\bigcup_{z\in Z_g}I_z\right)\leq C_2\eps,
+\]
+and
+\[
+ \mu_{g,\eps}\!\left(T^c\setminus\bigcup_{z\in Z_g}I_z\right)
+ \leq C_3\eps^{-1}e^{-e_\rho/(2\eps^2)}.
+\]
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from the positive limit in
+Proposition~\ref{prop:posterior-assembly}.  The root-cell estimate and the
+definition of $B_g$ give unnormalised mass at most $C_gB_g\eps^2$; division
+by $C_1\eps$ gives the second assertion.  The exterior estimate is handled
+in exactly the same way.  This corollary records a posterior-level result;
+it is not used to prove the earlier unnormalised estimates.
+\end{proof}
+
+\section{Proofs of the intermediate results and theorem assembly}\label{sec:proof}
+
+The F-side separation, coercivity and exterior-gap hypotheses have already
+supplied the constants and literal physical allocation in
+Lemma~\ref{lem:periodic-geometry}; the Gaussian root sum in that lemma is
+derived by packing, not assumed.
+
+\begin{proof}[Proof of Lemma~\ref{lem:sheet-scaling}]
+
+On $T=\{|y|\leq1/2\}$ use $x=s$, $y=\eps u$.  The exact change of variables
+gives, for a bounded continuous $\phi$,
+\[
+\eps^{-1}\int_T\phi\,p_\eps
+ =(2\pi)^{-1}\int_{\{|\eps u|\leq1/2\}}\phi(s,\eps u)e^{-(s^{2}+\eps^{2}u^{2})/2}
+ e^{-u^{2}[g(s)^{2}+(\eps u-1)^{2}]/2}\,ds\,du. \tag{3}
+\]
+The integrand converges pointwise to
+\[
+ \phi(s,0)e^{-s^{2}/2}e^{-u^{2}[1+g(s)^{2}]/2}
+\]
+and, after multiplying by $\|\phi\|_\infty$, is dominated by
+$\|\phi\|_\infty e^{-s^{2}/2}e^{-u^{2}/8}$.  Dominated convergence therefore
+yields
+\[
+ \eps^{-1}\int_T\phi\,p_\eps\longrightarrow
+ (2\pi)^{-1/2}\int_\R\phi(s,0)
+ \frac{e^{-s^{2}/2}}{\sqrt{1+g(s)^{2}}}\,ds. \tag{4}
+\]
+For clarity, the domination is uniform in the moving domain: on
+$|\eps u|\leq1/2$ one has $(\eps u-1)^{2}\geq1/4$ and
+$e^{-\eps^{2}u^{2}/2}\leq1$, while outside that domain the integrand is
+defined to be zero.  The displayed majorant is integrable on $\R^{2}$.
+Thus (4) is an ambient Lebesgue-integral limit, rather than a formal
+integration along the sheet.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:root-cells}]
+For a root $z$, write $(x,y)=(z+u,1+v)$.  Put
+$a=(1-\rho)^{2}\min\{c^{2},1\}>0$.  The second identity in
+\eqref{eq:rootenergy} gives
+\[
+ |F_g(z+u,1+v)|^{2}\geq
+ a(u^{2}+v^{2}).
+\]
+Moreover $(z+u)^{2}\geq z^{2}/2-u^{2}$.  For every $\eps>0$, the resulting
+Gaussian integral on $I_z$ is bounded by a constant $C_g$, independent of
+$z$ and $\eps$, times $e^{-z^{2}/4}\eps^{2}$:
+\[
+ \int_{I_z}p_\eps\leq C_g e^{-z^{2}/4}\eps^{2}. \tag{5}
+\]
+Indeed, $|u|,|v|\leq\rho$ and $(z+u)^{2}\geq z^{2}/2-u^{2}$ give
+\[
+ \int_{I_z}p_\eps\leq (2\pi)^{-1}e^{-z^{2}/4}e^{\rho^{2}/2}
+ \int_{[-\rho,\rho]^{2}}e^{-a(u^{2}+v^{2})/(2\eps^{2})}\,du\,dv
+ \leq \frac{e^{\rho^{2}/2}}{a}e^{-z^{2}/4}\eps^{2}.
+\]
+Thus one may take $C_g=e^{\rho^{2}/2}/a$, which is independent of the physical
+root $z$ and of $\eps$.
+Lemma~\ref{lem:periodic-geometry} gives
+$\sum_{z\in Z_g}e^{-z^{2}/4}<\infty$, and the full isolated contribution is
+$O(\eps^{2})$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:exterior-suppression}]
+Since $T^{c}\subset S^{c}$, Lemma~\ref{lem:periodic-geometry}
+applies on the remaining physical complement and gives
+\[
+ \int_{T^{c}\setminus\bigcup_{z\in Z_g} I_z}p_\eps\leq
+ e^{-e_\rho/(2\eps^{2})}=o(\eps). \tag{6}
+\]
+The same bounds hold after multiplication by a bounded $\phi$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:posterior-assembly} and
+Theorem~\ref{thm:periodic-selection}]
+Taking $\phi\equiv1$ in (4)--(6) gives
+\[
+ \eps^{-1}Z_{g,\eps}\longrightarrow
+ A_g:=(2\pi)^{-1/2}\int_\R
+ \frac{e^{-s^{2}/2}}{\sqrt{1+g(s)^{2}}}\,ds>0. \tag{7}
+\]
+Divide the corresponding numerator limit by (7).  This proves weak
+convergence against every bounded continuous $\phi$; the bounded-Lipschitz
+metric metrizes weak convergence on the Polish space $\R^{2}$ (the same
+estimates also give uniform tightness: after truncating $|x|$ and retaining
+finitely many $I_z$, the complement is uniformly controlled by Gaussian-tail
+bounds or an exponentially small physical-complement bound).  Finally (5), summed over $z$
+and divided by the positive linear lower bound from (7), gives the asserted
+$O(\eps)$ isolated posterior mass.
+
+To spell out the tightness step, fix $\delta>0$.  First choose $R$ so that
+the Gaussian tail in the sheet integral outside $[-R,R]$ is below a fixed
+multiple of $\delta$.  The packing bound then leaves only finitely many cells
+$I_z$ with $|z|\le R+1$; the remaining cell contribution is bounded by the
+tail of $\sum_z e^{-z^{2}/4}$ times $O(\eps^{2})$.  After division by the
+positive linear evidence lower bound in (7), this tail is uniformly small for
+small $\eps$.  The physical complement is uniformly small by (6).  Enlarging
+a compact rectangle to contain the finite sheet segment and the finitely many
+remaining cells gives a compact set of posterior mass at least $1-\delta$.
+This proves the proposition, and its convergence and isolated-mass conclusions
+are exactly those of Theorem~\ref{thm:periodic-selection}.
+\end{proof}
+
+\section{Noncompact assembly: tails, tests, and constants}
+\label{sec:assembly-details}
+
+This section makes explicit the two places at which noncompactness enters the
+proof.  They are sometimes compressed into the phrase ``apply Laplace's
+method and normalize'', but that compression would be insufficient here:
+there is both an unbounded selected sheet and a countable collection of
+unselected cells.  The required controls come from different sources.
+
+First consider the sheet tail.  The same rescaling used in the proof of
+Lemma~\ref{lem:sheet-scaling} gives, for every $R>0$,
+\begin{align}
+ \int_{T\cap\{|x|>R\}}p_\eps
+ &\leq (2\pi)^{-1}\eps
+ \int_{|s|>R}e^{-s^2/2}\,ds
+ \int_\R e^{-u^2/8}\,du \notag\\
+ &=: C_S\eps\int_{|s|>R}e^{-s^2/2}\,ds. \label{eq:sheet-tail}
+\end{align}
+Indeed, extend the rescaled window by zero outside
+$|\eps u|\le1/2$ and use the same normal majorant as before.  This is a
+uniform estimate rather than a consequence of pointwise convergence.  It
+shows that the physical $x$-tail of the selected sheet is controlled directly
+by the Gaussian prior, independently of the behaviour of $g$ at infinity.
+
+The second control is the tail of the root family.  Let
+\[
+ B_g(N):=\sum_{\substack{z\in Z_g\\|z|>N}}e^{-z^2/4}.
+\]
+The packing argument proves $B_g(N)\downarrow0$ as $N\to\infty$, and the
+root-cell estimate gives
+\begin{equation}
+ \int_{\bigcup_{|z|>N}I_z}p_\eps\leq C_gB_g(N)\eps^2.
+ \label{eq:root-tail}
+\end{equation}
+These estimates are genuinely different.  Equation~\eqref{eq:sheet-tail}
+is an ambient Gaussian tail on a continuum; \eqref{eq:root-tail} is a
+Gaussian-weighted packing estimate on a discrete family.  Neither can replace
+the other.
+
+\begin{proposition}[Explicit compact containment]
+\label{prop:compact-containment}
+For every $\delta>0$ there are $R,N<\infty$ and $\eps_\delta>0$ such that
+the compact set
+\[
+ K_{R,N}:=([-R,R]\times[-1/2,1/2])
+ \cup\bigcup_{\substack{z\in Z_g\\|z|\le N}}\overline{I_z}
+\]
+satisfies
+\[
+ \mu_{g,\eps}(K_{R,N})\geq1-\delta
+ \qquad(0<\eps\leq\eps_\delta).
+\]
+\end{proposition}
+
+\begin{proof}
+By the positive limit for $\eps^{-1}Z_{g,\eps}$, decrease
+$\eps_\delta$ if necessary so that
+\begin{equation}
+ Z_{g,\eps}\geq \tfrac12 A_g\eps
+ \qquad(0<\eps\leq\eps_\delta). \label{eq:evidence-lower}
+\end{equation}
+Choose $R$ so that the right-hand side of \eqref{eq:sheet-tail}, divided by
+$\tfrac12 A_g\eps$, is below $\delta/3$.  Next choose $N$ with
+$2C_gB_g(N)/A_g<\delta/3$.  The finitely many retained cells are contained
+in a compact rectangle because uniform separation makes $Z_g\cap[-N,N]$
+finite.  Equations~\eqref{eq:root-tail} and \eqref{eq:evidence-lower} bound
+the posterior mass of all other root cells by $delta/3$.  Finally the
+exterior estimate divided by \eqref{eq:evidence-lower} tends to zero, so a
+further decrease of $\eps_\delta$ bounds the remainder by $delta/3$.
+The three regions cover $K_{R,N}^{c}$, proving the claim.
+\end{proof}
+
+The order in this proof matters.  One first chooses spatial truncations
+$R,N$ from quantities which do not depend on $\eps$, and only then takes the
+small-noise threshold.  Reversing that order would permit an $\eps$-dependent
+compact set and would not prove tightness.  This explicit order is also why a
+summable envelope cannot simply be inserted as a hidden assumption: the
+envelope must be derived in a form that is uniform in the relevant noise
+range.
+
+For completeness, let $\phi$ be bounded and continuous.  Split its
+unnormalised numerator into the sheet tube, the root cells, and the physical
+complement.  Lemma~\ref{lem:sheet-scaling} supplies the first-order sheet
+limit; the other two pieces are bounded by $\|\phi\|_\infty$ times
+Lemmas~\ref{lem:root-cells} and~\ref{lem:exterior-suppression}.  Therefore
+\begin{align}
+ \eps^{-1}\int_{\R^2}\phi\,p_\eps
+ \longrightarrow (2\pi)^{-1/2}\int_\R\phi(s,0)
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds. \label{eq:numerator-limit}
+\end{align}
+The same formula with $\phi\equiv1$ gives the strictly positive denominator
+limit.  Taking their quotient identifies the limiting functional with
+$\nu_g$.  Since the ambient state space is Polish, convergence against every
+bounded continuous test is weak convergence, and hence convergence in the
+bounded-Lipschitz metric.  Proposition~\ref{prop:compact-containment} is a
+separate quantitative certificate of the required noncompact tail control;
+it is included to make the probability-law step auditable without relying on
+an unnamed compactness theorem.
+
+\section{Sharpness and why local regularity is insufficient}
+\label{sec:assumption-boundaries}
+
+The theorem uses three profile conditions because they exclude three distinct
+ways in which a local calculation can fail to globalize.  Uniform separation
+does not merely make root labels convenient: it converts the root set into a
+uniformly locally finite physical set and produces the Gaussian packing sum.
+If roots are allowed to accumulate in a bounded interval, a family of
+disjoint root-centred cells with a common radius is impossible; if their
+number grows too quickly in the tails, the root-cell contributions need not
+be summable under a specified prior.
+
+Uniform local coercivity is equally indispensable.  A simple zero at each
+individual root supplies a root-dependent linear lower bound, but the proof
+requires one constant $c$ for all cells.  Without it, a sequence of flatter
+and flatter roots can have cell widths which compensate for the nominal
+codimension-two penalty.  The escaping residual in
+Proposition~\ref{prop:escaping-sharpness} is a concrete warning: its integer
+zeros remain separated and regular, but its slopes decay with the root index,
+so its normalized posterior can leave every compact set along a suitable
+noise sequence.
+
+Finally, the exterior gap is a residual statement, not a posterior-tail
+statement.  It says that after the physically declared sheet strip and root
+cells have been removed, no low-energy channel remains.  This is what turns
+the complement into the exponential term in
+Lemma~\ref{lem:exterior-suppression}.  A weak condition such as ``the zero
+set is closed'' would not prevent a nonzero residual from becoming arbitrarily
+small far from the fibre, and could leave an additional competing
+near-minimizer family invisible to a local fibre description.
+
+These boundaries also explain the scope of the result.  The theorem is not a
+claim for arbitrary noncompact clean or stratified fibres, arbitrary priors,
+or arbitrary dimensions.  It is a complete posterior theorem for a broad
+explicit residual class in which the physical allocation and all global tails
+can be derived.  The sharpness example shows that this is not a cosmetic
+restriction, while Proposition~\ref{prop:aperiodic-family} shows that it is
+not restricted to periodic models or to a single trigonometric witness.
+
+\section{Derivation of the selected coefficient and a reusable proof pattern}
+\label{sec:coefficient-template}
+
+It is useful to isolate the calculation behind the coefficient in the limit,
+both as a check on constants and as a template for related mixed-codimension
+models.  In the sheet tube, the exact normal substitution $y=\eps u$ gives
+\[
+ |F_g(s,\eps u)|^2
+ =\eps^2u^2\bigl(g(s)^2+(\eps u-1)^2\bigr).
+\]
+For a fixed $s$, the small-noise normal energy therefore converges to
+$u^2(1+g(s)^2)$.  The Gaussian integral in that normal coordinate is
+\[
+ \int_\R e^{-u^2(1+g(s)^2)/2}\,du
+ =\frac{\sqrt{2\pi}}{\sqrt{1+g(s)^2}}.
+\]
+The two-dimensional prior contributes $(2\pi)^{-1}$.  After the normal
+integration the coefficient in (4) is therefore
+\[
+ \frac{(2\pi)^{-1/2}}{\sqrt{1+g(s)^2}}.
+\]
+Its constant factor cancels under posterior normalization, leaving the
+selected marginal density $q_g/Q_g$.
+
+The same calculation can be expressed geometrically.  The sheet tangent is
+the $x$-direction, and the image of a unit normal under $DF_g(s,0)$ has norm
+$J_S(s)=\sqrt{1+g(s)^2}$.  Thus the coefficient is the ordinary Gaussian
+normal mass divided by the normal Jacobian.  The direct rescaling proof is
+still needed: it justifies this geometric reading in an ambient noncompact
+posterior, fixes the prefactor, and proves a domination estimate that is
+uniform in $s$.
+
+The proof has a reusable sequence of obligations for a residual with several
+candidate components:
+\begin{enumerate}[label=\textup{(}P\arabic*\textup{)},leftmargin=2.2em]
+\item identify a literal partition of the physical source space into selected
+      tubes, competing cells, and a complement;
+\item compute the normal rescaling and an integrable domination on each
+      selected component;
+\item obtain a uniform normal lower bound in every competing cell and derive
+      a summable prior-weighted cell bound;
+\item prove a positive energy gap on the complement; and
+\item compare the resulting evidence orders before dividing by the actual
+      common normalization.
+\end{enumerate}
+The present theorem realizes all five steps without introducing a separate
+atlas measure.  In particular, the countable sum occurs only after the
+physical root cells have been fixed, and its summand is dictated by the prior
+and the root-centred coordinate estimate.
+
+There are two common but invalid shortcuts that this order avoids.  The first
+is to calculate a local coarea weight on each stratum and then silently add
+the answers over an infinite family.  Such a calculation provides no
+summability or tightness statement.  The second is to normalize a selected
+component before verifying that the rest of the physical space is negligible.
+That produces a surrogate conditional law, not necessarily the limit of the
+ambient posterior.  Equations~\eqref{eq:sheet-tail}, \eqref{eq:root-tail},
+and the exterior estimate show why the two shortcuts happen to be valid in
+this model only after the required global estimates have been established.
+
+The same proof pattern also clarifies what would have to change in higher
+dimension.  A selected stratum of codimension $k$ normally produces an
+evidence factor $\eps^k$ after a $k$-dimensional normal substitution.  A
+competing stratum of larger codimension is suppressed only when its local
+coefficients can be summed and the complement has no comparable low-energy
+region.  This statement is a guide rather than a claimed general theorem:
+the present paper proves it only for the explicit planar residual, where the
+normal forms, partition, and estimates are all available directly.
+
+\section{Detailed verification of the sharpness mechanism}
+\label{sec:sharpness-details}
+
+The escaping example is included to separate the theorem's global
+assumptions from the weaker assertion that every root is locally regular.  At
+the integer root $n$ of
+\[
+ H(x)=e^{-x^2/2}\sin(\pi x),
+\]
+one has $|H'(n)|=\pi e^{-n^2/2}$.  The standard local Laplace coefficient
+for the one-dimensional Gaussian prior is therefore
+\[
+ \frac{(2\pi)^{-1/2}e^{-n^2/2}}{|H'(n)|}
+ =\frac{(2\pi)^{-1/2}}{\pi},
+\]
+which does not decay with $|n|$.  This cancellation is the mechanism behind
+escape: the prior penalizes distant roots, but their increasingly small local
+slope cancels that penalty at the local evidence scale.
+
+For $\eps_N=e^{-N^2/2}/N^2$, the window radius
+$\eps_N/|H'(n)|$ is at most a constant multiple of $N^{-2}$ for
+$1\le n\le N$.  In particular, the windows used in
+Proposition~\ref{prop:escaping-sharpness} can be chosen disjoint.  On each
+such window Taylor's theorem keeps $|H|$ at noise scale while the Gaussian
+prior changes by a uniformly bounded factor: the relative displacement from
+$n$ is controlled by $n\eps_N/|H'(n)|\leq(\pi N)^{-1}$.  Hence every one of
+the $N$ windows contributes a common multiple of $\eps_N$ to the
+unnormalised evidence.  In contrast, a fixed compact set intersects only
+finitely many regular-root neighbourhoods, and its total evidence is at most
+a fixed multiple of $\eps_N$.
+
+After normalization, the fixed compact set has mass $O(N^{-1})$.  This is a
+posterior-level failure, not merely a failure of a formal series: the measures
+are actual normalized finite-noise Gaussian residual posteriors.  It also
+pinpoints the failed F-side assumptions.  Their roots remain uniformly
+separated, but neither a common local coercivity constant nor a positive
+exterior residual gap can persist because the amplitude $e^{-x^2/2}$ tends
+to zero.  The example therefore does not contradict
+Theorem~\ref{thm:periodic-selection}; it demonstrates why the theorem cannot
+be deduced from local regularity plus separation alone.
+
+\section{Sharpness and relation to existing results}\label{sec:sharpness}
+
+Supplementary material contains Lean 4 formalizations of auxiliary
+calibrations (including a variable-Jacobian example and radial-complexity
+pairs).  They are not used in the proof of Theorem~\ref{thm:periodic-selection}.
+
+The following proposition identifies the global obstruction that makes the
+uniform residual controls in the theorem necessary.
+
+\begin{proposition}[Local regularity does not imply posterior tightness]
+\label{prop:escaping-sharpness}
+Let $H(x)=e^{-x^{2}/2}\sin(\pi x)$ and, for $N\geq1$, set
+$\eps_N=e^{-N^{2}/2}/N^{2}$.  For $\eps>0$, set
+\[
+ Z^H_\eps:=\int_\R (2\pi)^{-1/2}e^{-x^{2}/2}
+ e^{-H(x)^{2}/(2\eps^{2})}\,dx.
+\]
+For a measurable set $A$, define
+\[
+ \mu_N^H(A):=(Z^H_{\eps_N})^{-1}
+ \int_A (2\pi)^{-1/2}e^{-x^{2}/2}
+ e^{-H(x)^{2}/(2\eps_N^{2})}\,dx.
+\]
+Then $\mu_N^H$ is the normalized Gaussian residual posterior on $\R$ with
+residual $H$ and noise $\eps_N$.  The function $H$ is smooth,
+every $n\in\mathbb Z$ is a regular zero, and
+\[
+  \lim_{N\to\infty}\mu_N^{H}(K)=0
+  \qquad\text{for every compact }K\subset\R.
+\]
+Consequently $\{\mu_N^{H}:N\geq1\}$ is not tight and cannot have a
+bounded-Lipschitz probability-law limit along $N\to\infty$.
+\end{proposition}
+
+\begin{proof}
+The derivative formula gives
+$H'(n)=\pi(-1)^{n} e^{-n^{2}/2}\neq0$.  Thus each integer root is locally
+regular, while its local Gaussian coefficient is independent of $n$:
+\[
+  \frac{(2\pi)^{-1/2}e^{-n^{2}/2}}{|H'(n)|}
+  =\frac{(2\pi)^{-1/2}}{\pi}.
+\]
+Fix $a>0$ small and, for $1\leq n\leq N$, use the disjoint windows
+$[n-a\eps_N/|H'(n)|,n+a\eps_N/|H'(n)|]$.  Taylor's theorem gives
+$|H(x)|\leq2a\eps_N$ on those windows for all sufficiently large $N$;
+the Gaussian prior changes by a bounded factor there because
+$n\eps_N/|H'(n)|\leq(\pi N)^{-1}$.  In the unnormalised convention used in
+this paper, every window contributes at least $c\eps_N$, so
+$Z^H_{\eps_N}\geq cN\eps_N$.  On the other hand, for a fixed compact $K$, a
+finite nearest-integer cell cover and the lower slope of $H$ on each cell give
+\[
+ \int_K(2\pi)^{-1/2}e^{-x^{2}/2}e^{-H(x)^{2}/(2\eps_N^{2})}\,dx
+ \leq C_K\eps_N.
+\]
+Thus $\mu_N^{H}(K)\leq C_K/(cN)\to0$.  The Lean supplement uses the
+normalization-equivalent $N(0,\eps_N^{2})$ likelihood: it therefore checks the
+same normalized posterior and its non-tightness, while its unnormalised
+window and evidence bounds differ from those displayed here by one common
+positive $\eps_N$-dependent factor.  The example lies outside the
+uniformly-separated profile class, so it is a sharpness boundary rather than a false
+counterexample to Theorem~\ref{thm:periodic-selection}.
+\end{proof}
+
+The contribution is a complete Gaussian-posterior selection theorem for a
+periodicity-free uniformly separated profile class with mixed normal
+codimensions.  Stuart gives the Bayesian inverse-problem baseline~\cite{stuart};
+L\'eger--Vialard give a regular geometric-Laplace benchmark~\cite{legervialard};
+and Minea--P\u{a}lt\u{a}nea show that countably many extrema require a genuine
+tail analysis~\cite{mineapaltanea}.  Recent residual-posterior work establishes
+determinant-corrected limits for a unique smooth graph with nonsingular state
+Jacobian~\cite{cottm}; CoCoS treats the regular full-row-rank coarea/Fixman
+limit~\cite{cocos}; and manifold lifting studies the regular constrained
+posterior geometry~\cite{manifoldlifting}.  Ievlev's recent stratified theory
+uses a compact finite stratification and a supplied adapted normal-cell
+disintegration~\cite{ievlev}.
+
+Unlike those regular, unique-graph, or compact-finite frameworks,
+Theorem~\ref{thm:periodic-selection} treats a fibre with a noncompact sheet,
+a countably infinite competing family, and two normal codimensions.  Ievlev's
+compact base cannot accommodate the noncompact sheet here, while the
+unique-graph assumption of Cottom--Olsson fails because the present fibre has
+mixed normal codimensions.  The physical allocation, Gaussian-tail control,
+and exterior gap are all derived from verifiable F-side separation and
+residual geometry.  The result is established for this explicit,
+periodicity-free model class; it is not presented as a theorem for every
+noncompact stratified posterior.
+
+\section{Analytic position and limits of transfer}
+\label{sec:analytic-position}
+
+The result lies at the intersection of three familiar lines of analysis, but
+none alone supplies the displayed theorem.  Bayesian inverse-problem theory
+provides the finite-noise posterior and the question of its small-noise
+behaviour~\cite{stuart}.  Geometric Laplace and coarea calculations explain
+the local normal-Jacobian factor at a regular component
+\cite{legervialard,manifoldlifting}.  Finally, results on countably many
+extrema show that infinite local contributions require a separate global tail
+argument~\cite{mineapaltanea}.  The present model needs all three elements at
+once because the selected component is noncompact, while the competing
+components are countable and have a different normal dimension.
+
+For a compact regular constraint manifold, a finite atlas and a uniform
+normal neighbourhood are often available from compactness.  In that setting
+local coarea coefficients can be patched by finitely many charts.  Here the
+sheet is noncompact and the other component has infinitely many physical
+pieces, so compactness cannot supply either the root-cell summation or the
+tail needed for a probability law.  The standard Gaussian prior is not a
+decorative choice: its $x$-tail is used twice, once for the continuous sheet
+tail and once as the derived weight in the discrete packing estimate.
+
+The theorem should also be distinguished from a result about one unique graph
+of constraint solutions.  A unique-graph hypothesis produces one local
+normal structure, whereas $F_g^{-1}(0)$ contains both a sheet and isolated
+points.  The two components cannot be combined by a single fixed-rank
+Jacobian determinant.  Their relative contribution is determined only after
+their normal Gaussian integrals are compared at the evidence scale.  This is
+why the conclusion is a selection law rather than merely a formula for an
+unnormalized local coefficient.
+
+Recent stratified approaches are valuable comparators, but the theorem makes
+no claim to subsume them.  A compact finite stratification with a supplied
+adapted normal-cell disintegration begins from global structural information
+of a different type~\cite{ievlev}.  In the present class, the physical
+allocation, root summability, and exterior estimate are derived directly from
+the scalar residual profile.  Conversely, the argument here does not provide
+a general measurable normal atlas, a coarea disintegration for arbitrary
+nonlinear maps, or a theorem for variable-dimensional strata in arbitrary
+ambient dimension.
+
+The precise transfer lesson is therefore modest but useful.  If a new
+residual admits (i) an exact sheet-tube rescaling with an integrable majorant,
+(ii) physical competing cells with a uniform normal lower bound, (iii) a
+prior-weighted sum of their local coefficients, and (iv) a literal
+low-energy exclusion on the remaining complement, then the architecture of
+Sections~\ref{sec:proof}--\ref{sec:assembly-details} can be reused.  The
+verification of these four inputs is model-specific.  It cannot be replaced
+by saying that a fibre is ``clean'', that all roots are ``regular'', or that a
+formal atlas has been named.
+
+\subsection{Why the posterior is an ambient law}
+
+Another boundary concerns the object that converges.  The limiting measure
+$\nu_g$ is supported on a one-dimensional set, while every $\mu_{g,\eps}$ is
+an absolutely continuous probability measure on $\R^2$.  The convergence is
+therefore not equality of densities on a fixed reference measure; it is weak
+convergence of ambient probability measures.  The rescaling in
+Lemma~\ref{lem:sheet-scaling} retains the ambient normal variable long enough
+to prove the limit against $\phi(s,\eps u)$.  Only after integration and
+normalization does the limit become a measure carried by the sheet.
+
+This distinction prevents two further ambiguities.  First, a change in a
+symbolic branch allocation is irrelevant unless it changes the actual
+ambient integral.  Second, an unnormalised asymptotic coefficient is not
+itself a posterior claim: the competing evidence and the denominator must be
+controlled on the same noise scale.  The explicit use of $Z_{g,\eps}$ and
+the compact-containment proposition ensure that both points are resolved in
+the theorem rather than delegated to informal Laplace terminology.
+
+\section{Formal verification and reproducibility}
+
+The Lean development is deliberately aligned with, but does not overstate,
+the analytic proof above.  Its present coverage is as follows.
+\begin{description}[leftmargin=2.7cm,style=nextline]
+\item[Geometry (P1).] \texttt{P1UniformlySeparatedCleanFibreClass.lean} proves the
+literal fibre and energy identities, common physical geometry, local isolated
+coercivity, and the residual-side exterior gap used in
+Lemma~\ref{lem:periodic-geometry}.
+\item[Sheet scaling (P2).] The P2 uniformly-separated rescaling development proves
+the exact normal rescaling identity and its profile-independent exponent bound.
+The companion P2 periodic-sheet-law development additionally formalizes the
+dominated sheet-integral limit and ambient-observable limit for the periodic
+admissible subclass.  The periodicity-free dominated-convergence step in
+Lemma~\ref{lem:sheet-scaling} remains the analytic argument written here.
+\item[Countable and exterior estimates.] The root packing sum, its uniform
+Gaussian cell integration, and the conversion of the literal gap into the
+integrated estimate of Lemmas~\ref{lem:root-cells}--\ref{lem:exterior-suppression}
+are analytic parts of this manuscript; Lean supplies their geometric inputs,
+not a claimed countable-atlas theorem.
+\item[Probability-law assembly.] Normalization, uniform tightness, and
+bounded-Lipschitz convergence in Proposition~\ref{prop:posterior-assembly}
+are analytic consequences of the four displayed estimates.  No Lean theorem
+is cited as a substitute for this assembly.
+\item[Sharpness (P3).] \texttt{P3PeriodicProfileSharpness.lean} formalizes the
+normalized escaping posterior and its failure of tightness.
+\end{description}
+Thus the formal files certify exact algebraic and selected
+measure-theoretic components.  The paper independently supplies the
+noncompact countable-family estimates and probability-law argument.  Exact
+commands, module-to-claim links, and trusted-boundary checks are collected in
+the reproducibility supplement.
+
+\begin{thebibliography}{12}
+\bibitem{stuart} A. M. Stuart, Inverse problems: a Bayesian perspective,
+\emph{Acta Numerica} \textbf{19} (2010), 451--559.
+\href{https://doi.org/10.1017/S0962492910000061}{doi:10.1017/S0962492910000061}.
+\bibitem{legervialard} F. L\'eger and F.-X. Vialard, A geometric Laplace
+method, \emph{Pure and Applied Analysis} \textbf{5} (2023), no.~4, 1041--1080.
+\href{https://doi.org/10.2140/paa.2023.5.1041}{doi:10.2140/paa.2023.5.1041}.
+\bibitem{mineapaltanea} B. Minea and E. P\u{a}lt\u{a}nea, Laplace's method
+for the case of a countably infinite set of global maximum points,
+\emph{Bulletin math\'ematique de la Soci\'et\'e des Sciences Math\'ematiques
+de Roumanie} \textbf{58(106)} (2015), no.~1, 81--94.
+\bibitem{ievlev} P. Ievlev, Laplace asymptotics near stratified minimum sets,
+arXiv:2608.02626 (2026).  A comparator only; it is not used in the proof.
+\bibitem{manifoldlifting} A. Au, M. M. Graham, and A. H. Thiery,
+Manifold lifting: scaling Markov chain Monte Carlo to the vanishing noise
+regime, \emph{J. R. Stat. Soc. Ser. B} \textbf{85} (2023), 757--784.
+\href{https://doi.org/10.1093/jrsssb/qkad028}{doi:10.1093/jrsssb/qkad028}.
+\bibitem{cocos} J. Xu, D. Zeng, J. Paisley, and Q. Zhao, The right measure
+for physics-constrained generation: a co-area correction for
+posterior-consistent PDE inverse problems, arXiv:2606.04804 (2026).
+\bibitem{cottm} J. Cottom and E. Olsson, Constraint residuals, graph
+posteriors, and determinant-corrected full-space targets in Bayesian inverse
+problems, arXiv:2606.09594 (2026).
+\end{thebibliography}
+\end{document}

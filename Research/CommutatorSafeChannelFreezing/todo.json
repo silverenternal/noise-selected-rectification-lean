@@ -1,0 +1,62 @@
+{
+  "schema": "focused_mathematical_route_plan",
+  "updated_at": "2026-08-03",
+  "route": "order_sensitive_clocked_flows",
+  "portfolio_status": "n1_completed_known_calibration_route_parked",
+  "completed_boundaries": [
+    {
+      "id": "N0_FREQUENCY_AMPLITUDE_TRICHOTOMY",
+      "result": "The exact amplitude-frequency trichotomy reduces to ordinary Fourier/Hodge and microlocal-defect theory.",
+      "lean_artifact": "QFUSFrequencyAmplitude.lean"
+    },
+    {
+      "id": "N1_ORDER_SENSITIVE_BRACKET_CALIBRATION",
+      "status": "completed_known_bch_signature_splitting_calibration",
+      "model": "A=[[0,1],[0,0]], B=[[0,0],[1,0]], with A^2=B^2=0",
+      "proved_in_lean": [
+        "Equal-dwell exact exponential schedules (I+hA)(I+hB) and (I+hB)(I+hA) have identical first-level dwell/write statistics but different endpoints whenever h is nonzero.",
+        "The forward-minus-reverse endpoint is exactly h^2[A,B], and reversal changes the commutator sign.",
+        "For arbitrary commuting 2 by 2 generators, the two-write order is invisible in this model.",
+        "The symmetric A/2-B-A/2 composition has zero quadratic antisymmetric coordinate.",
+        "Relative to the declared symmetric second-order polynomial, its exact finite residual is (h^3/4)A."
+      ],
+      "artifacts": [
+        "QFUSOrderSensitiveBrackets.lean",
+        "ORDER_SENSITIVE_BRACKET_CALIBRATION.md",
+        "BLUEPRINT.md",
+        "PRIOR_ART.md"
+      ],
+      "verification": "lake env lean Research/CommutatorSafeChannelFreezing/QFUSOrderSensitiveBrackets.lean"
+    }
+  ],
+  "prior_identity": {
+    "classification": "known_bch_rough_path_signature_and_operator_splitting_calibration",
+    "verified_sources": [
+      "https://doi.org/10.1090/S0002-9939-1959-0108732-6",
+      "https://doi.org/10.1137/0705041",
+      "https://doi.org/10.1016/j.jfa.2009.02.010",
+      "https://doi.org/10.1017/S0962492923000077"
+    ],
+    "novelty_boundary": "The endpoint discrepancy and symmetric cancellation are fully determined by ordinary products, commutators, and the step-2 schedule signature."
+  },
+  "stop_decision": {
+    "stop_condition_met": true,
+    "verdict": "park_pure_mathematics_route_again",
+    "reason": "No invariant survives beyond standard BCH, rough-path area, or splitting order conditions.",
+    "forbidden_next_step": "N2_VARIABLE_RANK_PROJECTED_SWITCHING",
+    "n2_status": "locked_not_entered",
+    "reopen_only_if": "An independently motivated variable-rank projected-flow example produces a limiting invariant not determined by a standard rough-path signature or splitting expansion."
+  },
+  "project_transfer": {
+    "object": "Clocked Flow-oE expert writes and freeze/unfreeze schedules.",
+    "paired_experiment": "Use equal expert weights and dwell totals, reverse the write order, and compare signed endpoint-state and real-metric deltas.",
+    "required_logging": [
+      "first-level per-expert dwell and write magnitude",
+      "signed second-level order/area statistic",
+      "endpoint-state drift",
+      "numerical integration error relative to a declared solver target"
+    ],
+    "falsification": "Reject the bracket-transfer hypothesis if schedule reversal does not reverse the relevant endpoint component after numerical error is separated.",
+    "claim_boundary": "A successful controller diagnostic is not a new BCH, rough-path, or operator-splitting theorem."
+  }
+}

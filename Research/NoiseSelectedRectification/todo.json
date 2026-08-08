@@ -1,0 +1,90 @@
+{
+  "schema": "noncompact_physical_atlas_posterior_reassembly_expansion",
+  "updated_at": "2026-08-07",
+  "status": "theorem_strengthening_complete",
+  "purpose": "Replace the completed periodic-only submission route with a rigorous broader theorem programme. The target is not an arbitrary-clean-fibre slogan: it is a checkable F-side class whose physical geometry, Gaussian global control, and posterior selection can be derived without inserting an atlas, summable tail, posterior limit, or trace law as a class field.",
+  "central_claim_architecture": {
+    "main_chain": "checkable F-side geometry => certified physical atlas => bounded-Lipschitz posterior-law reassembly",
+    "what_is_already_proved": "The second arrow is a Lean-checked conditional assembly theorem. Derivative-linked certificates already identify local normal scales with sqrt(det(Df Df*)) and derive intrinsic allocation tails from one integrable geometric field.",
+    "what_must_not_be_claimed": "The current generic certified-atlas theorem does not derive local change-of-variables limits, trace disintegration, or denominator convergence from arbitrary C1 maps. Those remain explicit hypotheses until a separate geometric theorem proves them.",
+    "paper_form": "Main theorem + concrete nonperiodic realization + coordinate-calibration + escape sharpness; periodicity becomes a corollary rather than the paper's main object."
+  },
+  "active_tasks": [
+    {
+      "id": "A0",
+      "title": "Formalize the uniformly-separated simple-root profile class",
+      "scope": "For F_g(x,y)=(y g(x),y(y-1)), define a nonperiodic C3 class with a uniformly separated zero set Z and one shared physical radius rho controlling both simple-root coercivity and the literal root-neighbourhood exterior residual gap. The class must contain only F-side/checkable data, never an atlas, Summable datum, posterior law, or precomputed limiting measure.",
+      "acceptance": [
+        "A Lean module proves exact zero-fibre decomposition, sheet and isolated normal forms, local two-normal energy lower bound, and literal exterior-energy lower-bound interface without sorry/axiom.",
+        "The mathematics note proves that uniform separation implies the Gaussian root sum is finite by packing; this conclusion may not be a class field.",
+        "The existing periodic class is exhibited as a special case at the level of assumptions/proof, not asserted by an unverifiable adapter."
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "A1",
+      "title": "Close the actual posterior law for the nonperiodic realization",
+      "scope": "Prove for the genuine Gaussian posterior that the rank-one sheet has the pi/J density exp(-x^2/2)/sqrt(1+g(x)^2), that the uniformly separated isolated family has vanishing posterior mass, and that the ambient law converges in bounded-Lipschitz topology. Derive all global mass bounds from A0 and the Gaussian prior.",
+      "acceptance": [
+        "No periodicity occurs in the theorem statement or its proof except in the corollary.",
+        "The proof tracks evidence order, isolated-family order, literal complement order, normalization, and BL test passage separately.",
+        "Lean formalizes the reusable algebraic/measure-theoretic core and is checked by the trusted-boundary script; the analytic proof identifies every non-formal lemma exactly."
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "A2",
+      "title": "Expose the intrinsic F-side to atlas bridge without overclaim",
+      "scope": "Package the already-proved derivative-linked Gram identity, single-integral tail, allocation, and complement decay into a named structural bridge. State precisely which remaining local chart/trace inputs are not yet derived for general nonlinear F.",
+      "acceptance": [
+        "The bridge has a concise theorem-level API and no duplicated synthetic geometry.",
+        "Every occurrence of J_perp is derived from Df through sqrt(det(Df Df*)) at chart basepoints.",
+        "The manuscript distinguishes this structural bridge from a fully general nonlinear coarea theorem."
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "A3",
+      "title": "Rewrite bilingual paper around the stronger theorem package",
+      "scope": "Recast the manuscript as a theorem paper: (A) nonperiodic uniformly-separated clean-fibre selection, (B) derivative-linked physical-atlas reassembly structure, (C) global escape sharpness. Periodic, variable-Jacobian and radial examples become corollary/calibration/sharpness realizations.",
+      "acceptance": [
+        "Abstract, introduction, theorem statements, diagrams, and conclusion agree on the exact scope.",
+        "The source and root Chinese review manuscript contain the same independent claims, hypotheses, limitations, and proof map.",
+        "No claim uses 'first', arbitrary clean fibre, dynamic-plan/RLF, Brenier, or empirical-AI language without a proved theorem."
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "A4",
+      "title": "Perform theorem-level novelty and comparator verification",
+      "scope": "Compare stated hypotheses and conclusions—not slogans—with regular coarea, compact/finite-stratification Laplace, countable compact extrema, and existing posterior/disintegration work. Record both non-overlap and any theorem that subsumes a candidate claim.",
+      "acceptance": [
+        "Every novelty sentence has a direct source and a bounded statement-level comparison.",
+        "The manuscript presents novelty as a mathematical distinction, never as unverified historical priority."
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "A5",
+      "title": "Verify formal and publication artifacts",
+      "scope": "Build the new Lean modules and trusted boundary, compile English and Chinese papers twice, inspect warnings/overflow, and synchronize the root Chinese MD/PDF only after the source is consistent.",
+      "acceptance": [
+        "No new Lean declaration contains sorry, axiom, or opaque placeholder.",
+        "The trusted-boundary script and both TeX builds pass; no undefined references/citations or overfull boxes remain.",
+        "The goal is complete only after A0–A5 are marked complete; beginning a model-training run is not a completion condition for this mathematical programme."
+      ],
+      "status": "complete"
+    }
+  ],
+  "completed_context": [
+    "Periodic C3 simple-root theorem package, its exact Gaussian posterior law, and an escaping sharpness witness are preserved as validated antecedents, not deleted.",
+    "The generic certified physical-atlas posterior-law theorem, intrinsic single-integral tail bridge, and derivative-linked Gram identity are Lean-checked antecedents.",
+    "Routes based only on standard coarea, conditional velocity, Hermite spectrum, or a claimed arbitrary clean-fibre theorem are not independent main claims."
+  ],
+  "integrity_rules": [
+    "Assumption and premise are logically the same; use 'checkable F-side hypothesis' only to describe provenance, never to conceal an unproved condition.",
+    "Do not turn a desired conclusion into a structure field, proof axiom, or unexamined external theorem.",
+    "Do not shrink a general theorem back to the sinusoidal or periodic witness merely to make formalization easy.",
+    "Do not manufacture mathematical grandeur: the paper must make one precise strong claim, its realizations, and its sharp obstruction legible to a referee."
+  ]
+}
