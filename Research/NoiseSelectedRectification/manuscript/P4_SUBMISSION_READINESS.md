@@ -2,8 +2,9 @@
 
 ## Passed content gates
 
-- One precise theorem is stated for the periodic simple-root profile class;
-  no arbitrary-clean-fibre theorem is claimed.
+- One precise theorem is stated for the periodicity-free uniformly-separated
+  simple-root profile class; periodic profiles are an admissible corollary,
+  and no arbitrary-clean-fibre theorem is claimed.
 - The finite-noise object is the normalized ambient posterior, not a tagged
   branch measure or a local coefficient series.
 - The proof route is explicit: profile geometry → literal allocation and
@@ -19,8 +20,9 @@
 
 ## Required author actions before submission
 
-1. Replace anonymous author metadata with the authors, affiliations, ORCIDs,
-   acknowledgements, funding, and conflict declarations.
+1. Confirm the author metadata, affiliation, institutional email, ORCID,
+   acknowledgements, funding, and conflict declarations in the submitted
+   revision.  Do not infer or fabricate any of these fields from a template.
 2. Recheck the chosen journal's current LaTeX class, reference style, length,
    and supplementary-material policy at submission time.
 3. Have a human analyst independently read the analytic proof, especially the
