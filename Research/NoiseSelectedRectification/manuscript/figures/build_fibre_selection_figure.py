@@ -128,6 +128,11 @@ def main() -> None:
     svg_output = OUTPUT_DIR / f"fibre_selection{suffix}.svg"
     chinese_font = "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc"
     if chinese:
+        if not Path(chinese_font).is_file():
+            raise RuntimeError(
+                "The Chinese figure requires Noto Sans CJK SC. Install a Noto CJK font package "
+                "or update the font path in this script."
+            )
         font_manager.fontManager.addfont(chinese_font)
         font_family = font_manager.FontProperties(fname=chinese_font).get_name()
     else:

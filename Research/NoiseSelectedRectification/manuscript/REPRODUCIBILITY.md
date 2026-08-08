@@ -61,12 +61,21 @@ not a claim that they are all independent journal-level novelties.
 ## Manuscript builds
 
 ```bash
+python3 -m pip install 'matplotlib>=3.7'
+python3 figures/build_fibre_selection_figure.py --language en
+python3 figures/build_fibre_selection_figure.py --language zh
+
 cd Research/NoiseSelectedRectification/manuscript/en
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 
 cd ../zh
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
+
+The English figure uses the standard Matplotlib font stack.  The Chinese
+review figure additionally requires Noto Sans CJK SC (install the relevant
+system Noto CJK font package first).  The `figures/` PDFs and SVGs are
+generated artifacts, not independent manuscript sources.
 
 The English source is the submission-facing manuscript.  The Chinese source
 is a synchronized technical companion and is not a second submission.

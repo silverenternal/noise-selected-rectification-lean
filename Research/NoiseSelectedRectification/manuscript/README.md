@@ -17,12 +17,21 @@ review; remaining author-side submission steps are listed in
 Build locally:
 
 ```bash
+python3 -m pip install 'matplotlib>=3.7'
+python3 figures/build_fibre_selection_figure.py --language en
+python3 figures/build_fibre_selection_figure.py --language zh
+
 cd docs/formal_architecture_lean4/Research/NoiseSelectedRectification/manuscript/en
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 
 cd ../zh
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
+
+The Chinese figure uses Noto Sans CJK SC; install the system Noto CJK font
+package before building the Chinese companion.  The figure script emits PDF
+and SVG assets under `figures/`; generated PDF/SVG files are intentionally not
+versioned because they are rebuilt from the script.
 
 Do not submit either source before completing the author metadata, current
 journal-format check, and independent analytic read required by the P4 gate.
