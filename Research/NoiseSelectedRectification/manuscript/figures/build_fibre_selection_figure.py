@@ -1,8 +1,8 @@
-"""Build the proof-oriented fibre-selection schematic used in the manuscript.
+"""Build the mathematical fibre-geometry figure used in the manuscript.
 
-The figure is deliberately non-numerical.  It visualizes only statements proved
-in the paper: the geometry of the zero fibre and the normal integration scales
-that distinguish the sheet from isolated root cells.
+The figure uses the explicit admissible nonperiodic profile from Proposition 1
+and the exact residual energy.  It is an explanatory plot of the model, not
+numerical evidence for the theorem.
 """
 
 from __future__ import annotations
@@ -11,8 +11,9 @@ import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib import font_manager
-from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
+from matplotlib.patches import Rectangle
 
 
 OUTPUT_DIR = Path(__file__).resolve().parent
@@ -20,30 +21,44 @@ PDF_OUTPUT = OUTPUT_DIR / "fibre_selection.pdf"
 SVG_OUTPUT = OUTPUT_DIR / "fibre_selection.svg"
 
 
-def _arrow(ax: plt.Axes, start: tuple[float, float], end: tuple[float, float]) -> None:
-    ax.add_patch(
-        FancyArrowPatch(
-            start,
-            end,
-            arrowstyle="-|>",
-            mutation_scale=10,
-            linewidth=1.1,
-            color="0.1",
-            shrinkA=0.0,
-            shrinkB=0.0,
-        )
-    )
+def _profile(x: np.ndarray) -> np.ndarray:
+    return (1.0 + 0.25 * np.tanh(x)) * np.sin(x)
 
 
-def _panel_geometry(ax: plt.Axes, *, chinese: bool) -> None:
-    rho = 0.30
-    roots = (-3.15, 0.0, 3.15)
+def _panel_profile(ax: plt.Axes, *, chinese: bool) -> None:
+    x = np.linspace(-3.2 * np.pi, 3.2 * np.pi, 1600)
+    roots = np.arange(-3, 4) * np.pi
+    ax.plot(x, _profile(x), color="0.08", linewidth=1.45)
+    ax.axhline(0.0, color="0.45", linewidth=0.75)
+    ax.scatter(roots, np.zeros_like(roots), color="0.08", s=11, zorder=3)
+    ax.set_xlim(x.min(), x.max())
+    ax.set_ylim(-1.35, 1.35)
+    ax.set_xticks((-3 * np.pi, -2 * np.pi, -np.pi, 0.0, np.pi, 2 * np.pi, 3 * np.pi))
+    ax.set_xticklabels((r"$-3\pi$", r"$-2\pi$", r"$-\pi$", r"$0$", r"$\pi$", r"$2\pi$", r"$3\pi$"))
+    ax.set_yticks((-1, 0, 1))
+    ax.set_xlabel(r"$x$")
+    ax.set_ylabel(r"$g_a(x)$", rotation=0, labelpad=15)
+    ax.text(-8.9, 1.05, r"$g_a(x)=(1+\frac{1}{4}\tanh x)\sin x$", fontsize=9.5)
+    ax.text(1.55, -1.12, r"$Z_{g_a}=\pi\mathbb{Z}$", fontsize=9.5)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(direction="out", length=3, width=0.8)
+    title = "(a) 一个非周期可容许剖面函数" if chinese else "(a) A nonperiodic admissible profile"
+    ax.set_title(title, loc="left", fontsize=10.5, pad=7)
 
-    ax.add_patch(Rectangle((-4.65, -0.50), 9.3, 1.0, facecolor="0.94", edgecolor="none", zorder=0))
-    ax.plot((-4.65, 4.65), (0.0, 0.0), color="0.05", linewidth=2.0, zorder=3)
-    ax.text(-4.48, -0.34, r"$T=\{|y|\leq 1/2\}$", fontsize=10, va="center")
-    ax.text(1.35, 0.14, r"$S=\mathbb{R}\times\{0\}$", fontsize=10, va="bottom")
 
+def _panel_energy(ax: plt.Axes, *, chinese: bool) -> None:
+    rho = 0.34
+    x = np.linspace(-2.35 * np.pi, 2.35 * np.pi, 700)
+    y = np.linspace(-0.55, 1.55, 320)
+    x_grid, y_grid = np.meshgrid(x, y)
+    g_value = _profile(x_grid)
+    energy = y_grid**2 * (g_value**2 + (y_grid - 1.0) ** 2)
+    levels = (0.005, 0.02, 0.08, 0.32, 0.80)
+    ax.contour(x_grid, y_grid, energy, levels=levels, colors="0.53", linewidths=0.75)
+    ax.axhspan(-0.5, 0.5, color="0.94", zorder=-2)
+    ax.hlines((-0.5, 0.5), x.min(), x.max(), colors="0.67", linewidth=0.7, linestyles=(0, (2, 2)))
+    ax.plot((x.min(), x.max()), (0.0, 0.0), color="0.02", linewidth=1.7, zorder=4)
+    roots = np.arange(-2, 3) * np.pi
     for root in roots:
         ax.add_patch(
             Rectangle(
@@ -51,71 +66,29 @@ def _panel_geometry(ax: plt.Axes, *, chinese: bool) -> None:
                 2.0 * rho,
                 2.0 * rho,
                 facecolor="none",
-                edgecolor="0.30",
-                linewidth=1.0,
+                edgecolor="0.20",
+                linewidth=0.8,
                 linestyle=(0, (3, 2)),
-                zorder=2,
+                zorder=5,
             )
         )
-        ax.add_patch(Circle((root, 1.0), 0.055, facecolor="0.05", edgecolor="0.05", zorder=4))
-
-    ax.text(-0.12, 1.43, r"$I_z$", fontsize=10, ha="right", va="bottom")
-    _arrow(ax, (-0.18, 1.38), (-0.04, 1.28))
-    ax.text(3.42, 1.04, r"$(z,1)$", fontsize=10, va="center")
-    ax.text(-4.45, 1.68, r"$F_g^{-1}(0)=S\ \cup\ \{(z,1):z\in Z_g\}$", fontsize=10, va="center")
-    exterior_label = (
-        r"在 $T\cup\bigcup_{z\in Z_g}I_z$ 外：$|F_g|^2\geq e_\rho$"
-        if chinese
-        else r"outside $T\cup\bigcup_{z\in Z_g}I_z$:  $|F_g|^2\geq e_\rho$"
-    )
-    ax.text(-4.45, 2.02, exterior_label, fontsize=9, va="center")
-
-    ax.set_xlim(-4.8, 4.8)
-    ax.set_ylim(-0.72, 2.25)
-    ax.set_xlabel(r"$x$", labelpad=1)
+    ax.scatter(roots, np.ones_like(roots), color="0.02", s=12, zorder=6)
+    ax.text(-7.05, -0.29, r"$T=\{|y|\leq 1/2\}$", fontsize=9.5)
+    ax.text(3.45, 0.13, r"$S=\mathbb{R}\times\{0\}$", fontsize=9.5)
+    ax.text(0.30, 1.43, r"$I_z$", fontsize=9.5)
+    energy_label = r"$|F_{g_a}(x,y)|^2$ 等高线" if chinese else r"$|F_{g_a}(x,y)|^2$ contours"
+    ax.text(-7.05, 1.41, energy_label, fontsize=9.5)
+    ax.set_xlim(x.min(), x.max())
+    ax.set_ylim(y.min(), y.max())
+    ax.set_xticks((-2 * np.pi, -np.pi, 0.0, np.pi, 2 * np.pi))
+    ax.set_xticklabels((r"$-2\pi$", r"$-\pi$", r"$0$", r"$\pi$", r"$2\pi$"))
+    ax.set_yticks((-0.5, 0, 0.5, 1.0, 1.5))
+    ax.set_xlabel(r"$x$")
     ax.set_ylabel(r"$y$", rotation=0, labelpad=8)
-    ax.set_xticks(roots, [r"$z_{-1}$", r"$z_0$", r"$z_1$"])
-    ax.set_yticks((0, 1), (r"$0$", r"$1$"))
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(direction="out", length=3, width=0.8)
-    ax.set_title("(a) 纤维与物理区域分配" if chinese else "(a) Fibre and physical allocation", loc="left", fontsize=11, pad=7)
-
-
-def _panel_scales(ax: plt.Axes, *, chinese: bool) -> None:
-    ax.set_xlim(0.0, 10.0)
-    ax.set_ylim(-0.38, 3.95)
-    ax.axis("off")
-
-    # Sheet: one normal direction contributes one factor of epsilon.
-    ax.plot((0.55, 4.15), (3.12, 3.12), color="0.05", linewidth=2.0)
-    ax.add_patch(Rectangle((0.55, 2.94), 3.6, 0.36, facecolor="0.70", edgecolor="none", alpha=0.70))
-    _arrow(ax, (4.45, 2.94), (4.45, 3.30))
-    _arrow(ax, (4.45, 3.30), (4.45, 2.94))
-    ax.text(4.62, 3.12, r"法向宽度 $\asymp\varepsilon$" if chinese else r"normal width $\asymp\varepsilon$", fontsize=9, va="center")
-    ax.text(0.55, 3.64, r"分支管 $T$：一个法向积分" if chinese else r"sheet tube $T$: one normal integral", fontsize=10, va="center")
-    ax.text(0.55, 2.48, r"未归一化质量 $\asymp\varepsilon$" if chinese else r"unnormalized mass $\asymp\varepsilon$", fontsize=10, va="center")
-
-    # Root cell: two normal directions contribute two factors of epsilon.
-    ax.add_patch(Rectangle((1.85, 0.70), 1.25, 1.25, facecolor="0.70", edgecolor="0.15", linewidth=1.0))
-    ax.add_patch(Circle((2.475, 1.325), 0.050, facecolor="0.05", edgecolor="0.05"))
-    _arrow(ax, (1.85, 0.48), (3.10, 0.48))
-    _arrow(ax, (3.10, 0.48), (1.85, 0.48))
-    _arrow(ax, (3.42, 0.70), (3.42, 1.95))
-    _arrow(ax, (3.42, 1.95), (3.42, 0.70))
-    ax.text(2.475, 0.23, r"$\asymp\varepsilon$", fontsize=9, ha="center")
-    ax.text(3.62, 1.325, r"$\asymp\varepsilon$", fontsize=9, va="center")
-    ax.text(0.55, 2.12, r"根单元 $I_z$：两个法向积分" if chinese else r"root cell $I_z$: two normal integrals", fontsize=10, va="center")
-    ax.text(0.55, -0.25, r"每个单元的未归一化质量 $O(\varepsilon^2)$" if chinese else r"unnormalized mass of each cell $O(\varepsilon^2)$", fontsize=10, va="bottom")
-
-    # The visual consequence, stated as an asymptotic conclusion rather than data.
-    ax.add_patch(Rectangle((6.42, 0.69), 3.00, 2.60, facecolor="none", edgecolor="0.25", linewidth=1.0))
-    ax.text(7.92, 2.72, "归一化后" if chinese else "after normalization", fontsize=10, ha="center")
-    ax.text(7.92, 2.14, r"分支：$O(1)$" if chinese else r"sheet: $O(1)$", fontsize=10, ha="center")
-    ax.text(7.92, 1.55, r"根单元：$O(\varepsilon)$" if chinese else r"root cells: $O(\varepsilon)$", fontsize=10, ha="center")
-    ax.text(7.92, 0.96, r"物理补集：$O(e^{-e_\rho/(2\varepsilon^2)}/\varepsilon)$" if chinese else r"exterior: $O(e^{-e_\rho/(2\varepsilon^2)}/\varepsilon)$", fontsize=9, ha="center")
-    ax.text(7.92, 0.32, r"后验选择 $S$" if chinese else r"posterior selects $S$", fontsize=11, ha="center", weight="bold")
-    _arrow(ax, (5.42, 2.02), (6.25, 2.02))
-    ax.set_title("(b) 法向积分尺度" if chinese else "(b) Normal integration scales", loc="left", fontsize=11, pad=7)
+    title = "(b) 精确残差能量与零纤维" if chinese else "(b) Exact residual energy and the zero fibre"
+    ax.set_title(title, loc="left", fontsize=10.5, pad=7)
 
 
 def main() -> None:
@@ -148,10 +121,10 @@ def main() -> None:
             "svg.hashsalt": "noise-selected-rectification-fibre-selection",
         }
     )
-    figure, axes = plt.subplots(1, 2, figsize=(11.2, 4.1), gridspec_kw={"width_ratios": (1.0, 1.18)})
-    _panel_geometry(axes[0], chinese=chinese)
-    _panel_scales(axes[1], chinese=chinese)
-    figure.subplots_adjust(left=0.06, right=0.99, bottom=0.16, top=0.89, wspace=0.28)
+    figure, axes = plt.subplots(1, 2, figsize=(10.7, 3.55), gridspec_kw={"width_ratios": (1.0, 1.0)})
+    _panel_profile(axes[0], chinese=chinese)
+    _panel_energy(axes[1], chinese=chinese)
+    figure.subplots_adjust(left=0.07, right=0.99, bottom=0.18, top=0.87, wspace=0.22)
     metadata = {"Creator": "Noise Selected Rectification figure builder", "Date": None}
     figure.savefig(pdf_output, bbox_inches="tight", pad_inches=0.02, metadata=metadata)
     figure.savefig(svg_output, bbox_inches="tight", pad_inches=0.02, metadata=metadata)

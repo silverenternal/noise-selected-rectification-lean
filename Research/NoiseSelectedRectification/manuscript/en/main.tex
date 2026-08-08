@@ -66,7 +66,10 @@ We isolate a nonlinear family in which this global question has a checkable
 sharp answer.  The factor $y(y-1)$ is the minimal residual constraint that
 creates both a noncompact branch $y=0$ and a root-indexed isolated branch
 $y=1$; the family therefore serves as an analyzable testbed for posterior
-competition between normal codimensions.  Let $g:\R\to\R$ be $C^{3}$, let
+competition between normal codimensions.  Figure~\ref{fig:fibre-selection}
+records the exact geometry for the concrete nonperiodic profile introduced in
+Proposition~\ref{prop:aperiodic-family}; it is included for orientation, not
+as numerical evidence.  Let $g:\R\to\R$ be $C^{3}$, let
 $Z_g=g^{-1}(0)$ be nonempty,
 and, for $x\in\R$, write
 \(\operatorname{dist}(x,Z_g):=\inf_{r\in Z_g}|x-r|\).  Suppose that there
@@ -82,24 +85,22 @@ posterior estimate.  The map $F_g$ has the exact fibre
 \[
  F_g^{-1}(0)=\{(x,0):x\in\R\}\ \cup\ \{(z,1):z\in Z_g\}.
 \]
-The exact fibre, together with the physical allocation used in the proof, is
-shown schematically in Figure~\ref{fig:fibre-selection}.  The picture records
-only the geometry and integration scales proved below; it is not a numerical
-experiment.
+The displayed fibre and the physical allocation in the figure are the objects
+used throughout the proof below.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../figures/fibre_selection.pdf}
-\caption{Geometry and normal-integration scales behind posterior selection.
-(a) The zero fibre consists of the noncompact sheet $S=\R\times\{0\}$ and
-the isolated points $(z,1)$, $z\in Z_g$.  The shaded strip is
-$T=\{|y|\le 1/2\}$ and the dashed rectangles are representative disjoint
-root cells $I_z$; the remaining physical complement has the explicit energy
-gap $|F_g|^2\ge e_\rho$.  (b) This is a schematic of the proved integration
-scales, not sampled data: one normal direction gives the sheet an
-unnormalized $\Theta(\eps)$ contribution, while each root cell contributes
-$O(e^{-z^2/4}\eps^2)$.  Gaussian summability and the linear evidence scale
-therefore leave $O(1)$ posterior mass on the sheet and $O(\eps)$ on all root
-cells.}
+\caption{An explicit nonperiodic profile and the exact residual geometry.
+(a) The admissible profile $g_a(x)=(1+\tfrac14\tanh x)\sin x$ has
+$Z_{g_a}=\pi\mathbb Z$ but is not periodic, because its positive and
+negative tails have different amplitudes.  (b) Contours of the exact energy
+$|F_{g_a}(x,y)|^2$, together with its zero fibre: the heavy line is the
+noncompact sheet $S=\R\times\{0\}$, the dots are the isolated points
+$(z,1)$, and the dashed rectangles are representative disjoint physical root
+cells $I_z$.  The shaded strip is $T=\{|y|\le1/2\}$.  Thus the plot records
+the model-specific geometry on which the analytic estimates act; the
+posterior-selection conclusion itself is proved by the normal-form and
+noncompact assembly arguments below.}
 \label{fig:fibre-selection}
 \end{figure}
 Thus a codimension-one sheet competes with countably many codimension-two points.  The
