@@ -1,5 +1,96 @@
 # Lean4 proofs for OU-regularized conditional transport
 
+## Quick start / 快速开始
+
+This repository is a standalone Lean 4 workspace for the formal proof
+artifacts and analytic companions.  It pins Lean **v4.32.1** and the matching
+Mathlib revision in [`lean-toolchain`](lean-toolchain) and
+[`lake-manifest.json`](lake-manifest.json); use the project-managed toolchain
+rather than a globally selected Lean version.
+
+### 1. Install Lean / 安装 Lean
+
+The recommended interactive setup is VS Code plus the official **Lean 4**
+extension.  Its setup guide installs `elan`, Lean's version manager.  For a
+terminal-only setup on Linux/macOS:
+
+```bash
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
+source "$HOME/.elan/env"
+```
+
+Confirm that `elan` is available, then clone this private repository and enter
+it:
+
+```bash
+git clone git@github.com:silverenternal/noise-selected-rectification-lean.git
+cd noise-selected-rectification-lean
+elan --version
+```
+
+HTTPS cloning is equally valid.  Access requires an account authorized for the
+private repository.
+
+### 2. Resolve dependencies and build / 获取依赖并构建
+
+[`Lake`](https://lean-lang.org/documentation/setup.html) is Lean's project and
+package tool.  The first build reads `lake-manifest.json`, downloads the pinned
+Mathlib dependency into `.lake/packages/`, and compiles the declared library
+roots.  This may take several minutes; subsequent builds reuse `.lake/build/`.
+
+```bash
+lake build        # fetch locked dependencies if needed, then build FlowAArchitectureProofs
+
+# Optional: refresh the dependency lock only when intentionally updating it.
+lake update
+git diff -- lake-manifest.json
+```
+
+For an ordinary reproducibility check, run only `lake build`: it honors the
+committed lock file.  `lake update` may change `lake-manifest.json` and should
+be reviewed and committed only as a deliberate dependency upgrade.
+
+Do not commit `.lake/`: it is a reproducible local dependency/build cache and
+is intentionally ignored.
+
+### 3. Check a proof while developing / 开发时检查证明
+
+Run Lean through Lake so it always uses this repository's pinned toolchain and
+dependencies:
+
+```bash
+# Compile one file and show diagnostics.
+lake env lean Research/NoiseSelectedRectification/FiniteStratifiedGaussianPosteriorSelection.lean
+
+# Rebuild the complete declared library after cross-file changes.
+lake build
+```
+
+In VS Code, open this repository folder (not an individual file).  The Lean
+extension will detect `lean-toolchain` automatically and expose goals and
+diagnostics inline.  Source files are authoritative; generated `.olean`,
+`.ilean`, and PDF/TeX build artifacts are not versioned.
+
+### Repository map / 目录说明
+
+- `Research/NoiseSelectedRectification/`: current pure-analysis formalization,
+  claim boundaries, and the companion manuscript sources.
+- `Research/CommutatorSafeChannelFreezing/`,
+  `Research/FlowOEExpertAggregation/`, and
+  `Research/StratifiedChemicalTransport/`: independent formal research lines.
+- `FlowA/` and `FlowAArchitectureProofs.lean`: architecture-contract evidence
+  and the top-level Lean library entrypoints.
+- `todo.json`: active proof-order and publication gate.  Read it before
+  extending a theorem or promoting a claim.
+
+### Reproducibility boundary / 可复现性边界
+
+`lake build` checks the declarations listed in `lakefile.lean`; it does not
+by itself establish every narrative statement in the Markdown notes or paper
+drafts.  Treat the Lean theorem statements and their imports as the formal
+claim boundary, and use the local `todo.json`/claim-ledger documents to see
+which analytic bridges remain open.
+
 The active pure-mathematics route is
 [`Research/NoiseSelectedRectification/todo.json`](Research/NoiseSelectedRectification/todo.json).
 The current independent-claim screening, literature comparisons, excluded
