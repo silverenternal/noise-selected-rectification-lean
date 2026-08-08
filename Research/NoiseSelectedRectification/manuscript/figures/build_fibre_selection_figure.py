@@ -145,14 +145,16 @@ def main() -> None:
             "axes.linewidth": 0.8,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
+            "svg.hashsalt": "noise-selected-rectification-fibre-selection",
         }
     )
     figure, axes = plt.subplots(1, 2, figsize=(11.2, 4.1), gridspec_kw={"width_ratios": (1.0, 1.18)})
     _panel_geometry(axes[0], chinese=chinese)
     _panel_scales(axes[1], chinese=chinese)
     figure.subplots_adjust(left=0.06, right=0.99, bottom=0.16, top=0.89, wspace=0.28)
-    figure.savefig(pdf_output, bbox_inches="tight", pad_inches=0.02)
-    figure.savefig(svg_output, bbox_inches="tight", pad_inches=0.02)
+    metadata = {"Creator": "Noise Selected Rectification figure builder", "Date": None}
+    figure.savefig(pdf_output, bbox_inches="tight", pad_inches=0.02, metadata=metadata)
+    figure.savefig(svg_output, bbox_inches="tight", pad_inches=0.02, metadata=metadata)
 
 
 if __name__ == "__main__":
