@@ -1,6 +1,7 @@
 \documentclass[UTF8,11pt]{ctexart}
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{booktabs}
@@ -53,6 +54,20 @@ $x\in\R$，
 \[
  F_g^{-1}(0)=\{(x,0):x\in\R\}\cup\{(z,1):z\in Z_g\}.
 \]
+精确零纤维及证明中使用的物理区域分配见图~\ref{fig:fibre-selection-zh}。
+该图只记录后文严格证明的几何与积分尺度，不是数值实验。
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fibre_selection_zh.pdf}
+\caption{后验选择背后的几何与法向积分尺度。（a）零纤维由非紧分支
+$S=\R\times\{0\}$ 与孤立点 $(z,1)$（$z\in Z_g$）构成。阴影条带为
+$T=\{|y|\le1/2\}$，虚线矩形表示互不重叠的典型根单元 $I_z$；剩余物理补集
+具有显式能量间隙 $|F_g|^2\ge e_\rho$。（b）这是已证明积分尺度的示意，
+而非抽样数据：一个法向方向给出分支管的未归一化 $\Theta(\eps)$ 贡献；每个根
+单元贡献 $O(e^{-z^2/4}\eps^2)$。高斯可和性和一阶证据尺度遂使归一化后验在
+分支上保留 $O(1)$ 质量，而所有根单元总质量为 $O(\eps)$。}
+\label{fig:fibre-selection-zh}
+\end{figure}
 因此一个余维一的非紧分支与可数个余维二点竞争。这一类严格包含周期函数的特例（即若 $g$ 为周期函数、每一周期内有有限且非空个零点且均正则，则满足本假设），但不声称任意整洁纤维都满足同一结论。
 
 令

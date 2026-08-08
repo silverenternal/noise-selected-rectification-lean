@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{booktabs}
 \usepackage{enumitem}
@@ -81,6 +82,26 @@ posterior estimate.  The map $F_g$ has the exact fibre
 \[
  F_g^{-1}(0)=\{(x,0):x\in\R\}\ \cup\ \{(z,1):z\in Z_g\}.
 \]
+The exact fibre, together with the physical allocation used in the proof, is
+shown schematically in Figure~\ref{fig:fibre-selection}.  The picture records
+only the geometry and integration scales proved below; it is not a numerical
+experiment.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fibre_selection.pdf}
+\caption{Geometry and normal-integration scales behind posterior selection.
+(a) The zero fibre consists of the noncompact sheet $S=\R\times\{0\}$ and
+the isolated points $(z,1)$, $z\in Z_g$.  The shaded strip is
+$T=\{|y|\le 1/2\}$ and the dashed rectangles are representative disjoint
+root cells $I_z$; the remaining physical complement has the explicit energy
+gap $|F_g|^2\ge e_\rho$.  (b) This is a schematic of the proved integration
+scales, not sampled data: one normal direction gives the sheet an
+unnormalized $\Theta(\eps)$ contribution, while each root cell contributes
+$O(e^{-z^2/4}\eps^2)$.  Gaussian summability and the linear evidence scale
+therefore leave $O(1)$ posterior mass on the sheet and $O(\eps)$ on all root
+cells.}
+\label{fig:fibre-selection}
+\end{figure}
 Thus a codimension-one sheet competes with countably many codimension-two points.  The
 standard Gaussian prior makes this a genuinely noncompact problem.  The class
 is strictly broader than the periodic-function special case: a periodic
