@@ -1,4 +1,4 @@
-# Periodic simple-root posterior law — manuscript workspace
+# Gaussian posterior selection on noncompact fibres — manuscript workspace
 
 This directory contains paired working manuscripts for the same pure-analysis
 result:

@@ -13,12 +13,12 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\BL}{\mathrm{BL}}
-\title{非紧一致分离整洁纤维（clean fibre）上的高斯后验律}
+\title{具有一致分离根的非紧纤维上的高斯后验选择}
 \author{李雨果\thanks{China Jiliang University，258 Xueyuan St, Xiasha Higher Education Park, China。ORCID: \href{https://orcid.org/0009-0000-5206-9403}{0009-0000-5206-9403}。}}
-\date{\today}
+\date{}
 \hypersetup{
   hidelinks,
-  pdftitle={Gaussian Posterior Laws on Noncompact Uniformly Separated Clean Fibres},
+  pdftitle={Gaussian Posterior Selection on Noncompact Fibres with Uniformly Separated Roots},
   pdfauthor={YuGuo Li},
   pdfsubject={Small-noise Gaussian posterior limits on noncompact fibres; canonical source: manuscript/zh/main.tex},
   pdfkeywords={Gaussian posterior, Laplace asymptotics, noncompact fibre, coarea, bounded-Lipschitz convergence}
@@ -36,6 +36,8 @@ $e^{-x^{2}/2}/\sqrt{1+g(x)^{2}}$。核心工作不是重述局部余面积因子
 \end{abstract}
 
 \noindent\textbf{关键词：} 高斯后验；拉普拉斯渐近；非紧纤维；余面积权重；有界 Lipschitz 收敛。
+
+\noindent\textbf{2020 数学主题分类：} 41A60；60B10。
 
 \section{问题与目标}
 
@@ -66,7 +68,7 @@ $g_a(x)=(1+\tfrac14\tanh x)\sin x$ 满足 $Z_{g_a}=\pi\mathbb Z$，但其正负�
 估计所作用的模型特定几何；后验选择结论本身仍由下文的法向形式与非紧装配论证严格证明。}
 \label{fig:fibre-selection-zh}
 \end{figure}
-因此一个余维一的非紧分支与可数个余维二点竞争。这一类严格包含周期函数的特例（即若 $g$ 为周期函数、每一周期内有有限且非空个零点且均正则，则满足本假设），但不声称任意整洁纤维都满足同一结论。
+因此一个余维一的非紧分支与可数个余维二点竞争。这一类严格包含周期函数的特例（即若 $g$ 为周期函数、每一周期内有有限且非空个零点且均正则，则满足本假设），但不声称任意非紧纤维都满足同一结论。
 
 令
 \[
@@ -138,7 +140,7 @@ $|\sin x|\ge\sin\rho$，故
 p_\eps(z)=\varphi_2(z)e^{-|F_g(z)|^{2}/(2\eps^{2})}.
 \]
 
-\begin{theorem}[一致分离整洁纤维的后验选择]\label{thm:periodic-selection-zh}
+\begin{theorem}[一致分离剖面函数的后验选择]\label{thm:periodic-selection-zh}
 对每个满足上述 $F$ 侧条件的 $C^{3}$ 剖面函数 $g$（不要求周期性），可选取这些单元使
 \[
  \mu_{g,\eps}\xrightarrow[\eps\downarrow0]{\BL}\nu_g,
@@ -510,7 +512,7 @@ $[n-a\eps_N/|H'(n)|,n+a\eps_N/|H'(n)|]$，其中 $a>0$ 足够小。泰勒估计�
 
 Lean 开发与上文解析证明逐项对齐，但不扩大其实际覆盖边界：
 \begin{description}[leftmargin=2.7cm,style=nextline]
-\item[几何。] P1 的一致分离整洁纤维模块验证字面零纤维与能量恒等式、共同物理几何、孤立单元的局部强制性以及残差侧外部间隙；这些正是引理~\ref{lem:periodic-geometry-zh} 的几何输入。
+\item[几何。] P1 的一致分离剖面模块验证字面零纤维与能量恒等式、共同物理几何、孤立单元的局部强制性以及残差侧外部间隙；这些正是引理~\ref{lem:periodic-geometry-zh} 的几何输入。
 \item[分支缩放。] P2 的一致分离缩放模块验证精确法向缩放恒等式及其与剖面无关的指数下界；P2 的周期分支律模块进一步在周期可容许子类上形式化支配收敛下的分支积分和环境可观测量极限。引理~\ref{lem:sheet-scaling-zh} 中无周期性的支配收敛步骤仍由本文给出解析证明。
 \item[可数单元与补集。] 根装填级数、其统一高斯积分以及将字面间隙转化为积分估计（引理~\ref{lem:root-cells-zh}--\ref{lem:exterior-suppression-zh}）均是正文解析部分；Lean 提供其几何输入，并未把它们宣称为可数图册定理。
 \item[概率律装配。] 命题~\ref{prop:posterior-assembly-zh} 的归一化、一致紧性及有界 Lipschitz 收敛，均由四个显示估计在正文中解析推出；没有以 Lean 定理代替这一装配论证。
@@ -525,7 +527,7 @@ Lean 开发与上文解析证明逐项对齐，但不扩大其实际覆盖边界
 \bibitem{ievlev} P. Ievlev, Laplace asymptotics near stratified minimum sets, arXiv:2608.02626 (2026).
 \bibitem{manifoldlifting} A. Au, M. M. Graham, and A. H. Thiery, Manifold lifting: scaling Markov chain Monte Carlo to the vanishing noise regime, \emph{J. R. Stat. Soc. Ser. B} \textbf{85} (2023), 757--784.
 \href{https://doi.org/10.1093/jrsssb/qkad023}{doi:10.1093/jrsssb/qkad023}.
-\bibitem{cocos} J. Xu, D. Zeng, J. Paisley, and Q. Zhao, The right measure for physics-constrained generation: a co-area correction for posterior-consistent PDE inverse problems, arXiv:2606.04804 (2026).
+\bibitem{cocos} J. Xu, Y. Wu, D. Zeng, J. Paisley, and Q. Zhao, The right measure for physics-constrained generation: a co-area correction for posterior-consistent PDE inverse problems, arXiv:2606.04804 (2026).
 \bibitem{cottm} J. Cottom and E. Olsson, Constraint residuals, graph posteriors, and determinant-corrected full-space targets in Bayesian inverse problems, arXiv:2606.09594 (2026).
 \end{thebibliography}
 

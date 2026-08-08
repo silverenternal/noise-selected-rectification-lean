@@ -14,12 +14,12 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\BL}{\mathrm{BL}}
 
-\title{Gaussian Posterior Laws on Noncompact Uniformly Separated Clean Fibres}
+\title{Gaussian Posterior Selection on Noncompact Fibres with Uniformly Separated Roots}
 \author{YuGuo Li\thanks{China Jiliang University, 258 Xueyuan St, Xiasha Higher Education Park, China. ORCID: \href{https://orcid.org/0009-0000-5206-9403}{0009-0000-5206-9403}.}}
-\date{\today}
+\date{}
 \hypersetup{
   hidelinks,
-  pdftitle={Gaussian Posterior Laws on Noncompact Uniformly Separated Clean Fibres},
+  pdftitle={Gaussian Posterior Selection on Noncompact Fibres with Uniformly Separated Roots},
   pdfauthor={YuGuo Li},
   pdfsubject={Small-noise Gaussian posterior limits on noncompact fibres},
   pdfkeywords={Gaussian posterior, Laplace asymptotics, noncompact fibre, coarea, bounded-Lipschitz convergence}
@@ -49,6 +49,8 @@ control.
 
 \noindent\textbf{Keywords:}\\ Gaussian posterior; Laplace asymptotics;
 noncompact fibre; coarea weight; bounded-Lipschitz convergence.
+
+\noindent\textbf{2020 Mathematics Subject Classification:} 41A60; 60B10.
 
 \section{Introduction}
 
@@ -110,7 +112,7 @@ profile with a nonempty finite set of regular roots per period satisfies these
 hypotheses, while neither the locations of the roots nor the profile need
 repeat here.
 
-Our result is intentionally narrower than an arbitrary clean-fibre theorem,
+Our result is intentionally narrower than a theorem for arbitrary noncompact fibres,
 but not a one-profile calculation.  It is a theorem for a
 periodicity-free, uniformly controlled class.  Every global estimate is traceable to uniform
 root separation, explicit residual coercivity, and Gaussian decay.  The Lean
@@ -245,7 +247,7 @@ Write throughout
  p_\eps(z)=\varphi_2(z)\exp[-|F_g(z)|^2/(2\eps^2)].
 \]
 
-\begin{theorem}[Uniformly-separated clean-fibre posterior selection]
+\begin{theorem}[Uniformly-separated profile posterior selection]
 \label{thm:periodic-selection}
 For every $C^{3}$ profile $g$ satisfying the F-side hypotheses above (with no
 periodicity assumption), the
@@ -375,7 +377,8 @@ with $|k|$ yields
 This derives, rather than assumes, the only countable-family summability
 used below.
 For $(x,y)\in\bigl(S\cup\bigcup_{z\in Z_g}I_z\bigr)^{c}$, either
-$|y-1|\ge\rho$, in which case $|y(y-1)|^{2}\ge\rho^{4}$, or
+$|y-1|\ge\rho$, in which case $|y|\ge\rho$ because the point lies outside
+$S$, and hence $|y(y-1)|^{2}\ge\rho^{4}$, or
 $|y-1|<\rho$.  In the latter case $|y|\ge1-\rho$, and membership in the
 displayed complement gives $|x-z|\ge\rho$ for every $z\in Z_g$; hence
 $|y g(x)|^{2}\ge(1-\rho)^{2}\eta^{2}$.  This proves the displayed exterior
@@ -709,7 +712,7 @@ small far from the fibre, and could leave an additional competing
 near-minimizer family invisible to a local fibre description.
 
 These boundaries also explain the scope of the result.  The theorem is not a
-claim for arbitrary noncompact clean or stratified fibres, arbitrary priors,
+claim for arbitrary noncompact or stratified fibres, arbitrary priors,
 or arbitrary dimensions.  It is a complete posterior theorem for a broad
 explicit residual class in which the physical allocation and all global tails
 can be derived.  The sharpness example shows that this is not a cosmetic
@@ -962,7 +965,7 @@ prior-weighted sum of their local coefficients, and (iv) a literal
 low-energy exclusion on the remaining complement, then the architecture of
 Sections~\ref{sec:proof}--\ref{sec:assembly-details} can be reused.  The
 verification of these four inputs is model-specific.  It cannot be replaced
-by saying that a fibre is ``clean'', that all roots are ``regular'', or that a
+by saying that all roots are ``regular'', or that a
 formal atlas has been named.
 
 \subsection{Why the posterior is an ambient law}
@@ -1034,7 +1037,7 @@ arXiv:2608.02626 (2026).  A comparator only; it is not used in the proof.
 Manifold lifting: scaling Markov chain Monte Carlo to the vanishing noise
 regime, \emph{J. R. Stat. Soc. Ser. B} \textbf{85} (2023), 757--784.
 \href{https://doi.org/10.1093/jrsssb/qkad023}{doi:10.1093/jrsssb/qkad023}.
-\bibitem{cocos} J. Xu, D. Zeng, J. Paisley, and Q. Zhao, The right measure
+\bibitem{cocos} J. Xu, Y. Wu, D. Zeng, J. Paisley, and Q. Zhao, The right measure
 for physics-constrained generation: a co-area correction for
 posterior-consistent PDE inverse problems, arXiv:2606.04804 (2026).
 \bibitem{cottm} J. Cottom and E. Olsson, Constraint residuals, graph

@@ -4,7 +4,7 @@
 
 - One precise theorem is stated for the periodicity-free uniformly-separated
   simple-root profile class; periodic profiles are an admissible corollary,
-  and no arbitrary-clean-fibre theorem is claimed.
+  and no theorem for arbitrary noncompact fibres is claimed.
 - The finite-noise object is the normalized ambient posterior, not a tagged
   branch measure or a local coefficient series.
 - The proof route is explicit: profile geometry → literal allocation and

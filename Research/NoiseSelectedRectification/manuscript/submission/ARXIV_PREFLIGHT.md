@@ -12,12 +12,15 @@ review or journal acceptance.
 Upload only the English submission source and the files it needs:
 
 ```text
-main.tex
+en/main.tex
+figures/fibre_selection.pdf
 main.bbl (only if a BibTeX-generated bibliography is later introduced)
-any figures actually included by main.tex
 ```
 
-The current manuscript has no external figure files or custom class files.
+Keep this source-tree layout when preparing the archive: `en/main.tex`
+includes `../figures/fibre_selection.pdf`.  There are no custom class files.
+Compile the exact archive locally before upload; do not omit the figure or
+flatten the tree without updating the relative path.
 Do not upload the Chinese companion, Lean build artefacts, local PDFs, logs,
 or repository-wide source tree unless they are intentionally part of a public
 supplement.

@@ -2,7 +2,7 @@
 
 This file is not part of the JMAA main manuscript.  It records formalized
 auxiliary calculations and their exact boundaries.  None is used in the proof
-of the uniformly-separated clean-fibre posterior-selection theorem.
+of the uniformly-separated profile posterior-selection theorem.
 
 ## S1. Variable-Jacobian calibration
 
@@ -30,7 +30,7 @@ decay, and constant-one reassembly on a positive live base set, the
 certified-atlas theorem derives bounded-Lipschitz convergence of the actual
 normalized posterior laws, a countable tail, an eventual evidence floor, and
 normalized-observable convergence.  It does not construct these inputs from
-an arbitrary clean fibre.  Lean evidence:
+an arbitrary noncompact fibre.  Lean evidence:
 `P1CertifiedPhysicalAtlasTheorem.lean` and
 `P1DerivativeLinkedPhysicalAtlasBridge.lean`.
 

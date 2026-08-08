@@ -11,7 +11,7 @@ class.  The point is deliberately narrow: local regularity at each root does
 not itself supply the global Gaussian-weighted allocation/tightness control
 which uniformly separated geometry supplies.
 
-No converse for arbitrary clean fibres is claimed here.
+No converse for arbitrary noncompact fibres is claimed here.
 -/
 
 namespace VPSP.P3PeriodicProfileSharpness
