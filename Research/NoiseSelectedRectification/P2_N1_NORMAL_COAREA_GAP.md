@@ -117,6 +117,15 @@ global cell selection is what makes this theorem applicable stratumwise.
    `dH / J` assembly.  N2
    may consume that result, but cannot replace it.
 
+`P2NSRSCanonicalCellDistortion.lean` now discharges the portion of step 8
+that is available from square COV alone: for every prescribed positive
+tolerance it derives a named canonical owner cell, proves that its actual
+ambient determinant lies in `(1-delta, 1+delta)`, and obtains the matching
+reciprocal bounds.  This is a usable nonlinear *local* error window.  It does
+not convert the ambient inverse determinant to a fibre Hausdorff density, and
+it does not supply the global `G_q` majorant; those are still the coarea
+bridge and assembly obligations.
+
 No completion claim for N1 is valid until step 8 is closed without
 `sorry`, user axioms, or an opaque analytic bridge.
 
