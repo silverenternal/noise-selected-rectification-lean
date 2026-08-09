@@ -36,6 +36,13 @@ literal range×kernel ball inside the existing chart target, and on that one
 domain identifies the inverse-chart stratum section with the zero frozen
 range coordinate.  This removes the remaining ambiguity between a direct
 owner ball and an inverse product slice; it is still not the coarea identity.
+The stronger
+`exists_compact_lipschitz_owned_inverseProductSubcell` takes the minimum of
+that ownership radius and the independently derived inverse-Lipschitz radius.
+It produces one closed range×kernel product cell that is compact, Borel,
+inside the literal chart target, inverse-Lipschitz, and has the same literal
+zero-slice ownership equivalence.  This is the exact local domain to which a
+future compact-cell Euclidean coarea statement must be applied.
 
 The direct-chart part of item (1) is now a proved Lean object, not an
 informal compactness assertion: `P2NSRSLocalCOVCell`

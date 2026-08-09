@@ -63,6 +63,13 @@ ties the inverse product coordinates to the same literal stratum: on one
 actual target product ball, inverse-chart membership in `stratum alpha` is
 equivalent to equality of the range (normal) coordinate with its base value.
 Thus an eventual coarea theorem will not need a second claimed slice-owner.
+Its stronger
+`exists_compact_lipschitz_owned_inverseProductSubcell` now makes this same
+domain a compact Borel product subcell and simultaneously inherits the actual
+inverse-chart Lipschitz bound.  There is consequently no remaining local
+domain-matching, Borel-cell, or inverse-regularity premise to add by hand.
+The missing conclusion is exactly the nonlinear Hausdorff coarea/
+disintegration identity and its controlled countable assembly.
 
 ## Why the current N0 hypotheses are insufficient by themselves
 
