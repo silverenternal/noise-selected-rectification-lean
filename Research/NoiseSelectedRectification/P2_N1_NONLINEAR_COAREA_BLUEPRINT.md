@@ -76,6 +76,22 @@ Accordingly, no theorem may be declared as a completed NSR-S coarea result
 until this bridge is proved or an upstream, source-verified Mathlib theorem is
 available and instantiated with the above objects.
 
+## Proof-work protocol
+
+This node follows the blueprint workflow used in Tao-associated collaborative
+Lean projects: first freeze a human-readable statement and a dependency edge,
+then prove independently checkable atomic lemmas, and only then promote the
+assembled theorem after a fresh kernel build.  The relevant public workflow
+references are the Lean community
+[blueprint project template](https://github.com/leanprover-community/LeanProject)
+and Tao's
+[description of the PFR blueprint workflow](https://terrytao.wordpress.com/tag/blueprint/).
+For this bridge the atomic nodes are deliberately: compact Lipschitz product
+cell; literal zero-slice identification; exact Hausdorff normalization; and
+countable `G_q` assembly.  An external coarea theorem may be cited in the
+paper proof, but it is never entered as a local Lean axiom or allowed to
+silently discharge more than its stated node.
+
 ## Falsification checks
 
 - If the inverse product chart cannot be restricted to a product neighbourhood

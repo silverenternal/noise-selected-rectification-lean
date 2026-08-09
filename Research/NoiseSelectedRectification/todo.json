@@ -193,6 +193,7 @@
   ],
   "execution_constraints": [
     "Blueprint first: write the human proof, hypotheses, and counterexample boundary before a Lean declaration is promoted.",
+    "Follow the PFR/blueprint collaboration discipline associated with Tao's Lean work: split one conceptual bridge into named atomic nodes, publish the dependency edge and exact statement before proof search, and promote a node only after the kernel build and trusted-boundary check. A compiled local calibration never closes an adjacent analytic node.",
     "Reuse closed local/chart/assembly modules; do not duplicate their mathematics or silently weaken their contracts.",
     "When a proof bottleneck is mathematical rather than syntactic, consult primary sources and record the exact theorem and hypotheses before importing a technique.",
     "A compiling calibration is evidence for the target orientation, never evidence that the general theorem is closed.",
