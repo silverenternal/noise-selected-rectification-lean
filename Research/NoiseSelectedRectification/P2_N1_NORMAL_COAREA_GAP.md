@@ -51,6 +51,13 @@ inherits the inverse Lipschitz bound. The remaining issue is now the
 nonlinear Hausdorff coarea/disintegration law itself and its countable
 assembly.
 
+The literal-stratum Borel issue is also now local rather than assumed:
+`isClosed_inter_canonicalOwnedCellClosedBall` proves that a closed subball of
+an owner source meets a declared stratum in a closed set, by identifying it
+with the genuine `forward = target` level set.  It does not provide the
+Hausdorff density of that set; that density is exactly the remaining coarea
+bridge.
+
 ## Why the current N0 hypotheses are insufficient by themselves
 
 `NSRSFibreSkeleton` deliberately permits any measurable disjoint

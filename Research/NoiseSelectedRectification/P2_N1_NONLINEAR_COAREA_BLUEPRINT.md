@@ -35,7 +35,10 @@ only cells that the global step may consume.
    assumption.
 2. Prove that the zero normal slice is precisely the literal stratum on that
    source using the already-derived direct ownership equivalence.  This is the
-   point at which arbitrary measurable fibre refinements are excluded.
+   point at which arbitrary measurable fibre refinements are excluded.  The
+   closed-subcell version is now formal: on every closed ball contained in a
+   canonical owner source, `stratum alpha` equals the closed level set
+   `forward⁻¹({target})` after intersection, hence is closed/Borel there.
 3. Apply a **nonlinear Euclidean area/coarea theorem** to the inverse product
    map, with the target coordinate as the normal variable.  The normal block
    at zero is the derivative restriction used in

@@ -156,6 +156,39 @@ theorem canonicalOwnedCellSource_recognizes_stratum
     data.forward z = data.target ↔ z ∈ data.stratum alpha :=
   (canonicalOwnedCell_spec data hclean howner alpha x).2.2.2.2.2.2.2.2.2.2 z hz
 
+/-- On every closed subcell contained in the selected physical source, the
+literal stratum is a closed set.  This is not a measurability assumption on a
+declared stratum: it follows by replacing the literal label with the actual
+equation `forward = target` on the owner cell, then using continuity of the
+derived residual.  It is the local Borel-side certificate needed before a
+Hausdorff/coarea section can be assembled. -/
+theorem isClosed_inter_canonicalOwnedCellClosedBall
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) (rho : ℝ)
+    (hsub : Metric.closedBall (x : NSRSAmbient d) rho ⊆
+      canonicalOwnedCellSource data hclean howner alpha x) :
+    IsClosed (data.stratum alpha ∩ Metric.closedBall (x : NSRSAmbient d) rho) := by
+  have hforward : Continuous data.forward :=
+    hclean.1.continuous
+  have hzero_closed : IsClosed (data.forward ⁻¹' ({data.target} : Set (NSRSAmbient m))) :=
+    isClosed_singleton.preimage hforward
+  have heq : data.stratum alpha ∩ Metric.closedBall (x : NSRSAmbient d) rho =
+      data.forward ⁻¹' ({data.target} : Set (NSRSAmbient m)) ∩
+        Metric.closedBall (x : NSRSAmbient d) rho := by
+    ext z
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨hz_stratum, hz_ball⟩
+      exact ⟨forward_eq_target_of_mem_stratum data alpha hz_stratum, hz_ball⟩
+    · rintro ⟨hz_target, hz_ball⟩
+      exact ⟨(canonicalOwnedCellSource_recognizes_stratum data hclean howner alpha x
+        (hsub hz_ball)).mp hz_target, hz_ball⟩
+  rw [heq]
+  exact hzero_closed.inter Metric.isClosed_closedBall
+
 /-- In the actual canonical ambientized coordinate, the first product
 coordinate is exactly the frozen derivative-range residual.  This names the
 normal coordinate used by the later slice calculation; no auxiliary frame is
@@ -346,6 +379,7 @@ end
 end VPSP.P2NSRSCanonicalCellCover
 
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCell_spec
+#print axioms VPSP.P2NSRSCanonicalCellCover.isClosed_inter_canonicalOwnedCellClosedBall
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCellChart_targetCoordinate_fst
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCell_forward_eq_target_iff_targetCoordinate_fst
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCellChart_restrict_measurableEmbedding

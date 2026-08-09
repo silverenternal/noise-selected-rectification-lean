@@ -24,6 +24,12 @@ derivative-derived normal Jacobian `data.normalGram` from
 `P2NSRSCanonicalCellCover`; and (5) the local reciprocal-determinant window
 from `P2NSRSCanonicalCellDistortion`.
 
+The stratum section itself is now Borel on every canonical closed subcell:
+`P2NSRSCanonicalCellCover.isClosed_inter_canonicalOwnedCellClosedBall`
+replaces the declared label by `forward = target` on that owner cell and
+uses the literal `C²` residual's continuity.  Thus this is not an additional
+stratum-measurability premise in the prospective coarea instantiation.
+
 The direct-chart part of item (1) is now a proved Lean object, not an
 informal compactness assertion: `P2NSRSLocalCOVCell`
 `exists_compact_lipschitz_subcell_of_source_subset` takes any selected
