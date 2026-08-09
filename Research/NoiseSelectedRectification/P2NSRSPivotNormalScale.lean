@@ -215,6 +215,39 @@ theorem measurable_pivotDerivativeOutputCoordinate {d m : ℕ}
     ((EuclideanSpace.equiv (Fin m) ℝ).continuous.measurable.comp
       (measurable_pivotDerivativeCoordinate f hf I i))
 
+/-- The fixed Euclidean output coordinates recover exactly the Gram entry.
+This is the componentwise `V^*V` identity needed by the Cramer's-rule
+left-inverse calculation. -/
+theorem sum_pivotDerivativeOutputCoordinate_mul_eq_GramEntry {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (i j : {k : Fin m // k ∈ I}) (x : NSRSAmbient d) :
+    (∑ k : Fin m, pivotDerivativeOutputCoordinate f I i k x *
+      pivotDerivativeOutputCoordinate f I j k x) =
+      pivotDerivativeGram f I x i j := by
+  unfold pivotDerivativeOutputCoordinate pivotDerivativeGram pivotDerivativeGramEntry
+  rw [EuclideanSpace.inner_eq_star_dotProduct]
+  simp [dotProduct, mul_comm]
+
+/-- The rectangular coordinate matrix of the derivative-image family.  Its
+row index is the fixed ambient residual coordinate and its column index is
+the fixed pivot pattern. -/
+def pivotDerivativeCoordinateMatrix {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) :
+    Matrix (Fin m) {j : Fin m // j ∈ I} ℝ :=
+  fun k i => pivotDerivativeOutputCoordinate f I i k x
+
+/-- Componentwise, the transpose-times-coordinate matrix is exactly the
+fixed derivative Gram. -/
+theorem pivotDerivativeCoordinateMatrix_transpose_mul {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) :
+    (pivotDerivativeCoordinateMatrix f I x).transpose *
+      pivotDerivativeCoordinateMatrix f I x = pivotDerivativeGram f I x := by
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, pivotDerivativeCoordinateMatrix]
+  exact sum_pivotDerivativeOutputCoordinate_mul_eq_GramEntry f I i j x
+
 /-- A coordinate of the explicit fixed-frame left inverse
 `(V^*V)^{-1}V^*`.  This expression is total off a live pivot cell, while the
 left-inverse identity is asserted only after the positive-Gram proof. -/
@@ -223,6 +256,23 @@ def pivotDerivativeLeftInverseEntry {d m : ℕ}
     (i : {j : Fin m // j ∈ I}) (k : Fin m) (x : NSRSAmbient d) : ℝ :=
   ∑ j : {l : Fin m // l ∈ I},
     pivotDerivativeGramInverseEntry f I i j x * pivotDerivativeOutputCoordinate f I j k x
+
+/-- The full finite Cramer left-inverse matrix.  It is intentionally kept as
+an ordinary fixed matrix, so all subsequent identities are finite algebra. -/
+def pivotDerivativeLeftInverseMatrix {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) :
+    Matrix {j : Fin m // j ∈ I} (Fin m) ℝ :=
+  pivotDerivativeGramInverse f I x * (pivotDerivativeCoordinateMatrix f I x).transpose
+
+theorem pivotDerivativeLeftInverseMatrix_apply {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (i : {j : Fin m // j ∈ I}) (k : Fin m) (x : NSRSAmbient d) :
+    pivotDerivativeLeftInverseMatrix f I x i k =
+      pivotDerivativeLeftInverseEntry f I i k x := by
+  simp only [pivotDerivativeLeftInverseMatrix, pivotDerivativeLeftInverseEntry,
+    Matrix.mul_apply, Matrix.transpose_apply, pivotDerivativeCoordinateMatrix,
+    pivotDerivativeGramInverse]
 
 theorem measurable_pivotDerivativeLeftInverseEntry {d m : ℕ}
     (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
@@ -402,6 +452,294 @@ theorem pivotDerivativeGram_inverse_mul_on_cell {d m : ℕ}
     (pivotDerivativeGram_det_pos_on_cell f I x hx).ne']
   exact Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr
     (pivotDerivativeGram_det_pos_on_cell f I x hx).ne')
+
+/-- The Cramer matrix is a literal left inverse of the fixed derivative
+coordinate matrix on its live pivot cell. -/
+theorem pivotDerivativeLeftInverseMatrix_mul_coordinateMatrix_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    pivotDerivativeLeftInverseMatrix f I x * pivotDerivativeCoordinateMatrix f I x = 1 := by
+  unfold pivotDerivativeLeftInverseMatrix
+  rw [Matrix.mul_assoc, pivotDerivativeCoordinateMatrix_transpose_mul]
+  exact pivotDerivativeGram_inverse_mul_on_cell f I x hx
+
+/-- Coefficient reconstruction is now a direct finite-matrix consequence of
+the live-cell left-inverse identity. -/
+theorem pivotDerivativeLeftInverseMatrix_mulVec_coordinateMatrix_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (c : {j : Fin m // j ∈ I} → ℝ) :
+    Matrix.mulVec (pivotDerivativeLeftInverseMatrix f I x)
+      (Matrix.mulVec (pivotDerivativeCoordinateMatrix f I x) c) = c := by
+  rw [Matrix.mulVec_mulVec,
+    pivotDerivativeLeftInverseMatrix_mul_coordinateMatrix_on_cell f I x hx]
+  simp
+
+/-- Multiplying the coordinate matrix by a coefficient vector gives the
+literal Euclidean coordinates of the corresponding derivative-image sum. -/
+theorem pivotDerivativeCoordinateMatrix_mulVec_apply {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (c : {j : Fin m // j ∈ I} → ℝ) (k : Fin m) :
+    Matrix.mulVec (pivotDerivativeCoordinateMatrix f I x) c k =
+      (∑ i, c i • pivotDerivativeCoordinate f I i x).ofLp k := by
+  simp [pivotDerivativeCoordinateMatrix, Matrix.mulVec, dotProduct,
+    pivotDerivativeOutputCoordinate, mul_comm]
+
+/-- The Cramer left inverse reconstructs coefficients from the genuine
+derivative-image vector, expressed only in the fixed Euclidean output
+coordinates. -/
+theorem pivotDerivativeLeftInverseMatrix_reconstruct_derivativeSum_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (c : {j : Fin m // j ∈ I} → ℝ) :
+    Matrix.mulVec (pivotDerivativeLeftInverseMatrix f I x)
+      (fun k => (∑ i, c i • pivotDerivativeCoordinate f I i x).ofLp k) = c := by
+  have hcoordinate : (fun k => (∑ i, c i • pivotDerivativeCoordinate f I i x).ofLp k) =
+      Matrix.mulVec (pivotDerivativeCoordinateMatrix f I x) c := by
+    funext k
+    exact (pivotDerivativeCoordinateMatrix_mulVec_apply f I x c k).symm
+  rw [hcoordinate]
+  exact pivotDerivativeLeftInverseMatrix_mulVec_coordinateMatrix_on_cell f I x hx c
+
+/-- Every fixed Euclidean output coordinate is controlled by the ambient
+norm.  This is the only analytic inequality used in the Cramer calibration;
+the remaining estimates are finite sums of absolute values. -/
+theorem abs_pivotDerivativeOutputCoordinate_le_norm {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (i : {j : Fin m // j ∈ I}) (k : Fin m) (x : NSRSAmbient d) :
+    |pivotDerivativeOutputCoordinate f I i k x| ≤
+      ‖pivotDerivativeCoordinate f I i x‖ := by
+  rw [show pivotDerivativeOutputCoordinate f I i k x =
+      inner ℝ (EuclideanSpace.basisFun (Fin m) ℝ k)
+        (pivotDerivativeCoordinate f I i x) by
+    simpa [pivotDerivativeOutputCoordinate] using
+      (EuclideanSpace.inner_single_left (𝕜 := ℝ) k 1
+        (pivotDerivativeCoordinate f I i x)).symm]
+  simpa using abs_real_inner_le_norm (EuclideanSpace.basisFun (Fin m) ℝ k)
+    (pivotDerivativeCoordinate f I i x)
+
+/-- A standard Euclidean coordinate is bounded by the Euclidean norm.  Keeping
+this as a separate lemma makes the Cramer estimate independent of how the
+derivative-image vector was assembled. -/
+theorem abs_euclideanCoordinate_le_norm {m : ℕ}
+    (y : NSRSAmbient m) (k : Fin m) :
+    |y.ofLp k| ≤ ‖y‖ := by
+  rw [show y.ofLp k = inner ℝ (EuclideanSpace.basisFun (Fin m) ℝ k) y by
+    simpa using (EuclideanSpace.inner_single_left (𝕜 := ℝ) k 1 y).symm]
+  simpa using abs_real_inner_le_norm (EuclideanSpace.basisFun (Fin m) ℝ k) y
+
+/-- Each frame coefficient is controlled by the corresponding Cramer row and
+the norm of the actual derivative-image sum. -/
+theorem abs_pivotCoefficient_le_leftInverseRow_mul_norm_derivativeSum_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (c : {j : Fin m // j ∈ I} → ℝ) (i : {j : Fin m // j ∈ I}) :
+    |c i| ≤ (∑ k : Fin m, |pivotDerivativeLeftInverseEntry f I i k x|) *
+      ‖∑ j, c j • pivotDerivativeCoordinate f I j x‖ := by
+  let y : NSRSAmbient m := ∑ j, c j • pivotDerivativeCoordinate f I j x
+  have hreconstruct :=
+    pivotDerivativeLeftInverseMatrix_reconstruct_derivativeSum_on_cell f I x hx c
+  have hcoordinate : Matrix.mulVec (pivotDerivativeLeftInverseMatrix f I x)
+      (fun k => y.ofLp k) i = c i := by
+    simpa [y] using congrFun hreconstruct i
+  rw [← hcoordinate, Matrix.mulVec, dotProduct]
+  calc
+    |∑ k, pivotDerivativeLeftInverseMatrix f I x i k * y.ofLp k| ≤
+        ∑ k, |pivotDerivativeLeftInverseMatrix f I x i k * y.ofLp k| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ k, |pivotDerivativeLeftInverseEntry f I i k x| * |y.ofLp k| := by
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [pivotDerivativeLeftInverseMatrix_apply, abs_mul]
+    _ ≤ ∑ k, |pivotDerivativeLeftInverseEntry f I i k x| * ‖y‖ := by
+      apply Finset.sum_le_sum
+      intro k _
+      exact mul_le_mul_of_nonneg_left (abs_euclideanCoordinate_le_norm y k) (abs_nonneg _)
+    _ = (∑ k : Fin m, |pivotDerivativeLeftInverseEntry f I i k x|) * ‖y‖ := by
+      rw [Finset.sum_mul]
+
+/-- Summing the row bounds gives a direct finite-coordinate lower-bound
+certificate.  No operator norm or spectral minimization over a varying
+subspace is used. -/
+theorem sum_abs_pivotCoefficient_le_leftInverseMass_mul_norm_derivativeSum_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (c : {j : Fin m // j ∈ I} → ℝ) :
+    (∑ i, |c i|) ≤ pivotDerivativeLeftInverseEntryMass f I x *
+      ‖∑ j, c j • pivotDerivativeCoordinate f I j x‖ := by
+  calc
+    (∑ i, |c i|) ≤ ∑ i, (∑ k : Fin m, |pivotDerivativeLeftInverseEntry f I i k x|) *
+        ‖∑ j, c j • pivotDerivativeCoordinate f I j x‖ := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact abs_pivotCoefficient_le_leftInverseRow_mul_norm_derivativeSum_on_cell f I x hx c i
+    _ = pivotDerivativeLeftInverseEntryMass f I x *
+        ‖∑ j, c j • pivotDerivativeCoordinate f I j x‖ := by
+      rw [pivotDerivativeLeftInverseEntryMass, Finset.sum_mul]
+
+/-- The orthonormal pivot frame turns the coefficient certificate into a
+normal-direction estimate.  This is deliberately a triangle bound rather
+than an optimized singular-value estimate: its advantage is that its Borel
+coefficient is a literal finite expression. -/
+theorem norm_pivotFrameCombination_le_leftInverseMass_mul_norm_derivativeSum_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (c : {j : Fin m // j ∈ I} → ℝ) :
+    ‖∑ i, c i • pivotNormalFrame f I x i‖ ≤
+      pivotDerivativeLeftInverseEntryMass f I x *
+        ‖∑ i, c i • pivotDerivativeCoordinate f I i x‖ := by
+  calc
+    ‖∑ i, c i • pivotNormalFrame f I x i‖ ≤
+        ∑ i, ‖c i • pivotNormalFrame f I x i‖ := norm_sum_le _ _
+    _ = ∑ i, |c i| := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [norm_smul, Real.norm_eq_abs,
+        (pivotNormalFrame_orthonormal_on_cell f I x hx).norm_eq_one]
+      simp
+    _ ≤ pivotDerivativeLeftInverseEntryMass f I x *
+        ‖∑ i, c i • pivotDerivativeCoordinate f I i x‖ :=
+      sum_abs_pivotCoefficient_le_leftInverseMass_mul_norm_derivativeSum_on_cell f I x hx c
+
+/-- The local finite Cramer scale gives an actual lower bound for `DF` on
+the true normal space.  It is conservative by construction, but it is
+positive and made solely from Borel finite-pivot data. -/
+theorem pivotDerivativeCramerScale_mul_norm_le_fderiv_on_normal_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (u : NSRSAmbient d) (hu : u ∈ submersionNormalSpace f x) :
+    (1 + pivotDerivativeLeftInverseEntryMass f I x)⁻¹ * ‖u‖ ≤
+      ‖fderiv ℝ f x u‖ := by
+  have hspan : u ∈ Submodule.span ℝ (Set.range (pivotNormalFrame f I x)) := by
+    rw [span_pivotNormalFrame_eq_submersionNormalSpace_on_cell f I x hx]
+    exact hu
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp hspan
+  have hframe := norm_pivotFrameCombination_le_leftInverseMass_mul_norm_derivativeSum_on_cell
+    f I x hx c
+  have hderiv : fderiv ℝ f x (∑ i, c i • pivotNormalFrame f I x i) =
+      ∑ i, c i • pivotDerivativeCoordinate f I i x := by
+    simp [pivotDerivativeCoordinate]
+  have hnormal : ‖u‖ ≤ pivotDerivativeLeftInverseEntryMass f I x * ‖fderiv ℝ f x u‖ := by
+    calc
+      ‖u‖ = ‖∑ i, c i • pivotNormalFrame f I x i‖ := congrArg norm hc.symm
+      _ ≤ pivotDerivativeLeftInverseEntryMass f I x *
+          ‖∑ i, c i • pivotDerivativeCoordinate f I i x‖ := hframe
+      _ = pivotDerivativeLeftInverseEntryMass f I x * ‖fderiv ℝ f x u‖ := by
+        rw [← hderiv, hc]
+  have hmass : 0 ≤ pivotDerivativeLeftInverseEntryMass f I x := by
+    unfold pivotDerivativeLeftInverseEntryMass
+    exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
+  calc
+    (1 + pivotDerivativeLeftInverseEntryMass f I x)⁻¹ * ‖u‖ ≤
+        (1 + pivotDerivativeLeftInverseEntryMass f I x)⁻¹ *
+          (pivotDerivativeLeftInverseEntryMass f I x * ‖fderiv ℝ f x u‖) :=
+      mul_le_mul_of_nonneg_left hnormal (inv_nonneg.mpr (by linarith))
+    _ = ((1 + pivotDerivativeLeftInverseEntryMass f I x)⁻¹ *
+        pivotDerivativeLeftInverseEntryMass f I x) * ‖fderiv ℝ f x u‖ := by ring
+    _ ≤ 1 * ‖fderiv ℝ f x u‖ := by
+      apply mul_le_mul_of_nonneg_right
+      · exact inv_mul_le_one_of_le₀ (by linarith) (by linarith)
+      · exact norm_nonneg _
+    _ = ‖fderiv ℝ f x u‖ := one_mul _
+
+/-- Mask the Cramer row mass by its own Borel pivot cell.  The cells form a
+finite disjoint partition, so this is a physical finite allocation rather
+than a hidden selection of an inverse. -/
+def pivotDerivativeLeftInverseEntryMassOnCell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m)) :
+    NSRSAmbient d → ℝ :=
+  (normalPivotCell f I).indicator (pivotDerivativeLeftInverseEntryMass f I)
+
+theorem measurable_pivotDerivativeLeftInverseEntryMassOnCell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) :
+    Measurable (pivotDerivativeLeftInverseEntryMassOnCell f I) := by
+  unfold pivotDerivativeLeftInverseEntryMassOnCell
+  exact (measurable_pivotDerivativeLeftInverseEntryMass f hf I).indicator
+    (measurableSet_normalPivotCell f (hf.of_le (by norm_num)) I)
+
+/-- Global finite Cramer mass, glued from the matching pivot cell. -/
+def gluedPivotDerivativeLeftInverseEntryMass {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) : ℝ :=
+  ∑ I : Finset (Fin m), pivotDerivativeLeftInverseEntryMassOnCell f I x
+
+theorem measurable_gluedPivotDerivativeLeftInverseEntryMass {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f) :
+    Measurable (gluedPivotDerivativeLeftInverseEntryMass f) := by
+  classical
+  unfold gluedPivotDerivativeLeftInverseEntryMass
+  apply Finset.measurable_sum Finset.univ
+  intro I _
+  exact measurable_pivotDerivativeLeftInverseEntryMassOnCell f hf I
+
+theorem pivotDerivativeLeftInverseEntryMass_nonneg {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) :
+    0 ≤ pivotDerivativeLeftInverseEntryMass f I x := by
+  unfold pivotDerivativeLeftInverseEntryMass
+  exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
+
+theorem gluedPivotDerivativeLeftInverseEntryMass_nonneg {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) :
+    0 ≤ gluedPivotDerivativeLeftInverseEntryMass f x := by
+  unfold gluedPivotDerivativeLeftInverseEntryMass pivotDerivativeLeftInverseEntryMassOnCell
+  exact Finset.sum_nonneg fun I _ => Set.indicator_nonneg
+    (fun y _ => pivotDerivativeLeftInverseEntryMass_nonneg f I y) x
+
+theorem gluedPivotDerivativeLeftInverseEntryMass_eq_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    gluedPivotDerivativeLeftInverseEntryMass f x =
+      pivotDerivativeLeftInverseEntryMass f I x := by
+  have hnot : ∀ J : Finset (Fin m), J ≠ I → x ∉ normalPivotCell f J := by
+    intro J hJI hxJ
+    apply hJI
+    exact hxJ.symm.trans hx
+  unfold gluedPivotDerivativeLeftInverseEntryMass
+  rw [Finset.sum_eq_single I]
+  · exact Set.indicator_of_mem hx _
+  · intro J _ hJI
+    exact Set.indicator_of_notMem (hnot J hJI) _
+  · simp
+
+/-- The Borel normal scale actually used by the promoted NSR-S route.  It is
+the globally glued version of the Cramer lower bound, not the older
+choice-dependent inverse-equivalence scale. -/
+def gluedPivotDerivativeCramerScale {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) : ℝ :=
+  (1 + gluedPivotDerivativeLeftInverseEntryMass f x)⁻¹
+
+theorem measurable_gluedPivotDerivativeCramerScale {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f) :
+    Measurable (gluedPivotDerivativeCramerScale f) := by
+  unfold gluedPivotDerivativeCramerScale
+  exact (measurable_const.add
+    (measurable_gluedPivotDerivativeLeftInverseEntryMass f hf)).inv
+
+theorem gluedPivotDerivativeCramerScale_pos {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) :
+    0 < gluedPivotDerivativeCramerScale f x := by
+  unfold gluedPivotDerivativeCramerScale
+  apply inv_pos.mpr
+  linarith [gluedPivotDerivativeLeftInverseEntryMass_nonneg f x]
+
+theorem gluedPivotDerivativeCramerScale_eq_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    gluedPivotDerivativeCramerScale f x =
+      (1 + pivotDerivativeLeftInverseEntryMass f I x)⁻¹ := by
+  unfold gluedPivotDerivativeCramerScale
+  rw [gluedPivotDerivativeLeftInverseEntryMass_eq_on_cell f I x hx]
+
+/-- The Borel finite-pivot scale retains the actual normal derivative lower
+bound on every live cell. -/
+theorem gluedPivotDerivativeCramerScale_mul_norm_le_fderiv_on_normal_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (u : NSRSAmbient d) (hu : u ∈ submersionNormalSpace f x) :
+    gluedPivotDerivativeCramerScale f x * ‖u‖ ≤ ‖fderiv ℝ f x u‖ := by
+  rw [gluedPivotDerivativeCramerScale_eq_on_cell f I x hx]
+  exact pivotDerivativeCramerScale_mul_norm_le_fderiv_on_normal_on_cell f I x hx u hu
 
 /-- The inverse therefore reconstructs a fixed coefficient vector from its
 Gram image on the live cell.  This is the exact algebraic half of the later

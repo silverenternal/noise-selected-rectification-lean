@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSDerivedLocalGeometry
+import Research.NoiseSelectedRectification.P2NSRSPivotNormalScale
 
 /-!
 # Closed-grid Taylor certificates for NSR-S
@@ -19,6 +20,7 @@ open Filter Set Asymptotics Topology
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSDerivedLocalGeometry
 open VPSP.P2NSRSDerivedNormalScale
+open VPSP.P2NSRSPivotNormalScale
 
 noncomputable section
 
@@ -283,15 +285,16 @@ theorem measurable_canonicalClosedTaylorRemainder_of_contDiff
 
 /-- The promoted NSR-S `G_q` pointwise integrand.  Its Taylor radius and
 remainder are the measurable least closed-grid certificate derived from the
-literal `C²` map, while its normal scale remains the independently
-derivative-derived scale.  This is the live replacement for the legacy
-call-site integrand that accepted reach and remainder arguments. -/
+literal `C²` map; its normal scale is the Borel finite-pivot Cramer scale,
+not the older choice-dependent inverse-equivalence expression.  This is the
+live replacement for the legacy call-site integrand that accepted reach and
+remainder arguments. -/
 def closedGridDerivedIntrinsicGqIntegrand
     {d m : ℕ} {ι : Type*} [Countable ι]
     (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
     (x : NSRSAmbient d) : ℝ :=
   let hgrid := hasClosedIntegerTaylorCertificates_of_contDiff data hC2
-  let sigma := derivedNormalLowerScale data x
+  let sigma := gluedPivotDerivativeCramerScale data.forward x
   let K := canonicalClosedTaylorRemainder data hgrid x
   let radius := NSRSFibreSkeleton.usableRadiusFrom
     (canonicalClosedTaylorWindow data hgrid x) sigma K

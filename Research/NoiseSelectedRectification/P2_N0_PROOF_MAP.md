@@ -233,44 +233,36 @@ state measurability and the active-normal lower-bound inequality.
 on its matching cell, its Gram is positive definite, and its determinant is
 strictly positive.  The inverse is the explicit total
 adjugate-over-determinant formula, not a pseudoinverse; each entry is Borel
-and agrees with the genuine matrix inverse on the live cell.  The finite cell
-partition now glues the entrywise `l1` mass into a global strictly positive
-Borel candidate scale and proves its exact reduction to the matching cell.
-The two exact algebraic prerequisites for the estimate are also green:
-`G⁻¹ (G c) = c` on the cell and the Gram quadratic form is the squared norm
-of the derivative image of the corresponding fixed-frame vector.
-
-**Remaining quantitative node.**  Let `V` be the derivative-image family,
-`G = V*V` its Gram, `c` its fixed-frame coordinate vector, and
-`M = sum_ij |(G^{-1})_ij|`.  The next lemma chain must prove
+and agrees with the genuine matrix inverse on the live cell.  The actual
+quantitative node is now also green, by a deliberately elementary Cramer's
+route.  Let `V` be the fixed derivative-coordinate matrix and put
 
 ~~~
-  |V c|^2 = c^T G c,
-  c = G^{-1}(G c),
-  lambda_min(G) >= 1 / M,
-  |V c| >= (1 + M)^{-1} |c|.
+  L = (V^*V)^{-1}V^*,       M = sum_{i,k} |L_{ik}|.
 ~~~
 
-The final inequality is intentionally conservative and is sufficient for the
-Taylor radius.  It must be proved through fixed finite Euclidean coordinates
-(quadratic form plus finite norm comparison), not asserted from an operator
-norm on a varying subtype.  This is the standard positive-definite Gram
-argument; Mathlib's `Matrix.posDef_gram_of_linearIndependent`, `PosDef.det_pos`
-and `Matrix.mul_nonsing_inv` are the trusted anchors already used above.
-The research check at this bottleneck confirmed the same proof organization:
-Gram quadratic forms are squared norms of linear combinations, while the
-Tao-style blueprint workflow demands that this node remain separately visible
-until its lower-bound conclusion is green.  See
-<https://terrytao.wordpress.com/tag/blueprint/>.
+Lean proves `L(Vc)=c`, bounds each Euclidean output coordinate by the norm
+through the standard orthonormal basis, sums the resulting triangle bounds,
+and then lifts the coefficient statement through the active orthonormal
+normal frame.  Hence, on the matching pivot cell,
 
-**Cramer's-rule refinement (green only at the stated level).**
-`P2NSRSPivotNormalScale` now defines the literal coordinate matrix of `V`
-and the entrywise finite expression `(V^*V)^{-1}V^*`; every one of its
-entries and its finite absolute-entry mass is Borel.  This corrects an
-important issue with using the mass of `G^{-1}` alone: it is not itself a
-bound for the left inverse of `V`.  The pending theorem is the finite-sum
-identity `(V^*V)^{-1}V^*(Vc)=c`, followed by the triangle estimate.  No
-operator lower bound is claimed before that identity is green.
+~~~
+  (1 + M)^(-1) |u| <= |DF(x) u|    for every u in N_x.
+~~~
+
+No variable-rank operator norm, spectral minimization, or hidden choice is
+used.  The finite cell partition glues the **left-inverse** (not merely
+`G^{-1}`) entry mass into `gluedPivotDerivativeCramerScale`; this scale is
+Borel, strictly positive, reduces exactly to its matching cell, and carries
+the displayed normal lower bound.  `closedGridDerivedIntrinsicGqIntegrand`
+now consumes that scale as its live `sigma`; the older inverse-equivalence
+scale remains only a comparison lemma and is no longer on the promoted path.
+
+This follows the blueprint discipline rather than treating a successful
+matrix calculation as a global theorem: the next open node is only the
+separate finite/positive window and global NSR-S assembly, not normal-scale
+measurability.  Tao's proof-blueprint/DAG methodology remains the action
+constraint for that node; see <https://terrytao.wordpress.com/tag/blueprint/>.
 
 **Failure gate.**  A theorem merely saying that a Moore--Penrose inverse
 exists, or a scale defined through a classical equivalence, is insufficient:
