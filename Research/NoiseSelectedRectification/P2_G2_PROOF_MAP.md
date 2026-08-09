@@ -66,17 +66,24 @@ has three useful properties:
    identity in the real integral convention.
 2. Prove the finite-subset integral estimate.  The proof needs measurable
    intervals, finite additivity over pairwise disjoint sets, and the displayed
-   elementary exponent comparison.  The single-root comparison, including
-   the real interval-mass identity, is formalized; finite additivity over a
-   root subset remains the next proof obligation.
+   elementary exponent comparison.  This is now formalized for literal
+   finite root subtypes via `integral_biUnion_finset`; no numerical indexing
+   of the roots is introduced.
 3. Convert the finite estimate to a `tsum`/measure-theoretic summability
    statement using the already-derived root countability; no chosen ordering is
    permitted.  This is now closed for the profile: Lean proves the scaled and
    unscaled `exp(-r^2/4)` root budgets by `hasSum_integral_iUnion` over the
    literal root subtype.
 4. Combine the root budget with the profile's local rank-two likelihood bound
-   and the literal exterior residual gap.  Only this combined estimate may be
-   called the profile low-energy-complement suppression.
+   and the literal exterior residual gap.  The first required complement
+   statement is now formalized in `P2ProfileLiteralComplementGap.lean`:
+   outside the literal union of `|y|<1/2` and all root tubes, the actual
+   two-dimensional energy is bounded below by
+   `min(rho^2/4, eta^2/4)`.  Its half-gap sublevel cover and measurability are
+   also derived from physical separation.  What remains is the *likelihood*
+   assembly for the same cells: the local isolated-tube integral needs its
+   rank-two estimate, then it must be combined with the already-closed root
+   budget and the actual Gaussian prior.
 
 ## General P2 restriction
 
