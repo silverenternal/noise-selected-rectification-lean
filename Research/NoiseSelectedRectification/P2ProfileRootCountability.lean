@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P2StrictProfileTubeGeometry
 import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 /-!
 # Countability from literal separated physical root tubes
@@ -100,6 +101,55 @@ theorem finite_isBounded_inter_root_set (profile : UniformlySeparatedSimpleRootP
   exact Metric.finite_isBounded_inter_isClosed (isDiscrete_root_set profile) hK
     (isClosed_root_set profile)
 
+/-- The literal one-dimensional physical intervals used for Gaussian packing.
+Their radius is derived from, rather than additional to, the root-separation
+scale. -/
+def rootPackingInterval (r separation : ℝ) : Set ℝ :=
+  {x | |x - r| < separation / 4}
+
+/-- Separation makes the packing intervals literally disjoint. This is the
+one-dimensional analogue of the strict root tubes and is deliberately stated
+before any integration or infinite-sum argument. -/
+theorem rootPackingInterval_disjoint
+    {r s separation : ℝ} (hseparation : 0 < separation)
+    (hrootsep : separation ≤ |r - s|) :
+    Disjoint (rootPackingInterval r separation) (rootPackingInterval s separation) := by
+  refine Set.disjoint_left.2 ?_
+  intro x hxr hxs
+  change |x - r| < separation / 4 at hxr
+  change |x - s| < separation / 4 at hxs
+  have hxrt : |r - x| < separation / 4 := by simpa [abs_sub_comm] using hxr
+  have hxst : |x - s| < separation / 4 := hxs
+  have htriangle : |r - s| ≤ |r - x| + |x - s| := by
+    calc
+      |r - s| = |(r - x) + (x - s)| := by
+        congr 1
+        ring
+      _ ≤ |r - x| + |x - s| := abs_add_le _ _
+  have hsmall : |r - s| < separation / 2 := by linarith
+  linarith
+
+/-- The Gaussian weight at a root is controlled by the broader Gaussian
+kernel at every point of its packing interval. This is the pointwise estimate
+that will be integrated over finite disjoint interval families in P2-G2. -/
+theorem gaussian_root_weight_le_packing_kernel
+    {r x separation : ℝ} (hseparation : 0 < separation)
+    (hx : x ∈ rootPackingInterval r separation) :
+    Real.exp (-r ^ 2 / 4) ≤
+      Real.exp ((separation / 4) ^ 2 / 4) * Real.exp (-x ^ 2 / 8) := by
+  have hradius : 0 < separation / 4 := by linarith
+  change |x - r| < separation / 4 at hx
+  have hdiff : |x - r| < separation / 4 := hx
+  have hsq : (x - r) ^ 2 < (separation / 4) ^ 2 := by
+    rcases abs_lt.mp hdiff with ⟨hlower, hupper⟩
+    nlinarith
+  have hsplit : x ^ 2 ≤ 2 * r ^ 2 + 2 * (x - r) ^ 2 := by
+    nlinarith [sq_nonneg (r - (x - r))]
+  have hlog : -r ^ 2 / 4 ≤ (separation / 4) ^ 2 / 4 + (-x ^ 2 / 8) := by
+    nlinarith
+  rw [← Real.exp_add]
+  exact Real.exp_le_exp.mpr hlog
+
 end
 
 end VPSP.P2ProfileRootCountability
@@ -108,3 +158,5 @@ end VPSP.P2ProfileRootCountability
 #print axioms VPSP.P2ProfileRootCountability.isClosed_root_set
 #print axioms VPSP.P2ProfileRootCountability.isDiscrete_root_set
 #print axioms VPSP.P2ProfileRootCountability.finite_isBounded_inter_root_set
+#print axioms VPSP.P2ProfileRootCountability.rootPackingInterval_disjoint
+#print axioms VPSP.P2ProfileRootCountability.gaussian_root_weight_le_packing_kernel

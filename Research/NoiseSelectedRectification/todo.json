@@ -50,7 +50,7 @@
       "title": "Derive countable physical allocation and Gaussian tails from geometry",
       "proof_map": "P2_G2_PROOF_MAP.md separates the now-closed countability/local-finiteness facts from the still-open finite packing, countable Gaussian summability, and literal complement estimates. Its interval-integral comparison is the required nonperiodic profile route; no chosen enumeration may replace it.",
       "scope": "Construct compatible measurable chart cells, resolve cross-stratum incidences, and derive the summable Gaussian tangential budget plus literal low-energy-complement decay from P2-G0 hypotheses. The existing certified-atlas theorem may be used only after proving its certificate for this class.",
-      "completed_calibration": "P2ProfileRootCountability.lean derives countability of the profile's literal root set from pairwise-disjoint nonempty open physical root tubes in the separable ambient plane. It introduces neither an enumeration nor a summability/posterior premise.",
+      "completed_calibration": "P2ProfileRootCountability.lean derives countability, closedness, discreteness, and bounded-set local finiteness of the profile's literal roots from F-side separation. It also proves the strict separation/4 packing intervals and their pointwise Gaussian-kernel comparison. It introduces neither an enumeration nor a summability/posterior premise.",
       "acceptance": [
         "Physical allocation is pairwise disjoint or has a proved allocation trace; overlap is never removed by a formal multiplicity convention.",
         "The Gaussian tail and complement suppression are consequences, not premises.",
