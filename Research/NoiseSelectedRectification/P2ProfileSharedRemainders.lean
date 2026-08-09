@@ -20,6 +20,7 @@ open VPSP.P2ProfileGaussianDensity
 open VPSP.P2ProfileIsolatedTubeMass
 open VPSP.P2ProfileSharedAllocation
 open VPSP.P2ProfileComplementRemainder
+open VPSP.P2ProfileFullPhysicalAssembly
 
 noncomputable section
 
@@ -107,8 +108,92 @@ theorem exists_sharedProfileRemainders_scaled_tendsto_zero
           field_simp [ne_of_gt hepsilon_pos]
     · exact hcomplement_tail
 
+/-- Bounded observable numerators on the two nonselected pieces are also
+`o(epsilon)` on the same physical allocation. -/
+theorem exists_sharedProfileObservableRemainders_scaled_tendsto_zero
+    (profile : UniformlySeparatedSimpleRootProfile) (test : ℝ × ℝ → ℝ)
+    (bound : ℝ) (hbound : ∀ z, ‖test z‖ ≤ bound) :
+    ∃ c rho sigma epsilon₀ gap : ℝ, 0 < c ∧ 0 < rho ∧ rho ≤ 1 / 4 ∧ 0 < sigma ∧ sigma ≤ rho ∧
+      0 < epsilon₀ ∧ 0 < gap ∧
+      Tendsto (fun epsilon : ℝ => epsilon⁻¹ *
+        ∫ z in ⋃ r : profile.roots, strictProfileRootTube (r : ℝ) sigma,
+          test z * profileDensity profile epsilon z ∂volume)
+        (𝓝[>] (0 : ℝ)) (𝓝 0) ∧
+      Tendsto (fun epsilon : ℝ => epsilon⁻¹ *
+        ∫ z in (strictProfileTubeUnion profile sigma)ᶜ,
+          test z * profileDensity profile epsilon z ∂volume)
+        (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  rcases exists_sharedProfileRemainders_scaled_tendsto_zero profile with
+    ⟨c, rho, sigma, epsilon₀, gap, hc, hrho, hrho_quarter, hsigma, hsigma_rho,
+      hepsilon₀, hgap, hroot, hcomplement⟩
+  have hbound_nonneg : 0 ≤ bound := (norm_nonneg (test (0, 0))).trans (hbound (0, 0))
+  have hroot_upper : Tendsto (fun epsilon : ℝ =>
+      bound * (epsilon⁻¹ * ∫ z in ⋃ r : profile.roots,
+        strictProfileRootTube (r : ℝ) sigma, profileDensity profile epsilon z ∂volume))
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    simpa using
+      ((tendsto_const_nhds : Tendsto (fun _ : ℝ => bound) (𝓝[>] (0 : ℝ)) (𝓝 bound)).mul hroot)
+  have hcomplement_upper : Tendsto (fun epsilon : ℝ =>
+      bound * (epsilon⁻¹ * ∫ z in (strictProfileTubeUnion profile sigma)ᶜ,
+        profileDensity profile epsilon z ∂volume))
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    simpa using
+      ((tendsto_const_nhds : Tendsto (fun _ : ℝ => bound) (𝓝[>] (0 : ℝ)) (𝓝 bound)).mul hcomplement)
+  refine ⟨c, rho, sigma, epsilon₀, gap, hc, hrho, hrho_quarter, hsigma, hsigma_rho,
+    hepsilon₀, hgap, ?_, ?_⟩
+  · rw [tendsto_zero_iff_norm_tendsto_zero]
+    simpa only [Real.norm_eq_abs] using (show Tendsto (fun epsilon : ℝ =>
+        |epsilon⁻¹ * ∫ z in ⋃ r : profile.roots, strictProfileRootTube (r : ℝ) sigma,
+          test z * profileDensity profile epsilon z ∂volume|)
+        (𝓝[>] (0 : ℝ)) (𝓝 0) by
+      apply squeeze_zero'
+      · filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+        exact abs_nonneg _
+      · filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+        have hepsilon_pos : 0 < epsilon := hepsilon
+        have habs := abs_setIntegral_profileObservable_le_bound_mul_density
+          profile epsilon test bound hbound
+          (⋃ r : profile.roots, strictProfileRootTube (r : ℝ) sigma)
+        calc
+          |epsilon⁻¹ * ∫ z in ⋃ r : profile.roots, strictProfileRootTube (r : ℝ) sigma,
+              test z * profileDensity profile epsilon z ∂volume| =
+            epsilon⁻¹ * |∫ z in ⋃ r : profile.roots, strictProfileRootTube (r : ℝ) sigma,
+              test z * profileDensity profile epsilon z ∂volume| := by
+              rw [abs_mul, abs_inv, abs_of_pos hepsilon_pos]
+          _ ≤ epsilon⁻¹ * (bound * ∫ z in ⋃ r : profile.roots,
+              strictProfileRootTube (r : ℝ) sigma, profileDensity profile epsilon z ∂volume) :=
+            mul_le_mul_of_nonneg_left habs (inv_nonneg.mpr hepsilon_pos.le)
+          _ = bound * (epsilon⁻¹ * ∫ z in ⋃ r : profile.roots,
+              strictProfileRootTube (r : ℝ) sigma, profileDensity profile epsilon z ∂volume) := by ring
+      · exact hroot_upper)
+  · rw [tendsto_zero_iff_norm_tendsto_zero]
+    simpa only [Real.norm_eq_abs] using (show Tendsto (fun epsilon : ℝ =>
+        |epsilon⁻¹ * ∫ z in (strictProfileTubeUnion profile sigma)ᶜ,
+          test z * profileDensity profile epsilon z ∂volume|)
+        (𝓝[>] (0 : ℝ)) (𝓝 0) by
+      apply squeeze_zero'
+      · filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+        exact abs_nonneg _
+      · filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+        have hepsilon_pos : 0 < epsilon := hepsilon
+        have habs := abs_setIntegral_profileObservable_le_bound_mul_density
+          profile epsilon test bound hbound (strictProfileTubeUnion profile sigma)ᶜ
+        calc
+          |epsilon⁻¹ * ∫ z in (strictProfileTubeUnion profile sigma)ᶜ,
+              test z * profileDensity profile epsilon z ∂volume| =
+            epsilon⁻¹ * |∫ z in (strictProfileTubeUnion profile sigma)ᶜ,
+              test z * profileDensity profile epsilon z ∂volume| := by
+              rw [abs_mul, abs_inv, abs_of_pos hepsilon_pos]
+          _ ≤ epsilon⁻¹ * (bound * ∫ z in (strictProfileTubeUnion profile sigma)ᶜ,
+              profileDensity profile epsilon z ∂volume) :=
+            mul_le_mul_of_nonneg_left habs (inv_nonneg.mpr hepsilon_pos.le)
+          _ = bound * (epsilon⁻¹ * ∫ z in (strictProfileTubeUnion profile sigma)ᶜ,
+              profileDensity profile epsilon z ∂volume) := by ring
+      · exact hcomplement_upper)
+
 end
 
 end VPSP.P2ProfileSharedRemainders
 
 #print axioms VPSP.P2ProfileSharedRemainders.exists_sharedProfileRemainders_scaled_tendsto_zero
+#print axioms VPSP.P2ProfileSharedRemainders.exists_sharedProfileObservableRemainders_scaled_tendsto_zero
