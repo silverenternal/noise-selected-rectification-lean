@@ -39,6 +39,9 @@ only cells that the global step may consume.
    closed-subcell version is now formal: on every closed ball contained in a
    canonical owner source, `stratum alpha` equals the closed level set
    `forward⁻¹({target})` after intersection, hence is closed/Borel there.
+   `P2NSRSInverseProductOwnership` now gives the complementary inverse-chart
+   form: a literal range×kernel product ball lies in the chart target and its
+   inverse maps the zero normal slice exactly to `stratum alpha`.
 3. Apply a **nonlinear Euclidean area/coarea theorem** to the inverse product
    map, with the target coordinate as the normal variable.  The normal block
    at zero is the derivative restriction used in

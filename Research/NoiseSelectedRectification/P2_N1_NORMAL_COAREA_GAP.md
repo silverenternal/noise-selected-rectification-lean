@@ -58,6 +58,12 @@ with the genuine `forward = target` level set.  It does not provide the
 Hausdorff density of that set; that density is exactly the remaining coarea
 bridge.
 
+`P2NSRSInverseProductOwnership.exists_owned_inverseProductBall` additionally
+ties the inverse product coordinates to the same literal stratum: on one
+actual target product ball, inverse-chart membership in `stratum alpha` is
+equivalent to equality of the range (normal) coordinate with its base value.
+Thus an eventual coarea theorem will not need a second claimed slice-owner.
+
 ## Why the current N0 hypotheses are insufficient by themselves
 
 `NSRSFibreSkeleton` deliberately permits any measurable disjoint

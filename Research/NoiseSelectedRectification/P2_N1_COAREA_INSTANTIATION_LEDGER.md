@@ -30,6 +30,13 @@ replaces the declared label by `forward = target` on that owner cell and
 uses the literal `C²` residual's continuity.  Thus this is not an additional
 stratum-measurability premise in the prospective coarea instantiation.
 
+The complementary inverse-side identification is now also formal:
+`P2NSRSInverseProductOwnership.exists_owned_inverseProductBall` selects a
+literal range×kernel ball inside the existing chart target, and on that one
+domain identifies the inverse-chart stratum section with the zero frozen
+range coordinate.  This removes the remaining ambiguity between a direct
+owner ball and an inverse product slice; it is still not the coarea identity.
+
 The direct-chart part of item (1) is now a proved Lean object, not an
 informal compactness assertion: `P2NSRSLocalCOVCell`
 `exists_compact_lipschitz_subcell_of_source_subset` takes any selected
