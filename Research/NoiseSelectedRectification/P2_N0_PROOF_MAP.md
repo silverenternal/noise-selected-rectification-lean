@@ -57,6 +57,22 @@ disjoint union of embedded strata `Sigma = disjointUnion S_alpha`.
    dominated-convergence envelope.  It may not append `Summable` as another
    hypothesis.
 
+## Clean-stratum compatibility bridge (formal N0 node)
+
+For the current finite-dimensional formal boundary, a literal stratum is
+accepted at a point only when the actual residual has `C^1` regularity and
+the local projected-fibre compatibility predicate holds there.  This is a
+property of the literal `F` and a neighbourhood of that point; it is neither
+a global atlas nor a posterior/tail premise.  The resulting theorem must
+derive a neighbourhood on which the rank-selected IFT chart recognizes the
+**original target fibre**, and must identify the skeleton Gram factor with the
+true normal restriction.  It may not replace the original fibre by a
+projected fibre without this compatibility proof.
+
+Failure mode: rank information alone can enlarge a projected fibre.  The
+explicit compatibility premise stays visible until a future clean-embedded
+stratum theorem derives it from a more geometric definition.
+
 ## Dependency and falsification map
 
 | NSR-S field | Existing reusable result | Required new derivation | Failure witness |

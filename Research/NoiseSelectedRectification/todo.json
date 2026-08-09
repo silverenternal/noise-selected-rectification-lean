@@ -26,11 +26,13 @@
       "title": "Freeze the NSR-S theorem class and hostile comparator boundary",
       "proof_map": "P2_N0_PROOF_MAP.md",
       "completed_substeps": [
-        "P2NSRSFibreSkeleton.lean defines only the literal residual, target, measurable disjoint fibre decomposition, derivative-derived normal rank, and derivative-derived rank-selected Gram factor.",
-        "P2_N0_PROOF_MAP.md records the blueprint-first F-side object chain and the precise dependency/falsification map.",
-        "P2_N0_COMPARATOR_MATRIX.md records the four-way theorem-level implication screen for the live comparator set."
-      ],
-      "remaining": "Formally audit the periodic positive witness and escaping negative witness against each declared NSR-S field; then replace the skeleton's generic stratum decomposition by a derived F-side clean-stratum compatibility theorem without adding atlas, summability, trace, or posterior fields.",
+                "P2NSRSFibreSkeleton.lean defines only the literal residual, target, measurable disjoint fibre decomposition, derivative-derived normal rank, and derivative-derived rank-selected Gram factor.",
+                "P2_N0_PROOF_MAP.md records the blueprint-first F-side object chain and the precise dependency/falsification map.",
+                "P2_N0_COMPARATOR_MATRIX.md records the four-way theorem-level implication screen for the live comparator set.",
+                "P2NSRSWitnessAudit.lean checks the periodic positive witness against literal fibre, derivative, strict allocation, nonescape, true posterior, and profile-derived root-tail fields; it separately proves the two independent global failure gates.",
+                "P2NSRSCleanStratumCompatibility.lean derives local original-target-fibre chart recognition and the true normal-Gram identity from an explicit F-side compatibility predicate, without adding an atlas or posterior field."
+            ],
+            "remaining": "None. The generic compatibility predicate is intentionally only a local F-side condition; deriving it from a fully formal embedded-C2-stratum definition is the first N1 geometric obligation, not an unrecorded N0 assumption.",
       "scope": "Turn P2_INDEPENDENT_CLAIM.md into one formal statement skeleton for a literal finite-dimensional residual F. The structure may contain only F, its literal fibre/strata, and quantities demonstrably derived from them. Produce a four-way implication table against Léger--Vialard, Cottom--Olsson, Ievlev, Minea--Păltănea, Barbe, and singular-learning comparators. Do not add an atlas, a summable sequence, trace data, a posterior estimate, or a target measure as a primitive field.",
       "acceptance": [
         "The normal Gram, usable radius, strict tube family, nonescape level, and G_q integrand have explicit F-side definitions.",
@@ -38,20 +40,26 @@
         "Each comparator is classified by theorem assumptions and conclusion, never keyword similarity.",
         "A human proof blueprint precedes every new Lean theorem declaration."
       ],
-      "status": "in_progress",
+            "status": "completed",
       "depends_on": []
     },
     {
-      "id": "N1",
-      "title": "Derive local normal coordinates and reciprocal Gram volume from NSR-S geometry",
-      "scope": "Starting from the N0 F-side class, construct measurable normal frames or a frame-free Borel inverse-residual chart on literal stratum cells. Derive, rather than assume, the inverse-chart determinant tangentDensity/J_alpha and a quantitative small-residual distortion estimate. Reuse P2PositiveProductNormalChart only as a calibration and P2InverseResidualChartCoV only after its hypotheses are derived for the actual chart.",
+            "id": "N1",
+            "title": "Derive local normal coordinates and reciprocal Gram volume from NSR-S geometry",
+            "proof_map": "P2_N1_LOCAL_CHART_BLUEPRINT.md",
+            "completed_substeps": [
+                "P2NSRSLocalChart.exists_local_targetFibreC1COVCell derives one common positive local ball carrying source inclusion, determinant lower bound, and original-target-fibre recognition from the N0 C2 compatibility predicate.",
+                "P2NSRSLocalChart.inverse_base_derivative_recovers_true_normal proves the base inverse-normal orientation and ties it to the derivative-derived normal Gram factor."
+            ],
+            "remaining": "Derive a measurable stratumwise normal-coordinate selection and a whole-cell inverse determinant identity of the form tangentDensity/J_alpha with quantitative distortion. The current square ambientization is only a named local COV convention and is explicitly not that coarea result.",
+            "scope": "Starting from the N0 F-side class, construct measurable normal frames or a frame-free Borel inverse-residual chart on literal stratum cells. Derive, rather than assume, the inverse-chart determinant tangentDensity/J_alpha and a quantitative small-residual distortion estimate. Reuse P2PositiveProductNormalChart only as a calibration and P2InverseResidualChartCoV only after its hypotheses are derived for the actual chart.",
       "acceptance": [
         "No inverse chart or determinant identity is an interface field.",
         "Source set, image, injectivity, measurability, derivative, and determinant are named for every local cell.",
         "The estimate supplies an integrable local error candidate, not merely a w=0 identity.",
         "The nonperiodic product calibration is recovered as a special case."
       ],
-      "status": "pending",
+            "status": "in_progress",
       "depends_on": ["N0"]
     },
     {

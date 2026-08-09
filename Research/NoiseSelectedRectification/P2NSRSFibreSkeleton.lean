@@ -68,6 +68,42 @@ def normalGram {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι) (x : NSRSAmbient d) : ℝ :=
   normalGramFactor (rankSelectedNormalRestriction data.forward x)
 
+/-- The Gaussian factor used by the eventual intrinsic complexity.  It is
+defined on the ambient point before any choice of cells or chart enumeration.
+The factor is deliberately separate from `normalGram`: N1 must prove that the
+relevant normal restriction is compatible with the literal stratum. -/
+def gaussianWeight {d m : ℕ} {ι : Type*} [Countable ι]
+    (_data : NSRSFibreSkeleton d m ι) (x : NSRSAmbient d) : ℝ :=
+  Real.exp (-(‖x‖ ^ 2) / 2)
+
+/-- The only admissible algebraic radius combination.  `reach`, `scale`, and
+`remainder` are not stored in `NSRSFibreSkeleton`; N1 must derive them from
+the literal residual and its normal geometry.  Keeping the combination here
+prevents later proof nodes from silently changing the radius convention. -/
+def usableRadiusFrom (reach scale remainder : ℝ) : ℝ :=
+  min reach (scale / (2 * (remainder + 1)))
+
+/-- Pointwise form of the displayed NSR-S complexity integrand.  This is not
+yet an integral and is not a summability premise.  The later Hausdorff
+stratum integral must use normal fields derived from `forward`, while N2 must
+derive the common physical allocation and all tails from that one integral. -/
+def intrinsicGqIntegrand {d m : ℕ} {ι : Type*} [Countable ι]
+    (q : ℕ) (data : NSRSFibreSkeleton d m ι) (x : NSRSAmbient d)
+    (reach remainder : ℝ) : ℝ :=
+  let scale := data.normalGram x
+  let radius := usableRadiusFrom reach scale remainder
+  data.gaussianWeight x / scale *
+    (1 + radius⁻¹ ^ q + ((remainder + 1) / scale) ^ q +
+      ((remainder + 1) / scale ^ 2) ^ q)
+
+/-- A literal tube is always the image of a normal-coordinate map on a named
+source set.  It is a definition rather than an NSR-S structure field: N1 has
+to construct the source, chart, and injectivity; N2 has to prove the images
+are a single strict physical allocation. -/
+def tubeImage {d : ℕ} (source : Set (NSRSAmbient d))
+    (chart : NSRSAmbient d → NSRSAmbient d) : Set (NSRSAmbient d) :=
+  chart '' source
+
 end NSRSFibreSkeleton
 
 end
