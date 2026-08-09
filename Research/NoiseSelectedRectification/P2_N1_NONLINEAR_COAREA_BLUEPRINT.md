@@ -76,6 +76,9 @@ zero-slice calculation in this nonconstant-scale class.
 This is deliberately a calibration, not an invocation of a general coarea
 theorem: it supplies one globally invertible product model and leaves the
 countable nonlinear NSR-S disintegration and the common `G_q` assembly open.
+`P2NonperiodicSheetGeometry` instantiates it on the actual noncompact
+residual \(F(s,v)=(1+s^2)v\), so this is also a checked calibration of the
+named positive NSR-S one-sheet witness rather than a detached example.
 
 ## External theorem and Lean boundary
 

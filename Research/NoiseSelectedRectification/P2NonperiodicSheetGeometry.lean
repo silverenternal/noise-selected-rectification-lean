@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P2AffineSheetGeometry
 import Research.NoiseSelectedRectification.P2InverseResidualChartCoV
+import Research.NoiseSelectedRectification.P2PositiveProductNormalChart
 
 /-!
 # A nonperiodic variable-normal-scale P2-G0 calibration
@@ -13,7 +14,7 @@ law is discussed.
 
 namespace VPSP.P2NonperiodicSheetGeometry
 
-open Set
+open MeasureTheory Set
 open VPSP.P2ResidualNonescape
 open VPSP.P2StrictPhysicalIncidence
 open VPSP.P2StrictPhysicalIncidence.StrictPhysicalTubeAllocation
@@ -22,6 +23,7 @@ open VPSP.P2NormalResidualGeometry.NormalResidualLinearization
 open VPSP.P2AffineSheetGeometry
 open VPSP.P1RectangularNormalGram
 open VPSP.P2InverseResidualChartCoV
+open VPSP.P2PositiveProductNormalChart
 
 noncomputable section
 
@@ -189,6 +191,35 @@ theorem nonperiodicSheet_normal_lower (s : ℝ) {v : ℝ}
       ‖(nonperiodicSheetNormalLinearization s).residual v‖ :=
   (nonperiodicSheetNormalLinearization s).nonlinear_norm_lower_on_usable hv
 
+/-- The nonperiodic NSR-S calibration is literally the positive product
+residual with scale `1+s²`; no chart is imported by analogy. -/
+theorem nonperiodicSheetForward_eq_positiveProductForward (p : ℝ × ℝ) :
+    nonperiodicSheetForward p = positiveProductForward (fun s : ℝ => 1 + s ^ 2) p := by
+  rfl
+
+/-- The varying normal scale is genuinely differentiable.  The product
+calibration below takes its scalar derivative from the actual `deriv`, not a
+constant or frozen normal coefficient. -/
+theorem differentiable_nonperiodicSheet_scale :
+    Differentiable ℝ (fun t : ℝ => 1 + t ^ 2) := by
+  fun_prop
+
+/-- A true global COV identity for the actual nonperiodic residual coordinate.
+Its multiplier is the derivative-derived normal Gram at every normal offset,
+so the calibration tests the same geometric coefficient that the general
+NSR-S coarea bridge must recover cellwise. -/
+theorem integralOn_nonperiodicSheet_directCoordinate_image_eq_integralOn_normalGram
+    [hvolume : Measure.IsAddHaarMeasure (volume : Measure (ℝ × ℝ))]
+    (u : Set (ℝ × ℝ)) (hu : MeasurableSet u) (g : ℝ × ℝ → ℝ) :
+    ∫ q in positiveProductDirectCoordinate (fun s : ℝ => 1 + s ^ 2) '' u, g q =
+      ∫ p in u, normalGramFactor (nonperiodicSheetNormalDerivative p.1) *
+        g (positiveProductDirectCoordinate (fun s : ℝ => 1 + s ^ 2) p) := by
+  simpa [nonperiodicSheetNormalDerivative, positiveProductNormalDerivative] using
+    (integralOn_positiveProductDirectCoordinate_image_eq_integralOn_normalGram
+      (fun s : ℝ => 1 + s ^ 2) (fun s : ℝ => deriv (fun t : ℝ => 1 + t ^ 2) s)
+      (fun s => (differentiable_nonperiodicSheet_scale s).hasDerivAt)
+      (fun s : ℝ => by positivity) u hu g)
+
 end
 
 end VPSP.P2NonperiodicSheetGeometry
@@ -200,3 +231,4 @@ end VPSP.P2NonperiodicSheetGeometry
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheet_inverseNormal_abs_det
 #print axioms VPSP.P2NonperiodicSheetGeometry.integralOn_nonperiodicSheet_inverseNormalChart
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheet_normal_lower
+#print axioms VPSP.P2NonperiodicSheetGeometry.integralOn_nonperiodicSheet_directCoordinate_image_eq_integralOn_normalGram
