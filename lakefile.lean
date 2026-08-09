@@ -293,6 +293,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P1PeriodicCleanFibreSinWitness,
     `Research.NoiseSelectedRectification.P1PeriodicCleanFibrePhysicalCells,
     `Research.NoiseSelectedRectification.P1PeriodicProfileGeometry,
+    `Research.NoiseSelectedRectification.P1SmallRadiusIncidenceBudget,
     `Research.NoiseSelectedRectification.P2PeriodicCleanFibreRescaling,
     `Research.NoiseSelectedRectification.P2PeriodicPosteriorNormalization,
     `Research.NoiseSelectedRectification.P2PeriodicProfileSheetLaw,
