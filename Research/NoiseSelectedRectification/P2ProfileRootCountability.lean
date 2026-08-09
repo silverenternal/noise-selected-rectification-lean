@@ -194,6 +194,55 @@ theorem gaussian_root_weight_le_packing_kernel
   rw [← Real.exp_add]
   exact Real.exp_le_exp.mpr hlog
 
+/-- The broader Gaussian kernel used by the packing comparison is integrable
+on the full line, hence on every physical packing interval. -/
+theorem integrable_packingGaussianKernel :
+    Integrable (fun x : ℝ => Real.exp (-x ^ 2 / 8)) volume := by
+  have hgaussian : Integrable (fun x : ℝ => Real.exp (-(1 / 8 : ℝ) * x ^ 2)) volume :=
+    integrable_exp_neg_mul_sq (by norm_num)
+  refine hgaussian.congr ?_
+  filter_upwards with x
+  congr 1
+  ring
+
+/-- One literal root weight times its physical interval length is bounded by
+the Gaussian kernel integral over that same interval.  This is a genuine
+finite-measure inequality, not an informal comparison of densities. -/
+theorem root_weight_length_le_packingGaussianIntegral
+    {r separation : ℝ} (hseparation : 0 < separation) :
+    (separation / 2) * Real.exp (-r ^ 2 / 4) ≤
+      ∫ x in rootPackingInterval r separation,
+        Real.exp ((separation / 4) ^ 2 / 4) * Real.exp (-x ^ 2 / 8) ∂volume := by
+  let interval := rootPackingInterval r separation
+  let rootWeight : ℝ := Real.exp (-r ^ 2 / 4)
+  let kernel : ℝ → ℝ := fun x => Real.exp (-x ^ 2 / 8)
+  let factor : ℝ := Real.exp ((separation / 4) ^ 2 / 4)
+  have hinterval_finite : volume interval ≠ (⊤ : ENNReal) := by
+    dsimp [interval]
+    rw [volume_rootPackingInterval]
+    exact ENNReal.ofReal_ne_top
+  have hconstant : IntegrableOn (fun _x : ℝ => rootWeight) interval volume :=
+    integrableOn_const hinterval_finite
+  have hmajorant : IntegrableOn (fun x : ℝ => factor * kernel x) interval volume :=
+    ((integrable_packingGaussianKernel.const_mul factor).integrableOn)
+  have hpointwise : ∀ x ∈ interval, rootWeight ≤ factor * kernel x := by
+    intro x hx
+    simpa [interval, rootWeight, factor, kernel] using
+      gaussian_root_weight_le_packing_kernel hseparation hx
+  have hmono :
+      (∫ _x in interval, rootWeight ∂volume) ≤ ∫ x in interval, factor * kernel x ∂volume := by
+    exact setIntegral_mono_on hconstant hmajorant
+      (measurableSet_rootPackingInterval r separation) hpointwise
+  calc
+    (separation / 2) * Real.exp (-r ^ 2 / 4) = ∫ _x in interval, rootWeight ∂volume := by
+      symm
+      simpa [interval, rootWeight] using
+        (integral_const_rootPackingInterval (r := r) (c := rootWeight) hseparation.le)
+    _ ≤ ∫ x in interval, factor * kernel x ∂volume := hmono
+    _ = ∫ x in rootPackingInterval r separation,
+        Real.exp ((separation / 4) ^ 2 / 4) * Real.exp (-x ^ 2 / 8) ∂volume := by
+      rfl
+
 end
 
 end VPSP.P2ProfileRootCountability
@@ -206,3 +255,4 @@ end VPSP.P2ProfileRootCountability
 #print axioms VPSP.P2ProfileRootCountability.gaussian_root_weight_le_packing_kernel
 #print axioms VPSP.P2ProfileRootCountability.volume_rootPackingInterval
 #print axioms VPSP.P2ProfileRootCountability.integral_const_rootPackingInterval
+#print axioms VPSP.P2ProfileRootCountability.root_weight_length_le_packingGaussianIntegral

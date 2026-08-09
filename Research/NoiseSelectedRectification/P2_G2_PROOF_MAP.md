@@ -66,7 +66,9 @@ has three useful properties:
    identity in the real integral convention.
 2. Prove the finite-subset integral estimate.  The proof needs measurable
    intervals, finite additivity over pairwise disjoint sets, and the displayed
-   elementary exponent comparison.
+   elementary exponent comparison.  The single-root comparison, including
+   the real interval-mass identity, is formalized; finite additivity over a
+   root subset remains the next proof obligation.
 3. Convert the finite estimate to a `tsum`/measure-theoretic summability
    statement using the already-derived root countability; no chosen ordering is
    permitted.
