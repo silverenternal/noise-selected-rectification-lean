@@ -141,6 +141,52 @@ theorem reciprocal_determinant_bounds_of_canonicalCellDetDistortion
   · simpa only [one_div] using one_div_lt_one_div_of_lt hdet_pos hupp
   · simpa only [one_div] using one_div_lt_one_div_of_lt hlow_pos hlow
 
+/-- The reciprocal ambient Jacobian has a quantitative relative-error bound
+on every sufficiently sharp canonical cell.  This is the form consumed by a
+future dominated-convergence comparison: the nonlinear COV density differs
+from its base value one by at most `delta / (1 - delta)`.  It remains an
+ambient square-chart bound and therefore does not assert the missing
+Hausdorff/coarea identity. -/
+theorem abs_reciprocal_determinant_sub_one_lt_of_canonicalCellDetDistortion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (alpha : ι) (x : data.stratum alpha) {r c delta : ℝ}
+    (hcell : HasCanonicalCellDetDistortion data hclean alpha x r c delta)
+    (hdelta_pos : 0 < delta) (hdelta : delta < 1) {z : NSRSAmbient d}
+    (hz : z ∈ localCOVCellSource (x : NSRSAmbient d) r) :
+    abs ((abs ((localCOVCellDerivative data hclean (x : NSRSAmbient d)
+      (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z).det))⁻¹ - 1) <
+      delta / (1 - delta) := by
+  rcases reciprocal_determinant_bounds_of_canonicalCellDetDistortion
+    data hclean alpha x hcell hdelta_pos hdelta hz with ⟨hlow, hupp⟩
+  have hden_pos : 0 < 1 - delta := by linarith
+  have hsum_pos : 0 < 1 + delta := by linarith
+  have hleft_aux : 1 - delta / (1 - delta) ≤ (1 + delta)⁻¹ := by
+    rw [inv_eq_one_div]
+    field_simp [hden_pos.ne', hsum_pos.ne']
+    nlinarith [sq_nonneg delta]
+  have hleft : -(delta / (1 - delta)) <
+      (abs ((localCOVCellDerivative data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z).det))⁻¹ - 1 := by
+    have : 1 - delta / (1 - delta) <
+        (abs ((localCOVCellDerivative data hclean (x : NSRSAmbient d)
+          (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z).det))⁻¹ :=
+      lt_of_le_of_lt hleft_aux hlow
+    linarith
+  have hupp' :
+      (abs ((localCOVCellDerivative data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z).det))⁻¹ <
+        1 + delta / (1 - delta) := by
+    calc
+      (abs ((localCOVCellDerivative data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z).det))⁻¹ <
+          (1 - delta)⁻¹ := hupp
+      _ = 1 + delta / (1 - delta) := by
+        field_simp [hden_pos.ne']
+        ring
+  exact abs_lt.mpr ⟨hleft, by linarith⟩
+
 end
 
 end VPSP.P2NSRSCanonicalCellDistortion
@@ -148,3 +194,4 @@ end VPSP.P2NSRSCanonicalCellDistortion
 #print axioms VPSP.P2NSRSCanonicalCellDistortion.exists_canonicalCellDetDistortion
 #print axioms VPSP.P2NSRSCanonicalCellDistortion.determinant_bounds_of_canonicalCellDetDistortion
 #print axioms VPSP.P2NSRSCanonicalCellDistortion.reciprocal_determinant_bounds_of_canonicalCellDetDistortion
+#print axioms VPSP.P2NSRSCanonicalCellDistortion.abs_reciprocal_determinant_sub_one_lt_of_canonicalCellDetDistortion

@@ -56,7 +56,11 @@ only cells that the global step may consume.
 4. Use continuity of the derivative plus the selected radius to turn the
    base identity into a cellwise distortion bound.  The bound must be stated
    in terms of the one promoted `closedGridDerivedIntrinsicGqIntegrand`; a fresh cell-weight or summable
-   envelope is forbidden.
+   envelope is forbidden.  The ambient COV half of this step is now
+   quantitative: `P2NSRSCanonicalCellDistortion` proves
+   `||det Dchart|⁻¹ - 1| < delta / (1-delta)` on every selected sharp cell.
+   The remaining work is to transfer this error to the intrinsic
+   Hausdorff/coarea density and dominate it by the promoted `G_q`.
 5. Only after steps 1--4 may the disjoint cells be assembled.  `N2` alone
    proves that the resulting countable distortion is integrable and controls
    physical tails.
