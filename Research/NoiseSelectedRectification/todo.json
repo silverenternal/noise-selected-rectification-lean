@@ -28,7 +28,7 @@
     {
       "id": "P2-G1",
       "title": "Close the nonlinear local normal-volume identity",
-      "scope": "For the P2-G0 C2 submersion hypotheses, derive the derivative of the actual implicit product chart and its determinant factorization into the tangential density and J_perp = sqrt(det(DF DF*)). Do not treat a target-coordinate equivalence as volume preserving.",
+      "scope": "For the P2-G0 C2 variable-rank hypotheses, derive the derivative of the actual implicit product chart and its determinant factorization into the tangential density and J_alpha = sqrt(det((DF|N_s S_alpha)^* (DF|N_s S_alpha))). The shorthand sqrt(det(DF DF*)) is permitted only on a full-output submersion stratum. Do not treat a target-coordinate equivalence as volume preserving.",
       "acceptance": [
         "The local change-of-variables identity is instantiated for the actual chart, with measurable source/image and injectivity hypotheses.",
         "The normal-Gram coefficient is derived from DF, not supplied as a chart assumption.",

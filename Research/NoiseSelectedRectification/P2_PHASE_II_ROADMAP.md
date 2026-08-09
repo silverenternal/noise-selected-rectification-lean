@@ -26,7 +26,7 @@ codimension is r_alpha, and the normal derivative is the restriction
 
 ~~~
 A_alpha(s) = DF(s)|N_s S_alpha,
-J_alpha(s) = sqrt(det(A_alpha(s) A_alpha(s)^*)).
+J_alpha(s) = sqrt(det(A_alpha(s)^* A_alpha(s))).
 ~~~
 
 The target law selects r_* = min_alpha r_alpha and has numerator
@@ -38,6 +38,13 @@ sum_{r_alpha = r_*} exp(-|s|^2/2) / J_alpha(s)
 
 The theorem must prove, rather than assume, its finite positive normalization,
 the evidence asymptotic, tightness, and bounded-Lipschitz convergence.
+
+The order in this Gram factor is essential.  For a stratum of codimension
+r_alpha below the output dimension m, DF(s) DF(s)^* is singular and its
+ordinary determinant vanishes.  Equivalently, J_alpha is the product of the
+nonzero singular values of the normal restriction (the square root of the
+corresponding pseudo-determinant).  Only in the full-output submersion case
+r_alpha = m may it be written as sqrt(det(DF(s) DF(s)^*)).
 
 ## F-side geometry package to test
 
