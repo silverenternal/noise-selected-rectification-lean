@@ -91,6 +91,32 @@ def nonperiodicSheetNormalLinearization (s : ℝ) :
     intro v
     simp
 
+/-- The continuous-linear normal derivative of the actual residual at sheet
+coordinate `s`.  The normal-scale field above is tied to this derivative. -/
+def nonperiodicSheetNormalDerivative (s : ℝ) : ℝ →L[ℝ] ℝ :=
+  (1 + s ^ 2) • ContinuousLinearMap.id ℝ ℝ
+
+theorem nonperiodicSheetNormalDerivative_apply (s v : ℝ) :
+    nonperiodicSheetNormalDerivative s v = (1 + s ^ 2) * v := by
+  simp [nonperiodicSheetNormalDerivative]
+
+theorem hasFDerivAt_nonperiodicSheet_normalResidual (s v : ℝ) :
+    HasFDerivAt (fun w : ℝ => (1 + s ^ 2) * w)
+      (nonperiodicSheetNormalDerivative s) v := by
+  change HasFDerivAt ((1 + s ^ 2) • (id : ℝ → ℝ))
+    ((1 + s ^ 2) • ContinuousLinearMap.id ℝ ℝ) v
+  exact (hasFDerivAt_id (𝕜 := ℝ) v).const_smul (1 + s ^ 2)
+
+theorem nonperiodicSheetNormalDerivative_injective (s : ℝ) :
+    Function.Injective (nonperiodicSheetNormalDerivative s) := by
+  intro u v huv
+  have hpositive : 0 < 1 + s ^ 2 := by positivity
+  apply mul_left_cancel₀ (ne_of_gt hpositive)
+  simpa [nonperiodicSheetNormalDerivative] using huv
+
+theorem nonperiodicSheet_normalScale_is_actualDerivativeScale (s : ℝ) :
+    (nonperiodicSheetNormalLinearization s).normalScale = 1 + s ^ 2 := rfl
+
 theorem nonperiodicSheetForward_verticalOffset (s v : ℝ) :
     nonperiodicSheetForward (s, v) - 0 = (nonperiodicSheetNormalLinearization s).residual v := by
   simp [nonperiodicSheetForward, nonperiodicSheetNormalLinearization]
@@ -107,4 +133,6 @@ end VPSP.P2NonperiodicSheetGeometry
 
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheetForward_zero_fibre
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheet_cemetery_energy_gap
+#print axioms VPSP.P2NonperiodicSheetGeometry.hasFDerivAt_nonperiodicSheet_normalResidual
+#print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheetNormalDerivative_injective
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheet_normal_lower
