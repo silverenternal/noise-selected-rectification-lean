@@ -65,7 +65,7 @@
                 "P2NSRSCanonicalCellDistortion derives arbitrary positive determinant-tolerance cells from the actual C2 residual chart and proves their strict determinant and reciprocal-determinant windows for every tolerance below one. This is a genuine nonlinear local distortion input, explicitly limited to the ambient square COV chart and not mislabelled as a Hausdorff/coarea identity."
                 ,"P2_N1_COAREA_INSTANTIATION_LEDGER.md freezes the exact Federer compact-cell coarea hypotheses, maps each one to existing canonical NSRS objects, confirms the checked Mathlib boundary is square COV rather than coarea, and records falsification gates before any bridge declaration is introduced."
             ],
-            "remaining": "Promote the base normal-volume identity to a whole-cell nonlinear inverse determinant identity of the form tangentDensity/J_alpha on the now-canonical disjoint COV cells, then prove a G_q-dominated distortion error and global Hausdorff `dH / J` assembly. The Borel vector frame, literal ownership on both positive witnesses, local Lusin--Souslin image/inverse control, canonical quantitative cells, their countable disjoint physical allocation, and the true pointwise normal Gram/Hausdorff orientation are closed; the current square ambientization is explicitly not yet that coarea result.",
+            "remaining": "Paused behind N0: the new `derivedIntrinsicGqIntegrand` must first receive a measurable F-derived Taylor-window selector. Then promote the base normal-volume identity to a whole-cell nonlinear inverse determinant identity of the form tangentDensity/J_alpha on the now-canonical disjoint COV cells, prove a G_q-dominated distortion error, and obtain global Hausdorff `dH / J` assembly. The Borel vector frame, literal ownership on both positive witnesses, local Lusin--Souslin image/inverse control, canonical quantitative cells, their countable disjoint physical allocation, and the true pointwise normal Gram/Hausdorff orientation are closed; the current square ambientization is explicitly not yet that coarea result.",
             "scope": "Starting from the N0 F-side class, construct measurable normal frames or a frame-free Borel inverse-residual chart on literal stratum cells. Derive, rather than assume, the inverse-chart determinant tangentDensity/J_alpha and a quantitative small-residual distortion estimate. Reuse P2PositiveProductNormalChart only as a calibration and P2InverseResidualChartCoV only after its hypotheses are derived for the actual chart.",
       "acceptance": [
         "No inverse chart or determinant identity is an interface field.",
@@ -73,7 +73,7 @@
         "The estimate supplies an integrable local error candidate, not merely a w=0 identity.",
         "The nonperiodic product calibration is recovered as a special case."
       ],
-            "status": "in_progress",
+            "status": "pending",
       "depends_on": ["N0"]
     },
     {
