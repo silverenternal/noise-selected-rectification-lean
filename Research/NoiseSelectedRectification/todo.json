@@ -101,12 +101,16 @@
       "id": "N4",
       "title": "Close sharpness with a realised escaping posterior",
       "scope": "Strengthen the existing escaping witness into the exact negation needed by NSR-S: identify the failed F-side global field while retaining the stated local branch regularity, and prove non-tightness of the normalized posterior along a named noise sequence. Determine which parts of G_q are sufficient only and do not overstate necessity.",
+      "completed_substeps": [
+        "P2NSRSRealisedSharpness packages the actual globally smooth escaping residual, exact integer zero fibre, regularity of every integer root, divergence of every displayed fixed-atlas complexity assignment, and the standard measure-theoretic non-tightness of its normalized posterior sequence.",
+        "The sharpness conclusion is deliberately limited: it proves that local branch regularity cannot replace a global complexity/nonescape mechanism. It does not claim that the particular NSR-S G_q integrand is necessary for every possible posterior-selection theorem."
+      ],
       "acceptance": [
         "The residual is smooth, its zero fibre and local branch geometry are explicit, and the posterior is a genuine probability family.",
         "Failure is posterior non-tightness or a stated law-level failure, not simply failure of a proof technique.",
         "The conclusion says only that local branch regularity without a global mechanism is insufficient."
       ],
-      "status": "pending",
+      "status": "completed",
       "depends_on": ["N0"]
     },
     {
