@@ -43,6 +43,24 @@ theorem profileDensity_nonneg (profile : UniformlySeparatedSimpleRootProfile)
     (epsilon : ℝ) (z : ℝ × ℝ) : 0 ≤ profileDensity profile epsilon z :=
   mul_nonneg (gaussianPrior_nonneg z) (profileLikelihood_nonneg profile epsilon z)
 
+theorem continuous_gaussianPrior : Continuous gaussianPrior := by
+  unfold gaussianPrior
+  fun_prop
+
+theorem continuous_profileLikelihood (profile : UniformlySeparatedSimpleRootProfile)
+    (epsilon : ℝ) : Continuous (profileLikelihood profile epsilon) := by
+  have hg : Continuous profile.g := profile.contDiff_three.continuous
+  unfold profileLikelihood UniformlySeparatedSimpleRootProfile.energy
+    UniformlySeparatedSimpleRootProfile.forward
+  fun_prop
+
+/-- The actual density is continuous before it is restricted to any physical
+tube. This is the analytic input later needed to apply local change of
+variables and set-integral comparison on compact coordinate boxes. -/
+theorem continuous_profileDensity (profile : UniformlySeparatedSimpleRootProfile)
+    (epsilon : ℝ) : Continuous (profileDensity profile epsilon) := by
+  exact continuous_gaussianPrior.mul (continuous_profileLikelihood profile epsilon)
+
 /-- The shifted Gaussian prior exposes exactly the `exp(-r^2/4)` root weight.
 The remaining `exp(epsilon^2 u^2/2)` factor is deliberately retained, since
 the likelihood must absorb it through a genuine small-noise argument. -/
