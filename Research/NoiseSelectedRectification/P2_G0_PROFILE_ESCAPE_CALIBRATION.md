@@ -72,6 +72,21 @@ proved in the profile theorem. This verifies that the new Phase-II fields
 have a nonperiodic positive realization without importing a posterior law or
 a precomputed root coefficient series.
 
+It also verifies the deliberately strict first P2 incidence class.  Take the
+sheet strip `|h|<1/2` and isolated physical boxes
+
+~~~
+|x-z| < rho,   |h-1| < rho,   z in pi Z,
+~~~
+
+with the same `rho<=1/4` supplied by the profile geometry.  The sheet strip
+is disjoint from every isolated box by the vertical separation, and distinct
+isolated boxes are disjoint by the root separation.  Hence the physical
+allocation is their literal disjoint union; it is not a least-index repair of
+an overlap.  `P2StrictProfileTubeGeometry.lean` formally proves these two
+disjointness statements, their common-radius extraction, and measurability of
+the physical cells.  This is the active P2 first-theorem incidence route.
+
 This particular residual uses exact identities more efficiently than the
 general P2-G1 Taylor/reach package. It is therefore a calibration instance,
 not evidence that the general normal-chart derivative theorem is already
