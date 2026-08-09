@@ -112,8 +112,11 @@ has three useful properties:
    attaches the literal strict physical complement to that floor: its actual
    mass is bounded by a fixed Gaussian-prior mass times the gap exponential,
    and its normalized posterior weight tends to zero.  What remains is the
-   rank-two root-union normalization and then a disjoint full-numerator
-   assembly; neither follows merely from calling the complement negligible.
+   selected-sheet numerator/full-law assembly.  In parallel,
+   `P2ProfileRootPosteriorRemainder.lean` divides the already-derived literal
+   countable root-union `O(epsilon^2)` estimate by the same full-evidence
+   floor and proves its posterior weight tends to zero.  Neither result alone
+   identifies the selected-sheet numerator for a general observable.
 
 ## General P2 restriction
 
@@ -171,10 +174,10 @@ enumeration, remains the index throughout.
    `integral_iUnion`. The selected-sheet evidence floor is now closed by the
    exact physical sheet change of variables, and the strict literal
    complement is now normalized to zero from its real-density exponential
-   remainder.  The next exact profile obligation is to divide the existing
-   countable root-union `O(epsilon^2)` bound by that same evidence floor and
-   then assemble the remaining selected-sheet numerator without replacing
-   physical allocation by an atlas convention.
+   remainder, and the countable root union is normalized to zero from its
+   literal `O(epsilon^2)` estimate.  The next exact profile obligation is a
+   selected-sheet numerator/full-law assembly for bounded observables without
+   replacing physical allocation by an atlas convention.
 
 This route exposes a genuine proof risk: the prior-shift inequality and the
 likelihood coercivity must leave a positive Gaussian exponent after choosing

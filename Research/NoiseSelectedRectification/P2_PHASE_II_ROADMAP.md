@@ -162,10 +162,10 @@ tail, literal rank-two branch mass, and selected-sheet first-order evidence
 floor are now formal consequences of one ambient density and literal
 geometry.  The literal complement's real-density exponential remainder and
 its normalized posterior decay are now closed against the selected-sheet
-evidence floor.  The next open quantitative step is the normalized
-countable-root `O(epsilon^2)` contribution, followed by a genuine selected
-sheet numerator/full-law assembly; it must not be hidden by swapping the
-strict physical allocation for an atlas convention.
+evidence floor; the literal countable-root `O(epsilon^2)` contribution is
+also closed at posterior scale.  The next open quantitative step is a genuine
+selected-sheet numerator/full-law assembly; it must not be hidden by swapping
+the strict physical allocation for an atlas convention.
 
 The first P2-G0 failure theorem is already recorded separately:
 `P2NearLevelGapCounterexample.lean` proves the exact zero fibre, the
