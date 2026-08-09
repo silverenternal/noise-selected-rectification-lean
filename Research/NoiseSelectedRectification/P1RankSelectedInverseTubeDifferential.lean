@@ -189,6 +189,36 @@ theorem exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm
   exact ⟨K, r, hr, hK.mono hball⟩
 
 omit [FiniteDimensional ℝ F] in
+/-- The inverse Lipschitz germ can be chosen inside the actual target of the
+same partial homeomorphism.  Thus downstream normal-coordinate work has one
+named open ball on which the inverse is both metrically controlled and a
+genuine chart inverse; it is not an arbitrary globally-defined extension of
+`chart.symm`. -/
+theorem exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_ball
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ∃ K : ℝ≥0, ∃ r : ℝ, 0 < r ∧
+      Metric.ball (rankSelectedOrthogonalProductChart f hf x x) r ⊆
+        (rankSelectedOrthogonalProductChart f hf x).target ∧
+      LipschitzOnWith K (rankSelectedOrthogonalProductChart f hf x).symm
+        (Metric.ball (rankSelectedOrthogonalProductChart f hf x x) r) := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  rcases exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm f hf x with
+    ⟨K, r_lip, hr_lip, h_lip⟩
+  have hx_source : x ∈ chart.source := mem_rankSelectedOrthogonalProductChart_source f hf x
+  have hx_target : chart x ∈ chart.target := chart.map_source hx_source
+  have htarget_nhds : chart.target ∈ 𝓝 (chart x) :=
+    chart.open_target.mem_nhds hx_target
+  rcases Metric.mem_nhds_iff.mp htarget_nhds with ⟨r_target, hr_target, htarget_ball⟩
+  let r : ℝ := min r_lip r_target
+  have hr : 0 < r := lt_min hr_lip hr_target
+  have hr_lip_le : r ≤ r_lip := min_le_left _ _
+  have hr_target_le : r ≤ r_target := min_le_right _ _
+  refine ⟨K, r, hr, ?_, ?_⟩
+  · intro q hq
+    exact htarget_ball (Metric.ball_subset_ball hr_target_le hq)
+  · exact h_lip.mono (Metric.ball_subset_ball hr_lip_le)
+
+omit [FiniteDimensional ℝ F] in
 /-- On a true intrinsic normal vector, the inverse product tube has the
 correct base differential: feed it the genuine range-selected normal block
 and it returns that vector.  This is the exact non-arbitrary normal-block
@@ -212,4 +242,5 @@ end VPSP.P1RankSelectedInverseTubeDifferential
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.contDiffAt_rankSelectedProductCoordinate
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.contDiffAt_rankSelectedOrthogonalProductChart_symm
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_ball
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.rankSelectedOrthogonalProductChart_symm_derivative_apply_normal

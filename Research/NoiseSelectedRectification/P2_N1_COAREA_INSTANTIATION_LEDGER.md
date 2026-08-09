@@ -37,9 +37,10 @@ For the opposite map direction,
 `P1RankSelectedInverseTubeDifferential`
 `exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm` derives a
 Lipschitz germ of the **actual** rank-selected chart inverse at its base
-product coordinate.  Thus neither local map needs a supplied metric-bound
-field.  A common compact product restriction is still an explicit theorem
-node before coarea can be instantiated.
+product coordinate; its target-ball refinement proves that the chosen ball
+lies in the literal `OpenPartialHomeomorph.target`.  Thus neither local map
+needs a supplied metric-bound field.  A common compact product restriction is
+still an explicit theorem node before coarea can be instantiated.
 
 Only then is the fibre coefficient `tangentDensity / data.normalGram` valid.
 The square ambient determinant, normalized to one at a canonical base, is not

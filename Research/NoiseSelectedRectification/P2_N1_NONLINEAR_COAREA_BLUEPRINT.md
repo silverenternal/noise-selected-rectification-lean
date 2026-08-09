@@ -26,9 +26,10 @@ only cells that the global step may consume.
    open source ball to a compact convex closed subcell, still inside the chart
    source, on which the actual chart has a derived `LipschitzOnWith` bound.
    `P1RankSelectedInverseTubeDifferential` now proves the matching Lipschitz
-   germ of the actual rank-selected chart inverse.  What remains is to choose
+   germ of the actual rank-selected chart inverse and shrinks it to an open
+   ball contained in the chart's literal target.  What remains is to choose
    compatible **product** subdomains for the two germs and prove nonlinear
-   coarea, not to assume local metric regularity.
+   coarea, not to assume local metric regularity or chart validity.
 2. Prove that the zero normal slice is precisely the literal stratum on that
    source using the already-derived direct ownership equivalence.  This is the
    point at which arbitrary measurable fibre refinements are excluded.
