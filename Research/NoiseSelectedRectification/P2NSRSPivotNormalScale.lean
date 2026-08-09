@@ -177,6 +177,16 @@ def pivotDerivativeGramInverseEntry {d m : ℕ}
   if (pivotDerivativeGram f I x).det = 0 then 0 else
     pivotDerivativeGramAdjugateEntry f I i j x / (pivotDerivativeGram f I x).det
 
+/-- Assemble the entrywise inverse into a fixed finite matrix.  Its total
+definition makes the Borel construction meaningful away from live cells;
+the next theorem identifies it with the genuine matrix inverse precisely
+where the determinant certificate is available. -/
+def pivotDerivativeGramInverse {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) :
+    Matrix {j : Fin m // j ∈ I} {j : Fin m // j ∈ I} ℝ :=
+  fun i j => pivotDerivativeGramInverseEntry f I i j x
+
 theorem measurable_pivotDerivativeGramInverseEntry {d m : ℕ}
     (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
     (I : Finset (Fin m)) (i j : {k : Fin m // k ∈ I}) :
@@ -185,6 +195,29 @@ theorem measurable_pivotDerivativeGramInverseEntry {d m : ℕ}
   apply Measurable.ite ((measurableSet_singleton 0).preimage hdet)
   · exact measurable_const
   · exact (measurable_pivotDerivativeGramAdjugateEntry f hf I i j).div hdet
+
+/-- On a nonsingular pivot Gram, the total Borel matrix is exactly the usual
+matrix inverse.  This theorem is the algebraic justification for using the
+entrywise formula rather than an opaque point-dependent inverse. -/
+theorem pivotDerivativeGramInverse_eq_inv_of_det_ne_zero {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hdet : (pivotDerivativeGram f I x).det ≠ 0) :
+    pivotDerivativeGramInverse f I x = (pivotDerivativeGram f I x)⁻¹ := by
+  rw [Matrix.inv_def, Ring.inverse_eq_inv]
+  ext i j
+  simp [pivotDerivativeGramInverse, pivotDerivativeGramInverseEntry,
+    pivotDerivativeGramAdjugateEntry, hdet, div_eq_mul_inv, mul_comm]
+
+/-- Therefore the explicit Borel inverse satisfies the left inverse identity
+on every live pivot cell. -/
+theorem pivotDerivativeGram_mul_inverse_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    pivotDerivativeGram f I x * pivotDerivativeGramInverse f I x = 1 := by
+  rw [pivotDerivativeGramInverse_eq_inv_of_det_ne_zero f I x
+    (pivotDerivativeGram_det_pos_on_cell f I x hx).ne']
+  exact Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr
+    (pivotDerivativeGram_det_pos_on_cell f I x hx).ne')
 
 end
 
