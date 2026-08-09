@@ -402,6 +402,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.EndpointUniformRemainder,
     `Research.NoiseSelectedRectification.EndpointODEStability,
     `Research.NoiseSelectedRectification.RadialTwistPreterminalThreeWayQuotient,
+    `Research.NoiseSelectedRectification.RadialTwistPreterminalThreeWayQuotientLimit,
     `Research.NoiseSelectedRectification.CausticGaussianTail,
     `Research.CommutatorSafeChannelFreezing.QFUSCounterexamples,
     `Research.CommutatorSafeChannelFreezing.QFUSAffineCodimTwo,
