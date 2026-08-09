@@ -14,6 +14,7 @@ namespace VPSP.P2NSRSOwnedLocalCOVCell
 
 open Filter Set Topology
 open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1CleanStratumLocalRecognition
 open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P1RankSelectedProductChartRegularity
@@ -23,6 +24,21 @@ open VPSP.P2NSRSLocalCOVCell
 open VPSP.P2NSRSStratumOwnership
 
 noncomputable section
+
+/-- The canonical ambientization for an NSR-S local product chart.  It is the
+inverse of the derivative-derived rank-selected product equivalence, so no
+pointwise basis choice or target-coordinate datum remains external to the
+geometry. -/
+noncomputable def canonicalTargetToAmbient
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) :
+    ((fderiv ℝ data.forward x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+        NSRSAmbient d :=
+  (rankSelectedOrthogonalProductDerivativeEquiv data.forward
+    (hclean.1.of_le (by norm_num)) x).symm
 
 /-- **Owned N1 local cell.**  An arbitrary measurable fibre refinement is
 not enough for this conclusion; `HasLocalStratumOwnership` supplies exactly
@@ -100,8 +116,44 @@ theorem exists_quantitative_owned_localCOVCell
   · intro z hz
     exact hu_stratum (hball_owner (Metric.ball_subset_ball hr_owner_le hz))
 
+/-- The owned local COV cell can be selected with the canonical
+derivative-derived ambientization.  This removes the last per-cell coordinate
+choice from the N1 construction; the theorem remains local and makes no
+Hausdorff/coarea claim. -/
+theorem exists_canonical_quantitative_owned_localCOVCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {delta : ℝ} (hdelta : 0 < delta) :
+    ∃ r c : ℝ, 0 < r ∧ 0 < c ∧
+      localCOVCellSource x r ⊆
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).source ∧
+      MeasurableSet (localCOVCellSource x r) ∧
+      Set.InjOn (localCOVCellChart data hclean x (canonicalTargetToAmbient data hclean x))
+        (localCOVCellSource x r) ∧
+      Measurable (localCOVCellChart data hclean x (canonicalTargetToAmbient data hclean x)) ∧
+      (∀ z ∈ localCOVCellSource x r,
+        HasFDerivWithinAt (localCOVCellChart data hclean x (canonicalTargetToAmbient data hclean x))
+          (localCOVCellDerivative data hclean x (canonicalTargetToAmbient data hclean x) z)
+          (localCOVCellSource x r) z) ∧
+      (∀ z ∈ localCOVCellSource x r,
+        c ≤ |(localCOVCellDerivative data hclean x (canonicalTargetToAmbient data hclean x) z).det|) ∧
+      (∀ z ∈ localCOVCellSource x r,
+        |(localCOVCellDerivative data hclean x (canonicalTargetToAmbient data hclean x) z).det -
+          (localCOVCellDerivative data hclean x (canonicalTargetToAmbient data hclean x) x).det| < delta) ∧
+      (∀ z ∈ localCOVCellSource x r, z ∈ data.stratum alpha ↔
+        rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x z ∈
+            ({derivativeRangeProjection (fderiv ℝ data.forward x) (data.forward x)} ×ˢ Set.univ)) := by
+  exact exists_quantitative_owned_localCOVCell data hclean howner alpha hx
+    (canonicalTargetToAmbient data hclean x) hdelta
+
 end
 
 end VPSP.P2NSRSOwnedLocalCOVCell
 
 #print axioms VPSP.P2NSRSOwnedLocalCOVCell.exists_quantitative_owned_localCOVCell
+#print axioms VPSP.P2NSRSOwnedLocalCOVCell.exists_canonical_quantitative_owned_localCOVCell

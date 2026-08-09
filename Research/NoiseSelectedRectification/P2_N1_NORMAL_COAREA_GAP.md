@@ -96,9 +96,13 @@ global cell selection is what makes this theorem applicable stratumwise.
    Lindelöf theorem, then enumerates and canonically disjointifies it into
    Borel cells while preserving literal branch recognition.  This is still
    not a normal-coordinate cell construction.
-5. Attach quantitative normal radii/charts to the measurable disjoint cells
-   and prove the global `dH / J` assembly.  N2
+5. `P2NSRSOwnedLocalCOVCell.canonicalTargetToAmbient` now fixes each local
+   ambientization as the inverse of the derivative-derived rank-selected
+   product equivalence.  Hence the local radius/chart theorem has no
+   externally supplied coordinate equivalence.
+6. Attach these canonical quantitative normal radii/charts to the measurable
+   disjoint cells and prove the global `dH / J` assembly.  N2
    may consume that result, but cannot replace it.
 
-No completion claim for N1 is valid until step 5 is closed without
+No completion claim for N1 is valid until step 6 is closed without
 `sorry`, user axioms, or an opaque analytic bridge.
