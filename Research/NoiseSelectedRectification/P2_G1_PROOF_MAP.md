@@ -1,0 +1,102 @@
+# P2-G1 proof map: normal Gram volume without a direction error
+
+## Status
+
+This is the local proof map for P2-G1.  It records an orientation issue that
+must be resolved before any existing P1 chart result is reused.  It proves no
+new nonlinear coarea statement by itself.
+
+## The two coordinate maps are not interchangeable
+
+Fix a stratum `S` of codimension `r`, a point `s in S`, and the injective
+normal derivative
+
+~~~
+A_s = DF(s) restricted to N_s S,
+J_s = sqrt(det(A_s^* A_s)).
+~~~
+
+There are two distinct maps near `s`.
+
+1. **Ambient normal offsets.**
+
+   ~~~
+   Phi(s,v) = s + v,   v in N_s S.
+   ~~~
+
+   At `v=0`, an orthonormal tangent--normal frame makes `D Phi` an isometry.
+   Its leading ambient volume factor is therefore `1`, not `J_s`.
+
+2. **Residual coordinates.**  With `w = F(Phi(s,v))-y0`, the derivative in
+   the normal variable is `D_v w = A_s`.  Thus the direct map
+
+   ~~~
+   (s,v) -> (s,w)
+   ~~~
+
+   has leading normal factor `J_s`, whereas its inverse residual chart
+
+   ~~~
+   (s,w) -> Phi(s,v(s,w))
+   ~~~
+
+   has leading factor `1/J_s`.
+
+The posterior coefficient is `exp(-|s|^2/2)/J_s` precisely because the
+likelihood is integrated in the `w` variables using the **inverse** residual
+chart.  A proof that puts `J_s` directly into the final Hausdorff density has
+the direction backwards.
+
+## Exact local theorem sequence
+
+For each physical tube from P2-G0, P2-G1 must establish the following in
+order.
+
+1. Construct a measurable orthonormal normal frame or an equivalent
+   frame-free inverse-function chart on a Borel stratum cell.  Its source,
+   image, and injectivity region must be named.
+2. Prove the normal derivative of the direct residual-coordinate map is the
+   actual restriction `A_s`, not a target projection chosen after the fact.
+3. Apply the finite-dimensional square change-of-variables theorem to the
+   *inverse* chart.  Derive its determinant as
+
+   ~~~
+   |det D Psi(s,0)| = tangentialDensity(s) / J_s,
+   ~~~
+
+   with `tangentialDensity(s)=1` in an orthonormal tangent--normal frame.
+4. Prove a quantitative small-`w` version with a locally integrable remainder
+   controlled by the P2-G0 `K/sigma` fields.  A pointwise determinant identity
+   at `w=0` is not enough for rescaling.
+
+The first two stages are geometric; the third is a square COV theorem; the
+fourth is the analytic bridge needed by P2-G3.  None may be replaced by a
+bare reference to the coarea formula.
+
+## Reuse boundary
+
+`P1RectangularNormalGram.lean` is reusable for the linear facts:
+
+~~~
+J_s^2 = det(A_s^* A_s),
+J_s > 0 when A_s is injective.
+~~~
+
+`P1FiniteDimensionalTubeJacobian.lean` is reusable only after P2 supplies a
+square, injective inverse residual chart on its actual source cell.
+
+`P1LocalNormalChartCoV.lean` is **not** the P2 theorem: it assumes a full
+output submersion and takes its determinant factorization as a hypothesis.
+Its direct ambient-to-product chart carries a `J` factor; P2 needs the
+inverse chart and hence the reciprocal coefficient.  The Phase-II proof must
+not invoke that module as if it were a variable-rank normal-bundle/coarea
+result.
+
+## Formal acceptance gate
+
+Promote P2-G1 only when one Lean module contains a concrete local chart,
+measurable/injective source, derivative calculation, and inverse-chart
+determinant identity.  The module must use the rectangular normal restriction
+and must display `1/J_s` in the residual-coordinate integral.  A separate
+human proof must identify the theorem supplying the countable Hausdorff
+assembly; that global step remains P2-G2/G3.

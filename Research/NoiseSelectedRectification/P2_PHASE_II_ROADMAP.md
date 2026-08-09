@@ -143,6 +143,12 @@ fixed-centre facts are admissible lemmas only. The Phase-II conclusion must
 control one genuine posterior quotient under one physical countable
 decomposition.
 
+The local determinant direction and the exact P1 reuse boundary are fixed in
+[P2_G1_PROOF_MAP.md](P2_G1_PROOF_MAP.md): the direct normal-residual map has
+leading factor `J`, but the inverse residual chart used in the posterior
+integral has `1/J`.  A full-output submersion chart is not a variable-rank
+substitute.
+
 The first P2-G0 failure theorem is already recorded separately:
 `P2NearLevelGapCounterexample.lean` proves the exact zero fibre, the
 uniformly positive normal derivative, a fixed-height residual sequence tending
