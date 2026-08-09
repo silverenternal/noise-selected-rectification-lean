@@ -6,9 +6,9 @@
     "directory": "Research/NoiseSelectedRectification",
     "todo": "Research/NoiseSelectedRectification/todo.json",
     "scope": "A self-contained probability/analysis/transport theorem about conditional barycentric fields under OU regularization of a noninjective Gaussian transport. It is not an AI or application manuscript.",
-    "current_gate": "O2_SELECTED_THEOREM_CLOSURE",
-    "current_state": "The radial witness has an actual bounded-continuous posterior-law limit, an explicit limiting probability measure, a realised escaping sharpness witness, and a fixed-atlas positive-refresh source/Jacobian/residual budget. The arbitrary countably clean-fibre theorem and its two-scale assembly remain open.",
-    "promotion_rule": "No general Flow Theory, generator, nonlinear semigroup, Brenier-selection statement, or publication claim may be promoted before the active route closes its exact countable clean-fibre posterior-law theorem, theorem-level prior-art exclusion, and any claimed dynamic consequence."
+    "current_gate": "P2_G0_EXACT_GEOMETRIC_THEOREM_CLASS",
+    "current_state": "Phase I closed a profile-specific nonperiodic posterior-selection theorem and its formal boundary. Phase II now targets a genuinely derived nonproper countable mixed-codimension theorem: its nonlinear normal-volume identity, physical allocation/tails, and bounded-Lipschitz assembly are open. The radial positive-refresh calibration exists, but its full-branch zero-refresh quotient and terminal characteristic route also remain open.",
+    "promotion_rule": "No general Flow Theory, generator, nonlinear semigroup, Brenier-selection statement, RLF claim, or second publication claim may be promoted before the relevant Phase-II theorem closes with its stated hypotheses, theorem-level prior-art comparison, and any claimed dynamic consequence."
   },
   "research_hygiene": [
     "Completed lemmas are retained in their Lean files and supporting records, not duplicated as current tasks.",
