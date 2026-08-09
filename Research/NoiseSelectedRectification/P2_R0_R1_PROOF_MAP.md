@@ -55,6 +55,15 @@ geometry, not from a finite truncation.  The proof needs all five steps:
 The P2-R0 result may claim a preterminal field limit only.  It must state its
 filter in `c`, target range, and time range explicitly.
 
+`RadialTwistPreterminalPhasePartition.lean` now closes the geometry-only
+starting point of this replacement construction for every `kappa > 0`: the
+literal radial half-period cells are measurable, pairwise disjoint, and cover
+exactly the remote physical source region `|x|² >= 4`.  Their definition is
+independent of refresh, time, target, and finite truncation.  This does not
+yet prove that the positive-refresh kernel has a uniform Tannery envelope on
+the cells, nor does it decide regular versus caustic contributions; those are
+the next analytic R0 obligations.
+
 ## P2-R1: required terminal path construction
 
 P2-R1 begins only after an actual preterminal field/curve exists.  Its path is
