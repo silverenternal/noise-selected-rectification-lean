@@ -21,7 +21,12 @@ only cells that the global step may consume.
    product neighbourhood of the base coordinate.  Prove its map is locally
    Lipschitz and its image is Borel.  This comes from the existing `C²`
    compatibility predicate and the selected COV source; it may not be stored
-   as a new skeleton field.
+   as a new skeleton field.  The direct-chart half is now closed in Lean:
+   `exists_compact_lipschitz_subcell_of_source_subset` shrinks every selected
+   open source ball to a compact convex closed subcell, still inside the chart
+   source, on which the actual chart has a derived `LipschitzOnWith` bound.
+   It does **not** establish Lipschitz regularity of the inverse product chart
+   or nonlinear coarea.
 2. Prove that the zero normal slice is precisely the literal stratum on that
    source using the already-derived direct ownership equivalence.  This is the
    point at which arbitrary measurable fibre refinements are excluded.

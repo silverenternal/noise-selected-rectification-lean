@@ -24,6 +24,15 @@ derivative-derived normal Jacobian `data.normalGram` from
 `P2NSRSCanonicalCellCover`; and (5) the local reciprocal-determinant window
 from `P2NSRSCanonicalCellDistortion`.
 
+The direct-chart part of item (1) is now a proved Lean object, not an
+informal compactness assertion: `P2NSRSLocalCOVCell`
+`exists_compact_lipschitz_subcell_of_source_subset` takes any selected
+positive source ball, replaces it by its radius-half closed ball, proves it
+remains in the IFT source, and derives a `LipschitzOnWith` certificate from
+the actual `C¹` ambientized chart.  Coarea will still need a compatible
+product restriction and the relevant map direction; this result must not be
+misread as a fibre disintegration theorem.
+
 Only then is the fibre coefficient `tangentDensity / data.normalGram` valid.
 The square ambient determinant, normalized to one at a canonical base, is not
 that coefficient.
@@ -45,7 +54,7 @@ not a configuration problem.
 
 ## Source boundary and failure tests
 
-The analytic source is H. Federer, *Geometric Measure Theory* (1979),
+The analytic source is H. Federer, *Geometric Measure Theory* (1969),
 Theorem 3.2.22; a public statement appears in the
 [Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Coarea_formula).
 

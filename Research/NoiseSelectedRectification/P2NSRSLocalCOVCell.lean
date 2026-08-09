@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P2NSRSLocalChart
 import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-!
 # Full local square-COV cell contract for NSR-S
@@ -20,6 +21,7 @@ obligations, recorded in `P2_N1_NORMAL_COAREA_GAP.md`.
 namespace VPSP.P2NSRSLocalCOVCell
 
 open Filter MeasureTheory Set Topology
+open scoped NNReal
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1ProjectedDerivativeRankChart
@@ -178,6 +180,55 @@ theorem localCOVCellChart_restrict_measurableEmbedding_of_source_subset
     (localCOVCellChart_injOn_of_source_subset data hclean x target_to_ambient
       (localCOVCellSource x r) hsource)
 
+/-- A selected local COV ball contains a strictly smaller **compact convex**
+subcell on which the actual nonlinear chart is Lipschitz.  This is the exact
+regularity datum required by the Euclidean coarea theorem; it is derived from
+the literal `C¹` residual chart, rather than appended as a normal-atlas
+field.  The result intentionally stops short of coarea: the missing bridge is
+the Hausdorff fibre disintegration itself, not local Lipschitz regularity. -/
+theorem exists_compact_lipschitz_subcell_of_source_subset
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (r : ℝ) (hr : 0 < r)
+    (hsource : localCOVCellSource x r ⊆
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x).source) :
+    ∃ rho : ℝ, ∃ K : ℝ≥0,
+      0 < rho ∧ rho < r ∧
+      Metric.closedBall x rho ⊆ localCOVCellSource x r ∧
+      Metric.closedBall x rho ⊆
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).source ∧
+      MeasurableSet (Metric.closedBall x rho) ∧
+      IsCompact (Metric.closedBall x rho) ∧
+      LipschitzOnWith K (localCOVCellChart data hclean x target_to_ambient)
+        (Metric.closedBall x rho) := by
+  let rho : ℝ := r / 2
+  have hrho : 0 < rho := by
+    dsimp [rho]
+    linarith
+  have hrho_lt : rho < r := by
+    dsimp [rho]
+    linarith
+  have hsub : Metric.closedBall x rho ⊆ localCOVCellSource x r := by
+    exact Metric.closedBall_subset_ball hrho_lt
+  have hchart_source : Metric.closedBall x rho ⊆
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x).source :=
+    hsub.trans hsource
+  obtain ⟨K, hK⟩ := ContDiffOn.exists_lipschitzOnWith
+    ((contDiff_ambientizedRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x target_to_ambient).contDiffOn)
+    one_ne_zero (convex_closedBall x rho) (isCompact_closedBall x rho)
+  exact ⟨rho, K, hrho, hrho_lt, hsub, hchart_source,
+    Metric.isClosed_closedBall.measurableSet, isCompact_closedBall x rho, hK⟩
+
 /-- The named image of a local NSR-S cell satisfies the genuine square
 change-of-variables identity with the literal chart derivative.  This is the
 maximal COV conclusion supplied by the local inverse-function argument; it
@@ -289,5 +340,6 @@ end VPSP.P2NSRSLocalCOVCell
 #print axioms VPSP.P2NSRSLocalCOVCell.localCOVCell_hasFDerivWithinAt
 #print axioms VPSP.P2NSRSLocalCOVCell.localCOVCellImage_measurable_of_source_subset
 #print axioms VPSP.P2NSRSLocalCOVCell.localCOVCellChart_restrict_measurableEmbedding_of_source_subset
+#print axioms VPSP.P2NSRSLocalCOVCell.exists_compact_lipschitz_subcell_of_source_subset
 #print axioms VPSP.P2NSRSLocalCOVCell.integralOn_localCOVCellImage_eq_integralOn_actualDerivative
 #print axioms VPSP.P2NSRSLocalCOVCell.exists_quantitative_local_targetFibreCOVCell

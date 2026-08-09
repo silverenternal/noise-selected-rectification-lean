@@ -39,6 +39,13 @@ in `P2NSRSFibreSkeleton.normalGram`; it must not be reintroduced as a cell
 weight.  The nonperiodic scalar sheet remains a calibration only: its exact
 `1/J` formula proves the orientation, not the generic stratified result.
 
+The local Lipschitz precondition itself is no longer a gap on the **direct**
+canonical chart: `exists_compact_lipschitz_subcell_of_source_subset` shrinks
+each positive source ball to a compact convex closed ball inside the selected
+IFT source and derives `LipschitzOnWith` from the literal `C¹` chart.  The
+remaining issue is narrower: a compatible compact product neighbourhood for
+the **inverse** chart and the nonlinear Hausdorff coarea/disintegration law.
+
 ## Why the current N0 hypotheses are insufficient by themselves
 
 `NSRSFibreSkeleton` deliberately permits any measurable disjoint
