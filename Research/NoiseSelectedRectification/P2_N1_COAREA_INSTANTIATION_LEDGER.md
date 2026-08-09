@@ -112,6 +112,20 @@ Mathlib presently provides ambient square COV
 contains no `coarea` theorem. Thus layer 1 is a genuine missing development,
 not a configuration problem.
 
+### 2026-08-10 library/source recheck
+
+The current public [Mathlib Hausdorff-measure
+documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Hausdorff.html)
+confirms the useful but insufficient boundary: it supplies Hausdorff measures
+as Borel measures and Lipschitz/anti-Lipschitz image inequalities, but not the
+nonlinear level-set disintegration or normal-Jacobian equality required here.
+This supports two safe uses of the current library--Borel/Hausdorff control of
+already-derived compact cells and metric mass bounds--but it does **not**
+license replacing the `dH / J` identity by a Lipschitz inequality.  The
+analytic orientation remains the standard Euclidean coarea one:
+`J_r f = sqrt(det(Df Df*))`, as in Federer's theorem and the coarea treatment
+in Leon Simon's *Lectures on Geometric Measure Theory*.
+
 On the present source gate, an additional public-source/code search found no
 Lean, Isabelle, or Coq implementation that supplies the needed nonlinear
 Euclidean Hausdorff coarea disintegration in a form reusable here.  This is
