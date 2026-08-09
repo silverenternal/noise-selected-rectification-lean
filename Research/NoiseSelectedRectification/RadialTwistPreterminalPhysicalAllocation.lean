@@ -123,6 +123,19 @@ theorem preterminalCausticSourceSet_subset_remote
 def preterminalRegularSourceSet (kappa : ℝ) : Set (ℝ × ℝ) :=
   {x : ℝ × ℝ | 4 ≤ radiusSquared x} \ preterminalCausticSourceSet kappa
 
+/-- The fixed regular label is exactly the phase-cell allocation with the
+fixed caustic bands removed.  This is the set-level bridge needed before
+phase-by-phase estimates may be summed into the named `regular` component:
+it keeps the target-independent physical partition intact instead of
+replacing it by a target-adaptive ``good'' set. -/
+theorem preterminalRegularSourceSet_eq_iUnion_phaseCells_diff
+    {kappa : ℝ} (hkappa : 0 < kappa) :
+    preterminalRegularSourceSet kappa =
+      (⋃ n : ℕ, preterminalRemotePhaseCell kappa n) \
+        preterminalCausticSourceSet kappa := by
+  unfold preterminalRegularSourceSet
+  rw [iUnion_preterminalRemotePhaseCell hkappa]
+
 /-- The exterior component is the literal non-remote source region. -/
 def preterminalExteriorSourceSet : Set (ℝ × ℝ) :=
   {x : ℝ × ℝ | radiusSquared x < 4}
@@ -187,4 +200,5 @@ end VPSP.RadialTwistPreterminalPhysicalAllocation
 
 #print axioms VPSP.RadialTwistPreterminalPhysicalAllocation.pairwise_disjoint_preterminalCausticSourceTube
 #print axioms VPSP.RadialTwistPreterminalPhysicalAllocation.preterminalCausticSourceTube_subset_remote
+#print axioms VPSP.RadialTwistPreterminalPhysicalAllocation.preterminalRegularSourceSet_eq_iUnion_phaseCells_diff
 #print axioms VPSP.RadialTwistPreterminalPhysicalAllocation.preterminal_source_partition
