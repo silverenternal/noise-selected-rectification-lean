@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P2NSRSCanonicalComplementSuppression
 import Research.NoiseSelectedRectification.P1EnergyGapPosteriorTail
+import Research.NoiseSelectedRectification.P1ActualPosteriorAssembly
 
 /-!
 # Integrated Gaussian tail for the promoted NSR-S allocation
@@ -92,9 +93,50 @@ theorem setIntegral_residualGaussianLikelihood_le_promoted_gap_exponential
       data hclean howner hnonescape hne hx)
   simpa only [neg_div] using htail
 
+/-- The same promoted complement controls every bounded scalar posterior
+numerator.  This is the required scalar-to-bounded-Lipschitz transfer at the
+allocation level: no observable-specific physical region is chosen.  The
+evidence lower bound needed after normalization remains a separate N3 node. -/
+theorem norm_setIntegral_test_mul_residualGaussianLikelihood_le_promoted_gap
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (test : NSRSAmbient d → ℝ) (bound : ℝ)
+    (hbound : ∀ x, ‖test x‖ ≤ bound)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    ‖∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ,
+      test x * residualGaussianLikelihood data epsilon x ∂mu‖ ≤
+      bound * Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2))) := by
+  have hlike_nonneg : ∀ x, 0 ≤ residualGaussianLikelihood data epsilon x :=
+    fun x => Real.exp_nonneg _
+  have hlike_integrable : Integrable (residualGaussianLikelihood data epsilon) mu := by
+    rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+    exact integrable_energyGapLikelihood mu (measurable_residualEnergy data hclean)
+      (residualEnergy_nonneg data) hepsilon
+  have hscalar := setIntegral_residualGaussianLikelihood_le_promoted_gap_exponential
+    data hclean howner hnonescape hne mu hepsilon
+  have hbound_nonneg : 0 ≤ bound := by
+    rcases hne with ⟨x, _⟩
+    exact (norm_nonneg _).trans (hbound x)
+  calc
+    ‖∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ,
+        test x * residualGaussianLikelihood data epsilon x ∂mu‖ ≤
+        bound * ∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ,
+          residualGaussianLikelihood data epsilon x ∂mu :=
+      VPSP.P1ActualPosteriorAssembly.norm_setIntegral_test_mul_le_scalarComplement mu
+        (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ test
+        (residualGaussianLikelihood data epsilon) bound hbound hlike_nonneg hlike_integrable.integrableOn
+    _ ≤ bound * Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2))) :=
+      mul_le_mul_of_nonneg_left hscalar hbound_nonneg
+
 end
 
 end VPSP.P2NSRSPromotedComplementTail
 
 #print axioms VPSP.P2NSRSPromotedComplementTail.continuous_residualEnergy
 #print axioms VPSP.P2NSRSPromotedComplementTail.setIntegral_residualGaussianLikelihood_le_promoted_gap_exponential
+#print axioms VPSP.P2NSRSPromotedComplementTail.norm_setIntegral_test_mul_residualGaussianLikelihood_le_promoted_gap
