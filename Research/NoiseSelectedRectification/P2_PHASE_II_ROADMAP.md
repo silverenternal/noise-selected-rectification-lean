@@ -84,6 +84,11 @@ The exact measurability and the weakest useful exponent remain P2-G0 proof
 obligations. If one of these fields cannot be derived or stated without
 hidden chart data, that failure narrows or kills the target class.
 
+The current standalone formulation, its target coefficient, and its explicit
+non-conclusions are fixed in [P2_G0_EXACT_CLASS.md](P2_G0_EXACT_CLASS.md).
+That document is the P2-G0 source of truth; later modules may not replace its
+physical-incidence or near-level-nonescape clauses with an atlas certificate.
+
 ## The two independent proof tracks
 
 ~~~
