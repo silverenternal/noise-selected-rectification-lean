@@ -243,6 +243,97 @@ theorem root_weight_length_le_packingGaussianIntegral
         Real.exp ((separation / 4) ^ 2 / 4) * Real.exp (-x ^ 2 / 8) ∂volume := by
       rfl
 
+/-- Finite physical root families satisfy one genuine packing inequality. The
+index type is the literal root subtype, so no externally selected enumeration
+appears. This is the finite summation stage before the countable limit. -/
+theorem finite_root_packing_sum_le_integral
+    (profile : UniformlySeparatedSimpleRootProfile)
+    {separation : ℝ} (hseparation : 0 < separation)
+    (hrootsep : ∀ ⦃r s : ℝ⦄, r ∈ profile.roots → s ∈ profile.roots → r ≠ s →
+      separation ≤ |r - s|)
+    (t : Finset profile.roots) :
+    (∑ r ∈ t, (separation / 2) * Real.exp (-(r : ℝ) ^ 2 / 4)) ≤
+      ∫ x in ⋃ r ∈ t, rootPackingInterval (r : ℝ) separation,
+        Real.exp ((separation / 4) ^ 2 / 4) * Real.exp (-x ^ 2 / 8) ∂volume := by
+  classical
+  let cell : profile.roots → Set ℝ := fun r => rootPackingInterval (r : ℝ) separation
+  let majorant : ℝ → ℝ := fun x =>
+    Real.exp ((separation / 4) ^ 2 / 4) * Real.exp (-x ^ 2 / 8)
+  have hmeas : ∀ r ∈ t, MeasurableSet (cell r) := by
+    intro r _hr
+    exact measurableSet_rootPackingInterval (r : ℝ) separation
+  have hpair : Set.Pairwise (↑t) (Function.onFun Disjoint cell) := by
+    intro r hr s hs hrs
+    have hcoe_ne : (r : ℝ) ≠ (s : ℝ) := fun h => hrs (Subtype.ext h)
+    exact rootPackingInterval_disjoint hseparation (hrootsep r.property s.property hcoe_ne)
+  have hmajorant_integrable : Integrable majorant volume :=
+    integrable_packingGaussianKernel.const_mul _
+  have hint : ∀ r ∈ t, IntegrableOn majorant (cell r) volume := by
+    intro r _hr
+    exact hmajorant_integrable.integrableOn
+  have hunion := integral_biUnion_finset t hmeas hpair hint
+  have hsum :
+      (∑ r ∈ t, (separation / 2) * Real.exp (-(r : ℝ) ^ 2 / 4)) ≤
+        ∑ r ∈ t, ∫ x in cell r, majorant x ∂volume := by
+    apply Finset.sum_le_sum
+    intro r hr
+    simpa [cell, majorant] using
+      root_weight_length_le_packingGaussianIntegral (r := (r : ℝ)) hseparation
+  calc
+    (∑ r ∈ t, (separation / 2) * Real.exp (-(r : ℝ) ^ 2 / 4)) ≤
+        ∑ r ∈ t, ∫ x in cell r, majorant x ∂volume := hsum
+    _ = ∫ x in ⋃ r ∈ t, cell r, majorant x ∂volume := hunion.symm
+    _ = ∫ x in ⋃ r ∈ t, rootPackingInterval (r : ℝ) separation,
+        Real.exp ((separation / 4) ^ 2 / 4) * Real.exp (-x ^ 2 / 8) ∂volume := by
+      rfl
+
+/-- The separated nonperiodic profile has a genuinely summable Gaussian root
+budget.  Countability is first derived from literal physical tubes, then the
+countable integral identity for the same disjoint packing intervals supplies
+the majorant.  No root enumeration or coefficient series is a profile field. -/
+theorem summable_scaled_rootGaussian
+    (profile : UniformlySeparatedSimpleRootProfile)
+    {separation : ℝ} (hseparation : 0 < separation)
+    (hrootsep : ∀ ⦃r s : ℝ⦄, r ∈ profile.roots → s ∈ profile.roots → r ≠ s →
+      separation ≤ |r - s|) :
+    Summable (fun r : profile.roots =>
+      (separation / 2) * Real.exp (-(r : ℝ) ^ 2 / 4)) := by
+  letI : Countable profile.roots := root_set_countable profile
+  let cell : profile.roots → Set ℝ := fun r => rootPackingInterval (r : ℝ) separation
+  let majorant : ℝ → ℝ := fun x =>
+    Real.exp ((separation / 4) ^ 2 / 4) * Real.exp (-x ^ 2 / 8)
+  have hmeas : ∀ r, MeasurableSet (cell r) := by
+    intro r
+    exact measurableSet_rootPackingInterval (r : ℝ) separation
+  have hpair : Pairwise (Function.onFun Disjoint cell) := by
+    intro r s hrs
+    have hcoe_ne : (r : ℝ) ≠ (s : ℝ) := fun h => hrs (Subtype.ext h)
+    exact rootPackingInterval_disjoint hseparation (hrootsep r.property s.property hcoe_ne)
+  have hmajorant_integrable : Integrable majorant volume :=
+    integrable_packingGaussianKernel.const_mul _
+  have hsum_integrals : Summable (fun r : profile.roots =>
+      ∫ x in cell r, majorant x ∂volume) :=
+    (hasSum_integral_iUnion hmeas hpair hmajorant_integrable.integrableOn).summable
+  apply hsum_integrals.of_nonneg_of_le
+  · intro r
+    positivity
+  · intro r
+    simpa [cell, majorant] using
+      root_weight_length_le_packingGaussianIntegral (r := (r : ℝ)) hseparation
+
+/-- Removing the positive separation scale gives the actual Gaussian root
+series needed by the profile's isolated-branch budget. -/
+theorem summable_rootGaussian
+    (profile : UniformlySeparatedSimpleRootProfile)
+    {separation : ℝ} (hseparation : 0 < separation)
+    (hrootsep : ∀ ⦃r s : ℝ⦄, r ∈ profile.roots → s ∈ profile.roots → r ≠ s →
+      separation ≤ |r - s|) :
+    Summable (fun r : profile.roots => Real.exp (-(r : ℝ) ^ 2 / 4)) := by
+  have hscale_pos : 0 < separation / 2 := by linarith
+  have hscaled := summable_scaled_rootGaussian profile hseparation hrootsep
+  have hdiv := hscaled.div_const (separation / 2)
+  simpa [ne_of_gt hscale_pos] using hdiv
+
 end
 
 end VPSP.P2ProfileRootCountability
@@ -256,3 +347,6 @@ end VPSP.P2ProfileRootCountability
 #print axioms VPSP.P2ProfileRootCountability.volume_rootPackingInterval
 #print axioms VPSP.P2ProfileRootCountability.integral_const_rootPackingInterval
 #print axioms VPSP.P2ProfileRootCountability.root_weight_length_le_packingGaussianIntegral
+#print axioms VPSP.P2ProfileRootCountability.finite_root_packing_sum_le_integral
+#print axioms VPSP.P2ProfileRootCountability.summable_scaled_rootGaussian
+#print axioms VPSP.P2ProfileRootCountability.summable_rootGaussian

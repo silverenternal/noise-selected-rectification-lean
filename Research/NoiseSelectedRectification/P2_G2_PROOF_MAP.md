@@ -71,7 +71,9 @@ has three useful properties:
    root subset remains the next proof obligation.
 3. Convert the finite estimate to a `tsum`/measure-theoretic summability
    statement using the already-derived root countability; no chosen ordering is
-   permitted.
+   permitted.  This is now closed for the profile: Lean proves the scaled and
+   unscaled `exp(-r^2/4)` root budgets by `hasSum_integral_iUnion` over the
+   literal root subtype.
 4. Combine the root budget with the profile's local rank-two likelihood bound
    and the literal exterior residual gap.  Only this combined estimate may be
    called the profile low-energy-complement suppression.
