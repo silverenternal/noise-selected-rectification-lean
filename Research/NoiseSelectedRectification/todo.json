@@ -31,8 +31,10 @@
                 "P2_N0_COMPARATOR_MATRIX.md records the four-way theorem-level implication screen for the live comparator set.",
                 "P2NSRSWitnessAudit.lean checks the periodic positive witness against literal fibre, derivative, strict allocation, nonescape, true posterior, and profile-derived root-tail fields; it separately proves the two independent global failure gates.",
                 "P2NSRSCleanStratumCompatibility.lean derives local original-target-fibre chart recognition and the true normal-Gram identity from an explicit F-side compatibility predicate, without adding an atlas or posterior field."
+                ,"P2NSRSDerivedNormalScale defines a conservative positive normal lower scale directly from the inverse rank-selected derivative equivalence and proves its active-normal operator lower bound; it no longer conflates the Gram determinant with the least normal scale."
+                ,"P2NSRSDerivedLocalGeometry defines the literal residual Taylor error, an F-side quadratic Taylor-window predicate, the maximal certified-window envelope, an F-derived selected certificate, derived usable radius, and the corrected pointwise G_q integrand. The definitions introduce no atlas, posterior, target measure, user-supplied radius, or user-supplied remainder."
             ],
-            "remaining": "None. The generic compatibility predicate is intentionally only a local F-side condition; deriving it from a fully formal embedded-C2-stratum definition is the first N1 geometric obligation, not an unrecorded N0 assumption.",
+            "remaining": "The old call-site `intrinsicGqIntegrand` is now superseded for NSR-S by `derivedIntrinsicGqIntegrand`, but N0 is not closed: prove or canonically construct a measurable selection of the F-derived C² Taylor certificate (classical choice alone is not measurable), prove the resulting normal scale/window/remainder on each literal stratum has the required finite positive properties, and instantiate those definitions on both the periodic positive and escaping negative witnesses. Only then may the legacy two-argument integrand be retired from the NSR-S interface. No atlas, summable sequence, posterior law, target measure, or externally supplied radius/remainder field may enter the skeleton.",
       "scope": "Turn P2_INDEPENDENT_CLAIM.md into one formal statement skeleton for a literal finite-dimensional residual F. The structure may contain only F, its literal fibre/strata, and quantities demonstrably derived from them. Produce a four-way implication table against Léger--Vialard, Cottom--Olsson, Ievlev, Minea--Păltănea, Barbe, and singular-learning comparators. Do not add an atlas, a summable sequence, trace data, a posterior estimate, or a target measure as a primitive field.",
       "acceptance": [
         "The normal Gram, usable radius, strict tube family, nonescape level, and G_q integrand have explicit F-side definitions.",
@@ -40,7 +42,7 @@
         "Each comparator is classified by theorem assumptions and conclusion, never keyword similarity.",
         "A human proof blueprint precedes every new Lean theorem declaration."
       ],
-            "status": "completed",
+            "status": "in_progress",
       "depends_on": []
     },
     {

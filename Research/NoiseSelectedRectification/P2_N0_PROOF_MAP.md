@@ -29,10 +29,23 @@ disjoint union of embedded strata `Sigma = disjointUnion S_alpha`.
    u_alpha(s) = min(tau_alpha(s), sigma_alpha(s)/(2(K_alpha(s)+1))),
    ~~~
 
-   where `tau`, `sigma`, and `K` are respectively witnessed by actual normal
-   reach, the least normal singular value of `DF`, and the actual Taylor
-   remainder.  The existing `NormalResidualLinearization.usableRadius` is the
-   local algebraic lemma for this step; NSR-S must derive its inputs.
+   where `tau`, `sigma`, and `K` are respectively a certified local Taylor
+   window, the least normal singular lower scale of `DF`, and the actual
+   quadratic Taylor remainder.  `P2NSRSDerivedNormalScale` defines
+   `sigma(x) = (1 + ||(DF|N_x)^{-1}||)^{-1}` directly from the rank-selected
+   derivative equivalence and proves its lower-bound inequality.
+   `P2NSRSDerivedLocalGeometry` defines the exact residual Taylor error,
+   a certified window predicate, its maximal envelope, and an F-derived
+   chosen certificate.  The existing `usableRadiusFrom` is only the fixed
+   algebraic combination; it is no longer an admissible API for caller-supplied
+   `reach` or `remainder` in the NSR-S route.
+
+   **Current boundary.** Classical selection of a local certificate does not
+   establish that the selected window/remainder is measurable.  The final
+   class must prove or canonically construct a measurable selection from the
+   `C^2` residual; it may not add a measurable radius field.  Similarly, the
+   supremal envelope is a derived envelope, not automatically a certified
+   endpoint.  These are N0 proof obligations, deliberately kept visible.
 
 3. **Literal physical allocation.** The images of the usable windows form a
    strict disjoint family.  The allocation is their union and the cemetery is
@@ -52,7 +65,10 @@ disjoint union of embedded strata `Sigma = disjointUnion S_alpha`.
      dH^(d_alpha)(s).
    ~~~
 
-   It is a displayed condition on the fibre geometry.  A later proof must
+   The Lean pointwise object is `derivedIntrinsicGqIntegrand`: it uses the
+   normal Gram only for the reciprocal volume coefficient and the distinct
+   derivative-derived lower scale for Taylor penalties.  It is a displayed
+   condition on the fibre geometry.  A later proof must
    derive, from this single integral, the countable tail and every local
    dominated-convergence envelope.  It may not append `Summable` as another
    hypothesis.
@@ -78,7 +94,7 @@ stratum theorem derives it from a more geometric definition.
 | NSR-S field | Existing reusable result | Required new derivation | Failure witness |
 | --- | --- | --- | --- |
 | normal Gram | `P1CleanStratumLocalGeometry` / `P2PositiveProductNormalChart` | connect the derivative range to the literal stratum normal on measurable cells | rank-only information without fibre compatibility |
-| usable radius | `P2NormalResidualGeometry` | obtain reach, normal lower scale, and Taylor `K` from `F` | shrinking scale/remainder regimes |
+| usable radius | `P2NSRSDerivedNormalScale`, `P2NSRSDerivedLocalGeometry` | prove a measurable canonical Taylor-window selection from `F`; use the derived normal lower scale rather than Gram determinant as `sigma` | shrinking scale/remainder regimes |
 | physical nonescape | `P2ResidualNonescape`, `P2StrictPhysicalIncidence` | derive literal strict tubes from the same usable windows | `P2NearLevelGapCounterexample` |
 | global complexity | `P1GqIntrinsicCellTail`, `P1SingleIntegralEnergyAtlasBridge` | turn the Hausdorff `G_q(F)` into chart-cell masses without a supplied atlas budget | `P1EscapingTubeComplexity` and actual posterior non-tightness |
 | posterior quotient | `P1CertifiedPhysicalAtlasTheorem`, `P1ActualPosteriorAssembly` | instantiate their conditional certificate from preceding rows | any missing live denominator or common partition |
@@ -106,3 +122,42 @@ For every subsequent Lean module, add a short section to this proof map first
 containing: theorem statement, the preceding nodes used, the analytic step
 not provided by Mathlib, and a failure mode.  Only then formalize.  A green
 Lean declaration with an unmatched blueprint node is not promotable.
+
+## Measurable certificate-selection subproblem (N0-live)
+
+The local certificate correspondence is
+
+~~~
+  C(x) = { (r,K) in (0,1] x [0,infty) :
+           |R(z)-R(x)-DR(x)(z-x)| <= K |z-x|^2
+           for every z in B(x,r) }.
+~~~
+
+`P2NSRSDerivedLocalGeometry` defines this correspondence literally. A
+classical `choose` witness is useful for pointwise radius algebra, but it is
+not a Borel construction and therefore cannot enter a Hausdorff integral.
+The next proof node must proceed in the following order.
+
+1. Prove that an explicitly **closed, bounded** truncated correspondence
+   `C_M(x)` has Borel graph (or prove the stronger lower-measurability
+   formulation needed below) from the `C²` residual. Strict balls and the
+   open condition `r>0` are not closed-valued, so they cannot simply be fed
+   into a selection theorem.
+2. Apply the Kuratowski--Ryll-Nardzewski theorem only after checking its
+   actual hypotheses: nonempty closed values in a Polish target and weak
+   measurability. If only a Borel/analytic graph is available, record the
+   weaker Jankov--von Neumann conclusion and do not call it a Borel selector.
+3. Select the first nonempty compact truncation measurably, then use a fixed
+   rational shrink (for example `r/2`) to recover a strict certified window.
+   This avoids asserting that a supremal radius is itself certified.
+4. Prove that this **specific** selector is finite and positive on every
+   literal stratum and replace the temporary classical-choice definition in
+   the global `G_q` path.
+
+Reference boundary recorded before formalization: the classical
+Kuratowski--Ryll-Nardzewski selection theorem gives a measurable selector
+for a weakly measurable correspondence with nonempty closed values in a
+Polish space; “Borel graph” by itself is not silently treated as that
+hypothesis. A modern statement of the compact-valued form is recorded in the
+local research ledger, with the original source retained for final
+paper-level citation.

@@ -408,6 +408,8 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.RadialTwistPreterminalMidpointFixedEvidence,
     `Research.NoiseSelectedRectification.RadialTwistPreterminalMidpointScalarComponents,
     `Research.NoiseSelectedRectification.P2NSRSCanonicalCellDistortion,
+    `Research.NoiseSelectedRectification.P2NSRSDerivedNormalScale,
+    `Research.NoiseSelectedRectification.P2NSRSDerivedLocalGeometry,
     `Research.NoiseSelectedRectification.CausticGaussianTail,
     `Research.CommutatorSafeChannelFreezing.QFUSCounterexamples,
     `Research.CommutatorSafeChannelFreezing.QFUSAffineCodimTwo,
