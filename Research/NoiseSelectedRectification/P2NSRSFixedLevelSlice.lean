@@ -249,10 +249,79 @@ theorem exists_compact_lipschitz_owned_inverseTangentSlice
     apply hs.mpr
     rfl
 
+/-- On the same certified product cell, the fixed-level slice has exactly the
+literal owned stratum portion as its image.  Unlike the preceding one-sided
+ownership result, this equality is suitable for an eventual cellwise
+Hausdorff integral: it is derived from the existing product-cell recognition
+equivalence and does not posit a new fibre parametrisation. -/
+theorem exists_owned_inverseTangentSlice_image_cell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    [MeasurableSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [BorelSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [MeasurableSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    [BorelSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)] :
+    ∃ K : ℝ≥0, ∃ rho : ℝ, 0 < rho ∧
+      let chart := rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x
+      let tangentCell := Metric.closedBall (chart x).2 rho
+      let productCell := Metric.closedBall (chart x).1 rho ×ˢ tangentCell
+      IsCompact tangentCell ∧ MeasurableSet tangentCell ∧
+      LipschitzOnWith K (inverseTangentSlice data hclean x) tangentCell ∧
+      Set.InjOn (inverseTangentSlice data hclean x) tangentCell ∧
+      (inverseTangentSlice data hclean x) '' tangentCell =
+        data.stratum alpha ∩ chart.symm '' productCell := by
+  rcases exists_compact_lipschitz_owned_inverseProductSubcell
+    data hclean howner alpha hx with
+    ⟨K, rho, hrho, htarget, _hcompact, _hmeas, hlip, hslice⟩
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let tangentCell := Metric.closedBall (chart x).2 rho
+  let productCell := Metric.closedBall (chart x).1 rho ×ˢ tangentCell
+  have hmaps : Set.MapsTo (Prod.mk (chart x).1) tangentCell productCell := by
+    intro u hu
+    exact ⟨Metric.mem_closedBall_self hrho.le, hu⟩
+  have hbase : (chart x).1 = derivativeRangeProjection
+      (fderiv ℝ data.forward x) (data.forward x) := by
+    rw [rankSelectedOrthogonalProductChart_fst]
+  refine ⟨K, rho, hrho, isCompact_closedBall _ _, Metric.isClosed_closedBall.measurableSet,
+    ?_, ?_, ?_⟩
+  · have hcomp := hlip.comp (LipschitzWith.prodMk_left (chart x).1).lipschitzOnWith hmaps
+    change LipschitzOnWith K (fun u => chart.symm ((chart x).1, u)) tangentCell
+    simpa [Function.comp_def, chart, tangentCell, productCell] using hcomp
+  · intro u hu v hv huv
+    have hu_target : ((chart x).1, u) ∈ chart.target := htarget (hmaps hu)
+    have hv_target : ((chart x).1, v) ∈ chart.target := htarget (hmaps hv)
+    have hpairs : ((chart x).1, u) = ((chart x).1, v) := by
+      apply chart.symm.injOn hu_target hv_target
+      change chart.symm ((chart x).1, u) = chart.symm ((chart x).1, v) at huv
+      exact huv
+    exact congrArg Prod.snd hpairs
+  · ext y
+    constructor
+    · rintro ⟨u, hu, rfl⟩
+      refine ⟨?_, ⟨((chart x).1, u), hmaps hu, rfl⟩⟩
+      have hs := (hslice ((chart x).1, u) (hmaps hu)).mpr (by simp [hbase])
+      change chart.symm ((chart x).1, u) ∈ data.stratum alpha
+      exact hs
+    · rintro ⟨hy, q, hq, rfl⟩
+      have hqfst : q.1 = (chart x).1 := by
+        have hq_deriv := (hslice q hq).mp hy
+        rw [hbase]
+        exact hq_deriv
+      refine ⟨q.2, hq.2, ?_⟩
+      change chart.symm ((chart x).1, q.2) = chart.symm q
+      congr 1
+      exact Prod.ext hqfst.symm rfl
+
 end
 end VPSP.P2NSRSFixedLevelSlice
 
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_lipschitz_owned_inverseTangentSlice
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_inverseTangentSlice_image_cell
 #print axioms VPSP.P2NSRSFixedLevelSlice.contDiffAt_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.hasFDerivAt_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent

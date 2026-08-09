@@ -40,10 +40,11 @@ inside a statement named `coarea`.
    `exists_compact_lipschitz_owned_inverseTangentSlice` directly from the
    existing inverse-product ownership cell.  Its output includes injectivity
    on the compact tangent cell, which is the structural premise for the
-   fixed-level area formula.  A later exact-image node is required if the
-   assembly needs to identify the whole stratum portion rather than integrate
-   over the certified image itself.  This is a definition/ownership node, not
-   an area claim.
+   fixed-level area formula.  The stronger
+   `exists_owned_inverseTangentSlice_image_cell` identifies its image exactly
+   with the literal stratum intersected with the corresponding inverse-chart
+   product-cell image.  This is a definition/ownership node, not an area
+   claim.
 2. **A2 — derivative-block identity — base block closed; cellwise Gram
    pending.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
    `tau` by composing the strict inverse-chart derivative with the frozen
