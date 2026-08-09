@@ -119,8 +119,11 @@ enumeration, remains the index throughout.
    ~~~
 
    and a small-noise threshold depending only on the shared coercivity
-   constant `c`. This must produce one integrable product-Gaussian majorant
-   times `exp(-r^2/4)`, uniform in the literal root `r`.
+   constant `c`. This is now formalized in
+   `P2ProfileGaussianDensity.lean`: it produces one product-Gaussian
+   majorant times `exp(-r^2/4)`, uniform in the literal root `r`. The
+   threshold is explicitly `(1-rho)c/2`, so the proof records rather than
+   hides the amount of likelihood coercivity consumed by the shifted prior.
 3. Integrate that majorant to obtain the *per-root* actual estimate
 
    ~~~
