@@ -122,6 +122,14 @@
         "No compact-bridge estimate with the known exp(1/c) loss is reused as if uniform.",
         "A preterminal field limit is not promoted to a terminal path, RLF, generator, or Brenier conclusion."
       ],
+      "completed_substeps": [
+        "RadialTwistPreterminalPhysicalAllocation fixes a literal regular/caustic/exterior partition before refresh, time, target, or truncation are introduced.",
+        "RadialTwistPreterminalPhysicalComponents proves exact three-way reassembly of the genuine finite positive-refresh scalar evidence and Bochner vector numerator.",
+        "RadialTwistPreterminalThreeWayQuotient packages those same six components into the actual posterior quotient and proves its equality to posteriorVelocity; the source partition is explicitly independent of (c,t,z).",
+        "RadialTwistPreterminalUniformSourceTail records the genuine target-uniform scalar tail bound on every closed preterminal time interval and formally proves that the compact-bridge multiplier at R(c)=2/c diverges, so exp(1/c) cannot be reused as a uniform estimate.",
+        "RadialTwistTerminalAdvectedEnvelope proves only fixed-centre terminal boundedness and a formal shrinking-spike obstruction to deriving a common L1 envelope from pointwise terminal convergence."
+      ],
+      "remaining": "Derive actual target-sensitive regular-phase and caustic-phase bounds for both scalar and vector labelled components, then use them (with an explicit target/time regime) to prove the four component limits required by RadialTwistPreterminalFullBranchQuotientGate. The current scalar adaptive tail is only one outside ingredient; it cannot bound the vector numerator or close the full quotient. A terminal characteristic/RLF route remains separate until a common advected L1 envelope is proved.",
       "status": "pending",
       "depends_on": []
     },
