@@ -17,7 +17,8 @@ complement estimates remain separate obligations of the scalar proof.
 
 namespace VPSP.RadialTwistPreterminalMidpointTubeBridge
 
-open Set
+open Filter Set
+open scoped Topology
 open VPSP.GaussianRadialTwist
 open VPSP.RadialTwistBalancedPhaseGeometry
 open VPSP.RadialTwistBalancedPhaseCovering
@@ -45,9 +46,35 @@ theorem midpointAdaptivePositiveTube_subset_preterminalCaustic
   rw [integerCausticRadiusSq_ofNat] at hx
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
+/-- The shrinking midpoint width eventually fits the fixed physical caustic
+width.  The bound is not a new schedule assumption: it is a consequence of
+the previously proved adaptive-width convergence. -/
+theorem eventually_midpointAdaptiveWidth_le_preterminalCausticHalfWidth :
+    ∀ᶠ epsilon : ℝ in 𝓝[>] 0,
+      midpointAdaptiveSquaredRadiusWidth epsilon ≤ preterminalCausticHalfWidth Real.pi := by
+  exact midpointAdaptiveSquaredRadiusWidth_tendsto_zero.eventually
+    (Iic_mem_nhds (preterminalCausticHalfWidth_pos Real.pi_pos))
+
+/-- Consequently the complete positive-index part of the adaptive tube
+family is eventually contained in the fixed literal caustic component. -/
+theorem eventually_iUnion_midpointAdaptivePositiveTubes_subset_preterminalCaustic :
+    ∀ᶠ epsilon : ℝ in 𝓝[>] 0,
+      (⋃ n : ℕ, midpointAdaptiveIntegerPhaseTube epsilon (n : ℤ)) ⊆
+        preterminalCausticSourceSet Real.pi := by
+  filter_upwards [eventually_midpointAdaptiveWidth_le_preterminalCausticHalfWidth]
+    with epsilon hwidth
+  intro x hx
+  rcases Set.mem_iUnion.mp hx with ⟨n, hn⟩
+  apply Set.mem_iUnion.mpr
+  exact ⟨n, midpointAdaptivePositiveTube_subset_preterminalCaustic hwidth n hn⟩
+
 end
 
 end VPSP.RadialTwistPreterminalMidpointTubeBridge
 
 #print axioms
   VPSP.RadialTwistPreterminalMidpointTubeBridge.midpointAdaptivePositiveTube_subset_preterminalCaustic
+#print axioms
+  VPSP.RadialTwistPreterminalMidpointTubeBridge.eventually_midpointAdaptiveWidth_le_preterminalCausticHalfWidth
+#print axioms
+  VPSP.RadialTwistPreterminalMidpointTubeBridge.eventually_iUnion_midpointAdaptivePositiveTubes_subset_preterminalCaustic
