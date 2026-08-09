@@ -21,9 +21,11 @@ The raw window correspondence has open radii and arbitrary real remainder
 constants.  A least integer grid witness removes both noncanonicities.  It
 does not by itself prove Borel measurability, but reduces that question to
 the Borel status of the countable certificate layers
-`{x : IsIntegerTaylorCertificate F x n}`.  Once those layers are Borel,
-the first-hit selector is Borel by a countable partition; no opaque
-measurable-selection choice is needed.
+`{x : IsIntegerTaylorCertificate F x n}`. Once those layers are Borel, the
+first-hit selector is Borel by a countable partition;
+`P2NSRSDerivedLocalGeometry.measurable_canonicalTaylorCertificateIndex`
+formalizes this exact implication using Mathlib's `measurable_find`. No
+opaque measurable-selection choice is used.
 
 ## Inputs and failure boundary
 

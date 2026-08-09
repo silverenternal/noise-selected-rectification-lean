@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSDerivedNormalScale
+import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
 /-!
 # F-derived local Taylor geometry for NSR-S
@@ -63,6 +64,14 @@ def HasIntegerTaylorCertificates
     (data : NSRSFibreSkeleton d m ι) : Prop :=
   ∀ x, ∃ n, IsIntegerTaylorCertificate data x n
 
+/-- Borelness of the literal countable Taylor-certificate layers.  This is
+the exact analytic/descriptive-set-theoretic obligation left by the canonical
+construction; it contains no selector as data. -/
+def HasBorelIntegerTaylorLayers
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) : Prop :=
+  ∀ n, MeasurableSet {x | IsIntegerTaylorCertificate data x n}
+
 /-- Least valid integer Taylor certificate.  This is the canonical
 replacement for a `Classical.choose` pair in the eventual global `G_q`
 path. -/
@@ -101,6 +110,40 @@ theorem canonicalTaylorWindow_pos
     (x : NSRSAmbient d) : 0 < canonicalTaylorWindow data hgrid x := by
   unfold canonicalTaylorWindow
   positivity
+
+/-- Once its literal certificate layers are Borel, the least-index selector
+is Borel by Mathlib's countable `Nat.find` construction.  This is a genuine
+first-hit measurable map, not a measurable-selection axiom. -/
+theorem measurable_canonicalTaylorCertificateIndex
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (hlayers : HasBorelIntegerTaylorLayers data) :
+    Measurable (canonicalTaylorCertificateIndex data hgrid) := by
+  classical
+  change Measurable (fun x => Nat.find (hgrid x))
+  exact measurable_find (p := fun x n => IsIntegerTaylorCertificate data x n) hgrid hlayers
+
+/-- The canonical radius inherits Borel measurability from its first-hit
+index. -/
+theorem measurable_canonicalTaylorWindow
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (hlayers : HasBorelIntegerTaylorLayers data) :
+    Measurable (canonicalTaylorWindow data hgrid) := by
+  let radius_of_index : ℕ → ℝ := fun n => ((n + 1 : ℕ) : ℝ)⁻¹
+  have hradius : Measurable radius_of_index := measurable_of_countable radius_of_index
+  exact hradius.comp (measurable_canonicalTaylorCertificateIndex data hgrid hlayers)
+
+/-- The canonical Taylor remainder is likewise Borel once the certificate
+layers have been proved Borel. -/
+theorem measurable_canonicalTaylorRemainder
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (hlayers : HasBorelIntegerTaylorLayers data) :
+    Measurable (canonicalTaylorRemainder data hgrid) := by
+  let remainder_of_index : ℕ → ℝ := fun n => n + 1
+  have hremainder : Measurable remainder_of_index := measurable_of_countable remainder_of_index
+  exact hremainder.comp (measurable_canonicalTaylorCertificateIndex data hgrid hlayers)
 
 /-- The canonical first-hit `G_q` integrand.  The outstanding Borel-layer
 proof concerns this named construction, not an arbitrary chosen witness. -/
@@ -235,3 +278,5 @@ end VPSP.P2NSRSDerivedLocalGeometry
 
 #print axioms VPSP.P2NSRSDerivedLocalGeometry.derivedLocalWindow_pos
 #print axioms VPSP.P2NSRSDerivedLocalGeometry.maximalCertifiedWindow_pos
+#print axioms VPSP.P2NSRSDerivedLocalGeometry.measurable_canonicalTaylorCertificateIndex
+#print axioms VPSP.P2NSRSDerivedLocalGeometry.measurable_canonicalTaylorWindow
