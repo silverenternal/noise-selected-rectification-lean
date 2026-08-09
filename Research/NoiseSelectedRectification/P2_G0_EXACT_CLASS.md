@@ -57,13 +57,19 @@ literal fibre.
    ~~~
 
    Thus `|F(s+v)-y0| >= sigma_alpha(s)|v|/2` for `|v|<u_alpha(s)`.
-3. **Physical incidence.** The union of the literal usable normal tubes is
-   equipped with a measurable physical allocation obtained from their actual
-   geometry.  The proof must show either that the tubes are disjoint after
-   shrinking by the derived radii, or that overlaps admit a stated
-   lowest-codimension incidence allocation with no multiplicity loss.  An
-   arbitrary chart priority or a separately assumed summable overlap weight is
-   excluded.
+3. **Physical incidence: strict first theorem class.** The first P2 theorem
+   class requires the literal usable normal-tube images to be pairwise
+   disjoint across distinct strata.  Their physical allocation is therefore
+   the tubes themselves, their union is literal, and their cemetery is its
+   literal complement.  This is a finite-dimensional condition on `F`, its
+   fibre, and the derived radii; it is not an atlas certificate, an arbitrary
+   chart priority, or a summable overlap weight.
+
+   A later *incidence extension* may allow overlaps only after deriving a
+   canonical allocation and proving normal-trace preservation from the actual
+   geometry.  That extension is deliberately not an assumption or conclusion
+   of the first P2 theorem.  It remains open rather than being hidden inside
+   the word "allocation".
 4. **Near-level nonescape.** For some `delta>0`,
 
    ~~~
@@ -119,6 +125,8 @@ The class has already passed three nontrivial calibration gates:
 - the new `Q(x,y)` witness has one regular sheet and a uniform normal scale,
   but violates near-level nonescape.
 
-The remaining P2-G0 obligation is to replace the prose incidence condition by
-a finite-dimensional measurable statement that is strong enough for P2-G2 yet
-does not smuggle in an atlas certificate or a posterior conclusion.
+The remaining P2-G0 obligation is to encode the strict literal-tube
+disjointness and measurability condition in finite-dimensional form, then
+verify it on the positive profile without importing a certified atlas.  Only
+after the resulting first theorem route is closed should an overlap/incidence
+extension be designed.

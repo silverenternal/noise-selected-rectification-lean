@@ -59,10 +59,12 @@ weights or a posterior conclusion.
    on which the Euclidean normal offset is unique within the relevant stratum
    and the Taylor remainder is bounded by K_alpha(s)|v|^2. Its usable radius
    is at most min(tau_alpha(s), sigma_alpha(s)/(2(K_alpha(s)+1))).
-3. **Cross-stratum incidence control.** Distinct strata may meet only through
-   a stated local incidence model or have separated usable normal
-   neighbourhoods. This is a condition on the literal fibre geometry, not an
-   unproved least-index atlas convention.
+3. **Cross-stratum incidence control.** The first Phase-II theorem uses the
+   strict subclass in which distinct strata have pairwise disjoint usable
+   normal-neighbourhood images.  This is a condition on literal fibre
+   geometry, not an unproved least-index atlas convention.  A later overlap
+   extension must derive its own canonical physical trace and is not silently
+   included in the initial theorem class.
 4. **Near-level nonescape.** For one delta>0, the literal residual sublevel
    {x : |F(x)-y| < delta} lies in the union of the usable normal
    neighbourhoods. Thus a low-energy channel at infinity cannot be hidden

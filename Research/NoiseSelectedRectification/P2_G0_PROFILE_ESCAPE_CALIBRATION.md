@@ -97,8 +97,8 @@ D_y Q(a,0) = 1 - (1 - exp(-a^2)) exp(-1) >= 1 - exp(-1) > 0.
 ~~~
 
 Thus the normal scale has a uniform positive lower bound.  Nevertheless, the
-fixed-height sequence `(n,1)` stays outside the half-width sheet tube and
-satisfies
+fixed-height sequence `(n,1)` stays outside **every** fixed sheet strip
+`|y|<rho` with `rho<=1` and satisfies
 
 ~~~
 Q(n,1) = exp(-n^2) -> 0.

@@ -39,6 +39,10 @@ def gapOnlyZeroFibre : Set (ℝ × ℝ) := {p | p.2 = 0}
 /-- A fixed physical tube about the zero fibre. -/
 def gapOnlyHalfNormalStrip : Set (ℝ × ℝ) := {p | |p.2| < (1 / 2 : ℝ)}
 
+/-- A literal fixed-width normal strip about the sole sheet.  The parameter is
+kept explicit because the obstruction is not tied to one convenient radius. -/
+def gapOnlyNormalStrip (rho : ℝ) : Set (ℝ × ℝ) := {p | |p.2| < rho}
+
 /-- The sequence remains a unit vertical distance from the zero fibre. -/
 def gapOnlyEscapingSequence (n : ℕ) : ℝ × ℝ := ((n : ℝ), 1)
 
@@ -160,6 +164,16 @@ theorem gapOnlyEscapingSequence_not_mem_gapOnlyHalfNormalStrip (n : ℕ) :
     gapOnlyEscapingSequence n ∉ gapOnlyHalfNormalStrip := by
   norm_num [gapOnlyEscapingSequence, gapOnlyHalfNormalStrip]
 
+/-- The same escaped near-level channel lies outside every fixed normal strip
+of width at most one, not merely the displayed half-width calibration. -/
+theorem gapOnlyEscapingSequence_not_mem_gapOnlyNormalStrip
+    {rho : ℝ} (hrho : rho ≤ 1) (n : ℕ) :
+    gapOnlyEscapingSequence n ∉ gapOnlyNormalStrip rho := by
+  intro hin
+  have hlt : (1 : ℝ) < rho := by
+    simpa [gapOnlyEscapingSequence, gapOnlyNormalStrip] using hin
+  exact (not_lt_of_ge hrho) hlt
+
 /-- Arbitrarily small genuine residuals occur outside one fixed physical tube. -/
 theorem exists_gapOnly_near_level_outside_halfNormalStrip {eta : ℝ} (heta : 0 < eta) :
     ∃ n : ℕ, gapOnlyEscapingSequence n ∉ gapOnlyHalfNormalStrip ∧
@@ -169,6 +183,19 @@ theorem exists_gapOnly_near_level_outside_halfNormalStrip {eta : ℝ} (heta : 0 
     Metric.tendsto_nhds.mp tendsto_gapOnlyForward_escapingSequence_zero eta heta
   obtain ⟨n, hn⟩ := eventually_atTop.1 hevent
   refine ⟨n, gapOnlyEscapingSequence_not_mem_gapOnlyHalfNormalStrip n, ?_⟩
+  simpa [Real.dist_eq] using hn n le_rfl
+
+/-- Every fixed normal strip of width at most one misses arbitrarily small
+literal residuals. -/
+theorem exists_gapOnly_near_level_outside_normalStrip
+    {rho eta : ℝ} (hrho : rho ≤ 1) (heta : 0 < eta) :
+    ∃ n : ℕ, gapOnlyEscapingSequence n ∉ gapOnlyNormalStrip rho ∧
+      |gapOnlyForward (gapOnlyEscapingSequence n)| < eta := by
+  have hevent : ∀ᶠ n : ℕ in atTop,
+      dist (gapOnlyForward (gapOnlyEscapingSequence n)) 0 < eta :=
+    Metric.tendsto_nhds.mp tendsto_gapOnlyForward_escapingSequence_zero eta heta
+  obtain ⟨n, hn⟩ := eventually_atTop.1 hevent
+  refine ⟨n, gapOnlyEscapingSequence_not_mem_gapOnlyNormalStrip hrho n, ?_⟩
   simpa [Real.dist_eq] using hn n le_rfl
 
 /-- A local zero-fibre description cannot entail a positive residual barrier
@@ -181,6 +208,17 @@ theorem no_positive_residual_gap_outside_gapOnlyHalfNormalStrip :
     exists_gapOnly_near_level_outside_halfNormalStrip hdelta
   exact (not_lt_of_ge (hgap (gapOnlyEscapingSequence n) hnoutside)) hnsmall
 
+/-- No positive residual barrier exists outside any fixed normal strip of
+width at most one.  This is the radius-uniform form of the P2-G0 obstruction. -/
+theorem no_positive_residual_gap_outside_gapOnlyNormalStrip {rho : ℝ}
+    (hrho : rho ≤ 1) :
+    ¬ ∃ delta : ℝ, 0 < delta ∧ ∀ p : ℝ × ℝ,
+      p ∉ gapOnlyNormalStrip rho → delta ≤ |gapOnlyForward p| := by
+  rintro ⟨delta, hdelta, hgap⟩
+  obtain ⟨n, hnoutside, hnsmall⟩ :=
+    exists_gapOnly_near_level_outside_normalStrip hrho hdelta
+  exact (not_lt_of_ge (hgap (gapOnlyEscapingSequence n) hnoutside)) hnsmall
+
 end
 
 end VPSP.P2NearLevelGapCounterexample
@@ -190,3 +228,4 @@ end VPSP.P2NearLevelGapCounterexample
 #print axioms VPSP.P2NearLevelGapCounterexample.fderiv_gapOnlyForward_on_zeroFibre_surjective
 #print axioms VPSP.P2NearLevelGapCounterexample.tendsto_gapOnlyForward_escapingSequence_zero
 #print axioms VPSP.P2NearLevelGapCounterexample.no_positive_residual_gap_outside_gapOnlyHalfNormalStrip
+#print axioms VPSP.P2NearLevelGapCounterexample.no_positive_residual_gap_outside_gapOnlyNormalStrip
