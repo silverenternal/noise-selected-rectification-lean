@@ -44,6 +44,32 @@ def inverseTangentSlice
       ((rankSelectedOrthogonalProductChart data.forward
         (hclean.1.of_le (by norm_num)) x x).1, u)
 
+/-- The fixed-target slice is genuinely `C¹` at the selected tangent base;
+this regularity is inherited from the strict-IFT inverse chart and the affine
+insertion of a tangent coordinate. -/
+theorem contDiffAt_inverseTangentSlice
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) :
+    ContDiffAt ℝ 1 (inverseTangentSlice data hclean x)
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 := by
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let insert : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker →
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :=
+    Prod.mk (chart x).1
+  have hinverse := contDiffAt_rankSelectedOrthogonalProductChart_symm
+    data.forward (hclean.1.of_le (by norm_num)) x
+  have hinsert : ContDiffAt ℝ 1 insert (chart x).2 := by
+    exact contDiffAt_const.prodMk contDiffAt_id
+  have hcomp := hinverse.comp (chart x).2 hinsert
+  change ContDiffAt ℝ 1 (fun u => chart.symm ((chart x).1, u)) (chart x).2
+  rw [rankSelectedOrthogonalProductChart_fst]
+  exact hcomp
+
 /-- The fixed-target slice has the exact derivative obtained by first
 inserting a tangent direction with frozen residual coordinate and then
 applying the strict inverse-product derivative.  This is the local
@@ -227,6 +253,7 @@ end
 end VPSP.P2NSRSFixedLevelSlice
 
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_lipschitz_owned_inverseTangentSlice
+#print axioms VPSP.P2NSRSFixedLevelSlice.contDiffAt_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.hasFDerivAt_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent
 #print axioms VPSP.P2NSRSFixedLevelSlice.fderiv_inverseTangentSlice_apply_eq_tangent
