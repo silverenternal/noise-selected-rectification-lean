@@ -75,6 +75,14 @@ have one named physical domain on which both the scalar denominator and vector
 numerator must be controlled. This remains a geometry/allocation result; it
 does not supply positive-refresh kernel bounds or a zero-refresh quotient.
 
+`RadialTwistPreterminalPhysicalComponents.lean` then ties the allocation to
+the genuine positive-refresh objects.  It proves an exact three-piece source
+reassembly for every integrable Bochner integrand and specializes it both to
+the real scalar source kernel and to the actual vector posterior numerator.
+The scalar target-side `ENNReal` denominator conversion is deliberately still
+open: the result prevents inconsistent source splits, but it does not pretend
+that this conversion or any limiting estimate has already been proved.
+
 ## P2-R1: required terminal path construction
 
 P2-R1 begins only after an actual preterminal field/curve exists.  Its path is
