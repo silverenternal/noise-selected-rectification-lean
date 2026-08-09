@@ -161,3 +161,12 @@ quadratic remainder, it derives the usable radius
 `min(tau, sigma/(2(K+1)))`, the half-scale nonlinear lower bound, and the
 corresponding Gaussian likelihood envelope.  It does not construct frames or
 inverse charts; those are the remaining P2-G1 obligations.
+
+`P2AffineSheetGeometry.lean` is a separate minimum positive calibration of
+the assembled residual-side atoms.  For the literal affine residual
+`F(x,y)=y`, it derives the one physical strip allocation, near-level
+nonescape, cemetery energy gap, and exact vertical normal linearization from
+the residual itself.  It contains neither a posterior density nor a
+precomputed coefficient/tail series.  It therefore demonstrates that the
+strict P2-G0 conditions are jointly nonempty without falsely suggesting that
+this one-sheet example settles the countable or variable-codimension route.

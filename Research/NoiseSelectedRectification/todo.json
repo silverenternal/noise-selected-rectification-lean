@@ -24,7 +24,8 @@
         "P2NearLevelGapCounterexample.lean gives an independent one-sheet obstruction: an exact smooth zero fibre and a uniform positive normal derivative coexist with fixed-height residuals tending to zero outside the physical sheet tube.",
         "P2ResidualNonescape.lean formalizes the near-level F-side atom without an atlas or posterior fields, derives its literal exterior norm/squared-energy barriers, and instantiates the Q witness as a formal failure for every fixed strip of width at most one.",
         "P2StrictPhysicalIncidence.lean formalizes the strict first-theorem incidence atom: a countable measurable literal tube family with pairwise physical disjointness, measurable allocation/cemetery, unique membership, and an exact same-allocation residual gap bridge.",
-        "P2NormalResidualGeometry.lean formalizes the local F-side normal atom: from an actual nonlinear residual, actual linear normal part, positive normal scale, geometric radius, and quadratic remainder, it derives the coupled usable radius, nonlinear half-scale lower bound, and real Gaussian likelihood envelope."
+        "P2NormalResidualGeometry.lean formalizes the local F-side normal atom: from an actual nonlinear residual, actual linear normal part, positive normal scale, geometric radius, and quadratic remainder, it derives the coupled usable radius, nonlinear half-scale lower bound, and real Gaussian likelihood envelope.",
+        "P2AffineSheetGeometry.lean provides an independent positive F-side calibration: the literal affine residual F(x,y)=y supplies its physical strip, near-level capture, cemetery energy gap, and exact vertical normal linearization without a posterior, an atlas, or a coefficient series."
       ],
       "acceptance": [
         "No atlas, summability datum, posterior limit, trace law, or coarea identity is inserted as a structure field.",
