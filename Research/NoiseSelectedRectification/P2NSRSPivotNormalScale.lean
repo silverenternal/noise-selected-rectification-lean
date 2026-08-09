@@ -196,6 +196,68 @@ theorem measurable_pivotDerivativeGramInverseEntry {d m : ℕ}
   · exact measurable_const
   · exact (measurable_pivotDerivativeGramAdjugateEntry f hf I i j).div hdet
 
+/-- One Euclidean output coordinate of a fixed-frame derivative image.  The
+`ofLp` coordinates are used only for finite Cramer's-rule algebra; no output
+basis is chosen pointwise. -/
+def pivotDerivativeOutputCoordinate {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (i : {j : Fin m // j ∈ I}) (k : Fin m) (x : NSRSAmbient d) : ℝ :=
+  (pivotDerivativeCoordinate f I i x).ofLp k
+
+theorem measurable_pivotDerivativeOutputCoordinate {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) (i : {j : Fin m // j ∈ I}) (k : Fin m) :
+    Measurable (pivotDerivativeOutputCoordinate f I i k) := by
+  unfold pivotDerivativeOutputCoordinate
+  change Measurable (fun x => ((EuclideanSpace.equiv (Fin m) ℝ)
+    (pivotDerivativeCoordinate f I i x)) k)
+  exact (continuous_apply k).measurable.comp
+    ((EuclideanSpace.equiv (Fin m) ℝ).continuous.measurable.comp
+      (measurable_pivotDerivativeCoordinate f hf I i))
+
+/-- A coordinate of the explicit fixed-frame left inverse
+`(V^*V)^{-1}V^*`.  This expression is total off a live pivot cell, while the
+left-inverse identity is asserted only after the positive-Gram proof. -/
+def pivotDerivativeLeftInverseEntry {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (i : {j : Fin m // j ∈ I}) (k : Fin m) (x : NSRSAmbient d) : ℝ :=
+  ∑ j : {l : Fin m // l ∈ I},
+    pivotDerivativeGramInverseEntry f I i j x * pivotDerivativeOutputCoordinate f I j k x
+
+theorem measurable_pivotDerivativeLeftInverseEntry {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) (i : {j : Fin m // j ∈ I}) (k : Fin m) :
+    Measurable (pivotDerivativeLeftInverseEntry f I i k) := by
+  classical
+  unfold pivotDerivativeLeftInverseEntry
+  apply Finset.measurable_sum Finset.univ
+  intro j _
+  exact (measurable_pivotDerivativeGramInverseEntry f hf I i j).mul
+    (measurable_pivotDerivativeOutputCoordinate f hf I j k)
+
+/-- The finite entrywise mass of the left inverse.  This is the correct
+finite-coordinate object for a direct triangle-inequality lower bound; in
+particular it contains the derivative coordinates missing from a bare
+`G^{-1}` entry mass. -/
+def pivotDerivativeLeftInverseEntryMass {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) : ℝ :=
+  ∑ i : {j : Fin m // j ∈ I}, ∑ k : Fin m,
+    |pivotDerivativeLeftInverseEntry f I i k x|
+
+theorem measurable_pivotDerivativeLeftInverseEntryMass {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) :
+    Measurable (pivotDerivativeLeftInverseEntryMass f I) := by
+  classical
+  unfold pivotDerivativeLeftInverseEntryMass
+  apply Finset.measurable_sum Finset.univ
+  intro i _
+  apply Finset.measurable_sum Finset.univ
+  intro k _
+  exact continuous_abs.measurable.comp
+    (measurable_pivotDerivativeLeftInverseEntry f hf I i k)
+
 /-- A coordinate-level size certificate for the explicit inverse.  Unlike an
 operator norm on a varying normal space, this is a finite sum on a fixed
 pivot type, so it can be glued across pivot cells without a hidden choice. -/
