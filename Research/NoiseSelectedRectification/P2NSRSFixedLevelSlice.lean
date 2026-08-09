@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSInverseProductOwnership
+import Research.NoiseSelectedRectification.P2StrictDerivativeMetricCell
 
 /-!
 # Fixed-level tangent slices of owned NSR-S inverse product cells

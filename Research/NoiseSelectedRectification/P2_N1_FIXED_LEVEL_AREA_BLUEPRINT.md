@@ -103,6 +103,13 @@ preserve secants on a thin subset while collapsing an unseen ambient
 direction.  Only after both items are available can A3 apply the injective
 Euclidean area formula.
 
+The generic extraction step is now independently kernel-checked in
+`P2StrictDerivativeMetricCell`: every strict derivative yields one
+neighbourhood on which the two-point remainder bound holds uniformly.  The
+NSR-S specialization still has to intersect that neighbourhood with the
+already-owned compact Borel product cell; this distinction is retained so the
+formal result is not inflated into a completed A2b cell.
+
 This split follows the local-linearisation route for Lipschitz area formulas:
 its good pieces require both bi-Lipschitz/secant control and volumetric
 Jacobian control.  The source is used here as a proof-design reference, not
