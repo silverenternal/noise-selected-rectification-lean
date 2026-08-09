@@ -93,10 +93,11 @@ global cell selection is what makes this theorem applicable stratumwise.
    instantiating the actual source, derivative, and injectivity hypotheses.
 4. `P2NSRSCountableOwnershipCover.lean` derives a countable open,
    branch-owned cover directly from literal ownership by the Euclidean
-   Lindelöf theorem.  It is intentionally a cover rather than a disjoint
-   measurable normal-cell partition.
-5. Refine that cover to disjoint measurable normal cells, attach the
-   quantitative radii/charts, and prove the global `dH / J` assembly.  N2
+   Lindelöf theorem, then enumerates and canonically disjointifies it into
+   Borel cells while preserving literal branch recognition.  This is still
+   not a normal-coordinate cell construction.
+5. Attach quantitative normal radii/charts to the measurable disjoint cells
+   and prove the global `dH / J` assembly.  N2
    may consume that result, but cannot replace it.
 
 No completion claim for N1 is valid until step 5 is closed without
