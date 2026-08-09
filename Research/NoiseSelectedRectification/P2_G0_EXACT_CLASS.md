@@ -179,3 +179,11 @@ Lean derives its exact zero fibre, common strip nonescape, cemetery energy
 barrier, and pointwise normal linearization from this `F`.  Thus the first
 positive G0 route now exercises variable normal scale before any countable
 tail or posterior theorem is imported.
+
+The same module now supplies the exact local P2-G1 witness for this residual:
+the inverse normal-residual chart is `w -> w/(1+x²)`, its determinant is the
+reciprocal of the normal Gram factor `1+x²`, and the resulting set-integral
+change-of-variables identity contains precisely that reciprocal.  This closes
+the variable-scale **calibration** of the volume direction; it neither creates
+general Borel normal frames nor supplies the uniform determinant/prior
+envelope required for the general posterior theorem.

@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2AffineSheetGeometry
+import Research.NoiseSelectedRectification.P2InverseResidualChartCoV
 
 /-!
 # A nonperiodic variable-normal-scale P2-G0 calibration
@@ -19,6 +20,8 @@ open VPSP.P2StrictPhysicalIncidence.StrictPhysicalTubeAllocation
 open VPSP.P2NormalResidualGeometry
 open VPSP.P2NormalResidualGeometry.NormalResidualLinearization
 open VPSP.P2AffineSheetGeometry
+open VPSP.P1RectangularNormalGram
+open VPSP.P2InverseResidualChartCoV
 
 noncomputable section
 
@@ -117,6 +120,65 @@ theorem nonperiodicSheetNormalDerivative_injective (s : ℝ) :
 theorem nonperiodicSheet_normalScale_is_actualDerivativeScale (s : ℝ) :
     (nonperiodicSheetNormalLinearization s).normalScale = 1 + s ^ 2 := rfl
 
+def nonperiodicSheetInverseNormalDerivative (s : ℝ) : ℝ →L[ℝ] ℝ :=
+  (1 + s ^ 2)⁻¹ • ContinuousLinearMap.id ℝ ℝ
+
+/-- The inverse normal-residual chart for the actual variable coefficient.
+It is defined by the derived continuous-linear inverse, so its analytic
+structure cannot drift from the determinant used in the COV identity. -/
+def nonperiodicSheetInverseNormalChart (s w : ℝ) : ℝ :=
+  nonperiodicSheetInverseNormalDerivative s w
+
+theorem nonperiodicSheetInverseNormalChart_apply (s w : ℝ) :
+    nonperiodicSheetInverseNormalChart s w = w / (1 + s ^ 2) := by
+  change ((1 + s ^ 2)⁻¹ • (ContinuousLinearMap.id ℝ ℝ)) w = w / (1 + s ^ 2)
+  simp [div_eq_mul_inv, mul_comm]
+
+theorem hasFDerivAt_nonperiodicSheet_inverseNormalChart (s w : ℝ) :
+    HasFDerivAt (nonperiodicSheetInverseNormalChart s)
+      (nonperiodicSheetInverseNormalDerivative s) w := by
+  exact (nonperiodicSheetInverseNormalDerivative s).hasFDerivAt
+
+theorem nonperiodicSheetInverseNormalChart_injective (s : ℝ) :
+    Function.Injective (nonperiodicSheetInverseNormalChart s) := by
+  intro u v huv
+  have hpositive : 0 < 1 + s ^ 2 := by positivity
+  apply mul_right_cancel₀ (ne_of_gt (inv_pos.mpr hpositive))
+  simpa [nonperiodicSheetInverseNormalChart_apply, div_eq_mul_inv] using huv
+
+theorem nonperiodicSheet_normalGramFactor (s : ℝ) :
+    normalGramFactor (nonperiodicSheetNormalDerivative s) = 1 + s ^ 2 := by
+  change ((1 + s ^ 2) • (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).normDet = 1 + s ^ 2
+  rw [LinearMap.normDet_smul, LinearMap.normDet_id, Module.finrank_self]
+  simp [Real.norm_eq_abs, abs_of_nonneg (by positivity : 0 ≤ 1 + s ^ 2)]
+
+/-- The determinant of the actual inverse residual chart is precisely the
+reciprocal normal-Gram factor. -/
+theorem nonperiodicSheet_inverseNormal_abs_det (s : ℝ) :
+    |(nonperiodicSheetInverseNormalDerivative s).det| =
+      1 / normalGramFactor (nonperiodicSheetNormalDerivative s) := by
+  rw [nonperiodicSheet_normalGramFactor]
+  change |((1 + s ^ 2)⁻¹ • (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).det| = 1 / (1 + s ^ 2)
+  rw [LinearMap.det_smul, LinearMap.det_id, Module.finrank_self]
+  simp [abs_of_pos (inv_pos.mpr (by positivity : 0 < 1 + s ^ 2))]
+
+/-- A literal local change-of-variables identity for the nonperiodic
+variable-normal-scale residual.  This instantiates the inverse orientation
+of P2-G1 on an actual chart; no coarea or posterior conclusion is used. -/
+theorem integralOn_nonperiodicSheet_inverseNormalChart
+    (s : ℝ) (u : Set ℝ) (hu : MeasurableSet u) (g : ℝ → ℝ) :
+    ∫ w in nonperiodicSheetInverseNormalChart s '' u, g w =
+      ∫ z in u, (1 / normalGramFactor (nonperiodicSheetNormalDerivative s)) *
+        g (nonperiodicSheetInverseNormalChart s z) := by
+  simpa only using integralOn_inverseResidualChart_image_eq_integralOn_reciprocalNormalGram
+    (nonperiodicSheetInverseNormalChart s)
+    (fun _ => nonperiodicSheetInverseNormalDerivative s)
+    (nonperiodicSheetNormalDerivative s) (fun _ => 1) u hu
+    (fun z _ => (hasFDerivAt_nonperiodicSheet_inverseNormalChart s z).hasFDerivWithinAt)
+    (nonperiodicSheetInverseNormalChart_injective s).injOn
+    (fun z _ => by
+      exact nonperiodicSheet_inverseNormal_abs_det s) g
+
 theorem nonperiodicSheetForward_verticalOffset (s v : ℝ) :
     nonperiodicSheetForward (s, v) - 0 = (nonperiodicSheetNormalLinearization s).residual v := by
   simp [nonperiodicSheetForward, nonperiodicSheetNormalLinearization]
@@ -135,4 +197,6 @@ end VPSP.P2NonperiodicSheetGeometry
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheet_cemetery_energy_gap
 #print axioms VPSP.P2NonperiodicSheetGeometry.hasFDerivAt_nonperiodicSheet_normalResidual
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheetNormalDerivative_injective
+#print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheet_inverseNormal_abs_det
+#print axioms VPSP.P2NonperiodicSheetGeometry.integralOn_nonperiodicSheet_inverseNormalChart
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheet_normal_lower

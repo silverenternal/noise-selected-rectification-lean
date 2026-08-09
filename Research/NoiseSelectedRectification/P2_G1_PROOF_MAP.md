@@ -4,7 +4,25 @@
 
 This is the local proof map for P2-G1.  It records an orientation issue that
 must be resolved before any existing P1 chart result is reused.  It proves no
-new nonlinear coarea statement by itself.
+general nonlinear coarea statement by itself.
+
+### Closed calibration and remaining theorem
+
+`P2NonperiodicSheetGeometry.lean` now closes all three local gates for the
+literal nonperiodic residual
+
+~~~
+F(s,v)=(1+s^2)v.
+~~~
+
+For every fixed sheet coordinate `s`, it defines the actual inverse residual
+chart `w -> w/(1+s^2)`, proves its Fréchet derivative and injectivity, derives
+`J_s=1+s^2` from the direct normal derivative, and instantiates the square
+change-of-variables formula with the coefficient `1/J_s`.  This is a useful
+variable-normal-scale calibration: the chart, determinant, and integral all
+refer to the same residual.  It is **not** the general P2-G1 theorem.  What
+remains is a measurable chart construction and a quantitative uniformity
+estimate on arbitrary Borel stratum cells of the proposed `C^2` class.
 
 ## The two coordinate maps are not interchangeable
 
@@ -147,11 +165,14 @@ that reciprocal under injectivity of the direct normal derivative.  This does
 not close P2-G1: the module deliberately requires the inverse chart,
 measurable/injective source, and determinant identity as explicit inputs.
 
-## Formal acceptance gate
+## General formal acceptance gate
 
-Promote P2-G1 only when one Lean module contains a concrete local chart,
-measurable/injective source, derivative calculation, and inverse-chart
-determinant identity.  The module must use the rectangular normal restriction
-and must display `1/J_s` in the residual-coordinate integral.  A separate
-human proof must identify the theorem supplying the countable Hausdorff
-assembly; that global step remains P2-G2/G3.
+Promote the **general** P2-G1 theorem only after a Lean module constructs the
+required chart *from the arbitrary P2-G0 data*, rather than accepting it as an
+interface field.  It must name measurable/injective source cells, calculate
+the derivative, and derive the inverse-chart determinant from the rectangular
+normal restriction, displaying `1/J_s` in the residual-coordinate integral.
+A separate human proof must identify the theorem supplying the countable
+Hausdorff assembly; that global step remains P2-G2/G3.  The nonperiodic
+calibration above is evidence that this target has the correct orientation,
+not a substitute for that construction.
