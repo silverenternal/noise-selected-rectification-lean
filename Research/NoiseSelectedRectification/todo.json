@@ -16,7 +16,7 @@
     {
       "id": "P2-G0",
       "title": "Fix the exact general theorem class and a falsification gate",
-      "scope": "Replace the legacy phrase 'countably clean fibre' in Phase-II claims by a standalone finite-dimensional residual class. State the target coefficient, selected minimum-codimension strata, topology, and every F-side hypothesis. Construct one nonperiodic realization beyond the published profile and one failure mode for every proposed indispensable global condition.",
+      "scope": "Replace the legacy phrase 'countably clean fibre' in Phase-II claims by a standalone finite-dimensional residual class. The required object and falsification gates are specified in P2_PHASE_II_ROADMAP.md; the first positive/negative calibration is recorded in P2_G0_PROFILE_ESCAPE_CALIBRATION.md. State the target coefficient, selected minimum-codimension strata, topology, and every F-side hypothesis. Construct one nonperiodic realization beyond the published profile and one failure mode for every proposed indispensable global condition.",
       "acceptance": [
         "No atlas, summability datum, posterior limit, trace law, or coarea identity is inserted as a structure field.",
         "The proposed theorem has a precise finite-dimensional statement that can be proved or refuted.",

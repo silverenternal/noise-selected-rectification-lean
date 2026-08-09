@@ -1,9 +1,16 @@
 # P1 exact theorem target: countably clean Gaussian posterior limits
 
-**Status: research statement, not a theorem.** This document fixes the
-statement that must be proved or killed before the project can make an
-independent mathematical claim. It deliberately does not use the words
-“selection”, “Flow Theory”, “Brenier”, or “rectification” in the statement.
+**Status: Phase-I technical inventory; not a theorem and not the active
+Phase-II class definition.** This document records the chart-level analytic
+obligations exposed during the first generalization attempt.  The active
+Phase-II route is [P2_PHASE_II_ROADMAP.md](P2_PHASE_II_ROADMAP.md): it must
+derive these chart/allocation inputs from a standalone residual-geometry
+package, or narrow the theorem when that derivation fails.  In particular,
+the chart-indexed assumptions below must not be copied unchanged into a
+claimed F-side theorem class.
+
+The document deliberately does not use the words “selection”, “Flow Theory”,
+“Brenier”, or “rectification” in the candidate theorem statement.
 
 ## Model and limiting object
 
