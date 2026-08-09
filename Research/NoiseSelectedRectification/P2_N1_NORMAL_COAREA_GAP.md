@@ -43,8 +43,10 @@ The local Lipschitz precondition itself is no longer a gap on the **direct**
 canonical chart: `exists_compact_lipschitz_subcell_of_source_subset` shrinks
 each positive source ball to a compact convex closed ball inside the selected
 IFT source and derives `LipschitzOnWith` from the literal `C¹` chart.  The
-remaining issue is narrower: a compatible compact product neighbourhood for
-the **inverse** chart and the nonlinear Hausdorff coarea/disintegration law.
+actual inverse chart also has a formally derived Lipschitz germ at its base
+product coordinate.  The remaining issue is narrower: choose compatible
+compact **product** neighbourhoods and prove the nonlinear Hausdorff
+coarea/disintegration law.
 
 ## Why the current N0 hypotheses are insufficient by themselves
 

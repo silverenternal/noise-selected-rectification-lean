@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P1CleanStratumProductTube
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-!
 # Strict differential of the rank-selected local product tube
@@ -20,6 +21,7 @@ tube must agree with at its base point: the inverse chart sends
 namespace VPSP.P1RankSelectedInverseTubeDifferential
 
 open Filter Topology Set
+open scoped NNReal
 open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1OrthogonalSubmersionProductChart
@@ -170,6 +172,23 @@ theorem contDiffAt_rankSelectedOrthogonalProductChart_symm
   exact hy
 
 omit [FiniteDimensional ℝ F] in
+/-- The actual rank-selected chart inverse has a derived Lipschitz germ at
+its base product coordinate.  This is a direct consequence of the strict IFT
+regularity already proved above; no smooth normal frame and no auxiliary tube
+map is inserted.  The result is deliberately a local metric statement, not a
+coarea theorem. -/
+theorem exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ∃ K : ℝ≥0, ∃ r : ℝ, 0 < r ∧
+      LipschitzOnWith K (rankSelectedOrthogonalProductChart f hf x).symm
+        (Metric.ball (rankSelectedOrthogonalProductChart f hf x x) r) := by
+  rcases ContDiffAt.exists_lipschitzOnWith
+      (contDiffAt_rankSelectedOrthogonalProductChart_symm f hf x) with
+    ⟨K, t, ht, hK⟩
+  rcases Metric.mem_nhds_iff.mp ht with ⟨r, hr, hball⟩
+  exact ⟨K, r, hr, hK.mono hball⟩
+
+omit [FiniteDimensional ℝ F] in
 /-- On a true intrinsic normal vector, the inverse product tube has the
 correct base differential: feed it the genuine range-selected normal block
 and it returns that vector.  This is the exact non-arbitrary normal-block
@@ -192,4 +211,5 @@ end VPSP.P1RankSelectedInverseTubeDifferential
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.hasStrictFDerivAt_rankSelectedOrthogonalProductChart_symm
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.contDiffAt_rankSelectedProductCoordinate
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.contDiffAt_rankSelectedOrthogonalProductChart_symm
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.rankSelectedOrthogonalProductChart_symm_derivative_apply_normal
