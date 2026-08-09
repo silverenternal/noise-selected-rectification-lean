@@ -165,11 +165,12 @@ its normalized posterior decay are now closed against the selected-sheet
 evidence floor; the literal countable-root `O(epsilon^2)` contribution is
 also closed at posterior scale.  `P2ProfileSheetObservable.lean` closes the
 bounded-continuous selected-sheet numerator DCT and exact closed-strip
-change-of-variables identity for the same ambient density.  The next open
-quantitative step is to prove that the closed/strict strip discrepancy is a
-null physical boundary, then assemble the full numerator/evidence quotient
-and bounded-Lipschitz law; it must not be hidden by swapping the strict
-physical allocation for an atlas convention.
+change-of-variables identity for the same ambient density.
+`P2ProfileSheetBoundary.lean` proves that the closed/strict discrepancy is
+precisely a null physical boundary and transports those limits to the strict
+root-disjoint allocation.  The next open quantitative step is the full
+numerator/evidence quotient and bounded-Lipschitz law; it must not be hidden
+by swapping the strict physical allocation for an atlas convention.
 
 The first P2-G0 failure theorem is already recorded separately:
 `P2NearLevelGapCounterexample.lean` proves the exact zero fibre, the

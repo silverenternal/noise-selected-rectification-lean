@@ -115,9 +115,11 @@ has three useful properties:
    `P2ProfileSheetObservable.lean` now proves the matching bounded-continuous
    observable DCT for the actual rescaled density and the exact closed-strip
    observable change-of-variables identity.  Thus the scaled selected-sheet
-   numerator limit is closed before normalization.  What remains is to
-   reconcile the closed strip with the strict physical allocation at its
-   null boundary and assemble the full numerator/evidence quotient.  In parallel,
+   numerator limit is closed before normalization.
+   `P2ProfileSheetBoundary.lean` now proves that this closed strip agrees
+   almost everywhere with the strict, root-disjoint physical sheet and
+   transports both the evidence and observable limits to that literal set.
+   What remains is to assemble the full numerator/evidence quotient.  In parallel,
    `P2ProfileRootPosteriorRemainder.lean` divides the already-derived literal
    countable root-union `O(epsilon^2)` estimate by the same full-evidence
    floor and proves its posterior weight tends to zero.  Neither result alone
@@ -182,10 +184,11 @@ enumeration, remains the index throughout.
    remainder, and the countable root union is normalized to zero from its
    literal `O(epsilon^2)` estimate.  `P2ProfileSheetObservable.lean` also
    closes the selected-sheet bounded-observable DCT and exact closed-strip
-   numerator identity.  The next exact profile obligation is a zero-measure
-   strip-boundary reconciliation followed by the full numerator/evidence
-   quotient and bounded-Lipschitz assembly, without replacing physical
-   allocation by an atlas convention.
+   numerator identity.  `P2ProfileSheetBoundary.lean` closes the zero-measure
+   strip-boundary reconciliation and transports both limits to the strict,
+   physically disjoint sheet.  The next exact profile obligation is the full
+   numerator/evidence quotient and bounded-Lipschitz assembly, without
+   replacing physical allocation by an atlas convention.
 
 This route exposes a genuine proof risk: the prior-shift inequality and the
 likelihood coercivity must leave a positive Gaussian exponent after choosing
