@@ -109,9 +109,13 @@ enumeration, remains the index throughout.
       exp(-|F_g(x,y)|^2/(2 epsilon^2)).
    ~~~
 
-   Prove positivity, integrability, and the literal two-normal
-   change-of-variables identity on each root box. Its Jacobian is exactly
-   `epsilon^2`; no branch-labelled density is allowed.
+   The positivity and density definitions are formalized in
+   `P2ProfileGaussianDensity.lean`; the literal two-normal
+   change-of-variables identity is now formalized in
+   `P2ProfileIsolatedChangeOfVariables.lean` on every measurable coordinate
+   set. Its Jacobian is exactly `epsilon^2`; no branch-labelled density is
+   allowed. Remaining here is the integrability of the actual density and
+   the root-box selection for the majorant integral.
 2. Combine `P2ProfileIsolatedRescaling` with
 
    ~~~

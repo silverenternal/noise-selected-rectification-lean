@@ -285,6 +285,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2ProfileLiteralComplementGap,
     `Research.NoiseSelectedRectification.P2ProfileIsolatedRescaling,
     `Research.NoiseSelectedRectification.P2ProfileGaussianDensity,
+    `Research.NoiseSelectedRectification.P2ProfileIsolatedChangeOfVariables,
     `Research.NoiseSelectedRectification.P1RadialLiteralCoareaCoefficient,
     `Research.NoiseSelectedRectification.P1RadialLimitingMeasure,
     `Research.NoiseSelectedRectification.P1EscapingTubeComplexity,
