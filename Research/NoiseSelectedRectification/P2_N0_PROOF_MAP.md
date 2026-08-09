@@ -136,12 +136,17 @@ The local certificate correspondence is
 `P2NSRSDerivedLocalGeometry` defines this correspondence literally. A
 classical `choose` witness is useful for pointwise radius algebra, but it is
 not a Borel construction and therefore cannot enter a Hausdorff integral.
-The next proof node must proceed in the following order.
+The next proof node must proceed in the following order.  The `C² ->`
+integer-grid-existence part of step 1 is now formalized; it uses Mathlib's
+line-segment mean-value lemma on the first-order Taylor error, followed by a
+downward-radius/upward-remainder Archimedean rounding argument.
 
 1. First attempt the stronger canonical route in
-   `P2_N0_CANONICAL_GRID_BLUEPRINT.md`: prove existence and Borelness of
-   integer-grid certificate layers, then take their least index. This avoids
-   a general selection theorem entirely.
+   `P2_N0_CANONICAL_GRID_BLUEPRINT.md`: prove Borelness of integer-grid
+   certificate layers, then take their least index.  Use a closed-ball,
+   continuous two-point Taylor inequality for the layer proof; do not call an
+   unverified projection Borel. This avoids a general selection theorem
+   entirely.
 2. If that fails, prove that an explicitly **closed, bounded** truncated
    correspondence `C_M(x)` has Borel graph (or the stronger
    lower-measurability formulation) from the `C²` residual. Strict balls and
@@ -162,3 +167,30 @@ Polish space; “Borel graph” by itself is not silently treated as that
 hypothesis. A modern statement of the compact-valued form is recorded in the
 local research ledger, with the original source retained for final
 paper-level citation.
+
+## 2026-08-10 bottleneck protocol: closed-grid Borel layers
+
+**Statement.**  For a literal finite-dimensional `C²` forward map, every
+fixed closed-grid Taylor-certificate layer is Borel; its least valid index,
+radius, and remainder are Borel and its closed-ball condition implies the
+strict-ball condition used by `G_q`.
+
+**Predecessors.**  The exact residual, the formalized
+`ContDiff R 2 -> HasIntegerTaylorCertificates` node, and the existing
+`Nat.find` selector measurability result.
+
+**Proof decomposition.**  (i) define the certificate after the compact-unit
+ball rescaling `z = x + r u`; (ii) prove its implication to the strict
+certificate; (iii) prove fixed-index closedness from continuity of `F` and
+`fderiv F` and arbitrary intersections over that compact ball; (iv) reuse
+the already-green least-index result and test both declared witnesses.
+
+**Failure gate.**  If a layer is only analytic, or the closed certificate
+does not imply the strict certificate at the selected scale, N0 stays open
+and the proof switches to the explicitly truncated KRN route.  It may not
+describe the selector as Borel.
+
+**Working method.**  This is the blueprint/dependency-graph discipline used
+in Tao's PFR formalization: fix a human statement and its predecessors first;
+a locally green lemma does not make a global theorem green until its ancestor
+chain closes.  See <https://terrytao.wordpress.com/tag/blueprint/>.

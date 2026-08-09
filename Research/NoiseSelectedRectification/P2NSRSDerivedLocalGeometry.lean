@@ -1,4 +1,6 @@
 import Research.NoiseSelectedRectification.P2NSRSDerivedNormalScale
+import Mathlib.Analysis.Calculus.ContDiffHolder.Pointwise
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
 import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
 /-!
@@ -18,6 +20,7 @@ module does not claim that a `sSup` boundary is itself a certified window.
 
 namespace VPSP.P2NSRSDerivedLocalGeometry
 
+open Filter Asymptotics Topology
 open Set
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSDerivedNormalScale
@@ -71,6 +74,136 @@ def HasBorelIntegerTaylorLayers
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι) : Prop :=
   ∀ n, MeasurableSet {x | IsIntegerTaylorCertificate data x n}
+
+/-- A `C²` literal forward map supplies an honest local quadratic Taylor
+certificate at every point.  The proof follows the Banach-space
+mean-value route already formalized in Mathlib: the first derivative is
+locally Lipschitz (here through the pointwise Hölder API), and the
+first-order Taylor error is therefore `O(‖z-x‖²)`.
+
+This is deliberately an existence theorem only.  The canonical countable
+construction below, rather than `Classical.choose`, is responsible for the
+measurable global selection. -/
+theorem exists_certifiedTaylorWindow_of_contDiff
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (x : NSRSAmbient d) :
+    ∃ r K, IsCertifiedTaylorWindow data x r K := by
+  let A := fderiv ℝ data.forward x
+  let g : NSRSAmbient d → NSRSAmbient m :=
+    fun w => data.forward w - data.forward x - A (w - x)
+  have hbig : g =O[𝓝 x] (fun z => ‖z - x‖ ^ (2 : ℝ)) := by
+    have hholder : ContDiffPointwiseHolderAt 1 (1 : unitInterval) data.forward x :=
+      hC2.contDiffAt.contDiffPointwiseHolderAt (by norm_num) 1
+    have hderivholder : ContDiffPointwiseHolderAt 0 (1 : unitInterval)
+        (fderiv ℝ data.forward) x := hholder.fderiv (by omega)
+    have hdiff : (fun z => fderiv ℝ data.forward z - A) =O[𝓝 x]
+        (fun z => ‖z - x‖ ^ (1 : ℝ)) := by
+      simpa [A] using (ContDiffPointwiseHolderAt.zero_order_iff.mp hderivholder).2
+    have hgderiv : (fun z => fderiv ℝ g z) = fun z => fderiv ℝ data.forward z - A := by
+      funext z
+      have hF : DifferentiableAt ℝ data.forward z := hC2.differentiable (by norm_num) z
+      have hh : DifferentiableAt ℝ (fun w => data.forward w - data.forward x) z := hF.sub_const _
+      have hqeq : (fun w => A (w - x)) = fun w => A w - A x := by
+        funext w
+        exact A.map_sub w x
+      have hq : DifferentiableAt ℝ (fun w => A (w - x)) z := by
+        rw [hqeq]
+        exact A.differentiableAt.sub_const _
+      change fderiv ℝ ((fun w => data.forward w - data.forward x) - fun w => A (w - x)) z = _
+      rw [fderiv_sub hh hq, fderiv_sub_const, hqeq, fderiv_sub_const]
+      rw [A.hasFDerivAt.fderiv]
+    have hgg : (fun z => fderiv ℝ g z) =O[𝓝 x] (fun z => ‖z - x‖ ^ (1 : ℝ)) := by
+      rw [hgderiv]
+      exact hdiff
+    have hgdiff : Differentiable ℝ g := by
+      intro z
+      have hh : DifferentiableAt ℝ (fun w => data.forward w - data.forward x) z :=
+        (hC2.differentiable (by norm_num) z).sub_const _
+      have hqeq : (fun w => A (w - x)) = fun w => A w - A x := by
+        funext w
+        exact A.map_sub w x
+      have hq : DifferentiableAt ℝ (fun w => A (w - x)) z := by
+        rw [hqeq]
+        exact A.differentiableAt.sub_const _
+      exact hh.sub hq
+    have hzero : g x = 0 := by
+      dsimp [g]
+      simp
+    have htwo := isBigO_norm_rpow_add_one_of_fderiv_of_apply_eq_zero (a := x) (f := g)
+      (r := (1 : ℝ)) (by norm_num) (Filter.Eventually.of_forall hgdiff) hgg hzero
+    have hpow : (fun z : NSRSAmbient d => ‖z - x‖ ^ ((1 : ℝ) + 1)) =
+        (fun z => ‖z - x‖ ^ (2 : ℝ)) := by
+      funext z
+      norm_num
+    rwa [hpow] at htwo
+  obtain ⟨K, hKpos, hK⟩ := hbig.exists_pos
+  rw [Asymptotics.IsBigOWith_def] at hK
+  obtain ⟨r, hrpos, hr⟩ := Metric.eventually_nhds_iff_ball.mp hK
+  refine ⟨min r 1, K, lt_min hrpos zero_lt_one, min_le_right _ _, hKpos.le, ?_⟩
+  intro z hz
+  have hzbig : z ∈ Metric.ball x r := Metric.mem_ball.mpr (lt_of_lt_of_le hz (min_le_left _ _))
+  have hzg := hr z hzbig
+  have hres : residualTaylorError data x z = g z := by
+    dsimp [residualTaylorError, NSRSFibreSkeleton.residual, g]
+    abel
+  rw [hres]
+  simpa [Real.norm_rpow_of_nonneg (norm_nonneg _)] using hzg
+
+/-- The unquantized F-side existence property is a direct consequence of
+`C²` regularity; no atlas or externally chosen Taylor data is introduced. -/
+theorem hasDerivedTaylorWindows_of_contDiff
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward) :
+    HasDerivedTaylorWindows data :=
+  fun x => exists_certifiedTaylorWindow_of_contDiff data hC2 x
+
+/-- Round a genuine local Taylor certificate to the fixed countable grid.
+The radius is rounded downward and the remainder upward, so the certificate
+remains a literal consequence of `F`; the countable grid adds no regularity
+assumption. -/
+theorem hasIntegerTaylorCertificates_of_hasDerivedTaylorWindows
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hlocal : HasDerivedTaylorWindows data) :
+    HasIntegerTaylorCertificates data := by
+  intro x
+  rcases hlocal x with ⟨r, K, hr, hrone, hK, hbound⟩
+  obtain ⟨nr, hnr⟩ := exists_nat_one_div_lt hr
+  obtain ⟨nK, hnK⟩ := exists_nat_gt K
+  let n := max nr nK
+  refine ⟨n, ?_⟩
+  refine ⟨by positivity, ?_, by positivity, ?_⟩
+  · rw [show ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 by norm_num]
+    exact inv_le_one_of_one_le₀ (by linarith)
+  · intro z hz
+    have hn_nr : nr ≤ n := le_max_left _ _
+    have hn_K : nK ≤ n := le_max_right _ _
+    have hrad_le : ((n + 1 : ℕ) : ℝ)⁻¹ ≤ ((nr + 1 : ℕ) : ℝ)⁻¹ := by
+      rw [show ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 by norm_num,
+        show ((nr + 1 : ℕ) : ℝ) = (nr : ℝ) + 1 by norm_num,
+        inv_eq_one_div, inv_eq_one_div]
+      exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.succ_le_succ hn_nr)
+    have hrad_lt : ((n + 1 : ℕ) : ℝ)⁻¹ < r := by
+      calc
+        ((n + 1 : ℕ) : ℝ)⁻¹ ≤ ((nr + 1 : ℕ) : ℝ)⁻¹ := hrad_le
+        _ = 1 / (nr + 1 : ℝ) := by norm_num
+        _ < r := hnr
+    have hz_r : z ∈ Metric.ball x r := Metric.mem_ball.mpr (lt_of_lt_of_le hz hrad_lt.le)
+    have hK_le : K ≤ (n + 1 : ℝ) := by
+      have : K < (nK : ℝ) := hnK
+      exact this.le.trans (by exact_mod_cast Nat.le_succ_of_le hn_K)
+    calc
+      ‖residualTaylorError data x z‖ ≤ K * ‖z - x‖ ^ 2 := hbound z hz_r
+      _ ≤ (n + 1 : ℝ) * ‖z - x‖ ^ 2 := by gcongr
+
+/-- `C²` regularity implies availability of the canonical countable Taylor
+certificate family used by the NSR-S measurable selector. -/
+theorem hasIntegerTaylorCertificates_of_contDiff
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward) :
+    HasIntegerTaylorCertificates data :=
+  hasIntegerTaylorCertificates_of_hasDerivedTaylorWindows data
+    (hasDerivedTaylorWindows_of_contDiff data hC2)
 
 /-- Least valid integer Taylor certificate.  This is the canonical
 replacement for a `Classical.choose` pair in the eventual global `G_q`
