@@ -78,6 +78,36 @@ inside a statement named `coarea`.
    already-disjoint canonical cells and derive the common scalar/BL envelope
    from a single intrinsic integrability statement.
 
+## A2b: the required metric-cell split
+
+The checked area-formula proof pattern separates two facts which are often
+incorrectly conflated.  For a tolerance `0 < delta < 1`, a compact tangent
+cell must eventually carry both:
+
+1. **Uniform two-point remainder:**
+   `||tau(u)-tau(v)-D tau(base)(u-v)|| <= delta ||u-v||` for every pair in the
+   cell.  Together with the isometric base block this yields the *two-sided*
+   `(1-delta)` / `(1+delta)` secant comparison.
+2. **Pointwise tangential Jacobian comparison:** the metric Jacobian
+   `sqrt(det((D tau)^* D tau))` must be controlled a.e. on the same cell.
+   This is logically separate from secant control and is the term used by the
+   area formula.
+
+`P2NSRSFixedLevelSlice` has already closed the premise behind the first item:
+the slice has a strict derivative with an isometric base tangent block, and a
+derived `(1+delta)` Lipschitz germ.  The still-open implementation must turn
+the strict little-o statement into one **compact Borel** two-point cell,
+derive the lower secant inequality, and separately control the tangential
+metric Jacobian.  It may not infer the second item from the first: a map can
+preserve secants on a thin subset while collapsing an unseen ambient
+direction.  Only after both items are available can A3 apply the injective
+Euclidean area formula.
+
+This split follows the local-linearisation route for Lipschitz area formulas:
+its good pieces require both bi-Lipschitz/secant control and volumetric
+Jacobian control.  The source is used here as a proof-design reference, not
+as an imported Lean theorem or an excuse to add an axiom.
+
 ## Failure gates
 
 - If A2 reveals an extra tangential Jacobian not represented by the proposed
@@ -92,10 +122,13 @@ inside a statement named `coarea`.
 ## Sources and formalization protocol
 
 Federer's coarea/area framework is the analytic source boundary; a concise
-public statement is the [Encyclopedia of Mathematics coarea
-entry](https://encyclopediaofmath.org/wiki/Coarea_formula).  A modern proof
-outline likewise factors regular pieces through local bi-Lipschitz inverse
-coordinates and applies the area formula before Fubini; see the
+public statement is the [Encyclopedia of Mathematics area
+entry](https://encyclopediaofmath.org/wiki/Area_formula).  The A2b split is
+cross-checked against a [local-linearisation proof of the Lipschitz area
+formula](https://web.math.ucsb.edu/~kcraig/math/260R_S26/The_Area_Formula_for_Lipschitz_Maps_Notes.pdf):
+its regular pieces separately require secant and Jacobian controls.  A modern
+proof outline likewise factors regular pieces through local bi-Lipschitz
+inverse coordinates and applies the area formula before Fubini; see the
 [regular-piece proof outline](https://androma.org/theorems/3078).
 
 Mathlib currently provides Hausdorff measures and ambient square
