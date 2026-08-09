@@ -145,3 +145,11 @@ one-sheet `Q` witness admits no such datum for any fixed strip of width at
 most one.  This is intentionally only one component of the exact class: it
 does **not** encode a chart atlas, a Gaussian envelope, a summability series,
 or a posterior conclusion.
+
+`P2StrictPhysicalIncidence.lean` formalizes the companion incidence atom:
+a countable measurable family of literal tube images, pairwise disjoint as
+physical sets.  It derives a measurable union, a measurable cemetery, unique
+tube ownership, and the exact union/cemetery split.  Composing it with
+`ResidualNonescapeData` yields the squared residual barrier on that same
+cemetery.  This preserves the intended first theorem class: no least-index
+partition is introduced to hide overlaps.

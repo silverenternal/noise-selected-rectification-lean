@@ -22,7 +22,8 @@
         "P2StrictProfileTubeGeometry.lean derives a common measurable, pairwise-disjoint sheet/root tube family from the profile's literal uniform geometry; no least-index allocation is used on this first theorem route.",
         "The escaping posterior residual fails uniform normal scale/intrinsic Gaussian complexity and has a genuine non-tight posterior sequence.",
         "P2NearLevelGapCounterexample.lean gives an independent one-sheet obstruction: an exact smooth zero fibre and a uniform positive normal derivative coexist with fixed-height residuals tending to zero outside the physical sheet tube.",
-        "P2ResidualNonescape.lean formalizes the near-level F-side atom without an atlas or posterior fields, derives its literal exterior norm/squared-energy barriers, and instantiates the Q witness as a formal failure for every fixed strip of width at most one."
+        "P2ResidualNonescape.lean formalizes the near-level F-side atom without an atlas or posterior fields, derives its literal exterior norm/squared-energy barriers, and instantiates the Q witness as a formal failure for every fixed strip of width at most one.",
+        "P2StrictPhysicalIncidence.lean formalizes the strict first-theorem incidence atom: a countable measurable literal tube family with pairwise physical disjointness, measurable allocation/cemetery, unique membership, and an exact same-allocation residual gap bridge."
       ],
       "acceptance": [
         "No atlas, summability datum, posterior limit, trace law, or coarea identity is inserted as a structure field.",
