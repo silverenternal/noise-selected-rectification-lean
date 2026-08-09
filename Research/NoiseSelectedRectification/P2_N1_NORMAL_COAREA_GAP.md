@@ -27,12 +27,14 @@ stratification (not as a supplied atlas field):
 4. a cellwise Jacobian distortion bound whose coefficient is eventually
    dominated by the one intrinsic `G_q(F)` integrand.
 
-The global Borel *vector* frame is now already available: 
+The global Borel *vector* frame is now already available:
 `P2NSRSMeasurableNormalFrame.lean` derives it from `DF^*` and proves that its
 active part is orthonormal and spans the true normal space at variable rank.
-What remains is not frame measurability, but a measurable **cell/radius and
-normal-coordinate selection** whose image has the correct Hausdorff COV
-law.  The normal Gram must be the derivative-derived quantity already fixed
+`P2NSRSLocalCOVCell` now also derives local Borel image and inverse control
+from the actual chart (`MeasurableEmbedding` of the source restriction), so
+the remaining issue is no longer a local Lusin--Souslin gap.  What remains is
+a *stratumwise countable measurable cell/radius selection* whose collection
+has the correct Hausdorff COV law.  The normal Gram must be the derivative-derived quantity already fixed
 in `P2NSRSFibreSkeleton.normalGram`; it must not be reintroduced as a cell
 weight.  The nonperiodic scalar sheet remains a calibration only: its exact
 `1/J` formula proves the orientation, not the generic stratified result.
@@ -86,11 +88,16 @@ global cell selection is what makes this theorem applicable stratumwise.
    transport: periodic sheet plus integer points, and the nonperiodic scalar
    sheet.  In particular, this condition is not an empty refinement of the
    class.
-3. Formalize the local normal-coordinate/area formula for one derived cell;
-   instantiate all hypotheses of Mathlib's square COV only after converting
-   the normal chart to a square coordinate.
-4. Only then build the countable Borel ownership partition and the global
-   `dH / J` assembly.  N2 may consume that result, but cannot replace it.
+3. `P2NSRSLocalCOVCell` derives the local Borel image and measurable inverse
+   control through Mathlib's `measurableEmbedding_of_fderivWithin`, after
+   instantiating the actual source, derivative, and injectivity hypotheses.
+4. `P2NSRSCountableOwnershipCover.lean` derives a countable open,
+   branch-owned cover directly from literal ownership by the Euclidean
+   Lindelöf theorem.  It is intentionally a cover rather than a disjoint
+   measurable normal-cell partition.
+5. Refine that cover to disjoint measurable normal cells, attach the
+   quantitative radii/charts, and prove the global `dH / J` assembly.  N2
+   may consume that result, but cannot replace it.
 
-No completion claim for N1 is valid until steps 3--4 are all closed without
+No completion claim for N1 is valid until step 5 is closed without
 `sorry`, user axioms, or an opaque analytic bridge.

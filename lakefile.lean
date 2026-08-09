@@ -293,6 +293,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSLocalCOVCell,
     `Research.NoiseSelectedRectification.P2NSRSOwnedLocalCOVCell,
     `Research.NoiseSelectedRectification.P2NSRSPositiveWitnessOwnership,
+    `Research.NoiseSelectedRectification.P2NSRSCountableOwnershipCover,
     `Research.NoiseSelectedRectification.P2NSRSWitnessAudit,
     `Research.NoiseSelectedRectification.P2InverseResidualChartCoV,
     `Research.NoiseSelectedRectification.RadialTwistPreterminalPhasePartition,

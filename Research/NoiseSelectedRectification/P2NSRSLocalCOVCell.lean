@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSLocalChart
+import Mathlib.MeasureTheory.Function.Jacobian
 
 /-!
 # Full local square-COV cell contract for NSR-S
@@ -18,7 +19,7 @@ obligations, recorded in `P2_N1_NORMAL_COAREA_GAP.md`.
 
 namespace VPSP.P2NSRSLocalCOVCell
 
-open Filter Set Topology
+open Filter MeasureTheory Set Topology
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1ProjectedDerivativeRankChart
@@ -126,6 +127,56 @@ theorem localCOVCell_hasFDerivWithinAt
       (localCOVCellDerivative data hclean x target_to_ambient z) s z := by
   exact hasFDerivWithinAt_ambientizedRankSelectedProductChart data.forward
     (hclean.1.of_le (by norm_num)) x z target_to_ambient s
+
+/-- The local source/image pair has the Borel control needed to use the
+chart inverse on its actual image.  This is the Lusin--Souslin bridge in the
+finite-dimensional square setting: it is derived from the named measurable
+ball, actual derivative, and local injectivity, rather than added to the
+NSR-S interface. -/
+theorem localCOVCellImage_measurable_of_source_subset
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (r : ℝ)
+    (hsource : localCOVCellSource x r ⊆
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x).source) :
+    MeasurableSet (localCOVCellImage data hclean x target_to_ambient r) := by
+  exact measurable_image_of_fderivWithin (localCOVCellSource_measurable x r)
+    (fun z hz => localCOVCell_hasFDerivWithinAt data hclean x z target_to_ambient
+      (localCOVCellSource x r))
+    (localCOVCellChart_injOn_of_source_subset data hclean x target_to_ambient
+      (localCOVCellSource x r) hsource)
+
+/-- The restriction of the actual local chart to its named source is a
+measurable embedding.  Consequently its range is Borel and the inverse on
+that range is measurable; this is the precise local inverse-control result
+required before any countable stratum assembly. -/
+theorem localCOVCellChart_restrict_measurableEmbedding_of_source_subset
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (r : ℝ)
+    (hsource : localCOVCellSource x r ⊆
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x).source) :
+    MeasurableEmbedding ((localCOVCellSource x r).restrict
+      (localCOVCellChart data hclean x target_to_ambient)) := by
+  exact measurableEmbedding_of_fderivWithin (localCOVCellSource_measurable x r)
+    (fun z hz => localCOVCell_hasFDerivWithinAt data hclean x z target_to_ambient
+      (localCOVCellSource x r))
+    (localCOVCellChart_injOn_of_source_subset data hclean x target_to_ambient
+      (localCOVCellSource x r) hsource)
 
 /-- The named image of a local NSR-S cell satisfies the genuine square
 change-of-variables identity with the literal chart derivative.  This is the
@@ -236,5 +287,7 @@ end VPSP.P2NSRSLocalCOVCell
 #print axioms VPSP.P2NSRSLocalCOVCell.localCOVCellChart_measurable
 #print axioms VPSP.P2NSRSLocalCOVCell.localCOVCellChart_injOn_of_source_subset
 #print axioms VPSP.P2NSRSLocalCOVCell.localCOVCell_hasFDerivWithinAt
+#print axioms VPSP.P2NSRSLocalCOVCell.localCOVCellImage_measurable_of_source_subset
+#print axioms VPSP.P2NSRSLocalCOVCell.localCOVCellChart_restrict_measurableEmbedding_of_source_subset
 #print axioms VPSP.P2NSRSLocalCOVCell.integralOn_localCOVCellImage_eq_integralOn_actualDerivative
 #print axioms VPSP.P2NSRSLocalCOVCell.exists_quantitative_local_targetFibreCOVCell
