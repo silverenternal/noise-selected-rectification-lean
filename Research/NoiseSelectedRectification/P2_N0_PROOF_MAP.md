@@ -225,6 +225,38 @@ the inverse by adjugate/determinant, prove a conservative lower bound, and
 (v) glue over the finite Borel partition.  The final theorem must explicitly
 state measurability and the active-normal lower-bound inequality.
 
+**Green boundary (2026-08-10).**  Steps (i)--(iii) are now formalized in
+`P2NSRSPivotNormalScale`: the derivative-image family is linearly independent
+on its matching cell, its Gram is positive definite, and its determinant is
+strictly positive.  The inverse is the explicit total
+adjugate-over-determinant formula, not a pseudoinverse; each entry is Borel
+and agrees with the genuine matrix inverse on the live cell.  The finite cell
+partition now glues the entrywise `l1` mass into a global strictly positive
+Borel candidate scale and proves its exact reduction to the matching cell.
+
+**Remaining quantitative node.**  Let `V` be the derivative-image family,
+`G = V*V` its Gram, `c` its fixed-frame coordinate vector, and
+`M = sum_ij |(G^{-1})_ij|`.  The next lemma chain must prove
+
+~~~
+  |V c|^2 = c^T G c,
+  c = G^{-1}(G c),
+  lambda_min(G) >= 1 / M,
+  |V c| >= (1 + M)^{-1} |c|.
+~~~
+
+The final inequality is intentionally conservative and is sufficient for the
+Taylor radius.  It must be proved through fixed finite Euclidean coordinates
+(quadratic form plus finite norm comparison), not asserted from an operator
+norm on a varying subtype.  This is the standard positive-definite Gram
+argument; Mathlib's `Matrix.posDef_gram_of_linearIndependent`, `PosDef.det_pos`
+and `Matrix.mul_nonsing_inv` are the trusted anchors already used above.
+The research check at this bottleneck confirmed the same proof organization:
+Gram quadratic forms are squared norms of linear combinations, while the
+Tao-style blueprint workflow demands that this node remain separately visible
+until its lower-bound conclusion is green.  See
+<https://terrytao.wordpress.com/tag/blueprint/>.
+
 **Failure gate.**  A theorem merely saying that a Moore--Penrose inverse
 exists, or a scale defined through a classical equivalence, is insufficient:
 it leaves the Borel claim unproved.  If fixed-frame dimensions cannot be
