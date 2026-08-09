@@ -11,6 +11,13 @@ The Phase-II objective is the precise theorem below. It is a research target,
 not a theorem, until every listed analytic bridge has been proved or a
 counterexample forces a narrower statement.
 
+The active independent-claim charter is
+[P2_INDEPENDENT_CLAIM.md](P2_INDEPENDENT_CLAIM.md), and the executable proof
+order is [todo.json](todo.json).  They supersede the older broad P1 planning
+record for Phase-II work: this roadmap supplies geometric background, while
+the charter fixes what may actually be claimed and the conditions that retire
+that claim.
+
 ## Candidate object
 
 Let F : R^d -> R^m be C^2, fix y : R^m, and write

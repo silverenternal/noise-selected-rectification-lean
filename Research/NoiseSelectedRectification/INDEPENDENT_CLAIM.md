@@ -1,9 +1,13 @@
 # Independent mathematical claim boundary
 
-**Status: no independent theorem is certified.** This file records the only
-candidate currently allowed to receive new proof effort. It replaces the
-earlier OU-viscosity/Brenier-selection slogan, which remains an unproved
-long-range question and is not an active manuscript claim.
+**Status: no independent theorem is certified.** This is the Phase-I research
+record for the candidate that originally received proof effort.  The active
+Phase-II claim charter is now
+[P2_INDEPENDENT_CLAIM.md](P2_INDEPENDENT_CLAIM.md); it preserves the same
+nonproper posterior-selection core but fixes a narrower F-side derivation
+contract and explicit novelty kill gates.  The earlier OU-viscosity/Brenier-
+selection slogan remains an unproved long-range question and is not an active
+manuscript claim.
 
 ## Provisionally selected candidate
 

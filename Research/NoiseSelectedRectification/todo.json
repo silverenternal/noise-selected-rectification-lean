@@ -1,132 +1,126 @@
 {
-  "schema": "nsr_phase_ii_theorem_closure",
-  "updated_at": "2026-08-09",
-  "status": "phase_ii_active",
-  "phase_i_closed": {
-    "result": "A concrete nonperiodic uniformly separated profile theorem, its normalized Gaussian posterior selection law, a sharp escaping counterexample, and their stated Lean-certified algebraic/geometric boundary are complete.",
-    "verified_boundary": "scripts/NSRTrustedBoundary.lean checks the active transitive Lean boundary without proof placeholders or user-declared axioms. This certifies the Lean declarations, not the open analytic theorems below.",
-    "publication_state": "The profile-specific theorem/manuscript is a separate completed submission route. Phase II must not retroactively overstate it as an arbitrary nonlinear coarea theorem or a flow-theory result."
+  "schema": "noise_selected_rectification_phase_ii",
+  "status": "active",
+  "selected_independent_claim": {
+    "id": "NSR-S",
+    "title": "Geometry-derived posterior selection on nonproper countably stratified fibres",
+    "source_of_truth": "P2_INDEPENDENT_CLAIM.md",
+    "statement": "Derive the genuine finite-noise posterior bounded-Lipschitz limit and minimum-normal-codimension normal-Gram/Hausdorff mixture from an F-side geometry class with one intrinsic Gaussian complexity integral; prove a realised escaping-posterior sharpness result when global control is removed.",
+    "novelty_position": "Provisionally non-subsumed by the checked comparators; no historical-priority claim is permitted until the final theorem-level source gate passes.",
+    "automatic_retirement": [
+      "A primary source subsumes the finished hypotheses and conclusion.",
+      "The proposed intrinsic complexity is equivalent to assuming a summable atlas majorant.",
+      "Physical allocation, tail control, or positive evidence cannot be derived from the declared F-side fields."
+    ]
   },
-  "phase_ii_target": {
-    "statement": "Derive, from explicit nonproper finite-dimensional residual geometry and Gaussian-prior hypotheses, a countable mixed-codimension small-noise posterior selection theorem with a bounded-Lipschitz limit and a normal-Gram/Hausdorff mixture coefficient.",
-    "mathematical_boundary": "The target is not an arbitrary-fibre slogan. It must either prove the stated chart, Jacobian, allocation, tail, and low-energy-complement consequences from checkable F-side data, or explicitly fail on a counterexample.",
-    "parallel_calibration": "For the radial OU witness, close the actual full-branch zero-refresh quotient only through a uniform moving-source/countable-phase proof. It is a calibration route, not a substitute for the general geometric theorem."
-  },
+  "closed_reusable_baseline": [
+    "Profile-specific nonperiodic mixed-codimension posterior probability law and bounded-Lipschitz limit.",
+    "Actual escaping-posterior non-tightness witness.",
+    "Conditional certified-physical-atlas posterior assembly and actual numerator/denominator quotient machinery.",
+    "Direct/inverse normal-Gram orientation, including a reusable positive-product local chart calibration.",
+    "Radial OU physical source allocation and exact preterminal numerator/denominator reassembly."
+  ],
   "active_tasks": [
     {
-      "id": "P2-G0",
-      "title": "Fix the exact general theorem class and a falsification gate",
-      "scope": "Replace the legacy phrase 'countably clean fibre' in Phase-II claims by a standalone finite-dimensional residual class. The required object and falsification gates are specified in P2_PHASE_II_ROADMAP.md; the first positive/negative calibration is recorded in P2_G0_PROFILE_ESCAPE_CALIBRATION.md. The first theorem route uses pairwise disjoint literal usable normal tubes, so its allocation is geometric rather than a least-index convention; any overlap extension is a later theorem. State the target coefficient, selected minimum-codimension strata, topology, and every F-side hypothesis. Construct one nonperiodic realization beyond the published profile and one failure mode for every proposed indispensable global condition.",
-      "completed_calibrations": [
-        "The published nonperiodic profile is a positive F-side calibration without a precomputed posterior coefficient series.",
-        "P2StrictProfileTubeGeometry.lean derives a common measurable, pairwise-disjoint sheet/root tube family from the profile's literal uniform geometry; no least-index allocation is used on this first theorem route.",
-        "The escaping posterior residual fails uniform normal scale/intrinsic Gaussian complexity and has a genuine non-tight posterior sequence.",
-        "P2NearLevelGapCounterexample.lean gives an independent one-sheet obstruction: an exact smooth zero fibre and a uniform positive normal derivative coexist with fixed-height residuals tending to zero outside the physical sheet tube.",
-        "P2ResidualNonescape.lean formalizes the near-level F-side atom without an atlas or posterior fields, derives its literal exterior norm/squared-energy barriers, and instantiates the Q witness as a formal failure for every fixed strip of width at most one.",
-        "P2StrictPhysicalIncidence.lean formalizes the strict first-theorem incidence atom: a countable measurable literal tube family with pairwise physical disjointness, measurable allocation/cemetery, unique membership, and an exact same-allocation residual gap bridge.",
-        "P2NormalResidualGeometry.lean formalizes the local F-side normal atom: from an actual nonlinear residual, actual linear normal part, positive normal scale, geometric radius, and quadratic remainder, it derives the coupled usable radius, nonlinear half-scale lower bound, and real Gaussian likelihood envelope.",
-        "P2AffineSheetGeometry.lean provides an independent positive F-side calibration: the literal affine residual F(x,y)=y supplies its physical strip, near-level capture, cemetery energy gap, and exact vertical normal linearization without a posterior, an atlas, or a coefficient series.",
-        "P2NonperiodicSheetGeometry.lean strengthens the positive route with the nonperiodic polynomial residual F(x,y)=(1+x²)y: it proves the exact noncompact zero sheet, shared physical nonescape/gap, and tangentially varying normal linearization from F itself. It now also constructs the literal inverse residual chart w -> w/(1+x²), proves injectivity and the derivative/determinant identities, and instantiates the local inverse-chart COV identity with the derived reciprocal normal-Gram coefficient."
-      ],
+      "id": "N0",
+      "title": "Freeze the NSR-S theorem class and hostile comparator boundary",
+      "scope": "Turn P2_INDEPENDENT_CLAIM.md into one formal statement skeleton for a literal finite-dimensional residual F. The structure may contain only F, its literal fibre/strata, and quantities demonstrably derived from them. Produce a four-way implication table against Léger--Vialard, Cottom--Olsson, Ievlev, Minea--Păltănea, Barbe, and singular-learning comparators. Do not add an atlas, a summable sequence, trace data, a posterior estimate, or a target measure as a primitive field.",
       "acceptance": [
-        "No atlas, summability datum, posterior limit, trace law, or coarea identity is inserted as a structure field.",
-        "The proposed theorem has a precise finite-dimensional statement that can be proved or refuted.",
-        "A source-level comparison is recorded before any novelty or generality language is promoted."
+        "The normal Gram, usable radius, strict tube family, nonescape level, and G_q integrand have explicit F-side definitions.",
+        "The profile positive witness and escaping negative witness are each tested against every declared field.",
+        "Each comparator is classified by theorem assumptions and conclusion, never keyword similarity.",
+        "A human proof blueprint precedes every new Lean theorem declaration."
       ],
       "status": "in_progress",
       "depends_on": []
     },
     {
-      "id": "P2-G1",
-      "title": "Close the nonlinear local normal-volume identity",
-      "proof_map": "P2_G1_PROOF_MAP.md fixes the determinant direction: J is the direct normal-residual factor, while the inverse residual chart needed for the posterior carries 1/J. P1LocalNormalChartCoV is a full-output conditional bridge only and is not a drop-in proof.",
-      "completed_calibration": "P2ProfileSheetDerivative.lean derives the actual rank-one sheet derivative/vector (g(s),-1), the rank-two isolated-root derivative, and its surjectivity. It formally derives g'(r) != 0 from the stored finite-radius coercivity by a derivative-limit contradiction. P2InverseResidualChartCoV.lean supplies the orientation-safe local square-COV bridge: once a genuine inverse residual chart and its determinant are proved, its density factor is tangentDensity/normalGramFactor rather than the direct-chart factor J. P2NonperiodicSheetGeometry.lean instantiates that bridge for the literal variable-scale residual F(s,v)=(1+s^2)v: it constructs w -> w/(1+s^2), proves injectivity and its Fréchet derivative, derives J_s=1+s^2 from the direct normal derivative, and proves the actual inverse-chart set-integral formula with coefficient 1/J_s. P2PositiveProductNormalChart.lean then extracts the calculation for every positive product residual F(s,v)=a(s)v, deriving the direct normal map, inverse chart, reciprocal normal-Gram determinant, and actual fibrewise COV formula from a(s)>0. These close profile and variable-scale local calibrations, not the general measurable inverse-chart construction, uniform remainder bound, or Hausdorff disintegration theorem.",
-      "scope": "For the P2-G0 C2 variable-rank hypotheses, derive the derivative of the actual implicit product chart and its determinant factorization into the tangential density and J_alpha = sqrt(det((DF|N_s S_alpha)^* (DF|N_s S_alpha))). The shorthand sqrt(det(DF DF*)) is permitted only on a full-output submersion stratum. Do not treat a target-coordinate equivalence as volume preserving.",
+      "id": "N1",
+      "title": "Derive local normal coordinates and reciprocal Gram volume from NSR-S geometry",
+      "scope": "Starting from the N0 F-side class, construct measurable normal frames or a frame-free Borel inverse-residual chart on literal stratum cells. Derive, rather than assume, the inverse-chart determinant tangentDensity/J_alpha and a quantitative small-residual distortion estimate. Reuse P2PositiveProductNormalChart only as a calibration and P2InverseResidualChartCoV only after its hypotheses are derived for the actual chart.",
       "acceptance": [
-        "The local change-of-variables identity is instantiated for the actual chart, with measurable source/image and injectivity hypotheses.",
-        "The normal-Gram coefficient is derived from DF, not supplied as a chart assumption.",
-        "No Hausdorff/coarea or global posterior conclusion is claimed at this local step."
+        "No inverse chart or determinant identity is an interface field.",
+        "Source set, image, injectivity, measurability, derivative, and determinant are named for every local cell.",
+        "The estimate supplies an integrable local error candidate, not merely a w=0 identity.",
+        "The nonperiodic product calibration is recovered as a special case."
       ],
       "status": "pending",
-      "depends_on": ["P2-G0"]
+      "depends_on": ["N0"]
     },
     {
-      "id": "P2-G2",
-      "title": "Derive countable physical allocation and Gaussian tails from geometry",
-      "proof_map": "P2_G2_PROOF_MAP.md separates the closed countability/local-finiteness, finite packing, countable Gaussian summability, literal isolated-tube mass, selected-sheet physical Jacobian, evidence floor, literal complement normalization, root-union normalization, and selected-sheet observable numerator from the still-open full posterior-law assembly. P2_G2_SHARED_RADIUS_GATE.md records the now-explicit common-allocation requirement: independently existential root and complement radii cannot be added. Its interval-integral comparison is the required nonperiodic profile route; no chosen enumeration may replace it.",
-      "scope": "Construct compatible measurable chart cells, resolve cross-stratum incidences, and derive the summable Gaussian tangential budget plus literal low-energy-complement decay from P2-G0 hypotheses. The profile calibration is complete at the law level: one shared sigma controls root and complement remainders, exact physical three-piece identities hold for both evidence and signed numerators, the true normalized ambient quotient converges to the explicit selected-sheet ratio, and P2ProfilePosteriorMeasure.lean packages the genuine finite posterior and pushforward ambient sheet limit as probability measures with named bounded-Lipschitz convergence. This must not be conflated with the arbitrary nonlinear P2-G3 theorem. No arbitrary root enumeration may stand in for the tube family. The existing certified-atlas theorem may be used only after proving its certificate for this class.",
-      "completed_calibration": "P2ProfileRootCountability.lean derives countability, closedness, discreteness, and bounded-set local finiteness of the profile's literal roots from F-side separation. It proves strict separation/4 packing intervals, their physical volume/constant-integral identity, the pointwise Gaussian-kernel comparison, finite-root physical packing, and finally Summable(r ↦ exp(-r²/4)) through the countable disjoint-integral identity. P2ProfileLiteralComplementGap.lean then proves, for the same literal sheet/root tubes, measurable allocation and a positive actual two-dimensional energy gap on its complement, together with a half-gap low-energy cover. P2ProfileIsolatedRescaling.lean proves the matching uniform rank-two rescaled likelihood-exponent coercivity at the same profile radius. P2ProfileGaussianDensity.lean defines one actual ambient density and proves its root-uniform product-Gaussian majorant under the explicit common threshold (1-rho)c/2, retaining the real shifted prior and finite-noise likelihood. P2ProfileIsolatedChangeOfVariables.lean proves the exact epsilon²-Jacobian set-integral identity for every literal root-centred rescaling. P2ProfileIsolatedTubeMass.lean integrates that actual density over literal physical root tubes and proves the exact per-root epsilon² exp(-r²/4) bound, compatible physical radii, and genuine countable O(epsilon²) isolated-branch mass. P2ProfileSheetEvidence.lean and P2ProfileSheetChangeOfVariables.lean prove the nonperiodic selected-sheet first-order evidence route from the same density: product-Gaussian DCT kernel, positive limit, exact epsilon Jacobian on the matching closed strip, and eventual full-evidence lower floor. P2ProfileSheetObservable.lean proves the bounded-continuous rescaled DCT and exact closed-strip numerator identity. P2ProfileSheetBoundary.lean transports both sheet limits to the strict root-disjoint allocation. P2ProfileSharedAllocation.lean derives one physical sigma for root mass and complement energy; P2ProfileFullPhysicalAssembly.lean establishes the exact same-sigma three-piece partition for evidence and signed observables; P2ProfileSharedRemainders.lean turns both nonselected signed numerators into o(epsilon); P2ProfileFullEvidence.lean proves the genuine full evidence asymptotic; P2ProfileFullObservable.lean proves the actual normalized full-posterior expectation limit; and P2ProfilePosteriorMeasure.lean constructs the genuine finite posterior and pushforward ambient sheet probability measures, then proves named bounded-Lipschitz convergence. None of these modules introduces an enumeration, a summability/posterior premise, or a synthetic complement field.",
+      "id": "N2",
+      "title": "Derive one common physical allocation and Gaussian envelope",
+      "scope": "Use the N0 radii and N1 charts to obtain strict physical tube ownership, near-level complement suppression, and one G_q-derived integrable majorant for both scalar evidence and bounded-Lipschitz numerators. The construction must use one shared radius/partition, not separately chosen root and complement radii or an arbitrary enumeration.",
       "acceptance": [
-        "Physical allocation is pairwise disjoint or has a proved allocation trace; overlap is never removed by a formal multiplicity convention.",
-        "The Gaussian tail and complement suppression are consequences, not premises.",
-        "The proof exposes the exact uniform radius/normal-envelope condition needed for noncompactness.",
-        "The profile calibration is complete at the measure/BL level; general P2-G2/G3 still requires its own geometry-derived construction."
-      ],
-      "status": "in_progress",
-      "depends_on": ["P2-G0"]
-    },
-    {
-      "id": "P2-G3",
-      "title": "Assemble the general posterior law",
-      "scope": "Combine P2-G1 and P2-G2 with local Gaussian rescaling to prove the evidence asymptotic, normalization, uniform tightness, and bounded-Lipschitz convergence to the stated normal-Gram/Hausdorff mixture.",
-      "acceptance": [
-        "Evidence order, local numerator limits, countable Tannery interchange, physical-complement remainder, and normalization are separate proved steps.",
-        "Variable codimension is handled by an explicit lowest-order selection statement, not by an informal dimension count.",
-        "A fully instantiated nonperiodic example and a sharp escape/failure example accompany the theorem."
+        "Countable tails, local DCT, and complement decay are consequences of G_q and nonescape.",
+        "The same literal allocation reassembles both numerator and denominator.",
+        "No additional Summable envelope or posterior-tail assumption appears.",
+        "The periodic mixed-codimension witness derives the required bound from its literal geometry."
       ],
       "status": "pending",
-      "depends_on": ["P2-G1", "P2-G2"]
+      "depends_on": ["N0", "N1"]
     },
     {
-      "id": "P2-R0",
-      "title": "Close the radial witness full-branch zero-refresh quotient",
-      "proof_map": "P2_R0_R1_PROOF_MAP.md records the already-proved exp(1/c) incompatibility between the compact bridge and adaptive Gaussian source tail. The required new object is one target-sensitive moving source partition, not a reweighted version of the old truncation.",
-      "scope": "Starting from the existing positive-refresh field, prove one moving-source/preterminal decomposition whose countable regular phases, caustic phases, and complement all have uniform prelimit bounds sufficient for the full quotient as c tends to zero. RadialTwistPreterminalPhasePartition.lean supplies measurable pairwise-disjoint literal half-period source cells covering the remote region exactly. RadialTwistPreterminalPhysicalAllocation.lean fixes a non-cutoff quarter-half-period caustic width and derives the exact measurable three-way physical allocation: countably pairwise-disjoint odd-phase source annuli, their remote regular complement, and the strict exterior. RadialTwistPreterminalPhysicalComponents.lean applies that exact same allocation to the true Bochner numerator and, through the proved target-to-source conversion, the genuine finite posterior denominator. The next work is actual positive-refresh scalar/vector kernel estimates on these same sets; a midpoint cancellation or finite-truncation theorem is not enough.",
+      "id": "N3",
+      "title": "Prove NSR-S posterior selection and minimum-codimension competition",
+      "scope": "Feed N1/N2 into the existing certified-physical-atlas and actual-posterior assembly modules. Prove evidence scaling, positive normalization, higher-codimension suppression, tightness, and bounded-Lipschitz convergence for the true finite posterior. Keep the residual posterior distinct from graph-lift targets.",
       "acceptance": [
-        "The phase partition is physical, measurable, and countably assembled with a named summable majorant.",
-        "The source-space bridge, off-chart/complement decay, and quotient denominator are for the same genuine posterior.",
-        "The result states its time regime precisely and does not imply a terminal path limit."
+        "The final limit is a named probability measure on ambient space, not a tagged proxy law.",
+        "Minimum-codimension selection is proved by explicit evidence orders before normalization.",
+        "Constant-one and bounded-Lipschitz observables use the same evidence/partition proof.",
+        "No coarea, Tannery, or disintegration theorem is invoked without its hypotheses instantiated in the proof blueprint."
+      ],
+      "status": "pending",
+      "depends_on": ["N1", "N2"]
+    },
+    {
+      "id": "N4",
+      "title": "Close sharpness with a realised escaping posterior",
+      "scope": "Strengthen the existing escaping witness into the exact negation needed by NSR-S: identify the failed F-side global field while retaining the stated local branch regularity, and prove non-tightness of the normalized posterior along a named noise sequence. Determine which parts of G_q are sufficient only and do not overstate necessity.",
+      "acceptance": [
+        "The residual is smooth, its zero fibre and local branch geometry are explicit, and the posterior is a genuine probability family.",
+        "Failure is posterior non-tightness or a stated law-level failure, not simply failure of a proof technique.",
+        "The conclusion says only that local branch regularity without a global mechanism is insufficient."
+      ],
+      "status": "pending",
+      "depends_on": ["N0"]
+    },
+    {
+      "id": "N5",
+      "title": "Close the radial OU calibration without borrowing the NSR-S conclusion",
+      "scope": "On the already fixed three-way physical source allocation, derive target-sensitive regular-phase, caustic-phase, and exterior kernel bounds for the actual positive-refresh scalar and vector quantities. Then close the full-branch zero-refresh preterminal quotient. Treat terminal characteristics as a separate route requiring a common advected L1 envelope.",
+      "acceptance": [
+        "The actual posterior numerator and denominator share one source partition and one target/time regime.",
+        "No compact-bridge estimate with the known exp(1/c) loss is reused as if uniform.",
+        "A preterminal field limit is not promoted to a terminal path, RLF, generator, or Brenier conclusion."
       ],
       "status": "pending",
       "depends_on": []
     },
     {
-      "id": "P2-R1",
-      "title": "Close a noncircular terminal characteristic route",
-      "proof_map": "P2_R0_R1_PROOF_MAP.md keeps the endpoint route separate: fixed-centre convergence and pointwise terminal bounds do not replace a common L1 envelope for the actual advected posterior velocity.",
-      "scope": "For the actual radial posterior characteristic, prove either a common L1 advected-velocity envelope through t to 1 or an independent global comparison that yields endpoint convergence without assuming vanishing entry mismatch. Keep classical and regular-Lagrangian-flow routes separate.",
+      "id": "N6",
+      "title": "Final theorem and source gate",
+      "scope": "After N3 and N4 close, compile one human-readable paper proof and one Lean dependency audit. Re-run the comparator matrix against the exact final theorem, including every integrability, compactness, stratification, and target-measure assumption. Update theorem claims or retire NSR-S if any subsumption gate fails.",
       "acceptance": [
-        "The curve is an actual solution on every preterminal interval, not the fixed kernel centre.",
-        "Endpoint integrability and the endpoint integral equation are derived rather than assumed.",
-        "Any c-to-zero statement has one explicit two-parameter domination/order-of-limits argument."
+        "No sorry, user axiom, opaque analytic bridge, or uninstantiated external theorem lies on the final Lean boundary.",
+        "The paper proof and Lean dependency graph have matching theorem nodes and explicit external citations.",
+        "Novelty wording is limited to the exact verified theorem; historical-first language is absent."
       ],
       "status": "pending",
-      "depends_on": ["P2-R0"]
-    },
-    {
-      "id": "P2-X",
-      "title": "Re-run theorem-level prior-art and claim gate only after closure",
-      "scope": "Once P2-G3 or P2-R1 produces an exact theorem, compare its complete hypotheses and conclusion with primary sources. Generator, Brenier-selection, nonlinear semigroup, and RLF claims remain out of scope unless their independent prerequisite chain is closed.",
-      "acceptance": [
-        "The comparison concerns the final theorem, not filenames or individual lemmas.",
-        "No submission/journal/newness statement is made from partial calibrations.",
-        "The final Lean boundary check and a human analytic proof map identify any external theorem used."
-      ],
-      "status": "pending",
-      "depends_on_any_of": ["P2-G3", "P2-R1"]
+      "depends_on": ["N3", "N4"]
     }
   ],
-  "explicitly_not_closed": [
-    "A general nonlinear local coarea/Hausdorff disintegration theorem.",
-    "The arbitrary nonproper countable mixed-codimension posterior theorem P2-G3.",
-    "The radial full-branch zero-refresh quotient P2-R0.",
-    "An actual terminal characteristic, deterministic regular Lagrangian flow, or two-parameter endpoint limit P2-R1.",
-    "Any operator identity with AHT/Brenier flow, nonlinear generator, strict dissipation, or universality claim."
+  "execution_constraints": [
+    "Blueprint first: write the human proof, hypotheses, and counterexample boundary before a Lean declaration is promoted.",
+    "Reuse closed local/chart/assembly modules; do not duplicate their mathematics or silently weaken their contracts.",
+    "When a proof bottleneck is mathematical rather than syntactic, consult primary sources and record the exact theorem and hypotheses before importing a technique.",
+    "A compiling calibration is evidence for the target orientation, never evidence that the general theorem is closed.",
+    "The radial OU route is a separate calibration and cannot supply missing NSR-S geometry or posterior-law steps."
   ],
-  "integrity_rules": [
-    "Do not convert a missing geometric estimate into a theorem hypothesis merely to make an interface compile.",
-    "Do not use a fixed-time, fixed-centre, midpoint, finite-branch, or conditional theorem as a full-posterior or endpoint theorem.",
-    "Every Phase-II promotion requires both a clean Lean dependency boundary and a written analytic proof map for the non-formal integration theorem used.",
-    "Counterexamples that kill a weakening are results: record them and narrow the theorem rather than hiding the failed regime."
+  "explicitly_not_claimed": [
+    "A general nonlinear coarea or Hausdorff disintegration theorem beyond the final NSR-S class.",
+    "A necessary-and-sufficient characterization of all noncompact singular fibres.",
+    "A graph-lift posterior theorem, a singular-learning theorem, or a new local Fixman formula.",
+    "Terminal ODE/RLF, generator, PDE, Brenier-selection, or flow-matching performance claims."
   ]
 }
