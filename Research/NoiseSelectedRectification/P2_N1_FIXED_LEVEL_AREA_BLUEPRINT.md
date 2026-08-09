@@ -35,13 +35,15 @@ inside a statement named `coarea`.
 
 1. **A1 — tangent-slice map — closed.** Define the actual map
    `tau(u) = chart.symm (targetCoordinate, u)` on a compact tangent cell.
-   Prove it is Borel/Lipschitz and its image is precisely the owned literal
-   stratum portion.  `P2NSRSFixedLevelSlice` now defines this actual map and
-   proves `exists_compact_lipschitz_owned_inverseTangentSlice` directly from
-   the existing inverse-product ownership cell.  Its output also includes
-   injectivity on the compact tangent cell, which is the structural premise
-   for the fixed-level area formula.  This is a definition/ownership node,
-   not an area claim.
+   Prove it is Borel/Lipschitz/injective and lands in the owned literal
+   stratum.  `P2NSRSFixedLevelSlice` now defines this actual map and proves
+   `exists_compact_lipschitz_owned_inverseTangentSlice` directly from the
+   existing inverse-product ownership cell.  Its output includes injectivity
+   on the compact tangent cell, which is the structural premise for the
+   fixed-level area formula.  A later exact-image node is required if the
+   assembly needs to identify the whole stratum portion rather than integrate
+   over the certified image itself.  This is a definition/ownership node, not
+   an area claim.
 2. **A2 — derivative-block identity — base block closed; cellwise Gram
    pending.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
    `tau` by composing the strict inverse-chart derivative with the frozen
