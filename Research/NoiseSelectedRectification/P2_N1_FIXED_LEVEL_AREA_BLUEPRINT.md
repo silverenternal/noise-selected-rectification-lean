@@ -1,0 +1,81 @@
+# N1 fixed-level area route: a blueprint for the remaining Hausdorff bridge
+
+## Why this replaces an invalid shortcut
+
+The ordinary coarea theorem integrates fibre measures over almost every
+residual value.  NSR-S needs one specified target fibre and permits global
+singularities away from its regular strata.  Therefore an a.e.-level coarea
+formula cannot simply be evaluated at the target.  The correct local route is
+instead a **fixed-level parametrisation**: on each already-owned compact
+inverse product cell, restrict the inverse IFT chart to the zero residual
+slice and apply the Euclidean area formula to that injective tangential map.
+
+This is the route suggested by the standard proof architecture for coarea:
+local bi-Lipschitz inverse coordinates reduce regular pieces to a projection,
+then the area formula and Fubini perform the measure conversion.  It is also
+consistent with the blueprint practice used by Tao-associated projects: make
+the fixed-level replacement a separate dependency graph rather than hiding it
+inside a statement named `coarea`.
+
+## Exact input already available
+
+- `P2NSRSInverseProductOwnership` provides one compact Borel product cell in
+  the target of the actual inverse IFT chart, together with a literal
+  identification of its zero normal slice with the chosen stratum.
+- `P1RankSelectedInverseTubeDifferential` supplies a derived local Lipschitz
+  bound for the inverse chart; no user-supplied metric constant is allowed.
+- `P2NSRSNormalGramBase` gives the frame-free pointwise normal multiplier,
+  and `P2NSRSPivotNormalScale` now gives a finite-pivot Borel representative
+  of that field.
+- `P2NSRSCanonicalCellDistortion` gives ambient square-COV distortion on
+  arbitrarily sharp canonical cells.  It is not yet an intrinsic slice-area
+  estimate.
+
+## Atomic nodes (all must close before promotion)
+
+1. **A1 — tangent-slice map.** Define the actual map
+   `tau(u) = chart.symm (targetCoordinate, u)` on a compact tangent cell.
+   Prove it is Borel/Lipschitz and its image is precisely the owned literal
+   stratum portion.  This is a definition/ownership node, not an area claim.
+2. **A2 — derivative-block identity.** Derive the derivative of `tau` from
+   the actual inverse chart and identify its Gram Jacobian.  The statement
+   must retain the tangent factor explicitly; it may not replace it by the
+   ambient determinant or by `normalGram` alone.
+3. **A3 — fixed-level area identity.** Instantiate the Euclidean area
+   formula for the injective compact tangent map, including Mathlib's exact
+   Hausdorff normalization.  If the library lacks this theorem, retain it as
+   a cited analytic theorem in the human proof, never as a Lean axiom.
+4. **A4 — normal rescaling.** Combine A2 with the normal-coordinate Gaussian
+   rescaling and prove the reciprocal normal Gram coefficient.  The error
+   must be bounded by the live `closedGridDerivedIntrinsicGqIntegrand`.
+5. **A5 — disjoint assembly.** Only after A1–A4 are available, sum the
+   already-disjoint canonical cells and derive the common scalar/BL envelope
+   from a single intrinsic integrability statement.
+
+## Failure gates
+
+- If A2 reveals an extra tangential Jacobian not represented by the proposed
+  limiting density, the claimed `dH / J` law must be corrected before any
+  posterior theorem is stated.
+- If A3 cannot preserve the project Hausdorff convention, no constant may be
+  silently absorbed into a probability normalizer.
+- If A4 needs a fresh per-cell summable weight, NSR-S fails its declared
+  F-side derivation criterion and must narrow rather than add an atlas
+  hypothesis.
+
+## Sources and formalization protocol
+
+Federer's coarea/area framework is the analytic source boundary; a concise
+public statement is the [Encyclopedia of Mathematics coarea
+entry](https://encyclopediaofmath.org/wiki/Coarea_formula).  A modern proof
+outline likewise factors regular pieces through local bi-Lipschitz inverse
+coordinates and applies the area formula before Fubini; see the
+[regular-piece proof outline](https://androma.org/theorems/3078).
+
+Mathlib currently provides Hausdorff measures and ambient square
+change-of-variables, but not this nonlinear fixed-level area identity.  The
+work protocol remains blueprint-first: freeze A1–A5 in prose, formalize only
+small independently checkable atoms, record the theorem-library boundary,
+and run a trusted kernel build before promoting any node.  This follows the
+[PFR blueprint workflow described by Tao](https://terrytao.wordpress.com/tag/blueprint/),
+not a one-shot theorem declaration.

@@ -98,6 +98,13 @@ The exact source-to-Lean hypotheses and the three formalization layers are
 frozen in `P2_N1_COAREA_INSTANTIATION_LEDGER.md`; it is the controlling
 ledger for this bridge.
 
+The fixed-target refinement is now separately frozen in
+`P2_N1_FIXED_LEVEL_AREA_BLUEPRINT.md`.  It replaces the invalid inference
+from an a.e.-level coarea formula to the distinguished target by an inverse
+product-slice area route with five atomic gates.  This is the only permitted
+route to a literal fixed-level Hausdorff statement unless a source-verified
+fixed-level theorem is independently instantiated.
+
 The analytic input is Federer's Euclidean coarea formula (GMT, Theorem 3.2.22) for a
 Lipschitz map, whose fibre side uses Hausdorff measure and the appropriate
 Jacobian.  It is not the square change-of-variables theorem.  The Mathlib
