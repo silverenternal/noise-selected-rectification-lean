@@ -99,6 +99,14 @@ Euclidean Gram square is `1+g(s)^2`.  It validates the source of `J` in that
 model, but intentionally does not turn this coordinate calculation into a
 general inverse-chart or Hausdorff disintegration theorem.
 
+The same module now computes the derivative at a literal isolated root:
+it is diagonal in the two normal directions with entries `(g'(r),1)`, and is
+surjective whenever `g'(r) != 0`.  This gives a formal mixed-rank calibration
+of the profile.  Deriving that scalar derivative lower bound from the
+profile's finite-radius coercivity is a remaining local-regularity lemma; it
+must not be treated as already obtained merely because the global profile
+class stores a coercivity inequality.
+
 ## Formal acceptance gate
 
 Promote P2-G1 only when one Lean module contains a concrete local chart,
