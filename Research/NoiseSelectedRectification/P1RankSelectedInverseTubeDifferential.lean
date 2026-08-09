@@ -219,6 +219,25 @@ theorem exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target
   · exact h_lip.mono (Metric.ball_subset_ball hr_lip_le)
 
 omit [FiniteDimensional ℝ F] in
+/-- The valid inverse target ball is literally a product of equal-radius
+range and kernel balls.  This turns the local inverse chart into a genuine
+product-coordinate neighbourhood without choosing a second parametrization;
+the equality is the product metric identity, not an added tube hypothesis. -/
+theorem exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_product_ball
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ∃ K : ℝ≥0, ∃ r : ℝ, 0 < r ∧
+      (Metric.ball (rankSelectedOrthogonalProductChart f hf x x).1 r ×ˢ
+        Metric.ball (rankSelectedOrthogonalProductChart f hf x x).2 r) ⊆
+          (rankSelectedOrthogonalProductChart f hf x).target ∧
+      LipschitzOnWith K (rankSelectedOrthogonalProductChart f hf x).symm
+        (Metric.ball (rankSelectedOrthogonalProductChart f hf x x).1 r ×ˢ
+          Metric.ball (rankSelectedOrthogonalProductChart f hf x x).2 r) := by
+  rcases exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_ball f hf x with
+    ⟨K, r, hr, htarget, h_lip⟩
+  rw [← ball_prod_same] at htarget h_lip
+  exact ⟨K, r, hr, htarget, h_lip⟩
+
+omit [FiniteDimensional ℝ F] in
 /-- On a true intrinsic normal vector, the inverse product tube has the
 correct base differential: feed it the genuine range-selected normal block
 and it returns that vector.  This is the exact non-arbitrary normal-block
@@ -243,4 +262,5 @@ end VPSP.P1RankSelectedInverseTubeDifferential
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.contDiffAt_rankSelectedOrthogonalProductChart_symm
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_ball
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_product_ball
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.rankSelectedOrthogonalProductChart_symm_derivative_apply_normal

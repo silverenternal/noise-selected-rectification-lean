@@ -38,9 +38,11 @@ For the opposite map direction,
 `exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm` derives a
 Lipschitz germ of the **actual** rank-selected chart inverse at its base
 product coordinate; its target-ball refinement proves that the chosen ball
-lies in the literal `OpenPartialHomeomorph.target`.  Thus neither local map
-needs a supplied metric-bound field.  A common compact product restriction is
-still an explicit theorem node before coarea can be instantiated.
+lies in the literal `OpenPartialHomeomorph.target`, and the product metric
+identity exposes it as a literal range×kernel ball.  Thus neither local map
+needs a supplied metric-bound field or an assumed product domain.  The
+remaining theorem node is nonlinear coarea itself, including its Hausdorff
+normalization and countable assembly.
 
 Only then is the fibre coefficient `tangentDensity / data.normalGram` valid.
 The square ambient determinant, normalized to one at a canonical base, is not
