@@ -58,10 +58,14 @@ homeomorphism
 Its second coordinate is the literal residual and its inverse is the same
 normal map used by the existing reciprocal-Gram COV theorem.  This gives a
 joint tangential--normal coordinate calibration for the product model, with
-no per-sheet choice and no unnamed quotient.  It is deliberately a
-calibration endpoint only: extending it from an explicitly triangular
-product residual to an arbitrary NSR-S inverse chart still requires the
-nonlinear Hausdorff coarea theorem above.
+no per-sheet choice and no unnamed quotient.  If `a` is differentiable, Lean
+also derives the direct coordinate's actual `fderiv` and proves the full
+two-dimensional ambient COV identity for every measurable cell.  The absolute
+determinant is intentionally retained there, so the result cannot silently
+claim a Hausdorff density before that determinant/normal-Gram comparison has
+been proved.  Extending this from an explicitly triangular product residual
+to an arbitrary NSR-S inverse chart still requires the nonlinear Hausdorff
+coarea theorem above.
 
 The direct-chart part of item (1) is now a proved Lean object, not an
 informal compactness assertion: `P2NSRSLocalCOVCell`
@@ -107,6 +111,14 @@ Mathlib presently provides ambient square COV
 `integral_image_eq_integral_abs_det_fderiv_smul`, but its checked source tree
 contains no `coarea` theorem. Thus layer 1 is a genuine missing development,
 not a configuration problem.
+
+On the present source gate, an additional public-source/code search found no
+Lean, Isabelle, or Coq implementation that supplies the needed nonlinear
+Euclidean Hausdorff coarea disintegration in a form reusable here.  This is
+not a novelty claim.  It fixes the proof-engineering decision: retain
+Federer's theorem as an explicitly cited external analytic node while building
+only independently checkable local/calibration lemmas in Lean; do not create
+a project-local axiom named `coarea`.
 
 ## Source boundary and failure tests
 

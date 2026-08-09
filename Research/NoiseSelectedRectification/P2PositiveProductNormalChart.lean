@@ -17,6 +17,7 @@ limit.  Those remain the general P2-G1/P2-G2 obligations.
 
 namespace VPSP.P2PositiveProductNormalChart
 
+open MeasureTheory Set
 open VPSP.P1RectangularNormalGram
 open VPSP.P2InverseResidualChartCoV
 
@@ -71,6 +72,13 @@ theorem continuous_positiveProductInverseCoordinate (scale : ℝ → ℝ)
   refine continuous_fst.prodMk (continuous_snd.div (hscale.comp continuous_fst) ?_)
   intro p
   exact ne_of_gt (hpositive p.1)
+
+/-- Differentiability of the joint direct coordinate is derived from the
+literal scale, not installed as a chart assumption. -/
+theorem differentiable_positiveProductDirectCoordinate (scale : ℝ → ℝ)
+    (hscale : Differentiable ℝ scale) :
+    Differentiable ℝ (positiveProductDirectCoordinate scale) := by
+  exact differentiable_fst.prodMk ((hscale.comp differentiable_fst).mul differentiable_snd)
 
 /-- The positive product residual admits a global joint tangential--normal
 homeomorphism whenever the normal scale is continuous and positive.  This is
@@ -159,6 +167,26 @@ theorem positiveProductInverseCoordinate_snd_eq_inverseNormalChart (scale : ℝ 
   rw [positiveProductInverseNormalChart_apply]
   rfl
 
+/-- Full joint ambient change of variables for the positive product
+calibration.  The derivative is the genuine `fderiv` of the globally defined
+tangential--normal coordinate, not a frozen-sheet substitute.  The theorem
+intentionally leaves the determinant visible: identifying it with the normal
+Gram is the next, separately auditable Jacobian calculation. -/
+theorem integralOn_positiveProductDirectCoordinate_image_eq_integralOn_actualDerivative
+    (scale : ℝ → ℝ) (hscale : Differentiable ℝ scale)
+    (hpositive : ∀ s, 0 < scale s)
+    [hvolume : Measure.IsAddHaarMeasure (volume : Measure (ℝ × ℝ))]
+    (u : Set (ℝ × ℝ)) (hu : MeasurableSet u) (g : ℝ × ℝ → ℝ) :
+    ∫ q in positiveProductDirectCoordinate scale '' u, g q =
+      ∫ p in u, |(fderiv ℝ (positiveProductDirectCoordinate scale) p).det| *
+        g (positiveProductDirectCoordinate scale p) := by
+  apply @VPSP.P1FiniteDimensionalTubeJacobian.integralOn_image_eq_integralOn_abs_det_fderiv_mul
+    (ℝ × ℝ) _ _ _ _ _ hvolume (positiveProductDirectCoordinate scale)
+    (fderiv ℝ (positiveProductDirectCoordinate scale)) u hu
+  · intro p _hp
+    exact (differentiable_positiveProductDirectCoordinate scale hscale p).hasFDerivAt.hasFDerivWithinAt
+  · exact (positiveProductCoordinateHomeomorph scale hscale.continuous hpositive).injective.injOn
+
 theorem hasFDerivAt_positiveProduct_inverseNormalChart (scale : ℝ → ℝ) (s w : ℝ) :
     HasFDerivAt (positiveProductInverseNormalChart scale s)
       (positiveProductInverseNormalDerivative scale s) w := by
@@ -210,5 +238,6 @@ end VPSP.P2PositiveProductNormalChart
 
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProductForward_zero_fibre
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProductCoordinateHomeomorph
+#print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_image_eq_integralOn_actualDerivative
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProduct_inverseNormal_abs_det
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProduct_inverseNormalChart
