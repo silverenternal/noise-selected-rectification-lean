@@ -87,6 +87,13 @@ an overlap.  `P2StrictProfileTubeGeometry.lean` formally proves these two
 disjointness statements, their common-radius extraction, and measurability of
 the physical cells.  This is the active P2 first-theorem incidence route.
 
+The first noncompact assembly consequence is now formalized in
+`P2ProfileRootCountability.lean`: the root set itself is countable because
+these literal root tubes are pairwise disjoint, open and nonempty in the
+separable plane.  This is intentionally only a countability result.  The
+Gaussian weighted packing estimate remains a separate quantitative theorem;
+it is not silently replaced by a chosen enumeration.
+
 This particular residual uses exact identities more efficiently than the
 general P2-G1 Taylor/reach package. It is therefore a calibration instance,
 not evidence that the general normal-chart derivative theorem is already

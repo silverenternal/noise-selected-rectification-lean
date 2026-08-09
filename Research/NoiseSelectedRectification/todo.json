@@ -49,6 +49,7 @@
       "id": "P2-G2",
       "title": "Derive countable physical allocation and Gaussian tails from geometry",
       "scope": "Construct compatible measurable chart cells, resolve cross-stratum incidences, and derive the summable Gaussian tangential budget plus literal low-energy-complement decay from P2-G0 hypotheses. The existing certified-atlas theorem may be used only after proving its certificate for this class.",
+      "completed_calibration": "P2ProfileRootCountability.lean derives countability of the profile's literal root set from pairwise-disjoint nonempty open physical root tubes in the separable ambient plane. It introduces neither an enumeration nor a summability/posterior premise.",
       "acceptance": [
         "Physical allocation is pairwise disjoint or has a proved allocation trace; overlap is never removed by a formal multiplicity convention.",
         "The Gaussian tail and complement suppression are consequences, not premises.",
