@@ -19,6 +19,21 @@ open VPSP.P2NSRSFibreSkeleton
 
 noncomputable section
 
+/-- Entrywise Borelness implies Borelness of a finite determinant.  Matrices
+do not carry a default measurable-space instance in the current library, so
+this finite Leibniz lemma is the appropriate explicit replacement. -/
+private theorem measurable_det_of_entries {α n : Type*} [MeasurableSpace α]
+    [Fintype n] [DecidableEq n] (M : α → Matrix n n ℝ)
+    (hM : ∀ i j, Measurable (fun x => M x i j)) :
+    Measurable (fun x => (M x).det) := by
+  rw [show (fun x => (M x).det) = fun x =>
+      ∑ σ : Equiv.Perm n, (σ.sign : ℝ) * ∏ i, M x (σ i) i by
+    funext x
+    exact Matrix.det_apply' (M x)]
+  apply Finset.measurable_sum
+  intro σ _
+  exact measurable_const.mul (Finset.measurable_prod Finset.univ fun i _ => hM (σ i) i)
+
 /-- The derivative applied to one member of a fixed pivot-pattern normal
 frame.  The frame is globally Borel, while its geometric normal-frame role is
 asserted only on the corresponding pivot cell. -/
@@ -83,15 +98,49 @@ theorem measurable_pivotDerivativeGram_det {d m : ℕ}
     (I : Finset (Fin m)) :
     Measurable (fun x => (pivotDerivativeGram f I x).det) := by
   classical
-  rw [show (fun x => (pivotDerivativeGram f I x).det) = fun x =>
-      ∑ σ : Equiv.Perm {k : Fin m // k ∈ I}, (σ.sign : ℝ) *
-        ∏ i, pivotDerivativeGram f I x (σ i) i by
+  exact measurable_det_of_entries (pivotDerivativeGram f I) fun i j =>
+    measurable_pivotDerivativeGram_entry f hf I i j
+
+/-- One coordinate of the fixed-pattern adjugate.  The formula avoids an
+opaque matrix inverse and remains total at vanishing determinant. -/
+def pivotDerivativeGramAdjugateEntry {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (i j : {k : Fin m // k ∈ I}) (x : NSRSAmbient d) : ℝ :=
+  (pivotDerivativeGram f I x).adjugate i j
+
+theorem measurable_pivotDerivativeGramAdjugateEntry {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) (i j : {k : Fin m // k ∈ I}) :
+    Measurable (pivotDerivativeGramAdjugateEntry f I i j) := by
+  classical
+  rw [show pivotDerivativeGramAdjugateEntry f I i j = fun x =>
+      ((pivotDerivativeGram f I x).updateRow j (Pi.single i 1)).det by
     funext x
-    exact Matrix.det_apply' (pivotDerivativeGram f I x)]
-  apply Finset.measurable_sum
-  intro σ _
-  exact measurable_const.mul (Finset.measurable_prod Finset.univ fun i _ =>
-    measurable_pivotDerivativeGram_entry f hf I (σ i) i)
+    exact Matrix.adjugate_apply (pivotDerivativeGram f I x) i j]
+  apply measurable_det_of_entries
+  intro a b
+  by_cases ha : a = j
+  · simp [ha]
+  · simpa [Matrix.updateRow_apply, ha] using
+      measurable_pivotDerivativeGram_entry f hf I a b
+
+/-- The entrywise adjugate-over-determinant inverse.  It is set to zero on
+the singular locus, so its Borelness is global; geometric inverse claims are
+made only after positive-determinant hypotheses are proved on a pivot cell. -/
+def pivotDerivativeGramInverseEntry {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (i j : {k : Fin m // k ∈ I}) (x : NSRSAmbient d) : ℝ :=
+  if (pivotDerivativeGram f I x).det = 0 then 0 else
+    pivotDerivativeGramAdjugateEntry f I i j x / (pivotDerivativeGram f I x).det
+
+theorem measurable_pivotDerivativeGramInverseEntry {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) (i j : {k : Fin m // k ∈ I}) :
+    Measurable (pivotDerivativeGramInverseEntry f I i j) := by
+  let hdet := measurable_pivotDerivativeGram_det f hf I
+  apply Measurable.ite ((measurableSet_singleton 0).preimage hdet)
+  · exact measurable_const
+  · exact (measurable_pivotDerivativeGramAdjugateEntry f hf I i j).div hdet
 
 end
 
