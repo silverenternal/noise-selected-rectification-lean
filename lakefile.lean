@@ -404,6 +404,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.RadialTwistPreterminalThreeWayQuotient,
     `Research.NoiseSelectedRectification.RadialTwistPreterminalThreeWayQuotientLimit,
     `Research.NoiseSelectedRectification.RadialTwistPreterminalPhysicalSymmetry,
+    `Research.NoiseSelectedRectification.RadialTwistPreterminalMidpointTubeBridge,
     `Research.NoiseSelectedRectification.P2NSRSCanonicalCellDistortion,
     `Research.NoiseSelectedRectification.CausticGaussianTail,
     `Research.CommutatorSafeChannelFreezing.QFUSCounterexamples,
