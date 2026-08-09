@@ -149,6 +149,12 @@ leading factor `J`, but the inverse residual chart used in the posterior
 integral has `1/J`.  A full-output submersion chart is not a variable-rank
 substitute.
 
+The radial task has its own proof map in
+[P2_R0_R1_PROOF_MAP.md](P2_R0_R1_PROOF_MAP.md).  In particular, the existing
+adaptive source-tail estimate and compact kernel bridge have an incompatible
+`exp(1/c)` multiplier, so P2-R0 requires a new target-sensitive moving source
+partition rather than a repackaging of the present truncation argument.
+
 The first P2-G0 failure theorem is already recorded separately:
 `P2NearLevelGapCounterexample.lean` proves the exact zero fibre, the
 uniformly positive normal derivative, a fixed-height residual sequence tending

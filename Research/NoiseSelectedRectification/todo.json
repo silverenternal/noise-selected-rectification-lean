@@ -70,6 +70,7 @@
     {
       "id": "P2-R0",
       "title": "Close the radial witness full-branch zero-refresh quotient",
+      "proof_map": "P2_R0_R1_PROOF_MAP.md records the already-proved exp(1/c) incompatibility between the compact bridge and adaptive Gaussian source tail. The required new object is one target-sensitive moving source partition, not a reweighted version of the old truncation.",
       "scope": "Starting from the existing positive-refresh field, prove one moving-source/preterminal decomposition whose countable regular phases, caustic phases, and complement all have uniform prelimit bounds sufficient for the full quotient as c tends to zero. A midpoint cancellation or finite-truncation theorem is not enough.",
       "acceptance": [
         "The phase partition is physical, measurable, and countably assembled with a named summable majorant.",
@@ -82,6 +83,7 @@
     {
       "id": "P2-R1",
       "title": "Close a noncircular terminal characteristic route",
+      "proof_map": "P2_R0_R1_PROOF_MAP.md keeps the endpoint route separate: fixed-centre convergence and pointwise terminal bounds do not replace a common L1 envelope for the actual advected posterior velocity.",
       "scope": "For the actual radial posterior characteristic, prove either a common L1 advected-velocity envelope through t to 1 or an independent global comparison that yields endpoint convergence without assuming vanishing entry mismatch. Keep classical and regular-Lagrangian-flow routes separate.",
       "acceptance": [
         "The curve is an actual solution on every preterminal interval, not the fixed kernel centre.",
