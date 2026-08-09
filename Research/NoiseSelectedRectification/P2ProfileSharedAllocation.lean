@@ -109,7 +109,7 @@ and the literal complement gap.  This is the quantifier-safe interface needed
 before a full evidence or observable numerator may be decomposed. -/
 theorem exists_sharedProfileTube_allocation
     (profile : UniformlySeparatedSimpleRootProfile) :
-    ∃ c rho sigma epsilon₀ gap : ℝ, 0 < c ∧ 0 < rho ∧ rho ≤ 1 / 4 ∧ 0 < sigma ∧
+    ∃ c rho sigma epsilon₀ gap : ℝ, 0 < c ∧ 0 < rho ∧ rho ≤ 1 / 4 ∧ 0 < sigma ∧ sigma ≤ rho ∧
       0 < epsilon₀ ∧ 0 < gap ∧
       (∀ {epsilon : ℝ}, 0 < epsilon → epsilon ≤ epsilon₀ →
         ∫ z in ⋃ r : profile.roots, strictProfileRootTube (r : ℝ) sigma,
@@ -153,7 +153,7 @@ theorem exists_sharedProfileTube_allocation
       hcphys heta hsigma hcoercive hgap z hz
     simpa [gap, gamma] using hshared
   refine ⟨c, rho, sigma, epsilon₀, gap, hc, hrho, hrho_quarter, hsigma,
-    hepsilon₀, hgap_pos, ?_, henergy⟩
+    hsigma_sigma₀.trans hsigma₀_rho, hepsilon₀, hgap_pos, ?_, henergy⟩
   intro epsilon hepsilon_pos hepsilon_le
   have hlarge := hroot_mass hepsilon_pos hepsilon_le
   have hmono :
@@ -175,9 +175,75 @@ theorem exists_sharedProfileTube_allocation
     _ ≤ epsilon ^ 2 * isolatedGaussianMassConstant c rho *
         ∑' r : profile.roots, Real.exp (-(r : ℝ) ^ 2 / 4) := hlarge
 
+/-- The shared-radius complement has a genuine ambient likelihood bound.  The
+same `sigma` as the root-union estimate appears in the set itself, so later
+partition arguments do not need to reconcile separate existential witnesses. -/
+theorem exists_sharedProfileComplement_mass_bound
+    (profile : UniformlySeparatedSimpleRootProfile) :
+    ∃ c rho sigma epsilon₀ gap : ℝ, 0 < c ∧ 0 < rho ∧ rho ≤ 1 / 4 ∧ 0 < sigma ∧ sigma ≤ rho ∧
+      0 < epsilon₀ ∧ 0 < gap ∧
+      (∀ {epsilon : ℝ}, 0 < epsilon → epsilon ≤ epsilon₀ →
+        ∫ z in ⋃ r : profile.roots, strictProfileRootTube (r : ℝ) sigma,
+          profileDensity profile epsilon z ∂volume ≤
+          epsilon ^ 2 * isolatedGaussianMassConstant c rho *
+            ∑' r : profile.roots, Real.exp (-(r : ℝ) ^ 2 / 4)) ∧
+      (∀ {epsilon : ℝ}, 0 < epsilon →
+        ∫ z in (strictProfileTubeUnion profile sigma)ᶜ,
+          profileDensity profile epsilon z ∂volume ≤
+          Real.exp (-(gap / (2 * epsilon ^ 2))) *
+            ∫ z : ℝ × ℝ, gaussianPrior z ∂volume) := by
+  rcases exists_sharedProfileTube_allocation profile with
+    ⟨c, rho, sigma, epsilon₀, gap, hc, hrho, hrho_quarter, hsigma, hsigma_rho,
+      hepsilon₀, hgap, hroot_mass, henergy⟩
+  refine ⟨c, rho, sigma, epsilon₀, gap, hc, hrho, hrho_quarter, hsigma,
+    hsigma_rho, hepsilon₀, hgap, hroot_mass, ?_⟩
+  intro epsilon hepsilon
+  let remainder : Set (ℝ × ℝ) := (strictProfileTubeUnion profile sigma)ᶜ
+  let factor : ℝ := Real.exp (-(gap / (2 * epsilon ^ 2)))
+  have hrem_measurable : MeasurableSet remainder := by
+    dsimp [remainder]
+    exact (measurableSet_strictProfileTubeUnion profile sigma).compl
+  have hmajorant_integrable : Integrable (fun z : ℝ × ℝ => factor * gaussianPrior z) volume :=
+    integrable_gaussianPrior.const_mul factor
+  have hmajorant_nonneg : 0 ≤ᵐ[volume] fun z : ℝ × ℝ => factor * gaussianPrior z := by
+    filter_upwards with z
+    exact mul_nonneg (Real.exp_nonneg _) (gaussianPrior_nonneg z)
+  have hpointwise : ∀ z ∈ remainder,
+      profileDensity profile epsilon z ≤ factor * gaussianPrior z := by
+    intro z hz
+    have henergy_gap : gap ≤ profile.energy z := henergy z hz
+    have hdenom : 0 < 2 * epsilon ^ 2 := by positivity
+    have hexponent : gap / (2 * epsilon ^ 2) ≤ profile.energy z / (2 * epsilon ^ 2) :=
+      (div_le_div_iff_of_pos_right hdenom).2 henergy_gap
+    have hlikelihood : profileLikelihood profile epsilon z ≤ factor := by
+      dsimp [factor]
+      exact profileLikelihood_le_of_exponent_lower hexponent
+    unfold profileDensity
+    simpa [mul_comm] using
+      (mul_le_mul_of_nonneg_left hlikelihood (gaussianPrior_nonneg z))
+  have hset :
+      ∫ z in remainder, profileDensity profile epsilon z ∂volume ≤
+        ∫ z in remainder, factor * gaussianPrior z ∂volume := by
+    refine MeasureTheory.setIntegral_mono_on
+      (integrable_profileDensity profile epsilon).integrableOn
+      hmajorant_integrable.integrableOn hrem_measurable hpointwise
+  have hfull :
+      ∫ z in remainder, factor * gaussianPrior z ∂volume ≤
+        ∫ z : ℝ × ℝ, factor * gaussianPrior z ∂volume :=
+    MeasureTheory.setIntegral_le_integral hmajorant_integrable hmajorant_nonneg
+  change ∫ z in remainder, profileDensity profile epsilon z ∂volume ≤
+    factor * ∫ z : ℝ × ℝ, gaussianPrior z ∂volume
+  calc
+    ∫ z in remainder, profileDensity profile epsilon z ∂volume ≤
+        ∫ z in remainder, factor * gaussianPrior z ∂volume := hset
+    _ ≤ ∫ z : ℝ × ℝ, factor * gaussianPrior z ∂volume := hfull
+    _ = factor * ∫ z : ℝ × ℝ, gaussianPrior z ∂volume := by
+      rw [integral_const_mul]
+
 end
 
 end VPSP.P2ProfileSharedAllocation
 
 #print axioms VPSP.P2ProfileSharedAllocation.energy_lower_bound_outside_sharedProfileTubeUnion
 #print axioms VPSP.P2ProfileSharedAllocation.exists_sharedProfileTube_allocation
+#print axioms VPSP.P2ProfileSharedAllocation.exists_sharedProfileComplement_mass_bound

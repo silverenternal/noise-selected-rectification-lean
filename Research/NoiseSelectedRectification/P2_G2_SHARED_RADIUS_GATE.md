@@ -53,8 +53,11 @@ cell weight.
 2. The same module now re-exports the countable root-union mass bound at that
    identical `sigma`; its complement energy lower bound is also at that same
    radius. **Closed at the mass/energy level.**
-3. Prove the disjoint decomposition into strict sheet, countable root union,
-   and complement; only then may evidence/numerator remainders be summed.
+3. `P2ProfileFullPhysicalAssembly.lean` now proves the exact disjoint
+   decomposition into strict sheet, countable root union, and complement.
+   `P2ProfileSharedRemainders.lean` proves the two nonselected evidence
+   remainders are `o(epsilon)`, and `P2ProfileFullEvidence.lean` derives the
+   full-evidence first-order limit. **Closed for evidence.**
 4. For bounded observables use `|test| <= M` to control signed remainders by
    the common nonnegative mass estimates.
 5. Derive scaled full evidence/numerator limits, then quotient and
