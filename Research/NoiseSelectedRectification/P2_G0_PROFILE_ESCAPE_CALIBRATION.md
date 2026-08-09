@@ -77,7 +77,41 @@ general P2-G1 Taylor/reach package. It is therefore a calibration instance,
 not evidence that the general normal-chart derivative theorem is already
 proved.
 
-## Negative calibration: the escaping residual
+## Independent negative calibration: exterior low-level escape with uniform normal scale
+
+The older escaping residual below loses its normal scale at infinity, so it
+cannot isolate the need for a literal low-energy complement condition.  The
+new Lean module `P2NearLevelGapCounterexample.lean` supplies that missing
+separation.  Let
+
+~~~
+Q(x,y) = y [1 - (1 - exp(-x^2)) exp(-(y-1)^2)].
+~~~
+
+Its bracket is strictly positive.  Hence its literal zero fibre is exactly
+the one smooth sheet `{(x,0) : x in R}`; there is no remote branch and every
+point on the sheet is regular.  On the sheet, its normal derivative is
+
+~~~
+D_y Q(a,0) = 1 - (1 - exp(-a^2)) exp(-1) >= 1 - exp(-1) > 0.
+~~~
+
+Thus the normal scale has a uniform positive lower bound.  Nevertheless, the
+fixed-height sequence `(n,1)` stays outside the half-width sheet tube and
+satisfies
+
+~~~
+Q(n,1) = exp(-n^2) -> 0.
+~~~
+
+This proves a sharper P2-G0 fact than the old escape model: literal smooth
+zero-fibre geometry plus a uniform normal scale still do **not** imply an
+exterior residual gap.  The required near-level nonescape field must therefore
+remain a named F-side hypothesis or be derived from an equally global property.
+This particular witness is an obstruction to the geometry package, not yet a
+posterior-escape theorem.
+
+## Negative calibration: the escaping posterior residual
 
 Let
 
@@ -114,12 +148,13 @@ which the genuine normalized Gaussian posterior leaves every compact set.
 
 ## Consequence for P2-G0
 
-The proposed intrinsic complexity gate passes a nonperiodic profile with a
-selected codimension-one sheet and fails on a smooth, separated, locally
-regular residual with actual escape. The next task is not to tune the exponent
-or add a chartwise summability premise. It is to prove that the P2-G0 F-side
-fields imply the physical allocation and common likelihood envelope required
-by P2-G2.
+The proposed package now has two independent failure gates.  The intrinsic
+complexity condition fails on a smooth, separated, locally regular residual
+with actual posterior escape; the literal exterior-gap condition fails even
+for a one-sheet residual with uniformly positive normal scale.  The next task
+is not to tune an exponent or add a chartwise summability premise. It is to
+prove that the complete P2-G0 F-side fields imply the physical allocation and
+common likelihood envelope required by P2-G2.
 
 Relevant checked antecedents are the profile and escape modules cited in
 P2_PHASE_II_ROADMAP.md, together with the manuscript proof of the exact

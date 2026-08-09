@@ -112,6 +112,15 @@ generator, or Brenier-selection theorem.
 - The escaping residual H(x)=exp(-x^2/2) sin(pi x) must fail a named global
   field (uniform normal scale, usable radius, or intrinsic complexity), and
   its failure must explain the actual loss of posterior tightness.
+- The single-sheet residual
+
+  ~~~
+  Q(x,y) = y [1 - (1 - exp(-x^2)) exp(-(y-1)^2)]
+  ~~~
+
+  must fail the literal near-level nonescape field despite having exactly the
+  zero fibre y = 0 and a normal derivative bounded below by 1 - exp(-1).
+  `P2NearLevelGapCounterexample.lean` formalizes this sharper obstruction.
 
 ## Formalization order
 
@@ -126,6 +135,13 @@ For the radial track, fixed-positive-refresh, midpoint, finite-branch, or
 fixed-centre facts are admissible lemmas only. The Phase-II conclusion must
 control one genuine posterior quotient under one physical countable
 decomposition.
+
+The first P2-G0 failure theorem is already recorded separately:
+`P2NearLevelGapCounterexample.lean` proves the exact zero fibre, the
+uniformly positive normal derivative, a fixed-height residual sequence tending
+to zero, and the failure of every positive residual barrier outside the stated
+sheet strip.  It closes one falsification gate only; it does not supply the
+general F-side class or any posterior convergence theorem.
 
 ## Promotion rule
 
