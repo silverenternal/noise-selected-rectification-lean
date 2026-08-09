@@ -124,12 +124,16 @@
       "id": "N3",
       "title": "Prove NSR-S posterior selection and minimum-codimension competition",
       "scope": "Feed N1/N2 into the existing certified-physical-atlas and actual-posterior assembly modules. Prove evidence scaling, positive normalization, higher-codimension suppression, tightness, and bounded-Lipschitz convergence for the true finite posterior. Keep the residual posterior distinct from graph-lift targets.",
+      "completed_substeps": [
+        "P2NSRSPromotedComplementTail already closes the posterior-side complement module conditional on the future F-derived evidence floor: the literal near-level Borel complement has normalized posterior mass tending to zero, and every bounded scalar test has normalized complement contribution tending to zero under the same normalizer. Hence N3 must not re-prove or replace this tail with a proxy; it must derive the missing floor and the allocated-cell local limits from N1/N2 geometry."
+      ],
       "acceptance": [
         "The final limit is a named probability measure on ambient space, not a tagged proxy law.",
         "Minimum-codimension selection is proved by explicit evidence orders before normalization.",
         "Constant-one and bounded-Lipschitz observables use the same evidence/partition proof.",
         "No coarea, Tannery, or disintegration theorem is invoked without its hypotheses instantiated in the proof blueprint."
       ],
+      "remaining": "Derive the evidence floor, fixed-cell normal-coordinate limits, common G_q tail domination, and minimum-codimension comparison from the N1/N2 F-side geometry. The already-closed normalized complement module must be reused unchanged for both constant-one and bounded-Lipschitz tests; it is not evidence that the main cellwise law or limiting Hausdorff mixture is complete.",
       "status": "pending",
       "depends_on": ["N1", "N2"]
     },
