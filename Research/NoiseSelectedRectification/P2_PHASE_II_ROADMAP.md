@@ -163,9 +163,13 @@ floor are now formal consequences of one ambient density and literal
 geometry.  The literal complement's real-density exponential remainder and
 its normalized posterior decay are now closed against the selected-sheet
 evidence floor; the literal countable-root `O(epsilon^2)` contribution is
-also closed at posterior scale.  `P2ProfileSheetObservable.lean` closes the
+also closed at posterior scale. `P2ProfileSheetObservable.lean` closes the
 bounded-continuous selected-sheet numerator DCT and exact closed-strip
-change-of-variables identity for the same ambient density.
+change-of-variables identity for the same ambient density. The shared
+physical three-piece assembly now also closes the profile's true global
+evidence and bounded-continuous posterior-expectation quotient; only a named
+probability-measure / bounded-Lipschitz wrapper remains at the calibration
+level, and it is not the arbitrary nonlinear theorem.
 `P2ProfileSheetBoundary.lean` proves that the closed/strict discrepancy is
 precisely a null physical boundary and transports those limits to the strict
 root-disjoint allocation.  The next open quantitative step is the full

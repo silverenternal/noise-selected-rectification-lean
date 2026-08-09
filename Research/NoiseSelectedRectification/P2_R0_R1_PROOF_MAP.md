@@ -64,6 +64,17 @@ yet prove that the positive-refresh kernel has a uniform Tannery envelope on
 the cells, nor does it decide regular versus caustic contributions; those are
 the next analytic R0 obligations.
 
+`RadialTwistPreterminalPhysicalAllocation.lean` refines that starting point
+without introducing a cutoff: it fixes one quarter-half-period caustic
+half-width, forms the literal countable union of odd-phase annuli, and proves
+that these annuli are measurable, pairwise disjoint, and contained in the
+remote region. Their literal remote complement and the strict non-remote
+exterior are measurable and form an exact disjoint three-way source
+allocation. Thus the next regular-phase, caustic-phase, and exterior bounds
+have one named physical domain on which both the scalar denominator and vector
+numerator must be controlled. This remains a geometry/allocation result; it
+does not supply positive-refresh kernel bounds or a zero-refresh quotient.
+
 ## P2-R1: required terminal path construction
 
 P2-R1 begins only after an actual preterminal field/curve exists.  Its path is

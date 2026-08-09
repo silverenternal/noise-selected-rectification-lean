@@ -284,6 +284,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NormalResidualGeometry,
     `Research.NoiseSelectedRectification.P2InverseResidualChartCoV,
     `Research.NoiseSelectedRectification.RadialTwistPreterminalPhasePartition,
+    `Research.NoiseSelectedRectification.RadialTwistPreterminalPhysicalAllocation,
     `Research.NoiseSelectedRectification.P2StrictProfileTubeGeometry,
     `Research.NoiseSelectedRectification.P2ProfileSheetDerivative,
     `Research.NoiseSelectedRectification.P2ProfileRootCountability,
