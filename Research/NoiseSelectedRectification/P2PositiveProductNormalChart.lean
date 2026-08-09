@@ -99,6 +99,12 @@ theorem positiveProductCoordinateHomeomorph_symm_apply (scale : ℝ → ℝ)
       positiveProductInverseCoordinate scale q := by
   rfl
 
+/-- The global coordinate's normal component is exactly the literal residual,
+not an auxiliary projected coordinate. -/
+theorem positiveProductDirectCoordinate_snd (scale : ℝ → ℝ) (p : ℝ × ℝ) :
+    (positiveProductDirectCoordinate scale p).2 = positiveProductForward scale p := by
+  rfl
+
 theorem positiveProductForward_zero_fibre (scale : ℝ → ℝ)
     (hscale : ∀ s, 0 < scale s) (p : ℝ × ℝ) :
     positiveProductForward scale p = 0 ↔ p.2 = 0 := by
@@ -142,6 +148,16 @@ theorem positiveProductInverseNormalChart_apply (scale : ℝ → ℝ) (s w : ℝ
     positiveProductInverseNormalChart scale s w = w / scale s := by
   change ((scale s)⁻¹ • (ContinuousLinearMap.id ℝ ℝ)) w = w / scale s
   simp [div_eq_mul_inv, mul_comm]
+
+/-- The normal component of the global inverse is precisely the fixed-sheet
+inverse normal chart.  This links the existing reciprocal-Gram COV theorem to
+the joint coordinate system without a new choice of inverse. -/
+theorem positiveProductInverseCoordinate_snd_eq_inverseNormalChart (scale : ℝ → ℝ)
+    (q : ℝ × ℝ) :
+    (positiveProductInverseCoordinate scale q).2 =
+      positiveProductInverseNormalChart scale q.1 q.2 := by
+  rw [positiveProductInverseNormalChart_apply]
+  rfl
 
 theorem hasFDerivAt_positiveProduct_inverseNormalChart (scale : ℝ → ℝ) (s w : ℝ) :
     HasFDerivAt (positiveProductInverseNormalChart scale s)
