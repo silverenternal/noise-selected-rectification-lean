@@ -108,7 +108,10 @@ fixed-level theorem is independently instantiated.
 Its A1 entry is now kernel-checked in `P2NSRSFixedLevelSlice`: the real
 inverse rank-selected IFT chart, with the range residual frozen at its base
 value, restricts on a derived compact Borel tangent ball to a Lipschitz map
-whose values belong to the literal owned stratum.  The following A2 tangent
+whose values belong to the literal owned stratum.  Its exact image is now also
+proved Borel by the concrete Lusin--Souslin route (compact Borel domain plus
+continuous injective slice), rather than assumed as a measure-theoretic
+premise.  The following A2 tangent
 Gram calculation remains separate; its base differential block is now also
 kernel-checked: the derivative is the inverse product derivative composed
 with the tangent inclusion and hence is the literal isometric tangent

@@ -43,8 +43,10 @@ inside a statement named `coarea`.
    fixed-level area formula.  The stronger
    `exists_owned_inverseTangentSlice_image_cell` identifies its image exactly
    with the literal stratum intersected with the corresponding inverse-chart
-   product-cell image.  This is a definition/ownership node, not an area
-   claim.
+   product-cell image, and now proves that image Borel.  The latter is the
+   concrete Lusin--Souslin input: the tangential domain is compact Borel and
+   the actual slice is Lipschitz (hence continuous) and injective there.  This
+   is a definition/ownership/measurability node, not an area claim.
 2. **A2 — derivative-block identity — base block closed; cellwise Gram
    pending.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
    `tau` by composing the strict inverse-chart derivative with the frozen

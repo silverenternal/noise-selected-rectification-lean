@@ -272,6 +272,7 @@ theorem exists_owned_inverseTangentSlice_image_cell
       IsCompact tangentCell ∧ MeasurableSet tangentCell ∧
       LipschitzOnWith K (inverseTangentSlice data hclean x) tangentCell ∧
       Set.InjOn (inverseTangentSlice data hclean x) tangentCell ∧
+      MeasurableSet ((inverseTangentSlice data hclean x) '' tangentCell) ∧
       (inverseTangentSlice data hclean x) '' tangentCell =
         data.stratum alpha ∩ chart.symm '' productCell := by
   rcases exists_compact_lipschitz_owned_inverseProductSubcell
@@ -288,7 +289,7 @@ theorem exists_owned_inverseTangentSlice_image_cell
       (fderiv ℝ data.forward x) (data.forward x) := by
     rw [rankSelectedOrthogonalProductChart_fst]
   refine ⟨K, rho, hrho, isCompact_closedBall _ _, Metric.isClosed_closedBall.measurableSet,
-    ?_, ?_, ?_⟩
+    ?_, ?_, ?_, ?_⟩
   · have hcomp := hlip.comp (LipschitzWith.prodMk_left (chart x).1).lipschitzOnWith hmaps
     change LipschitzOnWith K (fun u => chart.symm ((chart x).1, u)) tangentCell
     simpa [Function.comp_def, chart, tangentCell, productCell] using hcomp
@@ -300,6 +301,21 @@ theorem exists_owned_inverseTangentSlice_image_cell
       change chart.symm ((chart x).1, u) = chart.symm ((chart x).1, v) at huv
       exact huv
     exact congrArg Prod.snd hpairs
+  · have hslice_lip : LipschitzOnWith K (inverseTangentSlice data hclean x) tangentCell := by
+      have hcomp := hlip.comp (LipschitzWith.prodMk_left (chart x).1).lipschitzOnWith hmaps
+      change LipschitzOnWith K (fun u => chart.symm ((chart x).1, u)) tangentCell
+      simpa [Function.comp_def, chart, tangentCell, productCell] using hcomp
+    have hslice_inj : Set.InjOn (inverseTangentSlice data hclean x) tangentCell := by
+      intro u hu v hv huv
+      have hu_target : ((chart x).1, u) ∈ chart.target := htarget (hmaps hu)
+      have hv_target : ((chart x).1, v) ∈ chart.target := htarget (hmaps hv)
+      have hpairs : ((chart x).1, u) = ((chart x).1, v) := by
+        apply chart.symm.injOn hu_target hv_target
+        change chart.symm ((chart x).1, u) = chart.symm ((chart x).1, v) at huv
+        exact huv
+      exact congrArg Prod.snd hpairs
+    exact Metric.isClosed_closedBall.measurableSet.image_of_continuousOn_injOn
+      hslice_lip.continuousOn hslice_inj
   · ext y
     constructor
     · rintro ⟨u, hu, rfl⟩
