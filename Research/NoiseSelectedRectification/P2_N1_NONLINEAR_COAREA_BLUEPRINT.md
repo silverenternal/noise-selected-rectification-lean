@@ -76,6 +76,32 @@ Accordingly, no theorem may be declared as a completed NSR-S coarea result
 until this bridge is proved or an upstream, source-verified Mathlib theorem is
 available and instantiated with the above objects.
 
+## Parallel ambient-posterior route (not a substitute for coarea)
+
+There is a narrower route that can advance the **ambient finite-noise
+posterior** before the final Hausdorff identification is available.  On every
+canonical cell the actual rank-selected chart is a square measurable
+embedding with an ambient change-of-variables formula, while the inverse side
+has a compact range--kernel product subcell.  A valid proof may therefore:
+
+1. pull the genuine ambient likelihood back through this one square chart;
+2. use the frozen derivative-range coordinate as the normal variable;
+3. control the difference between the literal residual and its linear normal
+   coordinate by the already-derived closed-grid Taylor remainder; and
+4. apply product Fubini and dominated convergence with the **same** promoted
+   `G_q` majorant on the countable allocation.
+
+This route is permitted to construct ambient evidence and bounded-Lipschitz
+limits, provided all four named steps are actually proved.  It does **not**
+by itself identify the limiting tangential coordinate law with
+`dH / normalGram` on the nonlinear literal stratum.  The nonlinear
+area/coarea node remains mandatory for the advertised normal-Gram/Hausdorff
+mixture, so a successful ambient route advances N3 but cannot close N1 or
+weaken the final claim.  Its falsification gate is equally explicit: if the
+residual-coordinate Taylor comparison needs a fresh cellwise summable
+coefficient, or if the pulled-back COV Jacobian cannot be bounded by the
+promoted `G_q`, this route must be abandoned rather than add a new envelope.
+
 ## Proof-work protocol
 
 This node follows the blueprint workflow used in Tao-associated collaborative
