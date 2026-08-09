@@ -61,8 +61,9 @@ has three useful properties:
 1. Formalize `J_r` and pairwise disjointness for `b=a/4`; keep the strict
    inequalities explicit so that endpoint coincidences cannot silently create
    multiplicity.  `P2ProfileRootCountability.lean` now also identifies each
-   `J_r` with its open interval, proves measurability, and computes its
-   Lebesgue volume as `a/2`.
+   `J_r` with its open interval, proves measurability, computes its Lebesgue
+   volume as `a/2`, and proves the corresponding constant set-integral
+   identity in the real integral convention.
 2. Prove the finite-subset integral estimate.  The proof needs measurable
    intervals, finite additivity over pairwise disjoint sets, and the displayed
    elementary exponent comparison.

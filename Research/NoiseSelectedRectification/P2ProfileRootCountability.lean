@@ -134,6 +134,23 @@ theorem volume_rootPackingInterval (r separation : ℝ) :
   congr 1
   ring
 
+/-- The restricted volume of a packing interval, expressed in the real form
+used by Bochner set integrals. -/
+theorem restrictedVolumeReal_rootPackingInterval
+    {r separation : ℝ} (hseparation : 0 ≤ separation) :
+    (volume.restrict (rootPackingInterval r separation)).real Set.univ = separation / 2 := by
+  rw [measureReal_restrict_apply_univ, Measure.real, volume_rootPackingInterval]
+  exact ENNReal.toReal_ofReal (by linarith)
+
+/-- The literal length of a packing interval is available directly inside a
+set integral; this is the left-hand coefficient in the finite packing
+inequality. -/
+theorem integral_const_rootPackingInterval
+    {r separation c : ℝ} (hseparation : 0 ≤ separation) :
+    (∫ _x in rootPackingInterval r separation, c ∂volume) = (separation / 2) * c := by
+  rw [MeasureTheory.integral_const, restrictedVolumeReal_rootPackingInterval hseparation]
+  simp [smul_eq_mul, mul_comm]
+
 /-- Separation makes the packing intervals literally disjoint. This is the
 one-dimensional analogue of the strict root tubes and is deliberately stated
 before any integration or infinite-sum argument. -/
@@ -188,3 +205,4 @@ end VPSP.P2ProfileRootCountability
 #print axioms VPSP.P2ProfileRootCountability.rootPackingInterval_disjoint
 #print axioms VPSP.P2ProfileRootCountability.gaussian_root_weight_le_packing_kernel
 #print axioms VPSP.P2ProfileRootCountability.volume_rootPackingInterval
+#print axioms VPSP.P2ProfileRootCountability.integral_const_rootPackingInterval
