@@ -144,6 +144,52 @@ theorem profileSheetRescaledDensity_tendsto
   congr 2
   field_simp [ne_of_gt hepsilon_pos]
 
+theorem continuous_profileSheetRescaledLimitDensity
+    (profile : UniformlySeparatedSimpleRootProfile) :
+    Continuous (profileSheetRescaledLimitDensity profile) := by
+  unfold profileSheetRescaledLimitDensity
+  have hg : Continuous profile.g := profile.contDiff_three.continuous
+  fun_prop
+
+theorem profileSheetRescaledLimitDensity_nonneg
+    (profile : UniformlySeparatedSimpleRootProfile) (p : ℝ × ℝ) :
+    0 ≤ profileSheetRescaledLimitDensity profile p := by
+  unfold profileSheetRescaledLimitDensity
+  positivity
+
+theorem profileSheetRescaledLimitDensity_le_majorant
+    (profile : UniformlySeparatedSimpleRootProfile) (p : ℝ × ℝ) :
+    profileSheetRescaledLimitDensity profile p ≤ profileSheetRescaledMajorant p := by
+  have hnormal : Real.exp (-(p.2 ^ 2 * (profile.g p.1 ^ 2 + 1)) / 2) ≤
+      Real.exp (-(1 / 8 : ℝ) * p.2 ^ 2) := by
+    apply Real.exp_le_exp.mpr
+    nlinarith [sq_nonneg (profile.g p.1), sq_nonneg p.2]
+  unfold profileSheetRescaledLimitDensity profileSheetRescaledMajorant
+  rw [show -(p.1 ^ 2) / 2 = -(1 / 2 : ℝ) * p.1 ^ 2 by ring]
+  exact mul_le_mul_of_nonneg_left hnormal (Real.exp_nonneg _)
+
+theorem integrable_profileSheetRescaledLimitDensity
+    (profile : UniformlySeparatedSimpleRootProfile) :
+    Integrable (profileSheetRescaledLimitDensity profile) volume := by
+  refine integrable_profileSheetRescaledMajorant.mono'
+    (continuous_profileSheetRescaledLimitDensity profile).aestronglyMeasurable ?_
+  filter_upwards with p
+  rw [Real.norm_of_nonneg (profileSheetRescaledLimitDensity_nonneg profile p)]
+  exact profileSheetRescaledLimitDensity_le_majorant profile p
+
+/-- The limiting normal-Gram kernel has positive total mass.  This is the
+nondegenerate coefficient needed before a sheet rescaling can become an
+evidence floor. -/
+theorem profileSheetRescaledLimitDensity_integral_pos
+    (profile : UniformlySeparatedSimpleRootProfile) :
+    0 < ∫ p : ℝ × ℝ, profileSheetRescaledLimitDensity profile p ∂volume := by
+  apply integral_pos_of_integrable_nonneg_nonzero (x := (0, 0))
+    (continuous_profileSheetRescaledLimitDensity profile)
+    (integrable_profileSheetRescaledLimitDensity profile)
+    (fun p => profileSheetRescaledLimitDensity_nonneg profile p)
+  unfold profileSheetRescaledLimitDensity
+  exact (mul_pos (Real.exp_pos _) (Real.exp_pos _)).ne'
+
 /-- Dominated convergence for the actual nonperiodic selected-sheet kernel.
 This is analytic input for the later physical evidence identity, not yet a
 claim about the full posterior. -/
@@ -174,4 +220,5 @@ end
 end VPSP.P2ProfileSheetEvidence
 
 #print axioms VPSP.P2ProfileSheetEvidence.profileSheetRescaledDensity_le_majorant
+#print axioms VPSP.P2ProfileSheetEvidence.profileSheetRescaledLimitDensity_integral_pos
 #print axioms VPSP.P2ProfileSheetEvidence.profileSheetRescaledDensity_integral_tendsto

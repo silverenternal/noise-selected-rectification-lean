@@ -100,13 +100,20 @@ has three useful properties:
    profile assembly is the selected-sheet evidence estimate and the physical
    complement likelihood remainder at that same compatible radius.
 
-   The first selected-sheet analytic component is now separate in
-   `P2ProfileSheetEvidence.lean`: for the nonperiodic class it defines the
-   rescaled *actual* ambient density, proves pointwise convergence to the
-   normal-Gram kernel, and proves dominated convergence under a fixed product
-   Gaussian.  This is deliberately not yet called an evidence asymptotic:
-   the physical sheet change-of-variables identity and positivity of the
-   limiting integral remain distinct obligations.
+   The selected-sheet route is now split cleanly across
+   `P2ProfileSheetEvidence.lean` and `P2ProfileSheetChangeOfVariables.lean`:
+   the first defines the rescaled *actual* ambient density, proves pointwise
+   convergence to the normal-Gram kernel, its integrable majorant, and a
+   strictly positive limiting integral; the second proves the exact ambient
+   `epsilon`-Jacobian identity on the matching closed physical strip.  Their
+   composition is a genuine first-order strip-evidence limit and an eventual
+   lower bound for the full evidence.  This does **not** yet identify the
+   full evidence asymptotic.  `P2ProfileComplementRemainder.lean` now also
+   attaches the literal strict physical complement to that floor: its actual
+   mass is bounded by a fixed Gaussian-prior mass times the gap exponential,
+   and its normalized posterior weight tends to zero.  What remains is the
+   rank-two root-union normalization and then a disjoint full-numerator
+   assembly; neither follows merely from calling the complement negligible.
 
 ## General P2 restriction
 
@@ -161,8 +168,13 @@ enumeration, remains the index throughout.
    the already-proved `Summable (fun r : roots => exp(-r^2/4))` and the
    physical pairwise disjointness to obtain the countable isolated-branch
    `O(epsilon^2)` estimate. **Closed** through the literal root subtype and
-   `integral_iUnion`. The complement decay and selected-sheet `O(epsilon)`
-   evidence must still be normalized together.
+   `integral_iUnion`. The selected-sheet evidence floor is now closed by the
+   exact physical sheet change of variables, and the strict literal
+   complement is now normalized to zero from its real-density exponential
+   remainder.  The next exact profile obligation is to divide the existing
+   countable root-union `O(epsilon^2)` bound by that same evidence floor and
+   then assemble the remaining selected-sheet numerator without replacing
+   physical allocation by an atlas convention.
 
 This route exposes a genuine proof risk: the prior-shift inequality and the
 likelihood coercivity must leave a positive Gaussian exponent after choosing
