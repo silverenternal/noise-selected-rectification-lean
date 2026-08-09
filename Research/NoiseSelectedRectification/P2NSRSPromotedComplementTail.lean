@@ -133,6 +133,99 @@ theorem norm_setIntegral_test_mul_residualGaussianLikelihood_le_promoted_gap
     _ ≤ bound * Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2))) :=
       mul_le_mul_of_nonneg_left hscalar hbound_nonneg
 
+/-- Once the still-open local normal analysis supplies its explicit evidence
+floor, the promoted complement has vanishing **normalized** posterior mass.
+The posterior is the genuine finite-noise Gaussian energy posterior under the
+given probability prior, not a selected-atlas proxy. -/
+theorem promotedComplement_posteriorWeight_tendsto_zero_of_evidence_floor
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (evidenceFloor : ℝ) (hevidenceFloor : 0 < evidenceFloor) (q : ℕ)
+    (hevidence : ∀ epsilon : ℝ, 0 < epsilon →
+      evidenceFloor * epsilon ^ q ≤ energyGapEvidence mu (residualEnergy data) epsilon) :
+    Tendsto
+      (fun epsilon : ℝ => energyGapPosteriorRegionWeight mu (residualEnergy data) epsilon
+        (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  apply energyGapPosteriorRegionWeight_tendsto_zero mu
+    (measurable_residualEnergy data hclean) (residualEnergy_nonneg data)
+    (delta := Classical.choose hnonescape ^ 2)
+    (sq_pos_of_pos (Classical.choose_spec hnonescape).1)
+    hevidenceFloor q
+    (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ
+    (measurableSet_nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne).compl
+    (fun x hx => residual_sq_lower_bound_outside_nearLevelCanonicalAllocatedRegion
+      data hclean howner hnonescape hne hx)
+    hevidence
+
+/-- The normalized complement contribution of every bounded scalar test
+vanishes under the same evidence floor.  This is precisely the tail transfer
+needed by bounded-Lipschitz convergence; it keeps the physical region and the
+normalizer identical to the scalar evidence path. -/
+theorem normalized_test_promotedComplement_tendsto_zero_of_evidence_floor
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (test : NSRSAmbient d → ℝ) (bound : ℝ)
+    (hbound : ∀ x, ‖test x‖ ≤ bound)
+    (evidenceFloor : ℝ) (hevidenceFloor : 0 < evidenceFloor) (q : ℕ)
+    (hevidence : ∀ epsilon : ℝ, 0 < epsilon →
+      evidenceFloor * epsilon ^ q ≤ energyGapEvidence mu (residualEnergy data) epsilon) :
+    Tendsto
+      (fun epsilon : ℝ =>
+        (∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ,
+          test x * residualGaussianLikelihood data epsilon x ∂mu) /
+          energyGapEvidence mu (residualEnergy data) epsilon)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  have hbound_nonneg : 0 ≤ bound := by
+    rcases hne with ⟨x, _⟩
+    exact (norm_nonneg _).trans (hbound x)
+  have hweight := promotedComplement_posteriorWeight_tendsto_zero_of_evidence_floor
+    data hclean howner hnonescape hne mu evidenceFloor hevidenceFloor q hevidence
+  have hupper : Tendsto
+      (fun epsilon : ℝ =>
+        bound * energyGapPosteriorRegionWeight mu (residualEnergy data) epsilon
+          (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    simpa using tendsto_const_nhds.mul hweight
+  apply tendsto_zero_iff_norm_tendsto_zero.mpr
+  apply squeeze_zero' (Filter.Eventually.of_forall fun _ => norm_nonneg _) ?_ hupper
+  filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+  have hevidence_pos : 0 < energyGapEvidence mu (residualEnergy data) epsilon := by
+    exact lt_of_lt_of_le (mul_pos hevidenceFloor (pow_pos hepsilon _)) (hevidence epsilon hepsilon)
+  have hlike_nonneg : ∀ x, 0 ≤ residualGaussianLikelihood data epsilon x :=
+    fun x => Real.exp_nonneg _
+  have hlike_integrable : Integrable (residualGaussianLikelihood data epsilon) mu := by
+    rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+    exact integrable_energyGapLikelihood mu (measurable_residualEnergy data hclean)
+      (residualEnergy_nonneg data) hepsilon
+  have hnum := VPSP.P1ActualPosteriorAssembly.norm_setIntegral_test_mul_le_scalarComplement mu
+    (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ test
+    (residualGaussianLikelihood data epsilon) bound hbound hlike_nonneg hlike_integrable.integrableOn
+  rw [norm_div, Real.norm_of_nonneg hevidence_pos.le]
+  calc
+    ‖∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ,
+        test x * residualGaussianLikelihood data epsilon x ∂mu‖ /
+        energyGapEvidence mu (residualEnergy data) epsilon ≤
+        (bound * ∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ,
+          residualGaussianLikelihood data epsilon x ∂mu) /
+          energyGapEvidence mu (residualEnergy data) epsilon :=
+      div_le_div_of_nonneg_right hnum hevidence_pos.le
+    _ = bound * energyGapPosteriorRegionWeight mu (residualEnergy data) epsilon
+        (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ := by
+      unfold energyGapPosteriorRegionWeight
+      rw [← residualGaussianLikelihood_eq_energyGapLikelihood]
+      ring
+
 end
 
 end VPSP.P2NSRSPromotedComplementTail
@@ -140,3 +233,5 @@ end VPSP.P2NSRSPromotedComplementTail
 #print axioms VPSP.P2NSRSPromotedComplementTail.continuous_residualEnergy
 #print axioms VPSP.P2NSRSPromotedComplementTail.setIntegral_residualGaussianLikelihood_le_promoted_gap_exponential
 #print axioms VPSP.P2NSRSPromotedComplementTail.norm_setIntegral_test_mul_residualGaussianLikelihood_le_promoted_gap
+#print axioms VPSP.P2NSRSPromotedComplementTail.promotedComplement_posteriorWeight_tendsto_zero_of_evidence_floor
+#print axioms VPSP.P2NSRSPromotedComplementTail.normalized_test_promotedComplement_tendsto_zero_of_evidence_floor
