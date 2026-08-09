@@ -75,6 +75,24 @@ theorem measurable_pivotDerivativeGram_entry {d m : ℕ}
     Measurable (fun x => pivotDerivativeGram f I x i j) :=
   measurable_pivotDerivativeGramEntry f hf I i j
 
+/-- The determinant of the fixed-pattern Gram matrix is Borel, proved by its
+finite Leibniz expansion rather than by assigning an artificial measurable
+space to matrices. -/
+theorem measurable_pivotDerivativeGram_det {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) :
+    Measurable (fun x => (pivotDerivativeGram f I x).det) := by
+  classical
+  rw [show (fun x => (pivotDerivativeGram f I x).det) = fun x =>
+      ∑ σ : Equiv.Perm {k : Fin m // k ∈ I}, (σ.sign : ℝ) *
+        ∏ i, pivotDerivativeGram f I x (σ i) i by
+    funext x
+    exact Matrix.det_apply' (pivotDerivativeGram f I x)]
+  apply Finset.measurable_sum
+  intro σ _
+  exact measurable_const.mul (Finset.measurable_prod Finset.univ fun i _ =>
+    measurable_pivotDerivativeGram_entry f hf I (σ i) i)
+
 end
 
 end VPSP.P2NSRSPivotNormalScale
