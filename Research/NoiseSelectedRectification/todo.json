@@ -107,6 +107,9 @@
         "No additional Summable envelope or posterior-tail assumption appears.",
         "The periodic mixed-codimension witness derives the required bound from its literal geometry."
       ],
+      "completed_substeps": [
+        "P2NSRSCanonicalPhysicalRegion defines the one N2 physical region as the union of N1-derived canonical owned COV sources, proves literal zero-fibre coverage, and states near-level nonescape only against that derived set. It derives literal residual and squared-residual barriers outside the same region. This is an F-side allocation subnode only: it neither asserts a countable disjoint tube allocation nor introduces a summable envelope before the N1 nonlinear Hausdorff/coarea bridge."
+      ],
       "status": "pending",
       "depends_on": ["N0", "N1"]
     },

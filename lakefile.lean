@@ -296,6 +296,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSPositiveWitnessOwnership,
     `Research.NoiseSelectedRectification.P2NSRSCountableOwnershipCover,
     `Research.NoiseSelectedRectification.P2NSRSCanonicalCellCover,
+    `Research.NoiseSelectedRectification.P2NSRSCanonicalPhysicalRegion,
     `Research.NoiseSelectedRectification.P2NSRSNormalGramBase,
     `Research.NoiseSelectedRectification.P2NSRSRealisedSharpness,
     `Research.NoiseSelectedRectification.P2NSRSWitnessAudit,
