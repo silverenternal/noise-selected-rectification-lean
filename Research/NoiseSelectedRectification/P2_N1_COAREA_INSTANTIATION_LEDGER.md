@@ -44,6 +44,25 @@ inside the literal chart target, inverse-Lipschitz, and has the same literal
 zero-slice ownership equivalence.  This is the exact local domain to which a
 future compact-cell Euclidean coarea statement must be applied.
 
+## Calibrated joint product endpoint
+
+The ordinary product residual is now stronger than a collection of unrelated
+one-dimensional checks.  For a continuous positive scale `a`,
+`P2PositiveProductNormalChart.lean` constructs the actual global
+homeomorphism
+
+```
+(s, v) |-> (s, a(s) v),        (s, w) |-> (s, w / a(s)).
+```
+
+Its second coordinate is the literal residual and its inverse is the same
+normal map used by the existing reciprocal-Gram COV theorem.  This gives a
+joint tangential--normal coordinate calibration for the product model, with
+no per-sheet choice and no unnamed quotient.  It is deliberately a
+calibration endpoint only: extending it from an explicitly triangular
+product residual to an arbitrary NSR-S inverse chart still requires the
+nonlinear Hausdorff coarea theorem above.
+
 The direct-chart part of item (1) is now a proved Lean object, not an
 informal compactness assertion: `P2NSRSLocalCOVCell`
 `exists_compact_lipschitz_subcell_of_source_subset` takes any selected

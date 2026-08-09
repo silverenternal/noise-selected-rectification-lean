@@ -25,6 +25,80 @@ noncomputable section
 /-- A literal product residual with tangentially varying positive normal scale. -/
 def positiveProductForward (scale : ℝ → ℝ) (p : ℝ × ℝ) : ℝ := scale p.1 * p.2
 
+/-- Joint tangential--normal coordinates for a positive product residual.
+The first coordinate is left untouched and the second is the literal
+residual coordinate.  Unlike the fixed-sheet inverse below, this is a genuine
+two-dimensional coordinate map. -/
+def positiveProductDirectCoordinate (scale : ℝ → ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+  (p.1, positiveProductForward scale p)
+
+/-- The joint inverse coordinate map.  Positivity of `scale` makes it a
+literal global inverse of `positiveProductDirectCoordinate`, rather than a
+per-sheet formal quotient. -/
+def positiveProductInverseCoordinate (scale : ℝ → ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
+  (q.1, q.2 / scale q.1)
+
+theorem positiveProductDirectCoordinate_apply (scale : ℝ → ℝ) (s v : ℝ) :
+    positiveProductDirectCoordinate scale (s, v) = (s, scale s * v) := by
+  rfl
+
+theorem positiveProductInverseCoordinate_apply (scale : ℝ → ℝ) (s w : ℝ) :
+    positiveProductInverseCoordinate scale (s, w) = (s, w / scale s) := by
+  rfl
+
+theorem positiveProductInverseCoordinate_comp_direct (scale : ℝ → ℝ)
+    (hscale : ∀ s, 0 < scale s) (p : ℝ × ℝ) :
+    positiveProductInverseCoordinate scale (positiveProductDirectCoordinate scale p) = p := by
+  rcases p with ⟨s, v⟩
+  simp only [positiveProductDirectCoordinate_apply, positiveProductInverseCoordinate_apply]
+  rw [mul_div_cancel_left₀ v (ne_of_gt (hscale s))]
+
+theorem positiveProductDirectCoordinate_comp_inverse (scale : ℝ → ℝ)
+    (hscale : ∀ s, 0 < scale s) (q : ℝ × ℝ) :
+    positiveProductDirectCoordinate scale (positiveProductInverseCoordinate scale q) = q := by
+  rcases q with ⟨s, w⟩
+  simp only [positiveProductDirectCoordinate_apply, positiveProductInverseCoordinate_apply]
+  rw [mul_div_cancel₀ w (ne_of_gt (hscale s))]
+
+theorem continuous_positiveProductDirectCoordinate (scale : ℝ → ℝ)
+    (hscale : Continuous scale) :
+    Continuous (positiveProductDirectCoordinate scale) := by
+  exact continuous_fst.prodMk ((hscale.comp continuous_fst).mul continuous_snd)
+
+theorem continuous_positiveProductInverseCoordinate (scale : ℝ → ℝ)
+    (hscale : Continuous scale) (hpositive : ∀ s, 0 < scale s) :
+    Continuous (positiveProductInverseCoordinate scale) := by
+  refine continuous_fst.prodMk (continuous_snd.div (hscale.comp continuous_fst) ?_)
+  intro p
+  exact ne_of_gt (hpositive p.1)
+
+/-- The positive product residual admits a global joint tangential--normal
+homeomorphism whenever the normal scale is continuous and positive.  This is
+the fully formal product-model calibration for the later nonlinear coarea
+bridge; it neither assumes nor asserts a coarea formula for a general NSR-S
+residual. -/
+def positiveProductCoordinateHomeomorph (scale : ℝ → ℝ)
+    (hscale : Continuous scale) (hpositive : ∀ s, 0 < scale s) :
+    (ℝ × ℝ) ≃ₜ ℝ × ℝ where
+  toFun := positiveProductDirectCoordinate scale
+  invFun := positiveProductInverseCoordinate scale
+  left_inv := positiveProductInverseCoordinate_comp_direct scale hpositive
+  right_inv := positiveProductDirectCoordinate_comp_inverse scale hpositive
+  continuous_toFun := continuous_positiveProductDirectCoordinate scale hscale
+  continuous_invFun := continuous_positiveProductInverseCoordinate scale hscale hpositive
+
+theorem positiveProductCoordinateHomeomorph_apply (scale : ℝ → ℝ)
+    (hscale : Continuous scale) (hpositive : ∀ s, 0 < scale s) (p : ℝ × ℝ) :
+    positiveProductCoordinateHomeomorph scale hscale hpositive p =
+      positiveProductDirectCoordinate scale p := by
+  rfl
+
+theorem positiveProductCoordinateHomeomorph_symm_apply (scale : ℝ → ℝ)
+    (hscale : Continuous scale) (hpositive : ∀ s, 0 < scale s) (q : ℝ × ℝ) :
+    (positiveProductCoordinateHomeomorph scale hscale hpositive).symm q =
+      positiveProductInverseCoordinate scale q := by
+  rfl
+
 theorem positiveProductForward_zero_fibre (scale : ℝ → ℝ)
     (hscale : ∀ s, 0 < scale s) (p : ℝ × ℝ) :
     positiveProductForward scale p = 0 ↔ p.2 = 0 := by
@@ -119,5 +193,6 @@ end
 end VPSP.P2PositiveProductNormalChart
 
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProductForward_zero_fibre
+#print axioms VPSP.P2PositiveProductNormalChart.positiveProductCoordinateHomeomorph
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProduct_inverseNormal_abs_det
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProduct_inverseNormalChart
