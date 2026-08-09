@@ -33,10 +33,13 @@ inside a statement named `coarea`.
 
 ## Atomic nodes (all must close before promotion)
 
-1. **A1 — tangent-slice map.** Define the actual map
+1. **A1 — tangent-slice map — closed.** Define the actual map
    `tau(u) = chart.symm (targetCoordinate, u)` on a compact tangent cell.
    Prove it is Borel/Lipschitz and its image is precisely the owned literal
-   stratum portion.  This is a definition/ownership node, not an area claim.
+   stratum portion.  `P2NSRSFixedLevelSlice` now defines this actual map and
+   proves `exists_compact_lipschitz_owned_inverseTangentSlice` directly from
+   the existing inverse-product ownership cell.  This is a
+   definition/ownership node, not an area claim.
 2. **A2 — derivative-block identity.** Derive the derivative of `tau` from
    the actual inverse chart and identify its Gram Jacobian.  The statement
    must retain the tangent factor explicitly; it may not replace it by the

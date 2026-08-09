@@ -105,6 +105,13 @@ product-slice area route with five atomic gates.  This is the only permitted
 route to a literal fixed-level Hausdorff statement unless a source-verified
 fixed-level theorem is independently instantiated.
 
+Its A1 entry is now kernel-checked in `P2NSRSFixedLevelSlice`: the real
+inverse rank-selected IFT chart, with the range residual frozen at its base
+value, restricts on a derived compact Borel tangent ball to a Lipschitz map
+whose values belong to the literal owned stratum.  The following A2 tangent
+Gram calculation remains separate; A1 intentionally does not call this map a
+Hausdorff parametrisation before its area formula is established.
+
 The analytic input is Federer's Euclidean coarea formula (GMT, Theorem 3.2.22) for a
 Lipschitz map, whose fibre side uses Hausdorff measure and the appropriate
 Jacobian.  It is not the square change-of-variables theorem.  The Mathlib
