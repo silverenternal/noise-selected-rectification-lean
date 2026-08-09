@@ -330,6 +330,43 @@ theorem pivotDerivativeGram_mul_inverse_on_cell {d m : ℕ}
   exact Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr
     (pivotDerivativeGram_det_pos_on_cell f I x hx).ne')
 
+/-- The corresponding right inverse identity is kept separately because the
+quantitative node applies it to `G * c` in fixed frame coordinates. -/
+theorem pivotDerivativeGram_inverse_mul_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    pivotDerivativeGramInverse f I x * pivotDerivativeGram f I x = 1 := by
+  rw [pivotDerivativeGramInverse_eq_inv_of_det_ne_zero f I x
+    (pivotDerivativeGram_det_pos_on_cell f I x hx).ne']
+  exact Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr
+    (pivotDerivativeGram_det_pos_on_cell f I x hx).ne')
+
+/-- The inverse therefore reconstructs a fixed coefficient vector from its
+Gram image on the live cell.  This is the exact algebraic half of the later
+quadratic-form lower-bound proof. -/
+theorem pivotDerivativeGramInverse_mulVec_gram_mulVec_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (c : {j : Fin m // j ∈ I} → ℝ) :
+    Matrix.mulVec (pivotDerivativeGramInverse f I x)
+      (Matrix.mulVec (pivotDerivativeGram f I x) c) = c := by
+  rw [Matrix.mulVec_mulVec]
+  rw [pivotDerivativeGram_inverse_mul_on_cell f I x hx]
+  simp
+
+/-- The Gram quadratic form is exactly the squared ambient norm of the
+derivative image of a fixed normal-frame coefficient vector. -/
+theorem pivotDerivativeGram_quadratic_eq_norm_sq {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (c : {j : Fin m // j ∈ I} → ℝ) :
+    dotProduct c (Matrix.mulVec (pivotDerivativeGram f I x) c) =
+      ‖∑ i, c i • pivotDerivativeCoordinate f I i x‖ ^ 2 := by
+  change dotProduct c (Matrix.mulVec (Matrix.gram ℝ (fun i : {j : Fin m // j ∈ I} =>
+    pivotDerivativeCoordinate f I i x)) c) = _
+  simpa using Matrix.star_dotProduct_gram_mulVec
+    (𝕜 := ℝ) (v := fun i : {j : Fin m // j ∈ I} =>
+      pivotDerivativeCoordinate f I i x) c c
+
 end
 
 end VPSP.P2NSRSPivotNormalScale

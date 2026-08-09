@@ -236,6 +236,9 @@ adjugate-over-determinant formula, not a pseudoinverse; each entry is Borel
 and agrees with the genuine matrix inverse on the live cell.  The finite cell
 partition now glues the entrywise `l1` mass into a global strictly positive
 Borel candidate scale and proves its exact reduction to the matching cell.
+The two exact algebraic prerequisites for the estimate are also green:
+`G⁻¹ (G c) = c` on the cell and the Gram quadratic form is the squared norm
+of the derivative image of the corresponding fixed-frame vector.
 
 **Remaining quantitative node.**  Let `V` be the derivative-image family,
 `G = V*V` its Gram, `c` its fixed-frame coordinate vector, and
