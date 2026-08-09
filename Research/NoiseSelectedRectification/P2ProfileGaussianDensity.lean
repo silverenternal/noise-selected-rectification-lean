@@ -1,4 +1,6 @@
 import Research.NoiseSelectedRectification.P2ProfileIsolatedRescaling
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Actual Gaussian density and root-uniform majorant ingredients
@@ -13,6 +15,7 @@ branch.
 
 namespace VPSP.P2ProfileGaussianDensity
 
+open MeasureTheory
 open VPSP.P1UniformlySeparatedCleanFibreClass
 open VPSP.P1UniformlySeparatedCleanFibreClass.UniformlySeparatedSimpleRootProfile
 open VPSP.P2ProfileIsolatedRescaling
@@ -60,6 +63,47 @@ variables and set-integral comparison on compact coordinate boxes. -/
 theorem continuous_profileDensity (profile : UniformlySeparatedSimpleRootProfile)
     (epsilon : ℝ) : Continuous (profileDensity profile epsilon) := by
   exact continuous_gaussianPrior.mul (continuous_profileLikelihood profile epsilon)
+
+theorem profile_energy_nonneg (profile : UniformlySeparatedSimpleRootProfile) (z : ℝ × ℝ) :
+    0 ≤ profile.energy z := by
+  unfold UniformlySeparatedSimpleRootProfile.energy
+  positivity
+
+theorem profileLikelihood_le_one (profile : UniformlySeparatedSimpleRootProfile)
+    (epsilon : ℝ) (z : ℝ × ℝ) : profileLikelihood profile epsilon z ≤ 1 := by
+  unfold profileLikelihood
+  rw [Real.exp_le_one_iff]
+  exact neg_nonpos.mpr <| div_nonneg (profile_energy_nonneg profile z) (by positivity)
+
+theorem profileDensity_le_gaussianPrior (profile : UniformlySeparatedSimpleRootProfile)
+    (epsilon : ℝ) (z : ℝ × ℝ) : profileDensity profile epsilon z ≤ gaussianPrior z := by
+  unfold profileDensity
+  exact mul_le_of_le_one_right (gaussianPrior_nonneg z) (profileLikelihood_le_one profile epsilon z)
+
+theorem integrable_gaussianPrior : Integrable gaussianPrior volume := by
+  have hfactor : Integrable (fun u : ℝ => Real.exp (-(1 / 2 : ℝ) * u ^ 2)) volume :=
+    integrable_exp_neg_mul_sq (by norm_num)
+  have hproduct : Integrable (fun z : ℝ × ℝ =>
+      Real.exp (-(1 / 2 : ℝ) * z.1 ^ 2) *
+        Real.exp (-(1 / 2 : ℝ) * z.2 ^ 2)) volume := by
+    rw [Measure.volume_eq_prod]
+    exact hfactor.mul_prod hfactor
+  refine hproduct.congr ?_
+  filter_upwards with z
+  unfold gaussianPrior
+  rw [← Real.exp_add]
+  congr 1
+  ring
+
+/-- The real finite-noise density is globally integrable by domination by the
+ambient prior, before any physical tube is selected. -/
+theorem integrable_profileDensity (profile : UniformlySeparatedSimpleRootProfile)
+    (epsilon : ℝ) : Integrable (profileDensity profile epsilon) volume := by
+  refine integrable_gaussianPrior.mono'
+    (continuous_profileDensity profile epsilon).aestronglyMeasurable ?_
+  filter_upwards with z
+  rw [Real.norm_of_nonneg (profileDensity_nonneg profile epsilon z)]
+  exact profileDensity_le_gaussianPrior profile epsilon z
 
 /-- The shifted Gaussian prior exposes exactly the `exp(-r^2/4)` root weight.
 The remaining `exp(epsilon^2 u^2/2)` factor is deliberately retained, since
