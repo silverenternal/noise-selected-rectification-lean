@@ -15,6 +15,7 @@ matrix and an explicit adjugate/determinant formula.
 namespace VPSP.P2NSRSPivotNormalScale
 
 open VPSP.P1CleanStratumBorelPivotAtlas
+open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P2NSRSFibreSkeleton
 
 noncomputable section
@@ -100,6 +101,49 @@ theorem measurable_pivotDerivativeGram_det {d m : ℕ}
   classical
   exact measurable_det_of_entries (pivotDerivativeGram f I) fun i j =>
     measurable_pivotDerivativeGram_entry f hf I i j
+
+/-- On a live pivot cell, the derivative images of the fixed normal frame are
+linearly independent.  This is the geometric bridge for the finite Gram
+matrix: the frame is independent by orthonormality, and its span is the
+orthogonal complement of `ker DF`; hence restricting `DF` to that span cannot
+create a nontrivial linear relation. -/
+theorem linearIndependent_pivotDerivativeCoordinate_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    LinearIndependent ℝ (fun i : {j : Fin m // j ∈ I} =>
+      pivotDerivativeCoordinate f I i x) := by
+  have hframe : LinearIndependent ℝ (pivotNormalFrame f I x) :=
+    (pivotNormalFrame_orthonormal_on_cell f I x hx).linearIndependent
+  have hspan : Submodule.span ℝ (Set.range (pivotNormalFrame f I x)) =
+      submersionNormalSpace f x :=
+    span_pivotNormalFrame_eq_submersionNormalSpace_on_cell f I x hx
+  have hdisjoint : Disjoint (Submodule.span ℝ (Set.range (pivotNormalFrame f I x)))
+      (fderiv ℝ f x).toLinearMap.ker := by
+    rw [hspan, submersionNormalSpace, canonicalNormalSpace]
+    exact (LinearMap.ker (fderiv ℝ f x).toLinearMap).orthogonal_disjoint.symm
+  have himages := hframe.map hdisjoint
+  simpa [Function.comp_def, pivotDerivativeCoordinate] using himages
+
+/-- The fixed-pivot derivative Gram is positive definite exactly on the
+geometric cell where its frame is a normal frame.  No assertion is made on
+the complement, where the total Borel frame need not have the right rank. -/
+theorem posDef_pivotDerivativeGram_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    (pivotDerivativeGram f I x).PosDef := by
+  change Matrix.PosDef (Matrix.gram ℝ (fun i : {j : Fin m // j ∈ I} =>
+    pivotDerivativeCoordinate f I i x))
+  exact Matrix.posDef_gram_of_linearIndependent
+    (linearIndependent_pivotDerivativeCoordinate_on_cell f I x hx)
+
+/-- The positive determinant is the non-singularity certificate required by
+the adjugate-over-determinant inverse.  It is deliberately local to the
+selected Borel pivot cell. -/
+theorem pivotDerivativeGram_det_pos_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    0 < (pivotDerivativeGram f I x).det :=
+  (posDef_pivotDerivativeGram_on_cell f I x hx).det_pos
 
 /-- One coordinate of the fixed-pattern adjugate.  The formula avoids an
 opaque matrix inverse and remains total at vanishing determinant. -/
