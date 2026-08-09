@@ -40,6 +40,51 @@ noncomputable def canonicalTargetToAmbient
   (rankSelectedOrthogonalProductDerivativeEquiv data.forward
     (hclean.1.of_le (by norm_num)) x).symm
 
+/-- Canonical ambientization exactly cancels the derivative-derived
+rank-selected product equivalence at its own base point.  This is a genuine
+normalization of the *actual* square COV coordinate, not an auxiliary linear
+chart: its base derivative is therefore the ambient identity. -/
+theorem canonical_ambientizedDerivativeEquiv_eq_refl
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) :
+    ambientizedRankSelectedProductDerivativeEquiv data.forward
+      (hclean.1.of_le (by norm_num)) x (canonicalTargetToAmbient data hclean x) =
+      ContinuousLinearEquiv.refl ℝ (NSRSAmbient d) := by
+  ext z
+  simp [ambientizedRankSelectedProductDerivativeEquiv, canonicalTargetToAmbient]
+
+/-- The named canonical COV chart has literal identity Fréchet derivative at
+its selected centre.  The nonlinear normal-volume coefficient is consequently
+not hidden in a coordinate determinant at the base: it remains the separate
+derivative-derived `normalGram` calibrated in `P2NSRSNormalGramBase`. -/
+theorem fderiv_canonical_localCOVCellChart_base
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) :
+    localCOVCellDerivative data hclean x (canonicalTargetToAmbient data hclean x) x =
+      ContinuousLinearMap.id ℝ (NSRSAmbient d) := by
+  unfold localCOVCellDerivative localCOVCellChart
+  rw [fderiv_ambientizedRankSelectedProductChart_base]
+  rw [canonical_ambientizedDerivativeEquiv_eq_refl]
+  rfl
+
+/-- The canonical square COV determinant is one at the centre.  This fact is
+used only to separate the coordinate normalization from the intrinsic normal
+Gram; it must not be rewritten as a whole-cell Hausdorff/coarea identity. -/
+theorem abs_det_fderiv_canonical_localCOVCellChart_base
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) :
+    |(localCOVCellDerivative data hclean x (canonicalTargetToAmbient data hclean x) x).det| = 1 := by
+  rw [fderiv_canonical_localCOVCellChart_base]
+  change |(LinearMap.id : NSRSAmbient d →ₗ[ℝ] NSRSAmbient d).det| = 1
+  rw [LinearMap.det_id]
+  norm_num
+
 /-- **Owned N1 local cell.**  An arbitrary measurable fibre refinement is
 not enough for this conclusion; `HasLocalStratumOwnership` supplies exactly
 the geometric owner needed to turn the local full-fibre chart into a local
@@ -170,3 +215,5 @@ end VPSP.P2NSRSOwnedLocalCOVCell
 
 #print axioms VPSP.P2NSRSOwnedLocalCOVCell.exists_quantitative_owned_localCOVCell
 #print axioms VPSP.P2NSRSOwnedLocalCOVCell.exists_canonical_quantitative_owned_localCOVCell
+#print axioms VPSP.P2NSRSOwnedLocalCOVCell.fderiv_canonical_localCOVCellChart_base
+#print axioms VPSP.P2NSRSOwnedLocalCOVCell.abs_det_fderiv_canonical_localCOVCellChart_base

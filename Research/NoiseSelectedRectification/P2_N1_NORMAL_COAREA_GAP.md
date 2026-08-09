@@ -99,14 +99,38 @@ global cell selection is what makes this theorem applicable stratumwise.
    ambientization as the inverse of the derivative-derived rank-selected
    product equivalence.  Its selected ball now recognizes both the product
    zero-slice and the literal equivalence `forward z = target ↔ z ∈ S_alpha`.
+   The actual canonical square COV coordinate has derivative and absolute
+   determinant equal to the ambient identity and one at its own base point;
+   this prevents its coordinate normalization from being confused with the
+   intrinsic normal Gram.
 6. `P2NSRSCanonicalCellCover.lean` makes that exact canonical ball/radius
    selection countable by Lindelöf and disjointifies the same sources.  The
    resulting Borel cells are subsets of named measurable embeddings and keep
    both direct literal ownership and their COV derivative contract.
-7. Derive the intrinsic inverse normal determinant/Hausdorff identity on
-   those cells, then prove its `G_q`-dominated distortion and global
+7. `P2NSRSNormalGramBase.lean` proves the exact pointwise linear area
+   identity for the true derivative on its canonical normal space: its
+   Hausdorff multiplier is exactly `data.normalGram`, and the reciprocal is
+   positive.  This fixes the intrinsic `J_alpha` orientation independently
+   of the arbitrary square ambientization.
+8. Promote that base identity to a nonlinear cellwise inverse determinant
+   / Hausdorff identity, then prove its `G_q`-dominated distortion and global
    `dH / J` assembly.  N2
    may consume that result, but cannot replace it.
 
-No completion claim for N1 is valid until step 6 is closed without
+No completion claim for N1 is valid until step 8 is closed without
 `sorry`, user axioms, or an opaque analytic bridge.
+
+## Formalization boundary after the source check
+
+Federer's Euclidean coarea theorem is precisely the analytic theorem needed
+at step 8: it disintegrates a Lipschitz map against Hausdorff measure on its
+level sets.  Mathlib presently supplies the ambient finite-dimensional
+change-of-variables machinery used by `P2NSRSLocalCOVCell`, and its Hausdorff
+library supplies measure primitives and the linear area identity already used
+in `P2NSRSNormalGramBase`; it does not supply this nonlinear Euclidean coarea
+disintegration as a ready-to-instantiate theorem.  Therefore N1 cannot be
+honestly closed by composing existing square-COV lemmas.  The next formal
+node must formalize the local submersion/coarea bridge and instantiate every
+Lipschitz, measurability, and level-set hypothesis for the canonical cells.
+See `P2_N1_NONLINEAR_COAREA_BLUEPRINT.md`; this is a mathematical dependency,
+not a missing configuration or an atlas field to add by hand.

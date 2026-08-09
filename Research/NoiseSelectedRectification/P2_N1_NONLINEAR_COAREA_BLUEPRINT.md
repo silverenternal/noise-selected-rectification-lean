@@ -1,0 +1,61 @@
+# N1 nonlinear coarea bridge: proof blueprint before a Lean declaration
+
+## Target statement
+
+For every canonical NSR-S cell centre `x` and its selected COV source ball,
+the inverse of the rank-selected product chart restricts the zero normal slice
+to the literal stratum.  Its tangential image carries the corresponding
+Euclidean Hausdorff measure, while its normal derivative contributes exactly
+the reciprocal of `data.normalGram x`.  A cellwise nonlinear area/coarea
+formula must then replace the square ambient determinant by
+`tangentDensity / data.normalGram`.
+
+The statement is intentionally local first.  It must not presume the final
+countable tail estimate, posterior, or a summable atlas.  The countable,
+disjoint sources already exist in `P2NSRSCanonicalCellCover.lean` and are the
+only cells that the global step may consume.
+
+## Required derivation chain
+
+1. Restrict the actual rank-selected `OpenPartialHomeomorph` inverse to a
+   product neighbourhood of the base coordinate.  Prove its map is locally
+   Lipschitz and its image is Borel.  This comes from the existing `C²`
+   compatibility predicate and the selected COV source; it may not be stored
+   as a new skeleton field.
+2. Prove that the zero normal slice is precisely the literal stratum on that
+   source using the already-derived direct ownership equivalence.  This is the
+   point at which arbitrary measurable fibre refinements are excluded.
+3. Apply a **nonlinear Euclidean area/coarea theorem** to the inverse product
+   map, with the target coordinate as the normal variable.  The normal block
+   at zero is the derivative restriction used in
+   `P2NSRSNormalGramBase.lean`; therefore its linear Hausdorff multiplier is
+   exactly `data.normalGram`, not the determinant of the ambientized chart.
+4. Use continuity of the derivative plus the selected radius to turn the
+   base identity into a cellwise distortion bound.  The bound must be stated
+   in terms of the one `intrinsicGqIntegrand`; a fresh cell-weight or summable
+   envelope is forbidden.
+5. Only after steps 1--4 may the disjoint cells be assembled.  `N2` alone
+   proves that the resulting countable distortion is integrable and controls
+   physical tails.
+
+## External theorem and Lean boundary
+
+The analytic input is Federer's Euclidean coarea formula (GMT, 3.2.11) for a
+Lipschitz map, whose fibre side uses Hausdorff measure and the appropriate
+Jacobian.  It is not the square change-of-variables theorem.  The Mathlib
+source currently used here provides the latter and basic Hausdorff measures,
+but not a nonlinear coarea-disintegration theorem with these hypotheses.
+Accordingly, no theorem may be declared as a completed NSR-S coarea result
+until this bridge is proved or an upstream, source-verified Mathlib theorem is
+available and instantiated with the above objects.
+
+## Falsification checks
+
+- If the inverse product chart cannot be restricted to a product neighbourhood
+  with the required Lipschitz control, the current F-side class is too weak.
+- If the zero slice cannot be given its stratum Hausdorff measure without an
+  added atlas datum, local ownership is too weak and N1 must be strengthened
+  geometrically.
+- If the distortion needs a per-cell summable coefficient not bounded by
+  `intrinsicGqIntegrand`, the NSR-S claim retires rather than silently adding
+  an envelope.
