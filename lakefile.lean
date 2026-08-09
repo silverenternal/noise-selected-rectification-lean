@@ -281,6 +281,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NearLevelGapCounterexample,
     `Research.NoiseSelectedRectification.P2ResidualNonescape,
     `Research.NoiseSelectedRectification.P2StrictPhysicalIncidence,
+    `Research.NoiseSelectedRectification.P2NormalResidualGeometry,
     `Research.NoiseSelectedRectification.P2StrictProfileTubeGeometry,
     `Research.NoiseSelectedRectification.P2ProfileSheetDerivative,
     `Research.NoiseSelectedRectification.P2ProfileRootCountability,

@@ -153,3 +153,11 @@ tube ownership, and the exact union/cemetery split.  Composing it with
 `ResidualNonescapeData` yields the squared residual barrier on that same
 cemetery.  This preserves the intended first theorem class: no least-index
 partition is introduced to hide overlaps.
+
+`P2NormalResidualGeometry.lean` formalizes the local normal-geometry atom
+without treating its radius as free data.  From a real nonlinear residual, its
+actual linear normal part, a positive scale, a geometric window, and a
+quadratic remainder, it derives the usable radius
+`min(tau, sigma/(2(K+1)))`, the half-scale nonlinear lower bound, and the
+corresponding Gaussian likelihood envelope.  It does not construct frames or
+inverse charts; those are the remaining P2-G1 obligations.
