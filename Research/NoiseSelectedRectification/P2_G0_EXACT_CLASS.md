@@ -170,3 +170,12 @@ the residual itself.  It contains neither a posterior density nor a
 precomputed coefficient/tail series.  It therefore demonstrates that the
 strict P2-G0 conditions are jointly nonempty without falsely suggesting that
 this one-sheet example settles the countable or variable-codimension route.
+
+`P2NonperiodicSheetGeometry.lean` strengthens that calibration without
+reverting to the published profile: for the polynomial nonperiodic residual
+`F(x,y)=(1+x²)y`, the zero fibre is still the literal noncompact sheet, but
+the actual normal derivative is the tangentially varying factor `1+x²`.
+Lean derives its exact zero fibre, common strip nonescape, cemetery energy
+barrier, and pointwise normal linearization from this `F`.  Thus the first
+positive G0 route now exercises variable normal scale before any countable
+tail or posterior theorem is imported.
