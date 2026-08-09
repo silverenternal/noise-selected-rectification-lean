@@ -155,6 +155,46 @@ theorem canonicalOwnedCellSource_recognizes_stratum
     data.forward z = data.target ↔ z ∈ data.stratum alpha :=
   (canonicalOwnedCell_spec data hclean howner alpha x).2.2.2.2.2.2.2.2.2.2 z hz
 
+/-- The restriction of the canonical chart to its selected physical source is
+a measurable embedding.  Thus every canonical local image is Borel and has
+a measurable inverse on that image; the statement is attached to the same
+selected radius that owns the literal stratum, rather than to an auxiliary
+chart cover. -/
+theorem canonicalOwnedCellChart_restrict_measurableEmbedding
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) :
+    MeasurableEmbedding
+      ((canonicalOwnedCellSource data hclean howner alpha x).restrict
+        (localCOVCellChart data hclean (x : NSRSAmbient d)
+          (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)))) := by
+  have hsource := (canonicalOwnedCell_spec data hclean howner alpha x).2.2.1
+  exact localCOVCellChart_restrict_measurableEmbedding_of_source_subset
+    data hclean (x : NSRSAmbient d)
+    (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))
+    (canonicalOwnedCellRadius data hclean howner alpha x) hsource
+
+/-- The image of one selected canonical source cell is measurable.  This is
+the Borel image to which a future nonlinear coarea theorem must be applied;
+the present result deliberately makes no Hausdorff-density claim. -/
+theorem measurableSet_canonicalOwnedCellImage
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) :
+    MeasurableSet
+      (localCOVCellImage data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))
+        (canonicalOwnedCellRadius data hclean howner alpha x)) := by
+  have hsource := (canonicalOwnedCell_spec data hclean howner alpha x).2.2.1
+  exact localCOVCellImage_measurable_of_source_subset
+    data hclean (x : NSRSAmbient d)
+    (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))
+    (canonicalOwnedCellRadius data hclean howner alpha x) hsource
+
 /-- Lindelöf gives a countable cover by the actual canonical COV source
 balls, not only by ownership neighbourhoods. -/
 theorem exists_countable_canonicalOwnedCell_cover
@@ -229,4 +269,6 @@ end
 end VPSP.P2NSRSCanonicalCellCover
 
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCell_spec
+#print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCellChart_restrict_measurableEmbedding
+#print axioms VPSP.P2NSRSCanonicalCellCover.measurableSet_canonicalOwnedCellImage
 #print axioms VPSP.P2NSRSCanonicalCellCover.exists_enumerated_disjoint_canonicalOwnedCOVCells
