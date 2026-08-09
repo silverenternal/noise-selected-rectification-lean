@@ -196,6 +196,117 @@ theorem measurable_pivotDerivativeGramInverseEntry {d m : ℕ}
   · exact measurable_const
   · exact (measurable_pivotDerivativeGramAdjugateEntry f hf I i j).div hdet
 
+/-- A coordinate-level size certificate for the explicit inverse.  Unlike an
+operator norm on a varying normal space, this is a finite sum on a fixed
+pivot type, so it can be glued across pivot cells without a hidden choice. -/
+def pivotDerivativeGramInverseEntryMass {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) : ℝ :=
+  ∑ i : {j : Fin m // j ∈ I}, ∑ j : {k : Fin m // k ∈ I},
+    |pivotDerivativeGramInverseEntry f I i j x|
+
+theorem measurable_pivotDerivativeGramInverseEntryMass {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) :
+    Measurable (pivotDerivativeGramInverseEntryMass f I) := by
+  classical
+  unfold pivotDerivativeGramInverseEntryMass
+  apply Finset.measurable_sum Finset.univ
+  intro i _
+  apply Finset.measurable_sum Finset.univ
+  intro j _
+  exact continuous_abs.measurable.comp
+    (measurable_pivotDerivativeGramInverseEntry f hf I i j)
+
+/-- Mask a fixed-pattern inverse-size certificate by its own Borel pivot
+cell.  Only this matching cell contributes at a point. -/
+def pivotDerivativeGramInverseEntryMassOnCell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m)) :
+    NSRSAmbient d → ℝ :=
+  (normalPivotCell f I).indicator (pivotDerivativeGramInverseEntryMass f I)
+
+theorem measurable_pivotDerivativeGramInverseEntryMassOnCell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) :
+    Measurable (pivotDerivativeGramInverseEntryMassOnCell f I) := by
+  unfold pivotDerivativeGramInverseEntryMassOnCell
+  exact (measurable_pivotDerivativeGramInverseEntryMass f hf I).indicator
+    (measurableSet_normalPivotCell f (hf.of_le (by norm_num)) I)
+
+/-- The finite pivot-pattern partition turns the fixed-coordinate inverse
+certificates into one global Borel scalar.  This is a literal finite sum,
+not a measurable-pseudoinverse axiom. -/
+def gluedPivotDerivativeGramInverseEntryMass {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) : ℝ :=
+  ∑ I : Finset (Fin m), pivotDerivativeGramInverseEntryMassOnCell f I x
+
+theorem measurable_gluedPivotDerivativeGramInverseEntryMass {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f) :
+    Measurable (gluedPivotDerivativeGramInverseEntryMass f) := by
+  classical
+  unfold gluedPivotDerivativeGramInverseEntryMass
+  apply Finset.measurable_sum Finset.univ
+  intro I _
+  exact measurable_pivotDerivativeGramInverseEntryMassOnCell f hf I
+
+/-- A global positive Borel candidate scale derived entirely from the finite
+pivot partition.  Its operator lower-bound calibration is deliberately a
+separate theorem: positivity/Borelness alone must not be advertised as that
+calibration. -/
+def gluedPivotDerivativeBorelScale {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) : ℝ :=
+  (1 + gluedPivotDerivativeGramInverseEntryMass f x)⁻¹
+
+theorem measurable_gluedPivotDerivativeBorelScale {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f) :
+    Measurable (gluedPivotDerivativeBorelScale f) := by
+  unfold gluedPivotDerivativeBorelScale
+  exact (measurable_const.add
+    (measurable_gluedPivotDerivativeGramInverseEntryMass f hf)).inv
+
+/-- The entry-mass is nonnegative before and after gluing.  The proof exposes
+the only order input: absolute values and the literal disjoint-cell
+indicator, rather than any spectral compactness argument. -/
+theorem pivotDerivativeGramInverseEntryMass_nonneg {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) :
+    0 ≤ pivotDerivativeGramInverseEntryMass f I x := by
+  unfold pivotDerivativeGramInverseEntryMass
+  exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
+
+theorem gluedPivotDerivativeGramInverseEntryMass_nonneg {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) :
+    0 ≤ gluedPivotDerivativeGramInverseEntryMass f x := by
+  unfold gluedPivotDerivativeGramInverseEntryMass pivotDerivativeGramInverseEntryMassOnCell
+  exact Finset.sum_nonneg fun I _ => Set.indicator_nonneg
+    (fun y _ => pivotDerivativeGramInverseEntryMass_nonneg f I y) x
+
+/-- On its own pivot cell the glued finite sum reduces to the matching
+fixed-pattern certificate.  This is the exact partition fact required before
+any cellwise lower-bound estimate may be passed to the global scale. -/
+theorem gluedPivotDerivativeGramInverseEntryMass_eq_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    gluedPivotDerivativeGramInverseEntryMass f x =
+      pivotDerivativeGramInverseEntryMass f I x := by
+  have hnot : ∀ J : Finset (Fin m), J ≠ I → x ∉ normalPivotCell f J := by
+    intro J hJI hxJ
+    apply hJI
+    exact hxJ.symm.trans hx
+  unfold gluedPivotDerivativeGramInverseEntryMass
+  rw [Finset.sum_eq_single I]
+  · exact Set.indicator_of_mem hx _
+  · intro J _ hJI
+    exact Set.indicator_of_notMem (hnot J hJI) _
+  · simp
+
+theorem gluedPivotDerivativeBorelScale_pos {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) :
+    0 < gluedPivotDerivativeBorelScale f x := by
+  unfold gluedPivotDerivativeBorelScale
+  apply inv_pos.mpr
+  linarith [gluedPivotDerivativeGramInverseEntryMass_nonneg f x]
+
 /-- On a nonsingular pivot Gram, the total Borel matrix is exactly the usual
 matrix inverse.  This theorem is the algebraic justification for using the
 entrywise formula rather than an opaque point-dependent inverse. -/
