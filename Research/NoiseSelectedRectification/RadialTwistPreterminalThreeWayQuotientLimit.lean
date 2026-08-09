@@ -84,6 +84,61 @@ theorem eventually_threeWayDenominator_ge_half_of_component_limits
   filter_upwards [hscalar.eventually (Ioi_mem_nhds hhalf)] with a ha
   exact ha.le
 
+/-- A common nonzero evidence normalization does not alter a posterior
+quotient.  This is needed for codimension-one regimes, where the raw scalar
+evidence may diverge while a common scaled numerator/denominator pair has a
+finite limit. -/
+theorem branchVelocity_eq_common_scale
+    (scale denominator : ℝ) (numerator : ℝ × ℝ) (hscale : scale ≠ 0) :
+    branchVelocity (scale • numerator) (scale * denominator) =
+      branchVelocity numerator denominator := by
+  ext <;> simp [branchVelocity, smul_eq_mul] <;> field_simp [hscale]
+
+/-- The three-way quotient closure is stable under a common eventual positive
+normalization.  Unlike the unscaled gate, this theorem applies when all
+evidence components share a divergent codimension factor, provided their
+*scaled* components converge. -/
+theorem tendsto_threeWayVelocity_of_scaled_component_limits
+    {A : Type*} {l : Filter A}
+    (scale : A → ℝ)
+    (regularVector causticVector exteriorVector : A → ℝ × ℝ)
+    (regularScalar causticScalar exteriorScalar : A → ℝ)
+    (regularVectorLimit causticVectorLimit exteriorVectorLimit : ℝ × ℝ)
+    (regularScalarLimit causticScalarLimit exteriorScalarLimit : ℝ)
+    (hscale : ∀ᶠ a in l, 0 < scale a)
+    (hregularVector : Tendsto (fun a => scale a • regularVector a) l (𝓝 regularVectorLimit))
+    (hcausticVector : Tendsto (fun a => scale a • causticVector a) l (𝓝 causticVectorLimit))
+    (hexteriorVector : Tendsto (fun a => scale a • exteriorVector a) l (𝓝 exteriorVectorLimit))
+    (hregularScalar : Tendsto (fun a => scale a * regularScalar a) l (𝓝 regularScalarLimit))
+    (hcausticScalar : Tendsto (fun a => scale a * causticScalar a) l (𝓝 causticScalarLimit))
+    (hexteriorScalar : Tendsto (fun a => scale a * exteriorScalar a) l (𝓝 exteriorScalarLimit))
+    (htotal : 0 < regularScalarLimit + causticScalarLimit + exteriorScalarLimit) :
+    Tendsto
+      (fun a => branchVelocity
+        (regularVector a + causticVector a + exteriorVector a)
+        (regularScalar a + causticScalar a + exteriorScalar a))
+      l
+      (𝓝 (branchVelocity
+        (regularVectorLimit + causticVectorLimit + exteriorVectorLimit)
+        (regularScalarLimit + causticScalarLimit + exteriorScalarLimit))) := by
+  have hscaled := tendsto_threeWayVelocity_of_component_limits
+    (fun a => scale a • regularVector a)
+    (fun a => scale a • causticVector a)
+    (fun a => scale a • exteriorVector a)
+    (fun a => scale a * regularScalar a)
+    (fun a => scale a * causticScalar a)
+    (fun a => scale a * exteriorScalar a)
+    regularVectorLimit causticVectorLimit exteriorVectorLimit
+    regularScalarLimit causticScalarLimit exteriorScalarLimit
+    hregularVector hcausticVector hexteriorVector
+    hregularScalar hcausticScalar hexteriorScalar htotal
+  apply hscaled.congr'
+  filter_upwards [hscale] with a ha
+  simpa only [smul_add, mul_add] using
+    (branchVelocity_eq_common_scale (scale a)
+      (regularScalar a + causticScalar a + exteriorScalar a)
+      (regularVector a + causticVector a + exteriorVector a) (ne_of_gt ha))
+
 /-- Model-specialized closure: all six limits use the same fixed
 `PreterminalPhysicalPart` allocation, the same refresh `c a`, and the same
 preterminal `(t,z)` before the true posterior quotient is formed. -/
@@ -125,6 +180,49 @@ theorem tendsto_posteriorVelocity_of_preterminalPhysicalPart_limits
   filter_upwards [hc] with a hca
   exact (posteriorVelocity_eq_preterminalThreeWayVelocity hκ hca ht z).symm
 
+/-- Scaled version of the model-specialized closure.  All six limits remain
+attached to the same fixed physical allocation; the added scale is one common
+positive scalar and is used only to express the correct evidence order. -/
+theorem tendsto_posteriorVelocity_of_scaled_preterminalPhysicalPart_limits
+    {A : Type*} {l : Filter A} {κ t : ℝ}
+    (z : ℝ × ℝ) (c scale : A → ℝ)
+    (regularVectorLimit causticVectorLimit exteriorVectorLimit : ℝ × ℝ)
+    (regularScalarLimit causticScalarLimit exteriorScalarLimit : ℝ)
+    (hκ : 0 < κ) (hc : ∀ᶠ a in l, 0 < c a) (hscale : ∀ᶠ a in l, 0 < scale a)
+    (ht : t < 1)
+    (hregularVector : Tendsto
+      (fun a => scale a • preterminalVectorPart κ (c a) t z .regular) l (𝓝 regularVectorLimit))
+    (hcausticVector : Tendsto
+      (fun a => scale a • preterminalVectorPart κ (c a) t z .caustic) l (𝓝 causticVectorLimit))
+    (hexteriorVector : Tendsto
+      (fun a => scale a • preterminalVectorPart κ (c a) t z .exterior) l (𝓝 exteriorVectorLimit))
+    (hregularScalar : Tendsto
+      (fun a => scale a * preterminalScalarPart κ (c a) t z .regular) l (𝓝 regularScalarLimit))
+    (hcausticScalar : Tendsto
+      (fun a => scale a * preterminalScalarPart κ (c a) t z .caustic) l (𝓝 causticScalarLimit))
+    (hexteriorScalar : Tendsto
+      (fun a => scale a * preterminalScalarPart κ (c a) t z .exterior) l (𝓝 exteriorScalarLimit))
+    (htotal : 0 < regularScalarLimit + causticScalarLimit + exteriorScalarLimit) :
+    Tendsto (fun a => posteriorVelocity κ (c a) t z) l
+      (𝓝 (branchVelocity
+        (regularVectorLimit + causticVectorLimit + exteriorVectorLimit)
+        (regularScalarLimit + causticScalarLimit + exteriorScalarLimit))) := by
+  have hquotient := tendsto_threeWayVelocity_of_scaled_component_limits
+    scale
+    (fun a => preterminalVectorPart κ (c a) t z .regular)
+    (fun a => preterminalVectorPart κ (c a) t z .caustic)
+    (fun a => preterminalVectorPart κ (c a) t z .exterior)
+    (fun a => preterminalScalarPart κ (c a) t z .regular)
+    (fun a => preterminalScalarPart κ (c a) t z .caustic)
+    (fun a => preterminalScalarPart κ (c a) t z .exterior)
+    regularVectorLimit causticVectorLimit exteriorVectorLimit
+    regularScalarLimit causticScalarLimit exteriorScalarLimit
+    hscale hregularVector hcausticVector hexteriorVector
+    hregularScalar hcausticScalar hexteriorScalar htotal
+  apply hquotient.congr'
+  filter_upwards [hc] with a hca
+  exact (posteriorVelocity_eq_preterminalThreeWayVelocity hκ hca ht z).symm
+
 end
 
 end VPSP.RadialTwistPreterminalThreeWayQuotientLimit
@@ -135,3 +233,9 @@ end VPSP.RadialTwistPreterminalThreeWayQuotientLimit
   VPSP.RadialTwistPreterminalThreeWayQuotientLimit.eventually_threeWayDenominator_ge_half_of_component_limits
 #print axioms
   VPSP.RadialTwistPreterminalThreeWayQuotientLimit.tendsto_posteriorVelocity_of_preterminalPhysicalPart_limits
+#print axioms
+  VPSP.RadialTwistPreterminalThreeWayQuotientLimit.branchVelocity_eq_common_scale
+#print axioms
+  VPSP.RadialTwistPreterminalThreeWayQuotientLimit.tendsto_threeWayVelocity_of_scaled_component_limits
+#print axioms
+  VPSP.RadialTwistPreterminalThreeWayQuotientLimit.tendsto_posteriorVelocity_of_scaled_preterminalPhysicalPart_limits
