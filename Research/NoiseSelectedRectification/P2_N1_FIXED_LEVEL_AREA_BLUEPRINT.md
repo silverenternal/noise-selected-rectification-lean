@@ -47,7 +47,9 @@ inside a statement named `coarea`.
    `tau` by composing the strict inverse-chart derivative with the frozen
    residual-coordinate insertion.  At its base it proves that this derivative
    sends every intrinsic tangent coordinate to the same ambient tangent vector
-   and preserves its norm.  Thus there is no hidden base tangential factor.
+   and preserves its norm.  Its companion block theorem separates the inverse
+   normal block from that literal tangent inclusion.  Thus there is no hidden
+   base tangential factor, and the reciprocal normal orientation is explicit.
    What remains is the *nonlinear cellwise* tangential Gram/Jacobian (or the
    corresponding area-formula statement) on a whole compact slice.  That
    statement must retain the tangent factor explicitly; it may not replace it

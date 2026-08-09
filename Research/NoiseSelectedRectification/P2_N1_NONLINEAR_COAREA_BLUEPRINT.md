@@ -112,7 +112,8 @@ whose values belong to the literal owned stratum.  The following A2 tangent
 Gram calculation remains separate; its base differential block is now also
 kernel-checked: the derivative is the inverse product derivative composed
 with the tangent inclusion and hence is the literal isometric tangent
-inclusion at the base.  A1/A2 intentionally do not call this map a Hausdorff
+inclusion at the base.  Its companion block theorem separates the true inverse
+normal block from that inclusion.  A1/A2 intentionally do not call this map a Hausdorff
 parametrisation before its cellwise area formula is established.
 
 The analytic input is Federer's Euclidean coarea formula (GMT, Theorem 3.2.22) for a

@@ -18,6 +18,7 @@ open Filter Set Topology
 open scoped NNReal
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1CleanStratumLocalRecognition
+open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1OrthogonalSubmersionProductChart
 open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P1RankSelectedInverseTubeDifferential
@@ -129,6 +130,36 @@ theorem norm_fderiv_inverseTangentSlice_apply
   rw [fderiv_inverseTangentSlice_apply_eq_tangent]
   rfl
 
+/-- The complete inverse product differential splits at the base into the
+true inverse normal block and the literal tangent inclusion.  This makes the
+normal/tangent separation explicit before a determinant or area formula is
+used: the only nontrivial base volume coefficient lies in the normal block. -/
+theorem rankSelectedOrthogonalProductChart_symm_derivative_apply_block
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (q : (fderiv ℝ f x).toLinearMap.range)
+    (k : (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :
+    (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm (q, k) =
+      (rankSelectedNormalRestrictionEquiv f x).symm q + k := by
+  let n : submersionNormalSpace f x :=
+    (rankSelectedNormalRestrictionEquiv f x).symm q
+  have hn : rankSelectedNormalRestriction f x n = q := by
+    exact (rankSelectedNormalRestrictionEquiv f x).apply_symm_apply q
+  calc
+    (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm (q, k) =
+        (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm
+          (rankSelectedNormalRestriction f x n, 0) +
+          (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm (0, k) := by
+      rw [← map_add]
+      simp [hn]
+    _ = n + k := by
+      rw [rankSelectedOrthogonalProductChart_symm_derivative_apply_normal,
+        rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent]
+    _ = (rankSelectedNormalRestrictionEquiv f x).symm q + k := by
+      rfl
+
 /-- Every owned regular stratum point has a derived compact tangent cell on
 which the fixed-target inverse slice is Borel-domain, Lipschitz, injective,
 and takes values in the literal stratum.  The chart validity and radius are
@@ -200,3 +231,4 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent
 #print axioms VPSP.P2NSRSFixedLevelSlice.fderiv_inverseTangentSlice_apply_eq_tangent
 #print axioms VPSP.P2NSRSFixedLevelSlice.norm_fderiv_inverseTangentSlice_apply
+#print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_block
