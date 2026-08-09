@@ -60,10 +60,12 @@ normal map used by the existing reciprocal-Gram COV theorem.  This gives a
 joint tangential--normal coordinate calibration for the product model, with
 no per-sheet choice and no unnamed quotient.  If `a` is differentiable, Lean
 also derives the direct coordinate's actual `fderiv` and proves the full
-two-dimensional ambient COV identity for every measurable cell.  The absolute
-determinant is intentionally retained there, so the result cannot silently
-claim a Hausdorff density before that determinant/normal-Gram comparison has
-been proved.  Extending this from an explicitly triangular product residual
+two-dimensional ambient COV identity for every measurable cell.  The
+strengthened calibration now proves the missing comparison as well: its full
+determinant is exactly `a(s)` at every normal offset, hence equals the
+derivative-derived normal Gram factor. `P2NonperiodicSheetGeometry`
+instantiates this result on the literal residual `(1+s^2)v`. Extending this
+from an explicitly triangular product residual
 to an arbitrary NSR-S inverse chart still requires the nonlinear Hausdorff
 coarea theorem above.
 
@@ -144,6 +146,17 @@ The source gate is exact: the input map must be Lipschitz on the compact
 cell, and the conclusion disintegrates against Hausdorff measure on level
 sets with the normal Jacobian `sqrt(det(Df * Df^*))`. The present square COV
 facts do not imply this theorem by themselves.
+
+### Fixed-level caveat
+
+The usual coarea statement is integrated over almost every target level,
+whereas NSR-S concerns one distinguished target which can be globally
+singular. Therefore an a.e.-level formula cannot by itself prove the target
+fibre claim. The proposed proof first restricts to the already-derived
+compact inverse product cell on which the literal zero slice is identified
+with one regular stratum, and only then applies the area/coarea calculation
+to that concrete Lipschitz parametrisation. This is why zero-slice ownership
+and inverse-product-cell validity remain separate N1 requirements.
 
 - A supplied atlas, summable covering, posterior density, or target measure
   invalidates the intended F-side derivation.
