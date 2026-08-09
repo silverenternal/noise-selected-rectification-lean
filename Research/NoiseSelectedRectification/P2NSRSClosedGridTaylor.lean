@@ -283,6 +283,43 @@ theorem measurable_canonicalClosedTaylorRemainder_of_contDiff
   exact (measurable_of_countable remainder_of_index).comp
     (measurable_canonicalClosedTaylorCertificateIndex_of_contDiff data hC2)
 
+/-- The single usable radius on the promoted NSR-S route.  It combines only
+the least closed-grid Taylor window, the Borel finite-pivot Cramer scale, and
+the least closed-grid remainder. -/
+def closedGridDerivedUsableRadius
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (x : NSRSAmbient d) : ℝ :=
+  let hgrid := hasClosedIntegerTaylorCertificates_of_contDiff data hC2
+  NSRSFibreSkeleton.usableRadiusFrom
+    (canonicalClosedTaylorWindow data hgrid x)
+    (gluedPivotDerivativeCramerScale data.forward x)
+    (canonicalClosedTaylorRemainder data hgrid x)
+
+theorem closedGridDerivedUsableRadius_pos
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (x : NSRSAmbient d) :
+    0 < closedGridDerivedUsableRadius data hC2 x := by
+  unfold closedGridDerivedUsableRadius
+  dsimp
+  apply NSRSFibreSkeleton.usableRadiusFrom_pos
+  · exact canonicalClosedTaylorWindow_pos data _ x
+  · exact gluedPivotDerivativeCramerScale_pos data.forward x
+  · exact (canonicalClosedTaylorRemainder_pos data _ x).le
+
+theorem measurable_closedGridDerivedUsableRadius
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward) :
+    Measurable (closedGridDerivedUsableRadius data hC2) := by
+  unfold closedGridDerivedUsableRadius
+  dsimp
+  exact (measurable_canonicalClosedTaylorWindow_of_contDiff data hC2).min
+    ((measurable_gluedPivotDerivativeCramerScale data.forward hC2).div
+      (measurable_const.mul
+        ((measurable_canonicalClosedTaylorRemainder_of_contDiff data hC2).add
+          measurable_const)))
+
 /-- The promoted NSR-S `G_q` pointwise integrand.  Its Taylor radius and
 remainder are the measurable least closed-grid certificate derived from the
 literal `C²` map; its normal scale is the Borel finite-pivot Cramer scale,
@@ -296,8 +333,7 @@ def closedGridDerivedIntrinsicGqIntegrand
   let hgrid := hasClosedIntegerTaylorCertificates_of_contDiff data hC2
   let sigma := gluedPivotDerivativeCramerScale data.forward x
   let K := canonicalClosedTaylorRemainder data hgrid x
-  let radius := NSRSFibreSkeleton.usableRadiusFrom
-    (canonicalClosedTaylorWindow data hgrid x) sigma K
+  let radius := closedGridDerivedUsableRadius data hC2 x
   data.gaussianWeight x / data.normalGram x *
     (1 + radius⁻¹ ^ q + ((K + 1) / sigma) ^ q + ((K + 1) / sigma ^ 2) ^ q)
 

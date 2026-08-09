@@ -83,6 +83,17 @@ prevents later proof nodes from silently changing the radius convention. -/
 def usableRadiusFrom (reach scale remainder : ℝ) : ℝ :=
   min reach (scale / (2 * (remainder + 1)))
 
+/-- Positivity of the fixed NSR-S radius convention.  The hypotheses are
+exactly the three derived local facts needed by later modules; no user radius
+or compactness parameter is hidden here. -/
+theorem usableRadiusFrom_pos {reach scale remainder : ℝ}
+    (hreach : 0 < reach) (hscale : 0 < scale) (hremainder : 0 ≤ remainder) :
+    0 < usableRadiusFrom reach scale remainder := by
+  unfold usableRadiusFrom
+  apply lt_min hreach
+  apply div_pos hscale
+  positivity
+
 /-- Pointwise form of the displayed NSR-S complexity integrand.  This is not
 yet an integral and is not a summability premise.  The later Hausdorff
 stratum integral must use normal fields derived from `forward`, while N2 must

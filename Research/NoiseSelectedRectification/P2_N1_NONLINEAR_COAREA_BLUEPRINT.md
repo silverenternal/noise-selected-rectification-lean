@@ -32,7 +32,7 @@ only cells that the global step may consume.
    exactly `data.normalGram`, not the determinant of the ambientized chart.
 4. Use continuity of the derivative plus the selected radius to turn the
    base identity into a cellwise distortion bound.  The bound must be stated
-   in terms of the one `intrinsicGqIntegrand`; a fresh cell-weight or summable
+   in terms of the one promoted `closedGridDerivedIntrinsicGqIntegrand`; a fresh cell-weight or summable
    envelope is forbidden.
 5. Only after steps 1--4 may the disjoint cells be assembled.  `N2` alone
    proves that the resulting countable distortion is integrable and controls
@@ -61,5 +61,5 @@ available and instantiated with the above objects.
   added atlas datum, local ownership is too weak and N1 must be strengthened
   geometrically.
 - If the distortion needs a per-cell summable coefficient not bounded by
-  `intrinsicGqIntegrand`, the NSR-S claim retires rather than silently adding
+  `closedGridDerivedIntrinsicGqIntegrand`, the NSR-S claim retires rather than silently adding
   an envelope.

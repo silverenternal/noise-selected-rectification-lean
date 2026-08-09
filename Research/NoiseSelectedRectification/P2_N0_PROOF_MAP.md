@@ -65,9 +65,9 @@ disjoint union of embedded strata `Sigma = disjointUnion S_alpha`.
      dH^(d_alpha)(s).
    ~~~
 
-   The Lean pointwise object is `derivedIntrinsicGqIntegrand`: it uses the
+   The promoted Lean pointwise object is `closedGridDerivedIntrinsicGqIntegrand`: it uses the
    normal Gram only for the reciprocal volume coefficient and the distinct
-   derivative-derived lower scale for Taylor penalties.  It is a displayed
+   Borel finite-pivot Cramer lower scale for Taylor penalties.  It is a displayed
    condition on the fibre geometry.  A later proof must
    derive, from this single integral, the countable tail and every local
    dominated-convergence envelope.  It may not append `Summable` as another
@@ -257,6 +257,17 @@ Borel, strictly positive, reduces exactly to its matching cell, and carries
 the displayed normal lower bound.  `closedGridDerivedIntrinsicGqIntegrand`
 now consumes that scale as its live `sigma`; the older inverse-equivalence
 scale remains only a comparison lemma and is no longer on the promoted path.
+
+The formerly inline radius is now the named
+`closedGridDerivedUsableRadius`.  Its strict positivity follows solely from
+the least closed-grid window, the Cramer-scale positivity, and the
+nonnegative least grid remainder; its Borelness is proved by composing those
+three already-Borel quantities with the fixed `usableRadiusFrom` formula.
+This closes the local window/scale/remainder positivity and measurability
+chain without adding a radius field to NSR-S.
+
+The retained generic and pre-Cramer functions are explicitly fenced in
+`P2_N0_LEGACY_INTERFACE_BOUNDARY.md`; they cannot be cited as the live path.
 
 This follows the blueprint discipline rather than treating a successful
 matrix calculation as a global theorem: the next open node is only the

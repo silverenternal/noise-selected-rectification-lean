@@ -32,6 +32,35 @@ majorant”, the result falls back into conditional atlas machinery and loses
 the permitted NSR-S claim.  If a new source proves the displayed implication,
 the claim is retired before further formalisation.
 
+## Source-verified boundary (rechecked 2026-08-10)
+
+The matrix is not a keyword comparison. The following primary-source facts
+were checked against the stated theorem targets before retaining the rows.
+
+- Cottom--Olsson formulate a finite-dimensional state equation with a
+  **unique** state solution `u = G(theta)` and nonsingular state Jacobian,
+  then distinguish reduced, graph-lifted, and residual posterior limits.
+  This confirms the target-measure distinction but cannot supply a
+  countable, mixed-codimension residual law.
+- Ievlev's stated framework starts from a **compact finite C2
+  stratification** and an **adapted normal-cell disintegration supplied as a
+  hypothesis**. It is the closest structural comparator, and therefore
+  sharpens rather than weakens the NSR-S derivation requirement.
+- Minea--Păltănea work on a compact interval with a countable ordered family
+  of isolated maxima accumulating at an endpoint and impose explicit tail
+  conditions for their scalar integral asymptotics. This is not the
+  positive-dimensional ambient-posterior setting here.
+- Watanabe's review concerns nonidentifiable statistical models, resolution,
+  posterior/free-energy asymptotics, and RLCT; it is not a fixed-observation
+  small-residual posterior selection theorem.
+- Léger--Vialard's geometric Laplace analysis supplies the local geometric
+  Laplace benchmark (including quantified local expansion) but not the
+  required F-derived noncompact countable allocation.
+
+These facts do **not** establish historical firstness. They only validate
+the four implication verdicts above and preserve the automatic retirement
+rule if a source with the completed NSR-S hypotheses and conclusion is found.
+
 ## Sources checked at statement level
 
 - [Léger--Vialard](https://doi.org/10.2140/paa.2023.5.1041)

@@ -35,7 +35,8 @@ that coefficient.
 2. Instantiate it on each literal canonical cell, preserving the zero-slice
    ownership equivalence and deriving the cellwise `dH / J` formula.
 3. Exhaust noncompact cells and the countable disjoint allocation using the
-   single `intrinsicGqIntegrand`; no independent cell series is permitted.
+   single promoted `closedGridDerivedIntrinsicGqIntegrand`; no independent
+   cell series is permitted.
 
 Mathlib presently provides ambient square COV
 `integral_image_eq_integral_abs_det_fderiv_smul`, but its checked source tree
