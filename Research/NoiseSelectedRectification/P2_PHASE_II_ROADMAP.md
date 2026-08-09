@@ -172,6 +172,14 @@ root-disjoint allocation.  The next open quantitative step is the full
 numerator/evidence quotient and bounded-Lipschitz law; it must not be hidden
 by swapping the strict physical allocation for an atlas convention.
 
+One hidden prerequisite has now been closed rather than assumed:
+`P2ProfileSharedAllocation.lean` derives a single tube radius for both the
+countable rank-two mass bound and the literal complement energy gap. The
+derivation uses the original local coercivity in the annulus exposed by
+shrinking a tube and the exterior gap beyond the original radius. Therefore
+the next likelihood and observable remainders can be built on one genuine
+partition instead of combining unrelated existential radii.
+
 The first P2-G0 failure theorem is already recorded separately:
 `P2NearLevelGapCounterexample.lean` proves the exact zero fibre, the
 uniformly positive normal derivative, a fixed-height residual sequence tending
