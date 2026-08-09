@@ -18,6 +18,7 @@ namespace VPSP.P2NSRSClosedGridTaylor
 open Filter Set Asymptotics Topology
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSDerivedLocalGeometry
+open VPSP.P2NSRSDerivedNormalScale
 
 noncomputable section
 
@@ -251,6 +252,23 @@ theorem measurable_canonicalClosedTaylorRemainder_of_contDiff
   let remainder_of_index : ℕ → ℝ := fun n => n + 1
   exact (measurable_of_countable remainder_of_index).comp
     (measurable_canonicalClosedTaylorCertificateIndex_of_contDiff data hC2)
+
+/-- The promoted NSR-S `G_q` pointwise integrand.  Its Taylor radius and
+remainder are the measurable least closed-grid certificate derived from the
+literal `C²` map, while its normal scale remains the independently
+derivative-derived scale.  This is the live replacement for the legacy
+call-site integrand that accepted reach and remainder arguments. -/
+def closedGridDerivedIntrinsicGqIntegrand
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (x : NSRSAmbient d) : ℝ :=
+  let hgrid := hasClosedIntegerTaylorCertificates_of_contDiff data hC2
+  let sigma := derivedNormalLowerScale data x
+  let K := canonicalClosedTaylorRemainder data hgrid x
+  let radius := NSRSFibreSkeleton.usableRadiusFrom
+    (canonicalClosedTaylorWindow data hgrid x) sigma K
+  data.gaussianWeight x / data.normalGram x *
+    (1 + radius⁻¹ ^ q + ((K + 1) / sigma) ^ q + ((K + 1) / sigma ^ 2) ^ q)
 
 end
 
