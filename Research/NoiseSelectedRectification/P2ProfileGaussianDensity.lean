@@ -37,6 +37,15 @@ def profileDensity (profile : UniformlySeparatedSimpleRootProfile)
     (epsilon : ℝ) (z : ℝ × ℝ) : ℝ :=
   gaussianPrior z * profileLikelihood profile epsilon z
 
+/-- The root-uniform coordinate majorant used for isolated branch mass. Its
+first factor is the physical root weight; the remaining product is a common
+integrable Gaussian once the profile geometry has supplied positive `c` and
+`1-rho`. -/
+def isolatedDensityMajorant (c rho r : ℝ) (q : ℝ × ℝ) : ℝ :=
+  Real.exp (-r ^ 2 / 4) *
+    Real.exp (-((1 - rho) ^ 2 * c ^ 2 * q.1 ^ 2 / 4)) *
+    Real.exp (-((1 - rho) ^ 2 * q.2 ^ 2 / 4))
+
 theorem gaussianPrior_nonneg (z : ℝ × ℝ) : 0 ≤ gaussianPrior z := Real.exp_nonneg _
 
 theorem profileLikelihood_nonneg (profile : UniformlySeparatedSimpleRootProfile)
@@ -219,6 +228,23 @@ theorem exists_isolated_profileDensity_majorant
           Real.exp (-((1 - rho) ^ 2 * v ^ 2 / 4)) := by
       gcongr
 
+/-- Named-majorant form of the preceding estimate. This removes no factor:
+it merely prevents the later set-integral proof from restating a long
+three-Gaussian product with a potentially different sign convention. -/
+theorem exists_isolated_profileDensity_le_majorant
+    (profile : UniformlySeparatedSimpleRootProfile) :
+    ∃ c rho epsilon₀ : ℝ, 0 < c ∧ 0 < rho ∧ rho ≤ 1 / 4 ∧ 0 < epsilon₀ ∧
+      ∀ ⦃r : ℝ⦄, r ∈ profile.roots → ∀ {epsilon u v : ℝ},
+        0 < epsilon → epsilon ≤ epsilon₀ →
+        |epsilon * u| ≤ rho → |epsilon * v| ≤ rho →
+          profileDensity profile epsilon (isolatedRescaling r epsilon u v) ≤
+            isolatedDensityMajorant c rho r (u, v) := by
+  rcases exists_isolated_profileDensity_majorant profile with
+    ⟨c, rho, epsilon₀, hc, hrho, hrho_quarter, hepsilon₀, hmajorant⟩
+  refine ⟨c, rho, epsilon₀, hc, hrho, hrho_quarter, hepsilon₀, ?_⟩
+  intro r hr epsilon u v hepsilon heps hu hv
+  simpa [isolatedDensityMajorant] using hmajorant hr hepsilon heps hu hv
+
 end
 
 end VPSP.P2ProfileGaussianDensity
@@ -226,3 +252,4 @@ end VPSP.P2ProfileGaussianDensity
 #print axioms VPSP.P2ProfileGaussianDensity.gaussianPrior_isolatedRescaling_le
 #print axioms VPSP.P2ProfileGaussianDensity.exists_isolated_profileLikelihood_bound
 #print axioms VPSP.P2ProfileGaussianDensity.exists_isolated_profileDensity_majorant
+#print axioms VPSP.P2ProfileGaussianDensity.exists_isolated_profileDensity_le_majorant

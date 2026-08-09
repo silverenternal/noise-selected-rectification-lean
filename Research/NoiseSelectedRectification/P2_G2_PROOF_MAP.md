@@ -82,10 +82,23 @@ has three useful properties:
    `min(rho^2/4, eta^2/4)`.  Its half-gap sublevel cover and measurability are
    also derived from physical separation.  `P2ProfileIsolatedRescaling.lean`
    now supplies the matching finite-noise rank-two exponent lower bound on
-   every root tube at that same radius.  What remains is the *integral*
-   assembly for the same cells: turn that uniform local bound into an actual
-   isolated-tube likelihood estimate, then combine it with the closed root
-   budget and the actual Gaussian prior.
+   every root tube at that same radius.  `P2ProfileIsolatedTubeMass.lean`
+   now closes the isolated part of the integral assembly for the same literal
+   cells: it starts from the one ambient density, uses the exact affine
+   `epsilon^2` Jacobian, integrates the root-uniform two-normal majorant, and
+   proves a genuine per-root bound
+
+   ~~~
+   integral_{rootTube r} p_epsilon <= epsilon^2 C(c,rho) exp(-r^2/4).
+   ~~~
+
+   The module then sets `sigma = min(rho_density,rho_physical)` explicitly,
+   so the density window and pairwise-disjoint physical tubes are one
+   compatible family rather than unrelated existential witnesses.  Its
+   `integral_iUnion` theorem and the derived Gaussian root series give the
+   actual countable isolated-branch `O(epsilon^2)` bound.  The remaining
+   profile assembly is the selected-sheet evidence estimate and the physical
+   complement likelihood remainder at that same compatible radius.
 
 ## General P2 restriction
 
@@ -114,8 +127,8 @@ enumeration, remains the index throughout.
    change-of-variables identity is now formalized in
    `P2ProfileIsolatedChangeOfVariables.lean` on every measurable coordinate
    set. Its Jacobian is exactly `epsilon^2`; no branch-labelled density is
-   allowed. Remaining here is the integrability of the actual density and
-   the root-box selection for the majorant integral.
+   allowed. The actual density integrability, root-box selection, and
+   root-box-to-full-space majorant integration are now formalized.
 2. Combine `P2ProfileIsolatedRescaling` with
 
    ~~~
@@ -135,12 +148,13 @@ enumeration, remains the index throughout.
    ~~~
 
    The constant may depend on the F-side common radius and coercivity, but
-   not on `r` or on the finite root subset.
+   not on `r` or on the finite root subset. **Closed.**
 4. First sum the real integrals over finite literal root subsets; then use
    the already-proved `Summable (fun r : roots => exp(-r^2/4))` and the
    physical pairwise disjointness to obtain the countable isolated-branch
-   `O(epsilon^2)` estimate. Only after this may the complement decay and the
-   selected-sheet `O(epsilon)` evidence be normalized together.
+   `O(epsilon^2)` estimate. **Closed** through the literal root subtype and
+   `integral_iUnion`. The complement decay and selected-sheet `O(epsilon)`
+   evidence must still be normalized together.
 
 This route exposes a genuine proof risk: the prior-shift inequality and the
 likelihood coercivity must leave a positive Gaussian exponent after choosing
