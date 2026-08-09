@@ -133,3 +133,15 @@ condition for a finite-dimensional residual class *without* making an atlas,
 a summable envelope, a posterior law, or a coarea identity a structure field.
 Only after that first general route is closed should an overlap/incidence
 extension be designed.
+
+## First formal F-side atom
+
+`P2ResidualNonescape.lean` now formalizes the near-level part independently
+of all normal-chart and posterior machinery.  `ResidualNonescapeData` consists
+only of a residual, its target, a literal allocated set, and a positive level
+whose residual sublevel is captured by that set.  It proves the exterior norm
+and squared-energy barriers by contrapositive.  It also proves that the
+one-sheet `Q` witness admits no such datum for any fixed strip of width at
+most one.  This is intentionally only one component of the exact class: it
+does **not** encode a chart atlas, a Gaussian envelope, a summability series,
+or a posterior conclusion.
