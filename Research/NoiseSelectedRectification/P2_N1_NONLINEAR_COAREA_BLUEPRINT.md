@@ -113,7 +113,8 @@ proved Borel by the concrete Lusin--Souslin route (compact Borel domain plus
 continuous injective slice), rather than assumed as a measure-theoretic
 premise.  Its A2 entry now also has a strict derivative, providing an explicit
 two-point secant-error certificate on shrinking tangent cells rather than only
-a one-point derivative.  The remaining tangent
+a one-point derivative; the isometric base block correspondingly yields a
+derived `(1+δ)` Lipschitz germ for every positive `δ`.  The remaining tangent
 Gram calculation remains separate; its base differential block is now also
 kernel-checked: the derivative is the inverse product derivative composed
 with the tangent inclusion and hence is the literal isometric tangent

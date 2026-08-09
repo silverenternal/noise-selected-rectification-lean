@@ -54,7 +54,12 @@ inside a statement named `coarea`.
    sends every intrinsic tangent coordinate to the same ambient tangent vector
    and preserves its norm; the slice is also kernel-checked `C¹` at that base.
    It additionally has a strict derivative there, so its two-point secant
-   remainder is little-o of tangent displacement on shrinking cells.
+   remainder is little-o of tangent displacement on shrinking cells.  Lean
+   now turns the isometric base block into the quantitative consequence that,
+   for every `δ > 0`, the slice is `(1+δ)`-Lipschitz on some derived
+   neighbourhood of that base.  This controls an upper area-formula density
+   on shrinking cells, but does not by itself identify the tangential
+   Jacobian or give the needed lower distortion bound.
    Its companion block theorem separates the inverse normal block from that
    literal tangent inclusion.  Thus there is no hidden base tangential factor,
    and the reciprocal normal orientation is explicit.

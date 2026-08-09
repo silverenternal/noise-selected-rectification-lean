@@ -194,6 +194,40 @@ theorem norm_fderiv_inverseTangentSlice_apply
   rw [fderiv_inverseTangentSlice_apply_eq_tangent]
   rfl
 
+/-- On a sufficiently small neighbourhood of the tangent base, the actual
+fixed-level slice is `(1 + δ)`-Lipschitz for every positive tolerance `δ`.
+This is a quantitative consequence of strict differentiability and the
+isometric base tangent block, not a user-provided chart constant. -/
+theorem exists_neighborhood_lipschitzOnWith_inverseTangentSlice
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) (delta : ℝ≥0) (hdelta : 0 < delta) :
+    ∃ U ∈ 𝓝 (rankSelectedOrthogonalProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x x).2,
+      LipschitzOnWith (1 + delta) (inverseTangentSlice data hclean x) U := by
+  let base := (rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x x).2
+  let J := ((rankSelectedOrthogonalProductDerivativeEquiv data.forward
+    (hclean.1.of_le (by norm_num)) x).symm).toContinuousLinearMap.comp
+      (ContinuousLinearMap.inr ℝ
+        ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+  have hJderiv : fderiv ℝ (inverseTangentSlice data hclean x) base = J := by
+    simpa [base, J] using
+      (hasStrictFDerivAt_inverseTangentSlice data hclean x).hasFDerivAt.fderiv
+  have hJ : ‖J‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound J zero_le_one fun k => ?_
+    rw [← hJderiv]
+    rw [norm_fderiv_inverseTangentSlice_apply]
+    simp
+  have hJnn : ‖J‖₊ ≤ 1 := by
+    exact_mod_cast hJ
+  have hlt : ‖J‖₊ < 1 + delta :=
+    lt_of_le_of_lt hJnn (lt_add_of_pos_right _ hdelta)
+  have hstrict := hasStrictFDerivAt_inverseTangentSlice data hclean x
+  simpa [base, J] using hstrict.exists_lipschitzOnWith_of_nnnorm_lt (1 + delta) hlt
+
 /-- The complete inverse product differential splits at the base into the
 true inverse normal block and the literal tangent inclusion.  This makes the
 normal/tangent separation explicit before a determinant or area formula is
@@ -382,4 +416,5 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent
 #print axioms VPSP.P2NSRSFixedLevelSlice.fderiv_inverseTangentSlice_apply_eq_tangent
 #print axioms VPSP.P2NSRSFixedLevelSlice.norm_fderiv_inverseTangentSlice_apply
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_neighborhood_lipschitzOnWith_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_block
