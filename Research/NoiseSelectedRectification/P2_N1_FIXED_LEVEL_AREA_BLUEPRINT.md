@@ -40,10 +40,16 @@ inside a statement named `coarea`.
    proves `exists_compact_lipschitz_owned_inverseTangentSlice` directly from
    the existing inverse-product ownership cell.  This is a
    definition/ownership node, not an area claim.
-2. **A2 — derivative-block identity.** Derive the derivative of `tau` from
-   the actual inverse chart and identify its Gram Jacobian.  The statement
-   must retain the tangent factor explicitly; it may not replace it by the
-   ambient determinant or by `normalGram` alone.
+2. **A2 — derivative-block identity — base block closed; cellwise Gram
+   pending.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
+   `tau` by composing the strict inverse-chart derivative with the frozen
+   residual-coordinate insertion.  At its base it proves that this derivative
+   sends every intrinsic tangent coordinate to the same ambient tangent vector
+   and preserves its norm.  Thus there is no hidden base tangential factor.
+   What remains is the *nonlinear cellwise* tangential Gram/Jacobian (or the
+   corresponding area-formula statement) on a whole compact slice.  That
+   statement must retain the tangent factor explicitly; it may not replace it
+   by the ambient determinant or by `normalGram` alone.
 3. **A3 — fixed-level area identity.** Instantiate the Euclidean area
    formula for the injective compact tangent map, including Mathlib's exact
    Hausdorff normalization.  If the library lacks this theorem, retain it as

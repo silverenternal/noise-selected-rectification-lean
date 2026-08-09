@@ -17,7 +17,10 @@ namespace VPSP.P2NSRSFixedLevelSlice
 open Filter Set Topology
 open scoped NNReal
 open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1CleanStratumLocalRecognition
+open VPSP.P1OrthogonalSubmersionProductChart
 open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1RankSelectedInverseTubeDifferential
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSStratumOwnership
@@ -39,6 +42,92 @@ def inverseTangentSlice
     (hclean.1.of_le (by norm_num)) x).symm
       ((rankSelectedOrthogonalProductChart data.forward
         (hclean.1.of_le (by norm_num)) x x).1, u)
+
+/-- The fixed-target slice has the exact derivative obtained by first
+inserting a tangent direction with frozen residual coordinate and then
+applying the strict inverse-product derivative.  This is the local
+fixed-level differential needed before an area formula can be attached; it
+does not assert a global tangent Jacobian or a Hausdorff identity. -/
+theorem hasFDerivAt_inverseTangentSlice
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) :
+    HasFDerivAt (inverseTangentSlice data hclean x)
+      (((rankSelectedOrthogonalProductDerivativeEquiv data.forward
+        (hclean.1.of_le (by norm_num)) x).symm).toContinuousLinearMap.comp
+        (ContinuousLinearMap.inr ℝ
+          ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)))
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 := by
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let insert : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker →
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :=
+    Prod.mk (chart x).1
+  have hinverse := hasStrictFDerivAt_rankSelectedOrthogonalProductChart_symm
+    data.forward (hclean.1.of_le (by norm_num)) x
+  have hinsert : HasFDerivAt insert
+      (ContinuousLinearMap.inr ℝ
+        ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+      (chart x).2 := by
+    exact (hasFDerivAt_const (chart x).1 (chart x).2).prodMk
+      (hasFDerivAt_id (chart x).2)
+  have hcomp := hinverse.hasFDerivAt.comp (chart x).2 hinsert
+  change HasFDerivAt (fun u => chart.symm ((chart x).1, u)) _ (chart x).2
+  rw [rankSelectedOrthogonalProductChart_fst]
+  exact hcomp
+
+/-- At the base point, the inverse product differential maps the pure
+tangent-coordinate block back to the literal ambient tangent vector.  It is
+the tangent counterpart of the already formalized normal-block identity. -/
+theorem rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (k : (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :
+    (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm (0, k) = k := by
+  rw [← orthogonalSubmersionChartDerivative_apply_tangent
+    (fderiv ℝ (derivativeRangeResidual f x) x) k]
+  exact (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm_apply_apply k
+
+/-- The Fréchet derivative of the actual fixed-level slice at its base sends
+each intrinsic tangent coordinate to that same literal ambient tangent
+vector.  Thus the base tangential block is an isometric inclusion, rather
+than an untracked Jacobian factor. -/
+theorem fderiv_inverseTangentSlice_apply_eq_tangent
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (k : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :
+    fderiv ℝ (inverseTangentSlice data hclean x)
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 k = k := by
+  rw [(hasFDerivAt_inverseTangentSlice data hclean x).fderiv]
+  change (rankSelectedOrthogonalProductDerivativeEquiv data.forward
+    (hclean.1.of_le (by norm_num)) x).symm (0, k) = k
+  exact rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent
+    data.forward (hclean.1.of_le (by norm_num)) x k
+
+/-- Consequently the base fixed-level tangential derivative preserves the
+intrinsic tangent norm.  This is a pointwise derivative-block identity; the
+nonlinear cellwise area formula remains a separate analytic bridge. -/
+theorem norm_fderiv_inverseTangentSlice_apply
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (k : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :
+    ‖fderiv ℝ (inverseTangentSlice data hclean x)
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 k‖ = ‖k‖ := by
+  rw [fderiv_inverseTangentSlice_apply_eq_tangent]
+  rfl
 
 /-- Every owned regular stratum point has a derived compact tangent cell on
 which the fixed-target inverse slice is Borel-domain, Lipschitz, and takes
@@ -95,3 +184,7 @@ end
 end VPSP.P2NSRSFixedLevelSlice
 
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_lipschitz_owned_inverseTangentSlice
+#print axioms VPSP.P2NSRSFixedLevelSlice.hasFDerivAt_inverseTangentSlice
+#print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent
+#print axioms VPSP.P2NSRSFixedLevelSlice.fderiv_inverseTangentSlice_apply_eq_tangent
+#print axioms VPSP.P2NSRSFixedLevelSlice.norm_fderiv_inverseTangentSlice_apply
