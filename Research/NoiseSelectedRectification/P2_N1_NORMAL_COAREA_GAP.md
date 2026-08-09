@@ -1,0 +1,94 @@
+# N1 normal/coarea closure contract: what remains after the local COV cell
+
+## Status
+
+`P2NSRSLocalCOVCell.lean` now proves the maximal conclusion justified by the
+current N0 predicate: at every declared stratum point it derives a literal
+measurable Euclidean ball, its named ambientized rank-selected chart and
+image, local injectivity, the actual Fréchet derivative, a positive
+determinant lower bound, arbitrary local determinant oscillation control, and
+the original `F = target` zero-slice recognition.  The associated formula is
+an ordinary square change-of-variables formula.
+
+This does **not** close N1.  The remaining statement is not cosmetic: its
+conclusion has a different measure-theoretic type.
+
+## Exact missing theorem
+
+For each literal stratum `S_alpha`, construct from `F` and the literal
+stratification (not as a supplied atlas field):
+
+1. a countable Borel partition by relatively embedded `C²` cells;
+2. a Borel normal-coordinate map on each cell with a source, image,
+   injectivity certificate and measurable inverse;
+3. an area/coarea identity whose fibre-side density is
+   `tangentDensity_alpha(x) / normalGram_alpha(x)`, rather than the ambient
+   square Jacobian `|det D chart|`; and
+4. a cellwise Jacobian distortion bound whose coefficient is eventually
+   dominated by the one intrinsic `G_q(F)` integrand.
+
+The global Borel *vector* frame is now already available: 
+`P2NSRSMeasurableNormalFrame.lean` derives it from `DF^*` and proves that its
+active part is orthonormal and spans the true normal space at variable rank.
+What remains is not frame measurability, but a measurable **cell/radius and
+normal-coordinate selection** whose image has the correct Hausdorff COV
+law.  The normal Gram must be the derivative-derived quantity already fixed
+in `P2NSRSFibreSkeleton.normalGram`; it must not be reintroduced as a cell
+weight.  The nonperiodic scalar sheet remains a calibration only: its exact
+`1/J` formula proves the orientation, not the generic stratified result.
+
+## Why the current N0 hypotheses are insufficient by themselves
+
+`NSRSFibreSkeleton` deliberately permits any measurable disjoint
+decomposition of the exact fibre.  `HasCleanStratumCompatibility` is a
+pointwise statement about the residual level set, not a theorem that the
+declared `stratum alpha` is locally an embedded branch or is locally separated
+from all other strata.  Thus local IFT coordinates recognize the full target
+fibre but do not identify a Hausdorff measure on a particular declared
+stratum.  An arbitrary measurable refinement of one smooth fibre makes this
+gap concrete.
+
+Consequently the next theorem class must add a **derived geometric predicate**
+on the literal strata: local embeddedness and a branch-separation/ownership
+condition sufficient to turn the physical stratum into the selected local
+zero slice.  This predicate may mention only `F`, `target`, and the literal
+sets `stratum alpha`; it may not contain a prebuilt atlas, a summable sequence,
+or a posterior estimate.  Its own content must be discharged in the periodic
+and nonperiodic witnesses before it is used in NSR-S.
+
+## Source record at the proof bottleneck
+
+The relevant external theorem is Federer's Euclidean coarea formula (GMT,
+Theorem 3.2.11): for a Lipschitz map between Euclidean spaces, integration of
+a nonnegative/measurable integrand multiplied by the appropriate Jacobian
+disintegrates over level sets with Hausdorff measure.  The public statement
+records the Jacobian factor and the Hausdorff fibre measure explicitly:
+<https://encyclopediaofmath.org/wiki/Coarea_formula>.  The needed tubular
+normal-coordinate step is separate: it requires embedded-manifold/tubular
+data, not merely nonzero derivative at one point.  Positive reach is one
+standard sufficient route to a unique tubular projection; it is not yet a
+consequence of the current N0 predicate.
+
+For Borel images, the required descriptive-set-theoretic bridge is the
+Lusin--Souslin theorem: a continuous injective map from a Borel subset of a
+Polish space has Borel image and Borel inverse onto that image.  The local
+square chart proves continuity and injectivity on its source; the missing
+global cell selection is what makes this theorem applicable stratumwise.
+
+## Lean dependency plan
+
+1. Use the derived total Borel frame from `P2NSRSMeasurableNormalFrame.lean`
+   and define `HasLocalStratumOwnership` as a proposition over the literal
+   `forward`, `target`, and `stratum`, with no atlas fields.  The latter is
+   now formalized in `P2NSRSStratumOwnership.lean`.
+2. Prove the ownership predicate for the existing periodic mixed-codimension and
+   nonperiodic sheet witnesses.  A failure here retires or sharpens the
+   proposed NSR-S class.
+3. Formalize the local normal-coordinate/area formula for one derived cell;
+   instantiate all hypotheses of Mathlib's square COV only after converting
+   the normal chart to a square coordinate.
+4. Only then build the countable Borel ownership partition and the global
+   `dH / J` assembly.  N2 may consume that result, but cannot replace it.
+
+No completion claim for N1 is valid until steps 1--4 are all closed without
+`sorry`, user axioms, or an opaque analytic bridge.

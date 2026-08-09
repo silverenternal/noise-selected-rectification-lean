@@ -1,0 +1,107 @@
+import Research.NoiseSelectedRectification.P2NSRSLocalCOVCell
+import Research.NoiseSelectedRectification.P2NSRSStratumOwnership
+
+/-!
+# Quantitative local COV cells owned by literal NSR-S strata
+
+This is the first N1 theorem whose zero slice belongs to an individual
+literal stratum rather than merely to the entire target fibre.  The ownership
+premise is a geometry predicate over the existing literal strata; it is not a
+prebuilt chart family or an analytic envelope.
+-/
+
+namespace VPSP.P2NSRSOwnedLocalCOVCell
+
+open Filter Set Topology
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1FiniteDimensionalSubmersionNormal
+open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1RankSelectedProductChartRegularity
+open VPSP.P2NSRSCleanStratumCompatibility
+open VPSP.P2NSRSFibreSkeleton
+open VPSP.P2NSRSLocalCOVCell
+open VPSP.P2NSRSStratumOwnership
+
+noncomputable section
+
+/-- **Owned N1 local cell.**  An arbitrary measurable fibre refinement is
+not enough for this conclusion; `HasLocalStratumOwnership` supplies exactly
+the geometric owner needed to turn the local full-fibre chart into a local
+stratum chart.  All other fields remain derived from the actual residual. -/
+theorem exists_quantitative_owned_localCOVCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    {delta : ℝ} (hdelta : 0 < delta) :
+    ∃ r c : ℝ, 0 < r ∧ 0 < c ∧
+      localCOVCellSource x r ⊆
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).source ∧
+      MeasurableSet (localCOVCellSource x r) ∧
+      Set.InjOn (localCOVCellChart data hclean x target_to_ambient)
+        (localCOVCellSource x r) ∧
+      Measurable (localCOVCellChart data hclean x target_to_ambient) ∧
+      (∀ z ∈ localCOVCellSource x r,
+        HasFDerivWithinAt (localCOVCellChart data hclean x target_to_ambient)
+          (localCOVCellDerivative data hclean x target_to_ambient z)
+          (localCOVCellSource x r) z) ∧
+      (∀ z ∈ localCOVCellSource x r,
+        c ≤ |(localCOVCellDerivative data hclean x target_to_ambient z).det|) ∧
+      (∀ z ∈ localCOVCellSource x r,
+        |(localCOVCellDerivative data hclean x target_to_ambient z).det -
+          (localCOVCellDerivative data hclean x target_to_ambient x).det| < delta) ∧
+      (∀ z ∈ localCOVCellSource x r, z ∈ data.stratum alpha ↔
+        rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x z ∈
+            ({derivativeRangeProjection (fderiv ℝ data.forward x) (data.forward x)} ×ˢ Set.univ)) := by
+  rcases exists_local_stratum_recognition data hclean howner alpha hx with
+    ⟨u, hu, hu_source, hu_stratum⟩
+  rcases Metric.mem_nhds_iff.mp hu with ⟨r_owner, hr_owner, hball_owner⟩
+  rcases exists_pos_radius_det_lower_bound_on_rankSelectedChart data.forward
+    (hclean.1.of_le (by norm_num)) x target_to_ambient with
+    ⟨r_det, c, hr_det, hc, hdet_source, hdet_lower⟩
+  let D : NSRSAmbient d → ℝ := fun z =>
+    (localCOVCellDerivative data hclean x target_to_ambient z).det
+  have hcont : Continuous D := by
+    exact ContinuousLinearMap.continuous_det.comp
+      ((contDiff_ambientizedRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x target_to_ambient).continuous_fderiv one_ne_zero)
+  have hnear : {z | D z ∈ Metric.ball (D x) delta} ∈ 𝓝 x :=
+    hcont.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds _ hdelta)
+  rcases Metric.mem_nhds_iff.mp hnear with ⟨r_dist, hr_dist, hball_dist⟩
+  let r : ℝ := min r_owner (min r_det r_dist)
+  have hr : 0 < r := lt_min hr_owner (lt_min hr_det hr_dist)
+  have hr_owner_le : r ≤ r_owner := min_le_left _ _
+  have hr_det_le : r ≤ r_det := le_trans (min_le_right _ _) (min_le_left _ _)
+  have hr_dist_le : r ≤ r_dist := le_trans (min_le_right _ _) (min_le_right _ _)
+  refine ⟨r, c, hr, hc, ?_, localCOVCellSource_measurable x r, ?_,
+    localCOVCellChart_measurable data hclean x target_to_ambient, ?_, ?_, ?_, ?_⟩
+  · intro z hz
+    exact hdet_source (Metric.ball_subset_ball hr_det_le hz)
+  · exact localCOVCellChart_injOn_of_source_subset data hclean x target_to_ambient
+      (localCOVCellSource x r) (by
+        intro z hz
+        exact hdet_source (Metric.ball_subset_ball hr_det_le hz))
+  · intro z hz
+    exact localCOVCell_hasFDerivWithinAt data hclean x z target_to_ambient
+      (localCOVCellSource x r)
+  · intro z hz
+    exact hdet_lower z (Metric.ball_subset_ball hr_det_le hz)
+  · intro z hz
+    have hz_near := hball_dist (Metric.ball_subset_ball hr_dist_le hz)
+    change |D z - D x| < delta at hz_near
+    exact hz_near
+  · intro z hz
+    exact hu_stratum (hball_owner (Metric.ball_subset_ball hr_owner_le hz))
+
+end
+
+end VPSP.P2NSRSOwnedLocalCOVCell
+
+#print axioms VPSP.P2NSRSOwnedLocalCOVCell.exists_quantitative_owned_localCOVCell

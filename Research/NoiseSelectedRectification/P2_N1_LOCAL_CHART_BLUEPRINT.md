@@ -27,11 +27,14 @@ until a frame-free Hausdorff COV theorem is formalized.
 
 The determinant lower bound gives a local inverse-chart regularity window;
 the N0 Gram theorem identifies its normal block with the true derivative.
-It does **not** yet identify a whole-cell inverse determinant with
-`tangentDensity/J_alpha`, nor provide a measurable normal-frame field.  A
-proof that stops here cannot invoke `P2InverseResidualChartCoV` as though the
-coarea density were already derived.  That remaining distortion identity is
-the next N1 node.
+`P2NSRSLocalCOVCell.lean` additionally records a named measurable source,
+named image, local injectivity, genuine within-cell derivative, square-COV
+identity, and arbitrary determinant oscillation tolerance.  It does **not**
+yet identify a whole-cell inverse determinant with `tangentDensity/J_alpha`,
+nor provide a measurable normal-frame field.  A proof that stops here cannot
+invoke `P2InverseResidualChartCoV` as though the coarea density were already
+derived.  The exact remaining N1 contract is recorded in
+`P2_N1_NORMAL_COAREA_GAP.md`.
 
 ## Base inverse-normal calibration
 
