@@ -7,9 +7,11 @@ N2 must not accept a user-supplied atlas or an unrelated “good region”.  Thi
 file therefore defines the raw geometric envelope directly as the union of the
 N1 canonical owned COV sources.  Its complement has a literal residual
 barrier under the corresponding geometric nonescape condition.  The later
-`P2NSRSGlobalPhysicalCover` module turns a countable selection of these
-sources into the integration-ready Borel allocation; it must be used for
-posterior integrals because this raw union need not itself be measurable.
+`P2NSRSNearLevelPhysicalAllocation` module turns a countable selection over
+the whole residual near-level set into the promoted Borel allocation.  It
+must be used for posterior integrals because this raw union need not itself
+be measurable; a zero-fibre-only allocation cannot inherit the near-level
+barrier.
 
 The union is not yet a countable *disjoint* tube allocation: producing the
 Hausdorff/coarea cell masses remains dependent on N1's missing coarea bridge.

@@ -1,3 +1,4 @@
+import Research.NoiseSelectedRectification.P2NSRSNearLevelPhysicalAllocation
 import Research.NoiseSelectedRectification.P2NSRSGlobalPhysicalCover
 
 /-!
@@ -17,6 +18,7 @@ open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSStratumOwnership
 open VPSP.P2NSRSCanonicalPhysicalRegion
 open VPSP.P2NSRSGlobalPhysicalCover
+open VPSP.P2NSRSNearLevelPhysicalAllocation
 
 noncomputable section
 
@@ -51,10 +53,10 @@ theorem residualGaussianLikelihood_le_outside_canonicalPhysicalRegion
   rw [neg_div]
   exact Real.exp_le_exp.mpr (neg_le_neg hquot)
 
-/-- Integration-ready counterpart of the complement estimate.  The set is
-the one countable Borel allocation from `P2NSRSGlobalPhysicalCover`, so the
-same statement can be integrated for scalar evidence and every bounded
-observable without replacing its physical region midway through the proof. -/
+/-- Auxiliary zero-fibre-allocation counterpart of the complement estimate.
+It is retained as a calibration: a cover selected only on the zero fibre does
+not by itself cover a residual near-level set.  Integrated NSR-S arguments
+must instead use the promoted near-level allocation below. -/
 theorem residualGaussianLikelihood_le_outside_globalCanonicalAllocatedRegion
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι)
@@ -76,9 +78,34 @@ theorem residualGaussianLikelihood_le_outside_globalCanonicalAllocatedRegion
   rw [neg_div]
   exact Real.exp_le_exp.mpr (neg_le_neg hquot)
 
+/-- The promoted N2 complement estimate.  Unlike a zero-fibre-only cover,
+this allocation was selected from the full residual near-level set, so its
+barrier follows directly from the original F-side nonescape condition. -/
+theorem residualGaussianLikelihood_le_outside_nearLevelCanonicalAllocatedRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) {x : NSRSAmbient d}
+    (hx : x ∉ nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne) :
+    residualGaussianLikelihood data epsilon x ≤
+      Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2))) := by
+  have henergy := residual_sq_lower_bound_outside_nearLevelCanonicalAllocatedRegion
+    data hclean howner hnonescape hne hx
+  have hdenom : 0 < 2 * epsilon ^ 2 := by positivity
+  have hquot : Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2) ≤
+      ‖data.residual x‖ ^ 2 / (2 * epsilon ^ 2) :=
+    (div_le_div_iff_of_pos_right hdenom).2 henergy
+  unfold residualGaussianLikelihood
+  rw [neg_div]
+  exact Real.exp_le_exp.mpr (neg_le_neg hquot)
+
 end
 
 end VPSP.P2NSRSCanonicalComplementSuppression
 
 #print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_le_outside_canonicalPhysicalRegion
 #print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_le_outside_globalCanonicalAllocatedRegion
+#print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_le_outside_nearLevelCanonicalAllocatedRegion
