@@ -19,7 +19,7 @@ stronger result.
 
 namespace VPSP.P2ProfileRootCountability
 
-open Set
+open MeasureTheory Set
 open VPSP.P1UniformlySeparatedCleanFibreClass
 open VPSP.P1UniformlySeparatedCleanFibreClass.UniformlySeparatedSimpleRootProfile
 open VPSP.P2StrictProfileTubeGeometry
@@ -107,6 +107,33 @@ scale. -/
 def rootPackingInterval (r separation : ℝ) : Set ℝ :=
   {x | |x - r| < separation / 4}
 
+/-- The physical packing interval is an ordinary open interval, making its
+measurability and Lebesgue volume explicit for the forthcoming finite packing
+integral. -/
+theorem rootPackingInterval_eq_Ioo (r separation : ℝ) :
+    rootPackingInterval r separation = Ioo (r - separation / 4) (r + separation / 4) := by
+  ext x
+  change |x - r| < separation / 4 ↔ _
+  constructor
+  · intro hx
+    rcases abs_lt.mp hx with ⟨hlower, hupper⟩
+    constructor <;> linarith
+  · intro hx
+    rcases hx with ⟨hlower, hupper⟩
+    apply abs_lt.mpr
+    constructor <;> linarith
+
+theorem measurableSet_rootPackingInterval (r separation : ℝ) :
+    MeasurableSet (rootPackingInterval r separation) := by
+  rw [rootPackingInterval_eq_Ioo]
+  exact measurableSet_Ioo
+
+theorem volume_rootPackingInterval (r separation : ℝ) :
+    volume (rootPackingInterval r separation) = ENNReal.ofReal (separation / 2) := by
+  rw [rootPackingInterval_eq_Ioo, Real.volume_Ioo]
+  congr 1
+  ring
+
 /-- Separation makes the packing intervals literally disjoint. This is the
 one-dimensional analogue of the strict root tubes and is deliberately stated
 before any integration or infinite-sum argument. -/
@@ -160,3 +187,4 @@ end VPSP.P2ProfileRootCountability
 #print axioms VPSP.P2ProfileRootCountability.finite_isBounded_inter_root_set
 #print axioms VPSP.P2ProfileRootCountability.rootPackingInterval_disjoint
 #print axioms VPSP.P2ProfileRootCountability.gaussian_root_weight_le_packing_kernel
+#print axioms VPSP.P2ProfileRootCountability.volume_rootPackingInterval
