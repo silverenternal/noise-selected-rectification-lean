@@ -1,0 +1,55 @@
+# N1 coarea instantiation ledger: exact analytic bridge, no surrogate
+
+## Purpose
+
+N1 needs a fibre-Hausdorff identity, not another ambient square
+change-of-variables formula. This ledger freezes the analytic bridge before
+any Lean interface is added. It is a proof plan, not a theorem declaration.
+
+## External theorem and the form actually needed
+
+For a Lipschitz map `f : R^d -> R^r`, the Euclidean coarea formula is
+
+```
+integral_A h(x) J_r f(x) d x
+  = integral_R^r (integral_(A ∩ f^{-1}(u)) h(x) dH^(d-r)(x)) d u,
+```
+
+where `J_r f = sqrt(det(Df Df*))`. On a canonical NSR-S owner cell we must
+instantiate: (1) a C1 residual coordinate, hence Lipschitz after compact
+shrinking; (2) the literal zero-slice identity from
+`canonicalOwnedCell_forward_eq_target_iff_targetCoordinate_fst`; (3) the
+derivative-derived normal Jacobian `data.normalGram` from
+`P2NSRSNormalGramBase`; (4) the Borel/injective inverse from
+`P2NSRSCanonicalCellCover`; and (5) the local reciprocal-determinant window
+from `P2NSRSCanonicalCellDistortion`.
+
+Only then is the fibre coefficient `tangentDensity / data.normalGram` valid.
+The square ambient determinant, normalized to one at a canonical base, is not
+that coefficient.
+
+## Formalization split
+
+1. Formalize compact-cell Euclidean coarea with Mathlib's exact Hausdorff
+   normalization.
+2. Instantiate it on each literal canonical cell, preserving the zero-slice
+   ownership equivalence and deriving the cellwise `dH / J` formula.
+3. Exhaust noncompact cells and the countable disjoint allocation using the
+   single `intrinsicGqIntegrand`; no independent cell series is permitted.
+
+Mathlib presently provides ambient square COV
+`integral_image_eq_integral_abs_det_fderiv_smul`, but its checked source tree
+contains no `coarea` theorem. Thus layer 1 is a genuine missing development,
+not a configuration problem.
+
+## Source boundary and failure tests
+
+The analytic source is H. Federer, *Geometric Measure Theory* (1979),
+§3.2.11; a public statement appears in the
+[Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Coarea_formula).
+
+- A supplied atlas, summable covering, posterior density, or target measure
+  invalidates the intended F-side derivation.
+- A zero slice not proved equal to the literal stratum must be rejected.
+- Any non-unit Hausdorff convention constant must remain explicit.
+- If global assembly needs an extra summable sequence, NSR-S must narrow.
