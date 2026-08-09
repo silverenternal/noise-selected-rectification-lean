@@ -130,9 +130,9 @@ theorem norm_fderiv_inverseTangentSlice_apply
   rfl
 
 /-- Every owned regular stratum point has a derived compact tangent cell on
-which the fixed-target inverse slice is Borel-domain, Lipschitz, and takes
-values in the literal stratum.  The chart validity and radius are inherited
-from the one existing inverse-product cell. -/
+which the fixed-target inverse slice is Borel-domain, Lipschitz, injective,
+and takes values in the literal stratum.  The chart validity and radius are
+inherited from the one existing inverse-product cell. -/
 theorem exists_compact_lipschitz_owned_inverseTangentSlice
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι)
@@ -154,6 +154,10 @@ theorem exists_compact_lipschitz_owned_inverseTangentSlice
         (Metric.closedBall
           (rankSelectedOrthogonalProductChart data.forward
             (hclean.1.of_le (by norm_num)) x x).2 rho) ∧
+      Set.InjOn (inverseTangentSlice data hclean x)
+        (Metric.closedBall
+          (rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x x).2 rho) ∧
       ∀ u ∈ Metric.closedBall
         (rankSelectedOrthogonalProductChart data.forward
           (hclean.1.of_le (by norm_num)) x x).2 rho,
@@ -169,10 +173,18 @@ theorem exists_compact_lipschitz_owned_inverseTangentSlice
     intro u hu
     exact ⟨Metric.mem_closedBall_self hrho.le, hu⟩
   refine ⟨K, rho, hrho, isCompact_closedBall _ _, Metric.isClosed_closedBall.measurableSet,
-    ?_, ?_⟩
+    ?_, ?_, ?_⟩
   · have hcomp := hlip.comp (LipschitzWith.prodMk_left (chart x).1).lipschitzOnWith hmaps
     change LipschitzOnWith K (fun u => chart.symm ((chart x).1, u)) tangentCell
     simpa [Function.comp_def, chart, tangentCell, productCell] using hcomp
+  · intro u hu v hv huv
+    have hu_target : ((chart x).1, u) ∈ chart.target := htarget (hmaps hu)
+    have hv_target : ((chart x).1, v) ∈ chart.target := htarget (hmaps hv)
+    have hpairs : ((chart x).1, u) = ((chart x).1, v) := by
+      apply chart.symm.injOn hu_target hv_target
+      change chart.symm ((chart x).1, u) = chart.symm ((chart x).1, v) at huv
+      exact huv
+    exact congrArg Prod.snd hpairs
   · intro u hu
     have hq : ((chart x).1, u) ∈ productCell := hmaps hu
     have hs := hslice ((chart x).1, u) (by simpa [chart, tangentCell, productCell] using hq)

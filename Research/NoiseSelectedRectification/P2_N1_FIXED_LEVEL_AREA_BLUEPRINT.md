@@ -38,8 +38,10 @@ inside a statement named `coarea`.
    Prove it is Borel/Lipschitz and its image is precisely the owned literal
    stratum portion.  `P2NSRSFixedLevelSlice` now defines this actual map and
    proves `exists_compact_lipschitz_owned_inverseTangentSlice` directly from
-   the existing inverse-product ownership cell.  This is a
-   definition/ownership node, not an area claim.
+   the existing inverse-product ownership cell.  Its output also includes
+   injectivity on the compact tangent cell, which is the structural premise
+   for the fixed-level area formula.  This is a definition/ownership node,
+   not an area claim.
 2. **A2 — derivative-block identity — base block closed; cellwise Gram
    pending.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
    `tau` by composing the strict inverse-chart derivative with the frozen
