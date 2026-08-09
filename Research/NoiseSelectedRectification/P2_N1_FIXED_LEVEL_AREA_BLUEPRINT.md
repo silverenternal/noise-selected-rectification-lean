@@ -104,11 +104,18 @@ direction.  Only after both items are available can A3 apply the injective
 Euclidean area formula.
 
 The generic extraction step is now independently kernel-checked in
-`P2StrictDerivativeMetricCell`: every strict derivative yields one
-neighbourhood on which the two-point remainder bound holds uniformly.  The
-NSR-S specialization still has to intersect that neighbourhood with the
-already-owned compact Borel product cell; this distinction is retained so the
-formal result is not inflated into a completed A2b cell.
+`P2StrictDerivativeMetricCell`: every strict derivative yields one closed ball
+on which the two-point remainder bound holds uniformly.  The NSR-S
+specialisation `exists_closedBall_inverseTangentSlice_remainder` is also
+kernel-checked, so the candidate secant cell is already compact and Borel.
+`exists_compact_borel_inverseTangentSlice_metric_cell` now performs that
+intersection and retains ownership, Lipschitz continuity, injectivity, and the
+literal secant certificate on a single compact Borel cell.
+`lower_secant_of_inverseTangentSlice_remainder` and
+`upper_secant_of_inverseTangentSlice_remainder` close the two-sided metric
+comparison on every such cell.  The independent metric-Jacobian comparison
+remains open; this distinction prevents the result being inflated into a
+completed A2b cell.
 
 This split follows the local-linearisation route for Lipschitz area formulas:
 its good pieces require both bi-Lipschitz/secant control and volumetric
