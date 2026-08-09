@@ -199,9 +199,12 @@ chain closes.  See <https://terrytao.wordpress.com/tag/blueprint/>.
 closed-grid Taylor route on the actual periodic mixed-codimension residual:
 the transported `F` is explicitly `C²`, every fixed layer is Borel, and the
 least index, radius, and remainder are Borel.  The escaping residual is not
-misdescribed as a second positive instance.  Its remaining witness obligation
-is a sharpness separation: establish the same *local* selector facts, then
-point to the exact global nonescape/complexity condition that fails.
+misdescribed as a second positive instance.  `P2NSRSEscapingWitnessC2Entry`
+now also transports that literal scalar residual into a one-dimensional
+NSR-S skeleton with its exact integer fibre and proves the same `C²`, closed
+layer, least-index, window, and remainder facts.  Its sharpness separation
+remains explicit: the local selector is green, while the previously proved
+global complexity/nonescape and realised posterior-tightness gates fail.
 
 ## 2026-08-10 bottleneck protocol: normal scale without a hidden choice
 

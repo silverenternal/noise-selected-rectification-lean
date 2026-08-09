@@ -413,6 +413,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSClosedGridTaylor,
     `Research.NoiseSelectedRectification.P2NSRSPivotNormalScale,
     `Research.NoiseSelectedRectification.P2NSRSWitnessC2Entry,
+    `Research.NoiseSelectedRectification.P2NSRSEscapingWitnessC2Entry,
     `Research.NoiseSelectedRectification.CausticGaussianTail,
     `Research.CommutatorSafeChannelFreezing.QFUSCounterexamples,
     `Research.CommutatorSafeChannelFreezing.QFUSAffineCodimTwo,
