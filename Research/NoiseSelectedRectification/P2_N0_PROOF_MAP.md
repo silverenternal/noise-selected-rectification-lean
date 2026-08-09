@@ -263,6 +263,15 @@ Tao-style blueprint workflow demands that this node remain separately visible
 until its lower-bound conclusion is green.  See
 <https://terrytao.wordpress.com/tag/blueprint/>.
 
+**Cramer's-rule refinement (green only at the stated level).**
+`P2NSRSPivotNormalScale` now defines the literal coordinate matrix of `V`
+and the entrywise finite expression `(V^*V)^{-1}V^*`; every one of its
+entries and its finite absolute-entry mass is Borel.  This corrects an
+important issue with using the mass of `G^{-1}` alone: it is not itself a
+bound for the left inverse of `V`.  The pending theorem is the finite-sum
+identity `(V^*V)^{-1}V^*(Vc)=c`, followed by the triangle estimate.  No
+operator lower bound is claimed before that identity is green.
+
 **Failure gate.**  A theorem merely saying that a Moore--Penrose inverse
 exists, or a scale defined through a classical equivalence, is insufficient:
 it leaves the Borel claim unproved.  If fixed-frame dimensions cannot be
