@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.RadialTwistPreterminalPhysicalComponents
+import Research.NoiseSelectedRectification.RadialTwistMidpointPosteriorVelocity
 
 /-!
 # One physical three-way quotient for the actual preterminal posterior
@@ -22,6 +23,7 @@ open VPSP.RadialTwistPreterminalPhysicalAllocation
 open VPSP.RadialTwistPreterminalPhysicalComponents
 open VPSP.RadialTwistPositiveNoiseNumerator
 open VPSP.RadialTwistPositiveNoiseVelocity
+open VPSP.RadialTwistMidpointPosteriorVelocity
 
 noncomputable section
 
@@ -100,6 +102,17 @@ theorem disjoint_preterminalPhysicalSource_exterior_caustic
       (preterminalPhysicalSource κ .caustic) := by
   simpa [preterminalPhysicalSource] using disjoint_preterminalExterior_caustic hκ
 
+/-- At the symmetric midpoint observation, the shared three-way quotient is
+exactly zero for every positive refresh.  This transports the *actual*
+finite-noise reflection cancellation through the common physical allocation;
+it is not a generic preterminal field limit. -/
+theorem midpoint_preterminalThreeWayVelocity_zero
+    {κ c : ℝ} (hκ : 0 < κ) (hc : 0 < c) :
+    preterminalThreeWayVelocity κ c (1 / 2 : ℝ) (0 : ℝ × ℝ) = 0 := by
+  rw [← posteriorVelocity_eq_preterminalThreeWayVelocity hκ hc (by norm_num)
+    (0 : ℝ × ℝ)]
+  exact midpoint_posteriorVelocity_zero hc
+
 end
 
 end VPSP.RadialTwistPreterminalThreeWayQuotient
@@ -108,3 +121,5 @@ end VPSP.RadialTwistPreterminalThreeWayQuotient
   VPSP.RadialTwistPreterminalThreeWayQuotient.posteriorVelocity_eq_preterminalThreeWayVelocity
 #print axioms
   VPSP.RadialTwistPreterminalThreeWayQuotient.preterminalPhysicalSource_partition
+#print axioms
+  VPSP.RadialTwistPreterminalThreeWayQuotient.midpoint_preterminalThreeWayVelocity_zero
