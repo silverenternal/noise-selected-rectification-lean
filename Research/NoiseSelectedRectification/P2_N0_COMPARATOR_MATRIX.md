@@ -1,0 +1,42 @@
+# N0 comparator matrix: NSR-S implication tests
+
+## Rule
+
+Each row is an implication test for the exact NSR-S target in
+`P2_INDEPENDENT_CLAIM.md`.  “No” means a stated counterexample geometry or
+an immediately incompatible hypothesis; “unresolved” means that a theorem-
+level derivation has not been completed.  No row is evidence of historical
+firstness.
+
+| Comparator | NSR-S hypotheses ⇒ comparator hypotheses | Comparator hypotheses ⇒ NSR-S hypotheses | Comparator conclusion ⇒ NSR-S BL law | NSR-S conclusion ⇒ comparator conclusion | N0 verdict |
+| --- | --- | --- | --- | --- | --- |
+| Léger--Vialard, *A Geometric Laplace Method* | **No in general:** NSR-S permits a nonproper countable mixed-codimension fibre, not one uniform graph/tube. | **No in general:** a regular graph theorem supplies neither countable allocation nor `G_q`-derived nonproper tail. | **No:** its local graph expansion does not create a global countable posterior mixture. | **No in general:** NSR-S permits multiple strata and does not promise the source's quantified graph expansion. | Local benchmark only; NSR-S must not rebrand its local factor. |
+| Cottom--Olsson, residual/graph posterior theorem | **No in general:** the periodic witness violates unique smooth graph geometry. | **No in general:** supplied unique-graph outside control does not imply NSR-S countable geometry/complexity. | **No:** graph/residual result does not yield variable-codimension selection. | **No:** NSR-S is a residual posterior law and need not identify a graph-lift target. | Target-measure comparator; preserve residual versus graph distinction. |
+| Ievlev, stratified minimum-set Laplace | **No:** NSR-S permits noncompact countably many strata; Ievlev assumes compact finite stratification. | **No:** supplied adapted disintegration is not an F-derived physical allocation or posterior nonescape statement. | **No:** a rescaled Laplace integral theorem is not the stated genuine posterior BL theorem. | **No:** NSR-S does not promise compactness, finite stratification, or Ievlev's supplied cells. | Closest structural comparator; proof must derive what it receives as input. |
+| Minea--Păltănea, countably many maxima | **No:** NSR-S includes positive-dimensional, noncompact strata, not ordered compact isolated maxima. | **No:** the source's local coefficient/tail assumptions do not give Gram/Hausdorff geometry or variable codimension. | **No:** endpoint-mass asymptotics are not a posterior BL law. | **No:** NSR-S does not reduce to the source's compact ordered maximum model. | Sharpness comparator: the complement must play the source's endpoint-mass role. |
+| Barbe, asymptotic sets | **No:** fixed-fibre small residual noise is not automatically a moving far-away set. | **No:** moving-set normal-flow conditions do not provide NSR-S fibre allocation. | **No:** its conditional rescaled law has a different premise and object. | **No:** NSR-S contains no moving-set regime. | Analytic technique comparator only. |
+| Watanabe singular learning | **No:** fixed-observation small noise is not a large-sample empirical Hamiltonian regime. | **No:** resolution/RLCT hypotheses do not give NSR-S nonproper physical allocation. | **No:** free-energy/RLCT conclusions do not imply an ambient posterior BL law of the displayed form. | **No:** NSR-S does not state a learning-theoretic RLCT conclusion. | Must cite and distinguish, never claim generic singular-posterior priority. |
+
+## Consequence for proof selection
+
+The table leaves exactly one potentially distinctive implication to prove:
+
+~~~
+F-side NSR-S geometry + G_q(F) < infinity
+  -> derived physical allocation + common envelope
+  -> true posterior BL selection law.
+~~~
+
+If that implication is weakened to “given an adapted atlas and a summable
+majorant”, the result falls back into conditional atlas machinery and loses
+the permitted NSR-S claim.  If a new source proves the displayed implication,
+the claim is retired before further formalisation.
+
+## Sources checked at statement level
+
+- [Léger--Vialard](https://doi.org/10.2140/paa.2023.5.1041)
+- [Cottom--Olsson](https://arxiv.org/abs/2606.09594)
+- [Ievlev](https://arxiv.org/abs/2608.02626)
+- [Minea--Păltănea](https://rms.unibuc.ro/bulletin/pdf/58-1/articol_7.pdf)
+- [Barbe](https://arxiv.org/abs/math/0312132)
+- [Watanabe review](https://arxiv.org/abs/2211.10049)

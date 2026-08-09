@@ -24,6 +24,13 @@
     {
       "id": "N0",
       "title": "Freeze the NSR-S theorem class and hostile comparator boundary",
+      "proof_map": "P2_N0_PROOF_MAP.md",
+      "completed_substeps": [
+        "P2NSRSFibreSkeleton.lean defines only the literal residual, target, measurable disjoint fibre decomposition, derivative-derived normal rank, and derivative-derived rank-selected Gram factor.",
+        "P2_N0_PROOF_MAP.md records the blueprint-first F-side object chain and the precise dependency/falsification map.",
+        "P2_N0_COMPARATOR_MATRIX.md records the four-way theorem-level implication screen for the live comparator set."
+      ],
+      "remaining": "Formally audit the periodic positive witness and escaping negative witness against each declared NSR-S field; then replace the skeleton's generic stratum decomposition by a derived F-side clean-stratum compatibility theorem without adding atlas, summability, trace, or posterior fields.",
       "scope": "Turn P2_INDEPENDENT_CLAIM.md into one formal statement skeleton for a literal finite-dimensional residual F. The structure may contain only F, its literal fibre/strata, and quantities demonstrably derived from them. Produce a four-way implication table against Léger--Vialard, Cottom--Olsson, Ievlev, Minea--Păltănea, Barbe, and singular-learning comparators. Do not add an atlas, a summable sequence, trace data, a posterior estimate, or a target measure as a primitive field.",
       "acceptance": [
         "The normal Gram, usable radius, strict tube family, nonescape level, and G_q integrand have explicit F-side definitions.",

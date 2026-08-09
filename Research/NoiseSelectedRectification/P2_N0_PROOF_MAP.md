@@ -1,0 +1,92 @@
+# N0 proof map: NSR-S is an F-side statement, not an atlas interface
+
+## Purpose
+
+This is the lower-case blueprint for N0.  Its job is deliberately limited:
+freeze the objects that a later theorem must **derive** from the residual, and
+separate them from the chart-level results already available in the tree.  It
+does not prove the posterior law or manufacture a normal bundle.
+
+## Exact object chain
+
+Let `F : R^d -> R^m`, `y0 : R^m`, and let the literal fibre be a countable
+disjoint union of embedded strata `Sigma = disjointUnion S_alpha`.
+
+1. **Derived differential object.** At `s in S_alpha`, set
+
+   ~~~
+   A_alpha(s) = DF(s)|N_s S_alpha,
+   J_alpha(s) = sqrt(det(A_alpha(s)^* A_alpha(s))).
+   ~~~
+
+   The Lean skeleton may use the rank-selected derivative range to represent
+   this map, but it may not store a precomputed `J_alpha`, normal frame, or
+   coordinate equivalence as a field.
+
+2. **Derived local window.** The only usable radius is
+
+   ~~~
+   u_alpha(s) = min(tau_alpha(s), sigma_alpha(s)/(2(K_alpha(s)+1))),
+   ~~~
+
+   where `tau`, `sigma`, and `K` are respectively witnessed by actual normal
+   reach, the least normal singular value of `DF`, and the actual Taylor
+   remainder.  The existing `NormalResidualLinearization.usableRadius` is the
+   local algebraic lemma for this step; NSR-S must derive its inputs.
+
+3. **Literal physical allocation.** The images of the usable windows form a
+   strict disjoint family.  The allocation is their union and the cemetery is
+   its literal complement.  Near-level nonescape is then a statement about
+   the residual sublevel, and gives the cemetery energy gap by contraposition.
+   No least-index allocation may occur.
+
+4. **One intrinsic global quantity.** With `d_alpha = dim S_alpha`, the
+   target budget is the actual Hausdorff integral
+
+   ~~~
+   G_q(F) = sum_alpha integral_{S_alpha}
+     exp(-|s|^2/2) / J_alpha(s)
+     [1 + u_alpha(s)^(-q)
+        + ((K_alpha(s)+1)/sigma_alpha(s))^q
+        + ((K_alpha(s)+1)/sigma_alpha(s)^2)^q]
+     dH^(d_alpha)(s).
+   ~~~
+
+   It is a displayed condition on the fibre geometry.  A later proof must
+   derive, from this single integral, the countable tail and every local
+   dominated-convergence envelope.  It may not append `Summable` as another
+   hypothesis.
+
+## Dependency and falsification map
+
+| NSR-S field | Existing reusable result | Required new derivation | Failure witness |
+| --- | --- | --- | --- |
+| normal Gram | `P1CleanStratumLocalGeometry` / `P2PositiveProductNormalChart` | connect the derivative range to the literal stratum normal on measurable cells | rank-only information without fibre compatibility |
+| usable radius | `P2NormalResidualGeometry` | obtain reach, normal lower scale, and Taylor `K` from `F` | shrinking scale/remainder regimes |
+| physical nonescape | `P2ResidualNonescape`, `P2StrictPhysicalIncidence` | derive literal strict tubes from the same usable windows | `P2NearLevelGapCounterexample` |
+| global complexity | `P1GqIntrinsicCellTail`, `P1SingleIntegralEnergyAtlasBridge` | turn the Hausdorff `G_q(F)` into chart-cell masses without a supplied atlas budget | `P1EscapingTubeComplexity` and actual posterior non-tightness |
+| posterior quotient | `P1CertifiedPhysicalAtlasTheorem`, `P1ActualPosteriorAssembly` | instantiate their conditional certificate from preceding rows | any missing live denominator or common partition |
+
+## Comparator implications to prove or refute
+
+For each source, N0 records the exact four questions.  A “different setting”
+label is insufficient.
+
+1. Do NSR-S hypotheses imply the source hypotheses?
+2. Do the source hypotheses imply NSR-S hypotheses?
+3. Does the source conclusion imply the NSR-S ambient posterior BL law?
+4. Does the NSR-S conclusion imply the source conclusion?
+
+Current expected boundaries are: Léger--Vialard and Cottom--Olsson are
+one-regular-graph/local comparators; Ievlev uses compact finite strata and a
+supplied adapted disintegration; Minea--Păltănea is compact and isolated;
+Barbe concerns moving asymptotic sets; singular learning is a different
+large-sample regime.  Each expectation must become either a cited proof, a
+counterexample, or an explicit unresolved item before N0 is complete.
+
+## Tao-style workflow gate
+
+For every subsequent Lean module, add a short section to this proof map first
+containing: theorem statement, the preceding nodes used, the analytic step
+not provided by Mathlib, and a failure mode.  Only then formalize.  A green
+Lean declaration with an unmatched blueprint node is not promotable.

@@ -73,6 +73,11 @@ claim is automatically retired or narrowed if a primary source covers the
 finished hypotheses and conclusion, or if `G_q(F)` turns out to be only a
 renamed summable chart envelope.
 
+The current theorem-level four-way implication tests are recorded in
+[P2_N0_COMPARATOR_MATRIX.md](P2_N0_COMPARATOR_MATRIX.md).  They are a
+negative screen only: each “No” identifies a mismatch of stated hypotheses or
+conclusions, not a claim of historical priority.
+
 ### Checked source anchors
 
 - F. Léger and F.-X. Vialard, [*A Geometric Laplace Method*](https://doi.org/10.2140/paa.2023.5.1041): the required one-regular-graph local benchmark.
