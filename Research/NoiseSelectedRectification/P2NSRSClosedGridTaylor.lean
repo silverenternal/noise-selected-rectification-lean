@@ -206,6 +206,34 @@ def canonicalClosedTaylorRemainder
     (x : NSRSAmbient d) : ℝ :=
   canonicalClosedTaylorCertificateIndex data hgrid x + 1
 
+/-- The selected grid radius is strictly positive; this is a fact about the
+actual least natural certificate, not an externally imposed radius bound. -/
+theorem canonicalClosedTaylorWindow_pos
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasClosedIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) :
+    0 < canonicalClosedTaylorWindow data hgrid x := by
+  unfold canonicalClosedTaylorWindow
+  positivity
+
+/-- The selected integer remainder is finite and at least one. -/
+theorem one_le_canonicalClosedTaylorRemainder
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasClosedIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) :
+    1 ≤ canonicalClosedTaylorRemainder data hgrid x := by
+  unfold canonicalClosedTaylorRemainder
+  have hnonneg : 0 ≤ (canonicalClosedTaylorCertificateIndex data hgrid x : ℝ) :=
+    Nat.cast_nonneg _
+  linarith
+
+theorem canonicalClosedTaylorRemainder_pos
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasClosedIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) :
+    0 < canonicalClosedTaylorRemainder data hgrid x :=
+  lt_of_lt_of_le zero_lt_one (one_le_canonicalClosedTaylorRemainder data hgrid x)
+
 theorem canonicalClosedTaylorCertificate_spec
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι) (hgrid : HasClosedIntegerTaylorCertificates data)
