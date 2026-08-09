@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2StrictProfileTubeGeometry
+import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # Countability from literal separated physical root tubes
@@ -57,8 +58,53 @@ theorem root_set_countable (profile : UniformlySeparatedSimpleRootProfile) :
       (fun r => strictProfileRootTube_nonempty hrho)
   exact hcountable
 
+/-- The F-side separation also makes the literal root set closed.  This is a
+geometric statement about the roots themselves, separate from posterior
+tightness. -/
+theorem isClosed_root_set (profile : UniformlySeparatedSimpleRootProfile) :
+    IsClosed profile.roots := by
+  rcases profile.exists_root_separation with ⟨separation, hseparation, hroots⟩
+  apply Metric.isClosed_of_pairwise_le_dist hseparation
+  intro r hr s hs hne
+  simpa [Real.dist_eq] using hroots hr hs hne
+
+/-- The root set is discrete for the same literal separation scale. -/
+theorem isDiscrete_root_set (profile : UniformlySeparatedSimpleRootProfile) :
+    IsDiscrete profile.roots := by
+  rcases profile.exists_root_separation with ⟨separation, hseparation, hroots⟩
+  rw [isDiscrete_iff_forall_mem_exists_isOpen]
+  intro r hr
+  refine ⟨Metric.ball r (separation / 2), Metric.isOpen_ball, ?_⟩
+  ext s
+  constructor
+  · rintro ⟨hsball, hsroot⟩
+    have hdist : dist s r < separation / 2 := by simpa [Metric.mem_ball] using hsball
+    by_cases hsr : s = r
+    · simp [hsr]
+    · have hseparated : separation ≤ |s - r| := hroots hsroot hr hsr
+      have hstrict : |s - r| < separation / 2 := by simpa [Real.dist_eq] using hdist
+      linarith
+  · intro hs
+    have hsr : s = r := by simpa using hs
+    subst s
+    constructor
+    · simpa [Metric.mem_ball] using half_pos hseparation
+    · exact hr
+
+/-- Every bounded region meets only finitely many literal roots.  This is the
+local-finiteness input needed before a quantitative Gaussian packing argument
+can sum shells at infinity. -/
+theorem finite_isBounded_inter_root_set (profile : UniformlySeparatedSimpleRootProfile)
+    {K : Set ℝ} (hK : Bornology.IsBounded K) :
+    (K ∩ profile.roots).Finite := by
+  exact Metric.finite_isBounded_inter_isClosed (isDiscrete_root_set profile) hK
+    (isClosed_root_set profile)
+
 end
 
 end VPSP.P2ProfileRootCountability
 
 #print axioms VPSP.P2ProfileRootCountability.root_set_countable
+#print axioms VPSP.P2ProfileRootCountability.isClosed_root_set
+#print axioms VPSP.P2ProfileRootCountability.isDiscrete_root_set
+#print axioms VPSP.P2ProfileRootCountability.finite_isBounded_inter_root_set

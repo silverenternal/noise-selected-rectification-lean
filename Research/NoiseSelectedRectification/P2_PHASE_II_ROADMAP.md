@@ -155,6 +155,14 @@ adaptive source-tail estimate and compact kernel bridge have an incompatible
 `exp(1/c)` multiplier, so P2-R0 requires a new target-sensitive moving source
 partition rather than a repackaging of the present truncation argument.
 
+The noncompact assembly route is fixed in
+[P2_G2_PROOF_MAP.md](P2_G2_PROOF_MAP.md).  On the profile calibration,
+countability and bounded-set local finiteness are now formal consequences of
+literal separated root tubes.  The still-open quantitative step compares each
+root's Gaussian weight with an integral over its disjoint physical interval;
+this is the route to a genuine nonperiodic tail estimate, not a preselected
+series.
+
 The first P2-G0 failure theorem is already recorded separately:
 `P2NearLevelGapCounterexample.lean` proves the exact zero fibre, the
 uniformly positive normal derivative, a fixed-height residual sequence tending
