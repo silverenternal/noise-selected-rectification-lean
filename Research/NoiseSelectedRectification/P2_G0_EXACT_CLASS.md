@@ -187,3 +187,10 @@ change-of-variables identity contains precisely that reciprocal.  This closes
 the variable-scale **calibration** of the volume direction; it neither creates
 general Borel normal frames nor supplies the uniform determinant/prior
 envelope required for the general posterior theorem.
+
+`P2PositiveProductNormalChart.lean` extracts this computation for the full
+positive product class `F(s,v)=a(s)v`, assuming only the literal condition
+`a(s)>0` for the fibrewise local statement.  It is intentionally not promoted
+to the general `C^2` theorem class: product coordinates are given in advance,
+whereas P2-G1 still must derive measurable normal coordinates from a general
+embedded stratum and residual.

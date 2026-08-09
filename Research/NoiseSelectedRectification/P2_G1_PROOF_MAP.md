@@ -24,6 +24,14 @@ refer to the same residual.  It is **not** the general P2-G1 theorem.  What
 remains is a measurable chart construction and a quantitative uniformity
 estimate on arbitrary Borel stratum cells of the proposed `C^2` class.
 
+The calculation has also been extracted to
+`P2PositiveProductNormalChart.lean`: for every literal positive product
+residual `F(s,v)=a(s)v`, it proves the same fixed-`s` inverse-chart identity
+from `a(s)>0`.  Thus the local volume computation is reusable across an
+infinite family and is no longer a polynomial-specific algebraic accident.
+This family still has an explicit global product splitting; it must not be
+presented as the sought arbitrary embedded-stratum construction.
+
 ## The two coordinate maps are not interchangeable
 
 Fix a stratum `S` of codimension `r`, a point `s in S`, and the injective
