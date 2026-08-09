@@ -81,14 +81,16 @@ global cell selection is what makes this theorem applicable stratumwise.
    and define `HasLocalStratumOwnership` as a proposition over the literal
    `forward`, `target`, and `stratum`, with no atlas fields.  The latter is
    now formalized in `P2NSRSStratumOwnership.lean`.
-2. Prove the ownership predicate for the existing periodic mixed-codimension and
-   nonperiodic sheet witnesses.  A failure here retires or sharpens the
-   proposed NSR-S class.
+2. `P2NSRSPositiveWitnessOwnership.lean` now proves the ownership predicate
+   for both literal positive witnesses after an explicit Euclidean/product
+   transport: periodic sheet plus integer points, and the nonperiodic scalar
+   sheet.  In particular, this condition is not an empty refinement of the
+   class.
 3. Formalize the local normal-coordinate/area formula for one derived cell;
    instantiate all hypotheses of Mathlib's square COV only after converting
    the normal chart to a square coordinate.
 4. Only then build the countable Borel ownership partition and the global
    `dH / J` assembly.  N2 may consume that result, but cannot replace it.
 
-No completion claim for N1 is valid until steps 1--4 are all closed without
+No completion claim for N1 is valid until steps 3--4 are all closed without
 `sorry`, user axioms, or an opaque analytic bridge.
