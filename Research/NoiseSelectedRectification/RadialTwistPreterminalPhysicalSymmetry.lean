@@ -19,6 +19,7 @@ uniform preterminal regime.
 namespace VPSP.RadialTwistPreterminalPhysicalSymmetry
 
 open MeasureTheory Set
+open scoped Topology
 open VPSP.GaussianRadialTwist
 open VPSP.RadialTwistPreterminalPhysicalAllocation
 open VPSP.RadialTwistPreterminalPhysicalComponents
@@ -150,6 +151,24 @@ theorem midpoint_preterminalVectorPart_zero
   · exact posteriorNumeratorIntegrand_integrable hc (by norm_num) (0 : ℝ × ℝ)
   · exact posteriorNumeratorIntegrand_zero_neg kappa c (1 / 2 : ℝ)
 
+/-- Along the actual squared-refresh midpoint schedule, every labelled vector
+component has the zero-refresh limit zero.  This packages the preceding
+finite-noise identity in the exact filter needed by the scalar calibration;
+it makes no assertion about the three scalar evidence components. -/
+theorem tendsto_midpoint_preterminalVectorPart_refreshSquare_zero
+    (kappa : ℝ) (part : PreterminalPhysicalPart) :
+    Filter.Tendsto
+      (fun epsilon : ℝ =>
+        preterminalVectorPart kappa (epsilon ^ 2) (1 / 2 : ℝ) (0 : ℝ × ℝ) part)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  have heq :
+      (fun epsilon : ℝ =>
+        preterminalVectorPart kappa (epsilon ^ 2) (1 / 2 : ℝ) (0 : ℝ × ℝ) part) =ᶠ[𝓝[>] 0]
+        (fun _epsilon : ℝ => (0 : ℝ × ℝ)) := by
+    filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+    exact midpoint_preterminalVectorPart_zero (sq_pos_of_pos hepsilon) part
+  exact tendsto_const_nhds.congr' heq.symm
+
 end
 
 end VPSP.RadialTwistPreterminalPhysicalSymmetry
@@ -157,3 +176,4 @@ end VPSP.RadialTwistPreterminalPhysicalSymmetry
 #print axioms VPSP.RadialTwistPreterminalPhysicalSymmetry.setIntegral_eq_zero_of_odd_neg
 #print axioms VPSP.RadialTwistPreterminalPhysicalSymmetry.preterminalPhysicalSource_neg_invariant
 #print axioms VPSP.RadialTwistPreterminalPhysicalSymmetry.midpoint_preterminalVectorPart_zero
+#print axioms VPSP.RadialTwistPreterminalPhysicalSymmetry.tendsto_midpoint_preterminalVectorPart_refreshSquare_zero
