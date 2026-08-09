@@ -20,6 +20,7 @@ open Filter Set Topology
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1RankSelectedProductCoV
 open VPSP.P1RankSelectedProductChartRegularity
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
@@ -154,6 +155,56 @@ theorem canonicalOwnedCellSource_recognizes_stratum
     {z : NSRSAmbient d} (hz : z ∈ canonicalOwnedCellSource data hclean howner alpha x) :
     data.forward z = data.target ↔ z ∈ data.stratum alpha :=
   (canonicalOwnedCell_spec data hclean howner alpha x).2.2.2.2.2.2.2.2.2.2 z hz
+
+/-- In the actual canonical ambientized coordinate, the first product
+coordinate is exactly the frozen derivative-range residual.  This names the
+normal coordinate used by the later slice calculation; no auxiliary frame is
+introduced. -/
+theorem canonicalOwnedCellChart_targetCoordinate_fst
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (alpha : ι) (x : data.stratum alpha) (z : NSRSAmbient d) :
+    ((canonicalTargetToAmbient data hclean (x : NSRSAmbient d)).symm
+      (localCOVCellChart data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z)).1 =
+      derivativeRangeProjection (fderiv ℝ data.forward (x : NSRSAmbient d))
+        (data.forward z) := by
+  exact ambientizedRankSelectedProductChart_fst data.forward
+    (hclean.1.of_le (by norm_num)) (x : NSRSAmbient d) z
+    (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))
+
+/-- On the selected canonical physical source, the literal target fibre is
+exactly the zero normal-coordinate slice of the actual COV chart.  This is
+the image-side form of stratum ownership that a future Hausdorff/coarea
+argument needs; it is not yet a disintegration identity. -/
+theorem canonicalOwnedCell_forward_eq_target_iff_targetCoordinate_fst
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) {z : NSRSAmbient d}
+    (hz : z ∈ canonicalOwnedCellSource data hclean howner alpha x) :
+    data.forward z = data.target ↔
+    ((canonicalTargetToAmbient data hclean (x : NSRSAmbient d)).symm
+      (localCOVCellChart data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z)).1 =
+        derivativeRangeProjection (fderiv ℝ data.forward (x : NSRSAmbient d))
+          (data.forward (x : NSRSAmbient d)) := by
+  have htarget := canonicalOwnedCellSource_recognizes_stratum
+    data hclean howner alpha x hz
+  rcases canonicalOwnedCell_spec data hclean howner alpha x with
+    ⟨_, _, _, _, _, _, _, _, _, hslice, _⟩
+  rw [canonicalOwnedCellChart_targetCoordinate_fst data hclean alpha x z]
+  have hslice' : z ∈ data.stratum alpha ↔
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) (x : NSRSAmbient d) z).1 =
+        derivativeRangeProjection (fderiv ℝ data.forward (x : NSRSAmbient d))
+          (data.forward (x : NSRSAmbient d)) := by
+    simpa only [Set.mem_prod, Set.mem_singleton_iff, Set.mem_univ, and_true] using
+      hslice z hz
+  rw [rankSelectedOrthogonalProductChart_fst] at hslice'
+  exact htarget.trans hslice'
 
 /-- The restriction of the canonical chart to its selected physical source is
 a measurable embedding.  Thus every canonical local image is Borel and has
@@ -295,6 +346,8 @@ end
 end VPSP.P2NSRSCanonicalCellCover
 
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCell_spec
+#print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCellChart_targetCoordinate_fst
+#print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCell_forward_eq_target_iff_targetCoordinate_fst
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCellChart_restrict_measurableEmbedding
 #print axioms VPSP.P2NSRSCanonicalCellCover.measurableSet_canonicalOwnedCellImage
 #print axioms VPSP.P2NSRSCanonicalCellCover.integralOn_canonicalOwnedCellImage_eq_integralOn_actualDerivative
