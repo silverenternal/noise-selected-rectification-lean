@@ -96,6 +96,51 @@ have the required complexity bound.  The intrinsic `C_q(F)` condition in
 P2-G0 remains the proposed general geometric replacement and must be tied to
 literal tube images before P2-G3 can use it.
 
+## Next executable profile subroute: isolated likelihood assembly
+
+The remaining profile work is deliberately split into four noncircular
+lemmas. The fixed root subtype, rather than an arbitrary natural-number
+enumeration, remains the index throughout.
+
+1. Define the actual nonperiodic ambient density
+
+   ~~~
+   p_epsilon(x,y) = exp(-(x^2+y^2)/2)
+      exp(-|F_g(x,y)|^2/(2 epsilon^2)).
+   ~~~
+
+   Prove positivity, integrability, and the literal two-normal
+   change-of-variables identity on each root box. Its Jacobian is exactly
+   `epsilon^2`; no branch-labelled density is allowed.
+2. Combine `P2ProfileIsolatedRescaling` with
+
+   ~~~
+   (r + epsilon u)^2 >= r^2/2 - epsilon^2 u^2
+   ~~~
+
+   and a small-noise threshold depending only on the shared coercivity
+   constant `c`. This must produce one integrable product-Gaussian majorant
+   times `exp(-r^2/4)`, uniform in the literal root `r`.
+3. Integrate that majorant to obtain the *per-root* actual estimate
+
+   ~~~
+   integral_{rootTube r} p_epsilon <= C epsilon^2 exp(-r^2/4).
+   ~~~
+
+   The constant may depend on the F-side common radius and coercivity, but
+   not on `r` or on the finite root subset.
+4. First sum the real integrals over finite literal root subsets; then use
+   the already-proved `Summable (fun r : roots => exp(-r^2/4))` and the
+   physical pairwise disjointness to obtain the countable isolated-branch
+   `O(epsilon^2)` estimate. Only after this may the complement decay and the
+   selected-sheet `O(epsilon)` evidence be normalized together.
+
+This route exposes a genuine proof risk: the prior-shift inequality and the
+likelihood coercivity must leave a positive Gaussian exponent after choosing
+the common small-noise threshold. If that inequality fails for the proposed
+profile constants, the theorem route fails rather than being repaired by a
+new summability assumption.
+
 ## Acceptance gate
 
 P2-G2 is promoted only after the finite packing inequality, its countable
