@@ -29,9 +29,10 @@ only cells that the global step may consume.
    germ of the actual rank-selected chart inverse and shrinks it to an open
    ball contained in the chart's literal target.  The product-metric identity
    now turns that target ball into the equal-radius range×kernel product ball,
-   so this product neighbourhood is also derived.  What remains is the
-   nonlinear Hausdorff coarea/disintegration step, not a local metric or
-   chart-validity assumption.
+   and a radius-half compact product subcell inherits chart validity and the
+   same Lipschitz bound.  What remains is the nonlinear Hausdorff
+   coarea/disintegration step, not a local metric or chart-validity
+   assumption.
 2. Prove that the zero normal slice is precisely the literal stratum on that
    source using the already-derived direct ownership equivalence.  This is the
    point at which arbitrary measurable fibre refinements are excluded.

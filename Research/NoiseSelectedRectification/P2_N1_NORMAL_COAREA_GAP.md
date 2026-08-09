@@ -46,8 +46,10 @@ IFT source and derives `LipschitzOnWith` from the literal `C¹` chart.  The
 actual inverse chart also has a formally derived Lipschitz germ at its base
 product coordinate, shrinkable to an actual ball in its literal chart target.
 The product metric rewrites that target ball as a range×kernel product ball.
-The remaining issue is now the nonlinear Hausdorff coarea/disintegration law
-itself and its countable assembly.
+Its radius-half compact product subcell remains inside the literal target and
+inherits the inverse Lipschitz bound. The remaining issue is now the
+nonlinear Hausdorff coarea/disintegration law itself and its countable
+assembly.
 
 ## Why the current N0 hypotheses are insufficient by themselves
 

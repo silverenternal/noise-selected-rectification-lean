@@ -39,10 +39,16 @@ For the opposite map direction,
 Lipschitz germ of the **actual** rank-selected chart inverse at its base
 product coordinate; its target-ball refinement proves that the chosen ball
 lies in the literal `OpenPartialHomeomorph.target`, and the product metric
-identity exposes it as a literal range×kernel ball.  Thus neither local map
-needs a supplied metric-bound field or an assumed product domain.  The
-remaining theorem node is nonlinear coarea itself, including its Hausdorff
-normalization and countable assembly.
+identity exposes it as a literal range×kernel ball with a compact
+radius-half product subcell.  Thus neither local map needs a supplied
+metric-bound field or an assumed product domain.  The remaining theorem node
+is nonlinear coarea itself, including its Hausdorff normalization and
+countable assembly.  The product-coordinate Borel-space bridge is still to
+be instantiated explicitly; the compact-subcell theorem is parametric in the
+standard Borel structures of the finite-dimensional range and kernel and then
+supplies its Borel closed product cell.  The later cell instantiation must
+make those canonical instances explicit rather than relying on compactness
+alone.
 
 Only then is the fibre coefficient `tangentDensity / data.normalGram` valid.
 The square ambient determinant, normalized to one at a canonical base, is not

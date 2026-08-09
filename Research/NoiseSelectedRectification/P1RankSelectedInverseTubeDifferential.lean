@@ -238,6 +238,61 @@ theorem exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target
   exact ⟨K, r, hr, htarget, h_lip⟩
 
 omit [FiniteDimensional ℝ F] in
+/-- The derived inverse product ball has a strictly smaller compact product
+subcell, still in the literal chart target and carrying the same Lipschitz
+bound.  This closes all local metric/topological preconditions of the
+Euclidean coarea formula for the inverse chart; it does not assert the
+Hausdorff disintegration conclusion of that formula. -/
+theorem exists_compact_lipschitz_rankSelectedOrthogonalProductChart_symm_subcell
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    [MeasurableSpace ((fderiv ℝ f x).toLinearMap.range)]
+    [BorelSpace ((fderiv ℝ f x).toLinearMap.range)]
+    [MeasurableSpace ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)]
+    [BorelSpace ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)] :
+    ∃ K : ℝ≥0, ∃ rho : ℝ, 0 < rho ∧
+      (Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x).1 rho ×ˢ
+        Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x).2 rho) ⊆
+          (rankSelectedOrthogonalProductChart f hf x).target ∧
+      IsCompact
+        (Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x).1 rho ×ˢ
+          Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x).2 rho) ∧
+      MeasurableSet
+        (Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x).1 rho ×ˢ
+          Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x).2 rho) ∧
+      LipschitzOnWith K (rankSelectedOrthogonalProductChart f hf x).symm
+        (Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x).1 rho ×ˢ
+          Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x).2 rho) := by
+  rcases exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_product_ball
+      f hf x with ⟨K, r, hr, htarget, h_lip⟩
+  let rho : ℝ := r / 2
+  have hrho : 0 < rho := by
+    dsimp [rho]
+    linarith
+  have hrho_lt : rho < r := by
+    dsimp [rho]
+    linarith
+  have hsub : Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x) rho ⊆
+      Metric.ball (rankSelectedOrthogonalProductChart f hf x x) r :=
+    Metric.closedBall_subset_ball hrho_lt
+  have htarget_closed : Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x) rho ⊆
+      (rankSelectedOrthogonalProductChart f hf x).target := by
+    rw [ball_prod_same] at htarget
+    exact hsub.trans htarget
+  have hcompact : IsCompact
+      (Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x) rho) :=
+    isCompact_closedBall _ _
+  have hmeas : MeasurableSet
+      (Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x) rho) :=
+    Metric.isClosed_closedBall.measurableSet
+  have h_lip_closed : LipschitzOnWith K (rankSelectedOrthogonalProductChart f hf x).symm
+      (Metric.closedBall (rankSelectedOrthogonalProductChart f hf x x) rho) :=
+    by
+      rw [ball_prod_same] at h_lip
+      exact h_lip.mono hsub
+  rw [← closedBall_prod_same] at htarget_closed hcompact hmeas h_lip_closed
+  exact ⟨K, rho, hrho, htarget_closed, hcompact, hmeas, h_lip_closed⟩
+
+omit [FiniteDimensional ℝ F] in
 /-- On a true intrinsic normal vector, the inverse product tube has the
 correct base differential: feed it the genuine range-selected normal block
 and it returns that vector.  This is the exact non-arbitrary normal-block
@@ -263,4 +318,5 @@ end VPSP.P1RankSelectedInverseTubeDifferential
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_ball
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_lipschitzOnWith_rankSelectedOrthogonalProductChart_symm_on_target_product_ball
+#print axioms VPSP.P1RankSelectedInverseTubeDifferential.exists_compact_lipschitz_rankSelectedOrthogonalProductChart_symm_subcell
 #print axioms VPSP.P1RankSelectedInverseTubeDifferential.rankSelectedOrthogonalProductChart_symm_derivative_apply_normal
