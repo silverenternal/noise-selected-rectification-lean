@@ -113,9 +113,10 @@ intersection and retains ownership, Lipschitz continuity, injectivity, and the
 literal secant certificate on a single compact Borel cell.
 `lower_secant_of_inverseTangentSlice_remainder` and
 `upper_secant_of_inverseTangentSlice_remainder` close the two-sided metric
-comparison on every such cell.  The independent metric-Jacobian comparison
-remains open; this distinction prevents the result being inflated into a
-completed A2b cell.
+comparison on every such cell; for `0 < delta < 1` this is a genuine
+bi-Lipschitz comparison.  The independent metric-Jacobian comparison remains
+open; this distinction prevents the result being inflated into a completed
+A2b cell.
 
 This split follows the local-linearisation route for Lipschitz area formulas:
 its good pieces require both bi-Lipschitz/secant control and volumetric
