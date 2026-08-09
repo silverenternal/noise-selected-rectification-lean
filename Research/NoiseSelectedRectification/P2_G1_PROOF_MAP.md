@@ -107,6 +107,14 @@ small-increment/derivative-limit contradiction.  This gives a closed local
 mixed-rank calibration of the profile, while the general inverse-chart theorem
 remains open.
 
+`P2InverseResidualChartCoV.lean` now makes the orientation-safe square-COV
+bridge explicit.  Given an actual inverse residual chart with a proved
+determinant identity, its integral formula contains
+`tangentDensity / normalGramFactor(normalMap)`.  It also proves positivity of
+that reciprocal under injectivity of the direct normal derivative.  This does
+not close P2-G1: the module deliberately requires the inverse chart,
+measurable/injective source, and determinant identity as explicit inputs.
+
 ## Formal acceptance gate
 
 Promote P2-G1 only when one Lean module contains a concrete local chart,
