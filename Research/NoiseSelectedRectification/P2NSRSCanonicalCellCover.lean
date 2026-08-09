@@ -1,0 +1,232 @@
+import Research.NoiseSelectedRectification.P2NSRSOwnedLocalCOVCell
+import Research.NoiseSelectedRectification.P2NSRSCountableOwnershipCover
+import Mathlib.Topology.Compactness.Lindelof
+
+/-!
+# Countable canonical quantitative COV covers for literal NSR-S strata
+
+This node joins two previously separate N1 facts.  A local owned COV cell is
+not merely available at each point: its radius and ambientization are selected
+from the derivative-derived canonical chart, then a countable family of those
+*same* balls is obtained by Lindelöf and disjointified.  Thus the Borel cells
+used below inherit a real COV source, a locally Borel inverse, and literal
+`F = target` ownership.  This is still not a Hausdorff/coarea theorem: the
+remaining N1 work is the intrinsic determinant comparison.
+-/
+
+namespace VPSP.P2NSRSCanonicalCellCover
+
+open Filter Set Topology
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1FiniteDimensionalSubmersionNormal
+open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1RankSelectedProductChartRegularity
+open VPSP.P2NSRSCleanStratumCompatibility
+open VPSP.P2NSRSFibreSkeleton
+open VPSP.P2NSRSLocalCOVCell
+open VPSP.P2NSRSStratumOwnership
+open VPSP.P2NSRSOwnedLocalCOVCell
+open VPSP.P2NSRSCountableOwnershipCover
+
+noncomputable section
+
+/-- The full derived contract carried by a canonical local cell.  Keeping the
+contract as a proposition is important: radii and lower bounds are selected
+from the residual theorem below, not added to `NSRSFibreSkeleton`. -/
+def IsCanonicalOwnedCOVCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (alpha : ι) (x : data.stratum alpha) (r c : ℝ) : Prop :=
+  0 < r ∧ 0 < c ∧
+    localCOVCellSource (x : NSRSAmbient d) r ⊆
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) (x : NSRSAmbient d)).source ∧
+    MeasurableSet (localCOVCellSource (x : NSRSAmbient d) r) ∧
+    Set.InjOn (localCOVCellChart data hclean (x : NSRSAmbient d)
+      (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)))
+      (localCOVCellSource (x : NSRSAmbient d) r) ∧
+    Measurable (localCOVCellChart data hclean (x : NSRSAmbient d)
+      (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))) ∧
+    (∀ z ∈ localCOVCellSource (x : NSRSAmbient d) r,
+      HasFDerivWithinAt
+        (localCOVCellChart data hclean (x : NSRSAmbient d)
+          (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)))
+        (localCOVCellDerivative data hclean (x : NSRSAmbient d)
+          (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z)
+        (localCOVCellSource (x : NSRSAmbient d) r) z) ∧
+    (∀ z ∈ localCOVCellSource (x : NSRSAmbient d) r,
+      c ≤ |(localCOVCellDerivative data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z).det|) ∧
+    (∀ z ∈ localCOVCellSource (x : NSRSAmbient d) r,
+      |(localCOVCellDerivative data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z).det -
+        (localCOVCellDerivative data hclean (x : NSRSAmbient d)
+          (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))
+          (x : NSRSAmbient d)).det| < 1) ∧
+    (∀ z ∈ localCOVCellSource (x : NSRSAmbient d) r,
+      z ∈ data.stratum alpha ↔
+        rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) (x : NSRSAmbient d) z ∈
+          ({derivativeRangeProjection (fderiv ℝ data.forward (x : NSRSAmbient d))
+            (data.forward (x : NSRSAmbient d))} ×ˢ Set.univ)) ∧
+    (∀ z ∈ localCOVCellSource (x : NSRSAmbient d) r,
+      data.forward z = data.target ↔ z ∈ data.stratum alpha)
+
+/-- The canonical local theorem supplies the preceding certificate at every
+literal stratum point.  The fixed tolerance `1` only makes the selection
+total; later distortion estimates must use their own quantitative tolerance. -/
+theorem exists_canonicalOwnedCOVCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) :
+    ∃ r c : ℝ, IsCanonicalOwnedCOVCell data hclean alpha x r c := by
+  simpa only [IsCanonicalOwnedCOVCell] using
+    (exists_canonical_quantitative_owned_localCOVCell data hclean howner alpha x.property
+      (show (0 : ℝ) < 1 by norm_num))
+
+noncomputable def canonicalOwnedCellRadius
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) : ℝ :=
+  Classical.choose (exists_canonicalOwnedCOVCell data hclean howner alpha x)
+
+noncomputable def canonicalOwnedCellJacobianLower
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) : ℝ :=
+  Classical.choose
+    (Classical.choose_spec (exists_canonicalOwnedCOVCell data hclean howner alpha x))
+
+theorem canonicalOwnedCell_spec
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) :
+    IsCanonicalOwnedCOVCell data hclean alpha x
+      (canonicalOwnedCellRadius data hclean howner alpha x)
+      (canonicalOwnedCellJacobianLower data hclean howner alpha x) :=
+  Classical.choose_spec
+    (Classical.choose_spec (exists_canonicalOwnedCOVCell data hclean howner alpha x))
+
+/-- The literal source ball attached to one stratum point after canonical
+selection. -/
+def canonicalOwnedCellSource
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) : Set (NSRSAmbient d) :=
+  localCOVCellSource (x : NSRSAmbient d)
+    (canonicalOwnedCellRadius data hclean howner alpha x)
+
+theorem canonicalOwnedCellSource_isOpen
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) :
+    IsOpen (canonicalOwnedCellSource data hclean howner alpha x) := by
+  exact Metric.isOpen_ball
+
+theorem mem_canonicalOwnedCellSource
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha) :
+    (x : NSRSAmbient d) ∈ canonicalOwnedCellSource data hclean howner alpha x := by
+  exact Metric.mem_ball_self (canonicalOwnedCell_spec data hclean howner alpha x).1
+
+theorem canonicalOwnedCellSource_recognizes_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha)
+    {z : NSRSAmbient d} (hz : z ∈ canonicalOwnedCellSource data hclean howner alpha x) :
+    data.forward z = data.target ↔ z ∈ data.stratum alpha :=
+  (canonicalOwnedCell_spec data hclean howner alpha x).2.2.2.2.2.2.2.2.2.2 z hz
+
+/-- Lindelöf gives a countable cover by the actual canonical COV source
+balls, not only by ownership neighbourhoods. -/
+theorem exists_countable_canonicalOwnedCell_cover
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) :
+    ∃ C : Set (data.stratum alpha), C.Countable ∧
+      data.stratum alpha ⊆ ⋃ x ∈ C, canonicalOwnedCellSource data hclean howner alpha x := by
+  apply (HereditarilyLindelofSpace.isLindelof (data.stratum alpha)).elim_countable_subcover
+  · intro x
+    exact canonicalOwnedCellSource_isOpen data hclean howner alpha x
+  · intro z hz
+    refine Set.mem_iUnion.2 ⟨⟨z, hz⟩, ?_⟩
+    exact mem_canonicalOwnedCellSource data hclean howner alpha ⟨z, hz⟩
+
+/-- The canonical COV sources admit a countable, pairwise-disjoint Borel
+physical allocation.  Every allocated cell is a subset of one named canonical
+COV source and hence retains literal target/stratum recognition. -/
+theorem exists_enumerated_disjoint_canonicalOwnedCOVCells
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (hne : (data.stratum alpha).Nonempty) :
+    ∃ centers : ℕ → data.stratum alpha,
+      let U : ℕ → Set (NSRSAmbient d) :=
+        fun n => canonicalOwnedCellSource data hclean howner alpha (centers n)
+      (∀ n, IsOpen (U n)) ∧
+      (∀ n, MeasurableSet (disjointifyCover U n)) ∧
+      Pairwise (Function.onFun Disjoint (disjointifyCover U)) ∧
+      data.stratum alpha ⊆ ⋃ n, disjointifyCover U n ∧
+      (∀ n {z}, z ∈ disjointifyCover U n →
+        (data.forward z = data.target ↔ z ∈ data.stratum alpha)) ∧
+      (∀ n, IsCanonicalOwnedCOVCell data hclean alpha (centers n)
+        (canonicalOwnedCellRadius data hclean howner alpha (centers n))
+        (canonicalOwnedCellJacobianLower data hclean howner alpha (centers n))) := by
+  rcases exists_countable_canonicalOwnedCell_cover data hclean howner alpha with ⟨C, hC, hcover⟩
+  have hCne : C.Nonempty := by
+    rcases hne with ⟨z, hz⟩
+    rcases Set.mem_iUnion.1 (hcover hz) with ⟨x, hx⟩
+    rcases Set.mem_iUnion.1 hx with ⟨hxC, _⟩
+    exact ⟨x, hxC⟩
+  rcases hC.exists_surjective hCne with ⟨f, hsurj⟩
+  let centers : ℕ → data.stratum alpha := fun n => (f n : data.stratum alpha)
+  let U : ℕ → Set (NSRSAmbient d) :=
+    fun n => canonicalOwnedCellSource data hclean howner alpha (centers n)
+  refine ⟨centers, ?_, ?_, pairwiseDisjoint_disjointifyCover U, ?_, ?_, ?_⟩
+  · intro n
+    exact canonicalOwnedCellSource_isOpen data hclean howner alpha (centers n)
+  · intro n
+    apply measurableSet_disjointifyCover
+    intro k
+    exact (canonicalOwnedCellSource_isOpen data hclean howner alpha (centers k)).measurableSet
+  · intro z hz
+    rcases Set.mem_iUnion.1 (hcover hz) with ⟨x, hx⟩
+    rcases Set.mem_iUnion.1 hx with ⟨hxC, hzx⟩
+    obtain ⟨n, hn⟩ := hsurj ⟨x, hxC⟩
+    have hcenter : centers n = x := by
+      simpa only [centers] using congrArg Subtype.val hn
+    have hU : z ∈ U n := by simpa [U, hcenter] using hzx
+    rw [iUnion_disjointifyCover_eq]
+    exact Set.mem_iUnion.2 ⟨n, hU⟩
+  · intro n z hz
+    exact canonicalOwnedCellSource_recognizes_stratum data hclean howner alpha (centers n) hz.1
+  · intro n
+    exact canonicalOwnedCell_spec data hclean howner alpha (centers n)
+
+end
+
+end VPSP.P2NSRSCanonicalCellCover
+
+#print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCell_spec
+#print axioms VPSP.P2NSRSCanonicalCellCover.exists_enumerated_disjoint_canonicalOwnedCOVCells

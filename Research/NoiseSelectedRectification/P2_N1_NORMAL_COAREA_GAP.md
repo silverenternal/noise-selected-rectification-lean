@@ -94,14 +94,18 @@ global cell selection is what makes this theorem applicable stratumwise.
 4. `P2NSRSCountableOwnershipCover.lean` derives a countable open,
    branch-owned cover directly from literal ownership by the Euclidean
    Lindelöf theorem, then enumerates and canonically disjointifies it into
-   Borel cells while preserving literal branch recognition.  This is still
-   not a normal-coordinate cell construction.
+   Borel cells while preserving literal branch recognition.
 5. `P2NSRSOwnedLocalCOVCell.canonicalTargetToAmbient` now fixes each local
    ambientization as the inverse of the derivative-derived rank-selected
-   product equivalence.  Hence the local radius/chart theorem has no
-   externally supplied coordinate equivalence.
-6. Attach these canonical quantitative normal radii/charts to the measurable
-   disjoint cells and prove the global `dH / J` assembly.  N2
+   product equivalence.  Its selected ball now recognizes both the product
+   zero-slice and the literal equivalence `forward z = target ↔ z ∈ S_alpha`.
+6. `P2NSRSCanonicalCellCover.lean` makes that exact canonical ball/radius
+   selection countable by Lindelöf and disjointifies the same sources.  The
+   resulting Borel cells are subsets of named measurable embeddings and keep
+   both direct literal ownership and their COV derivative contract.
+7. Derive the intrinsic inverse normal determinant/Hausdorff identity on
+   those cells, then prove its `G_q`-dominated distortion and global
+   `dH / J` assembly.  N2
    may consume that result, but cannot replace it.
 
 No completion claim for N1 is valid until step 6 is closed without

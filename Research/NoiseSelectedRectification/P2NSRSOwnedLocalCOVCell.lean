@@ -75,7 +75,11 @@ theorem exists_quantitative_owned_localCOVCell
       (∀ z ∈ localCOVCellSource x r, z ∈ data.stratum alpha ↔
         rankSelectedOrthogonalProductChart data.forward
           (hclean.1.of_le (by norm_num)) x z ∈
-            ({derivativeRangeProjection (fderiv ℝ data.forward x) (data.forward x)} ×ˢ Set.univ)) := by
+            ({derivativeRangeProjection (fderiv ℝ data.forward x) (data.forward x)} ×ˢ Set.univ)) ∧
+      (∀ z ∈ localCOVCellSource x r,
+        data.forward z = data.target ↔ z ∈ data.stratum alpha) := by
+  rcases howner alpha x hx with ⟨u_target, hu_target, htarget⟩
+  rcases Metric.mem_nhds_iff.mp hu_target with ⟨r_target, hr_target, hball_target⟩
   rcases exists_local_stratum_recognition data hclean howner alpha hx with
     ⟨u, hu, hu_source, hu_stratum⟩
   rcases Metric.mem_nhds_iff.mp hu with ⟨r_owner, hr_owner, hball_owner⟩
@@ -91,13 +95,18 @@ theorem exists_quantitative_owned_localCOVCell
   have hnear : {z | D z ∈ Metric.ball (D x) delta} ∈ 𝓝 x :=
     hcont.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds _ hdelta)
   rcases Metric.mem_nhds_iff.mp hnear with ⟨r_dist, hr_dist, hball_dist⟩
-  let r : ℝ := min r_owner (min r_det r_dist)
-  have hr : 0 < r := lt_min hr_owner (lt_min hr_det hr_dist)
-  have hr_owner_le : r ≤ r_owner := min_le_left _ _
-  have hr_det_le : r ≤ r_det := le_trans (min_le_right _ _) (min_le_left _ _)
-  have hr_dist_le : r ≤ r_dist := le_trans (min_le_right _ _) (min_le_right _ _)
+  let r : ℝ := min (min r_owner r_target) (min r_det r_dist)
+  have hr : 0 < r := lt_min (lt_min hr_owner hr_target) (lt_min hr_det hr_dist)
+  have hr_owner_le : r ≤ r_owner :=
+    le_trans (min_le_left _ _) (min_le_left _ _)
+  have hr_target_le : r ≤ r_target :=
+    le_trans (min_le_left _ _) (min_le_right _ _)
+  have hr_det_le : r ≤ r_det :=
+    le_trans (min_le_right _ _) (min_le_left _ _)
+  have hr_dist_le : r ≤ r_dist :=
+    le_trans (min_le_right _ _) (min_le_right _ _)
   refine ⟨r, c, hr, hc, ?_, localCOVCellSource_measurable x r, ?_,
-    localCOVCellChart_measurable data hclean x target_to_ambient, ?_, ?_, ?_, ?_⟩
+    localCOVCellChart_measurable data hclean x target_to_ambient, ?_, ?_, ?_, ?_, ?_⟩
   · intro z hz
     exact hdet_source (Metric.ball_subset_ball hr_det_le hz)
   · exact localCOVCellChart_injOn_of_source_subset data hclean x target_to_ambient
@@ -115,6 +124,8 @@ theorem exists_quantitative_owned_localCOVCell
     exact hz_near
   · intro z hz
     exact hu_stratum (hball_owner (Metric.ball_subset_ball hr_owner_le hz))
+  · intro z hz
+    exact htarget (hball_target (Metric.ball_subset_ball hr_target_le hz))
 
 /-- The owned local COV cell can be selected with the canonical
 derivative-derived ambientization.  This removes the last per-cell coordinate
@@ -147,7 +158,9 @@ theorem exists_canonical_quantitative_owned_localCOVCell
       (∀ z ∈ localCOVCellSource x r, z ∈ data.stratum alpha ↔
         rankSelectedOrthogonalProductChart data.forward
           (hclean.1.of_le (by norm_num)) x z ∈
-            ({derivativeRangeProjection (fderiv ℝ data.forward x) (data.forward x)} ×ˢ Set.univ)) := by
+            ({derivativeRangeProjection (fderiv ℝ data.forward x) (data.forward x)} ×ˢ Set.univ)) ∧
+      (∀ z ∈ localCOVCellSource x r,
+        data.forward z = data.target ↔ z ∈ data.stratum alpha) := by
   exact exists_quantitative_owned_localCOVCell data hclean howner alpha hx
     (canonicalTargetToAmbient data hclean x) hdelta
 
