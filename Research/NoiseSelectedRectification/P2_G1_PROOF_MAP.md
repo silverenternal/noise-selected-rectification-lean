@@ -92,6 +92,13 @@ inverse chart and hence the reciprocal coefficient.  The Phase-II proof must
 not invoke that module as if it were a variable-rank normal-bundle/coarea
 result.
 
+`P2ProfileSheetDerivative.lean` is the first concrete calibration of this
+boundary.  It computes the actual Fréchet derivative of the profile residual
+on the sheet and obtains the vertical normal vector `(g(s),-1)`, whose
+Euclidean Gram square is `1+g(s)^2`.  It validates the source of `J` in that
+model, but intentionally does not turn this coordinate calculation into a
+general inverse-chart or Hausdorff disintegration theorem.
+
 ## Formal acceptance gate
 
 Promote P2-G1 only when one Lean module contains a concrete local chart,

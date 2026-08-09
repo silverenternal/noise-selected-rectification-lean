@@ -280,6 +280,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P1EscapedNearLevelObstruction,
     `Research.NoiseSelectedRectification.P2NearLevelGapCounterexample,
     `Research.NoiseSelectedRectification.P2StrictProfileTubeGeometry,
+    `Research.NoiseSelectedRectification.P2ProfileSheetDerivative,
     `Research.NoiseSelectedRectification.P1RadialLiteralCoareaCoefficient,
     `Research.NoiseSelectedRectification.P1RadialLimitingMeasure,
     `Research.NoiseSelectedRectification.P1EscapingTubeComplexity,
