@@ -70,6 +70,44 @@ theorem contDiffAt_inverseTangentSlice
   rw [rankSelectedOrthogonalProductChart_fst]
   exact hcomp
 
+/-- The fixed-target slice inherits a strict derivative, not merely a
+pointwise derivative.  Consequently its two-point secant error is little-o of
+the tangent-coordinate displacement near the selected base.  This is the
+analytic input required for a shrinking-cell tangential Jacobian estimate; it
+does not identify a finite-cell Hausdorff density. -/
+theorem hasStrictFDerivAt_inverseTangentSlice
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) :
+    HasStrictFDerivAt (inverseTangentSlice data hclean x)
+      (((rankSelectedOrthogonalProductDerivativeEquiv data.forward
+        (hclean.1.of_le (by norm_num)) x).symm).toContinuousLinearMap.comp
+        (ContinuousLinearMap.inr ℝ
+          ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)))
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 := by
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let insert : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker →
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :=
+    Prod.mk (chart x).1
+  have hinverse := hasStrictFDerivAt_rankSelectedOrthogonalProductChart_symm
+    data.forward (hclean.1.of_le (by norm_num)) x
+  have hinsert : HasStrictFDerivAt insert
+      (ContinuousLinearMap.inr ℝ
+        ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+      (chart x).2 := by
+    exact (hasStrictFDerivAt_const (chart x).1 (chart x).2).prodMk
+      (hasStrictFDerivAt_id (chart x).2)
+  have hcomp := hinverse.comp (chart x).2 hinsert
+  change HasStrictFDerivAt (fun u => chart.symm ((chart x).1, u)) _ (chart x).2
+  rw [rankSelectedOrthogonalProductChart_fst]
+  exact hcomp
+
 /-- The fixed-target slice has the exact derivative obtained by first
 inserting a tangent direction with frozen residual coordinate and then
 applying the strict inverse-product derivative.  This is the local
@@ -339,6 +377,7 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_lipschitz_owned_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_inverseTangentSlice_image_cell
 #print axioms VPSP.P2NSRSFixedLevelSlice.contDiffAt_inverseTangentSlice
+#print axioms VPSP.P2NSRSFixedLevelSlice.hasStrictFDerivAt_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.hasFDerivAt_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent
 #print axioms VPSP.P2NSRSFixedLevelSlice.fderiv_inverseTangentSlice_apply_eq_tangent

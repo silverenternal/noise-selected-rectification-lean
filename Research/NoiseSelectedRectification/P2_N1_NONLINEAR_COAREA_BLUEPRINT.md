@@ -111,7 +111,9 @@ value, restricts on a derived compact Borel tangent ball to a Lipschitz map
 whose values belong to the literal owned stratum.  Its exact image is now also
 proved Borel by the concrete Lusin--Souslin route (compact Borel domain plus
 continuous injective slice), rather than assumed as a measure-theoretic
-premise.  The following A2 tangent
+premise.  Its A2 entry now also has a strict derivative, providing an explicit
+two-point secant-error certificate on shrinking tangent cells rather than only
+a one-point derivative.  The remaining tangent
 Gram calculation remains separate; its base differential block is now also
 kernel-checked: the derivative is the inverse product derivative composed
 with the tangent inclusion and hence is the literal isometric tangent

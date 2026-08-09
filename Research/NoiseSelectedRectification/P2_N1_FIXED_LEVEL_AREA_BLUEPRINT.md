@@ -47,12 +47,14 @@ inside a statement named `coarea`.
    concrete Lusin--Souslin input: the tangential domain is compact Borel and
    the actual slice is Lipschitz (hence continuous) and injective there.  This
    is a definition/ownership/measurability node, not an area claim.
-2. **A2 — derivative-block identity — base block closed; cellwise Gram
-   pending.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
+2. **A2 — derivative-block identity — base block and strict secant control
+   closed; cellwise Gram pending.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
    `tau` by composing the strict inverse-chart derivative with the frozen
    residual-coordinate insertion.  At its base it proves that this derivative
    sends every intrinsic tangent coordinate to the same ambient tangent vector
    and preserves its norm; the slice is also kernel-checked `C¹` at that base.
+   It additionally has a strict derivative there, so its two-point secant
+   remainder is little-o of tangent displacement on shrinking cells.
    Its companion block theorem separates the inverse normal block from that
    literal tangent inclusion.  Thus there is no hidden base tangential factor,
    and the reciprocal normal orientation is explicit.
