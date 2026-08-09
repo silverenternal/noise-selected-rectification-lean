@@ -100,6 +100,14 @@ has three useful properties:
    profile assembly is the selected-sheet evidence estimate and the physical
    complement likelihood remainder at that same compatible radius.
 
+   The first selected-sheet analytic component is now separate in
+   `P2ProfileSheetEvidence.lean`: for the nonperiodic class it defines the
+   rescaled *actual* ambient density, proves pointwise convergence to the
+   normal-Gram kernel, and proves dominated convergence under a fixed product
+   Gaussian.  This is deliberately not yet called an evidence asymptotic:
+   the physical sheet change-of-variables identity and positivity of the
+   limiting integral remain distinct obligations.
+
 ## General P2 restriction
 
 For a general countable mixed-codimension fibre, P2-G2 needs a corresponding
