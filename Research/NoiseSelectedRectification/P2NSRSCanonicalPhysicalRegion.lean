@@ -4,10 +4,12 @@ import Research.NoiseSelectedRectification.P2NSRSCanonicalCellCover
 # Canonical physical region and near-level nonescape for NSR-S
 
 N2 must not accept a user-supplied atlas or an unrelated “good region”.  This
-file therefore defines one physical region directly as the union of the N1
-canonical owned COV sources.  The only additional global condition is stated
-against that derived set.  Its complement has a literal residual barrier,
-which is the exact input later Gaussian complement bounds need.
+file therefore defines the raw geometric envelope directly as the union of the
+N1 canonical owned COV sources.  Its complement has a literal residual
+barrier under the corresponding geometric nonescape condition.  The later
+`P2NSRSGlobalPhysicalCover` module turns a countable selection of these
+sources into the integration-ready Borel allocation; it must be used for
+posterior integrals because this raw union need not itself be measurable.
 
 The union is not yet a countable *disjoint* tube allocation: producing the
 Hausdorff/coarea cell masses remains dependent on N1's missing coarea bridge.
@@ -26,9 +28,11 @@ open VPSP.P2NSRSStratumOwnership
 
 noncomputable section
 
-/-- The unique N2 physical region is the union of the N1 canonical sources
+/-- The raw N2 geometric envelope is the union of the N1 canonical sources
 over literal stratum points.  It is derived from the residual, target, literal
-strata, and N1 geometry; it is not a field of `NSRSFibreSkeleton`. -/
+strata, and N1 geometry; it is not a field of `NSRSFibreSkeleton`.  It is not
+yet asserted measurable: use the selected countable allocation for integrals.
+-/
 def canonicalPhysicalRegion
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι)
@@ -63,11 +67,10 @@ theorem zeroFibre_subset_canonicalPhysicalRegion
   rcases Set.mem_iUnion.1 hx with ⟨alpha, hx_alpha⟩
   exact mem_canonicalPhysicalRegion_of_mem_stratum data hclean howner alpha hx_alpha
 
-/-- The global N2 nonescape condition stated only with the derived physical
-region.  It has no externally supplied allocation, atlas, or posterior field.
-The positive level is an F-side geometric condition to be verified on each
-candidate residual; the escaping witness proves such a condition cannot be
-deduced from local regularity alone. -/
+/-- The preliminary raw-envelope nonescape condition.  It has no externally
+supplied allocation, atlas, or posterior field.  This statement is retained
+for geometric comparison only; integrated N2 arguments must use the stronger
+countable-allocation predicate in `P2NSRSGlobalPhysicalCover`. -/
 def HasCanonicalNearLevelNonescape
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι)

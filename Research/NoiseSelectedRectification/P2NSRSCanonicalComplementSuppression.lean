@@ -1,4 +1,4 @@
-import Research.NoiseSelectedRectification.P2NSRSCanonicalPhysicalRegion
+import Research.NoiseSelectedRectification.P2NSRSGlobalPhysicalCover
 
 /-!
 # Gaussian suppression on the canonical NSR-S physical complement
@@ -16,6 +16,7 @@ open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSStratumOwnership
 open VPSP.P2NSRSCanonicalPhysicalRegion
+open VPSP.P2NSRSGlobalPhysicalCover
 
 noncomputable section
 
@@ -50,8 +51,34 @@ theorem residualGaussianLikelihood_le_outside_canonicalPhysicalRegion
   rw [neg_div]
   exact Real.exp_le_exp.mpr (neg_le_neg hquot)
 
+/-- Integration-ready counterpart of the complement estimate.  The set is
+the one countable Borel allocation from `P2NSRSGlobalPhysicalCover`, so the
+same statement can be integrated for scalar evidence and every bounded
+observable without replacing its physical region midway through the proof. -/
+theorem residualGaussianLikelihood_le_outside_globalCanonicalAllocatedRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty)
+    (hnonescape : HasGlobalCanonicalAllocatedNonescape data hclean howner hne)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) {x : NSRSAmbient d}
+    (hx : x ∉ globalCanonicalAllocatedRegion data hclean howner hne) :
+    residualGaussianLikelihood data epsilon x ≤
+      Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2))) := by
+  have henergy := residual_sq_lower_bound_outside_globalCanonicalAllocatedRegion
+    data hclean howner hne hnonescape hx
+  have hdenom : 0 < 2 * epsilon ^ 2 := by positivity
+  have hquot : Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2) ≤
+      ‖data.residual x‖ ^ 2 / (2 * epsilon ^ 2) :=
+    (div_le_div_iff_of_pos_right hdenom).2 henergy
+  unfold residualGaussianLikelihood
+  rw [neg_div]
+  exact Real.exp_le_exp.mpr (neg_le_neg hquot)
+
 end
 
 end VPSP.P2NSRSCanonicalComplementSuppression
 
 #print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_le_outside_canonicalPhysicalRegion
+#print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_le_outside_globalCanonicalAllocatedRegion

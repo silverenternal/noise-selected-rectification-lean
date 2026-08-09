@@ -184,6 +184,178 @@ theorem exists_enumerated_disjoint_globalCanonicalAllocation
     exact zeroFibreCanonicalSource_subset_canonicalPhysicalRegion
       data hclean howner (centers n) hz.1
 
+/-- The canonical center enumeration extracted from the global Lindelöf
+allocation theorem.  It is a choice from a proved geometric existence result,
+not a field of `NSRSFibreSkeleton`.  The nonempty fibre premise is necessary:
+an enumeration by actual fibre centers cannot be manufactured for an empty
+fibre. -/
+noncomputable def globalCanonicalAllocationCenters
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) : ℕ → data.zeroFibre :=
+  Classical.choose (exists_enumerated_disjoint_globalCanonicalAllocation
+    data hclean howner hne)
+
+/-- The selected global canonical sources. -/
+noncomputable def globalCanonicalAllocationSource
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) : Set (NSRSAmbient d) :=
+  zeroFibreCanonicalSource data hclean howner
+    (globalCanonicalAllocationCenters data hclean howner hne n)
+
+/-- The one Borel, pairwise-disjoint allocation used by all later NSR-S
+integrals. -/
+noncomputable def globalCanonicalAllocatedCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) : Set (NSRSAmbient d) :=
+  disjointifyCover (globalCanonicalAllocationSource data hclean howner hne) n
+
+/-- The measurable physical region is the countable union of the one global
+allocation's Borel cells.  This, rather than the possibly uncountable raw
+union of all local sources, is the region against which integrated N2
+nonescape must be stated. -/
+noncomputable def globalCanonicalAllocatedRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) : Set (NSRSAmbient d) :=
+  ⋃ n, globalCanonicalAllocatedCell data hclean howner hne n
+
+private theorem globalCanonicalAllocation_spec
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) :
+    let centers := globalCanonicalAllocationCenters data hclean howner hne
+    let U : ℕ → Set (NSRSAmbient d) :=
+      fun n => globalCanonicalAllocationSource data hclean howner hne n
+    (∀ n, IsOpen (U n)) ∧
+      (∀ n, MeasurableSet (disjointifyCover U n)) ∧
+      Pairwise (Function.onFun Disjoint (disjointifyCover U)) ∧
+      data.zeroFibre ⊆ ⋃ n, disjointifyCover U n ∧
+      (∀ n {z}, z ∈ disjointifyCover U n →
+        (data.forward z = data.target ↔
+          z ∈ data.stratum (chosenStratumOfZeroFibre data (centers n)))) ∧
+      (∀ n, disjointifyCover U n ⊆ canonicalPhysicalRegion data hclean howner) := by
+  exact Classical.choose_spec (exists_enumerated_disjoint_globalCanonicalAllocation
+    data hclean howner hne)
+
+theorem measurableSet_globalCanonicalAllocatedCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) :
+    MeasurableSet (globalCanonicalAllocatedCell data hclean howner hne n) := by
+  have hspec := globalCanonicalAllocation_spec data hclean howner hne
+  exact hspec.2.1 n
+
+theorem pairwiseDisjoint_globalCanonicalAllocatedCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) :
+    Pairwise (Function.onFun Disjoint
+      (globalCanonicalAllocatedCell data hclean howner hne)) := by
+  have hspec := globalCanonicalAllocation_spec data hclean howner hne
+  exact hspec.2.2.1
+
+theorem zeroFibre_subset_globalCanonicalAllocatedRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) :
+    data.zeroFibre ⊆ globalCanonicalAllocatedRegion data hclean howner hne := by
+  have hspec := globalCanonicalAllocation_spec data hclean howner hne
+  exact hspec.2.2.2.1
+
+theorem globalCanonicalAllocatedCell_subset_canonicalPhysicalRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) :
+    globalCanonicalAllocatedCell data hclean howner hne n ⊆
+      canonicalPhysicalRegion data hclean howner := by
+  have hspec := globalCanonicalAllocation_spec data hclean howner hne
+  exact hspec.2.2.2.2.2 n
+
+theorem globalCanonicalAllocatedRegion_subset_canonicalPhysicalRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) :
+    globalCanonicalAllocatedRegion data hclean howner hne ⊆
+      canonicalPhysicalRegion data hclean howner := by
+  intro z hz
+  rcases Set.mem_iUnion.1 hz with ⟨n, hn⟩
+  exact globalCanonicalAllocatedCell_subset_canonicalPhysicalRegion
+    data hclean howner hne n hn
+
+theorem measurableSet_globalCanonicalAllocatedRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) :
+    MeasurableSet (globalCanonicalAllocatedRegion data hclean howner hne) := by
+  exact MeasurableSet.iUnion fun n =>
+    measurableSet_globalCanonicalAllocatedCell data hclean howner hne n
+
+/-- The N2 nonescape condition in its integration-ready form: it is stated
+against the one derived measurable allocation, not the raw uncountable union
+of all local cells. -/
+def HasGlobalCanonicalAllocatedNonescape
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty) : Prop :=
+  ∃ level : ℝ, 0 < level ∧ ∀ x : NSRSAmbient d,
+    ‖data.residual x‖ < level →
+      x ∈ globalCanonicalAllocatedRegion data hclean howner hne
+
+theorem residual_norm_lower_bound_outside_globalCanonicalAllocatedRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty)
+    (hnonescape : HasGlobalCanonicalAllocatedNonescape data hclean howner hne)
+    {x : NSRSAmbient d}
+    (hx : x ∉ globalCanonicalAllocatedRegion data hclean howner hne) :
+    Classical.choose hnonescape ≤ ‖data.residual x‖ := by
+  apply le_of_not_gt
+  intro hsmall
+  exact hx ((Classical.choose_spec hnonescape).2 x hsmall)
+
+theorem residual_sq_lower_bound_outside_globalCanonicalAllocatedRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hne : data.zeroFibre.Nonempty)
+    (hnonescape : HasGlobalCanonicalAllocatedNonescape data hclean howner hne)
+    {x : NSRSAmbient d}
+    (hx : x ∉ globalCanonicalAllocatedRegion data hclean howner hne) :
+    Classical.choose hnonescape ^ 2 ≤ ‖data.residual x‖ ^ 2 := by
+  exact (sq_le_sq₀ (Classical.choose_spec hnonescape).1.le (norm_nonneg _)).mpr
+    (residual_norm_lower_bound_outside_globalCanonicalAllocatedRegion
+      data hclean howner hne hnonescape hx)
+
 end
 
 end VPSP.P2NSRSGlobalPhysicalCover
@@ -191,3 +363,5 @@ end VPSP.P2NSRSGlobalPhysicalCover
 #print axioms VPSP.P2NSRSGlobalPhysicalCover.exists_countable_global_canonical_physical_cover
 #print axioms VPSP.P2NSRSGlobalPhysicalCover.zeroFibreCanonicalSource_recognizes_chosen_stratum
 #print axioms VPSP.P2NSRSGlobalPhysicalCover.exists_enumerated_disjoint_globalCanonicalAllocation
+#print axioms VPSP.P2NSRSGlobalPhysicalCover.measurableSet_globalCanonicalAllocatedRegion
+#print axioms VPSP.P2NSRSGlobalPhysicalCover.residual_sq_lower_bound_outside_globalCanonicalAllocatedRegion
