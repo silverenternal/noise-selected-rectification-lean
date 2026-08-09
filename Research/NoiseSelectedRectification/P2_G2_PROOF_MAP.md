@@ -119,7 +119,9 @@ has three useful properties:
    `P2ProfileSheetBoundary.lean` now proves that this closed strip agrees
    almost everywhere with the strict, root-disjoint physical sheet and
    transports both the evidence and observable limits to that literal set.
-   What remains is to assemble the full numerator/evidence quotient.  In parallel,
+   The full numerator/evidence quotient is now assembled in
+   `P2ProfileFullObservable.lean`, and its finite/limit probability-measure
+   packaging is closed in `P2ProfilePosteriorMeasure.lean`.  In parallel,
    `P2ProfileRootPosteriorRemainder.lean` divides the already-derived literal
    countable root-union `O(epsilon^2)` estimate by the same full-evidence
    floor and proves its posterior weight tends to zero.  Neither result alone
@@ -134,11 +136,11 @@ have the required complexity bound.  The intrinsic `C_q(F)` condition in
 P2-G0 remains the proposed general geometric replacement and must be tied to
 literal tube images before P2-G3 can use it.
 
-## Next executable profile subroute: isolated likelihood assembly
+## Completed profile subroute: isolated likelihood assembly
 
-The remaining profile work is deliberately split into four noncircular
-lemmas. The fixed root subtype, rather than an arbitrary natural-number
-enumeration, remains the index throughout.
+The profile proof was deliberately split into four noncircular lemmas. The
+fixed root subtype, rather than an arbitrary natural-number enumeration,
+remains the index throughout.
 
 1. Define the actual nonperiodic ambient density
 
@@ -186,9 +188,11 @@ enumeration, remains the index throughout.
    closes the selected-sheet bounded-observable DCT and exact closed-strip
    numerator identity.  `P2ProfileSheetBoundary.lean` closes the zero-measure
    strip-boundary reconciliation and transports both limits to the strict,
-   physically disjoint sheet.  The next exact profile obligation is the full
-   numerator/evidence quotient and bounded-Lipschitz assembly, without
-   replacing physical allocation by an atlas convention.
+   physically disjoint sheet.  The full numerator/evidence quotient and
+   bounded-Lipschitz assembly are now complete in
+   `P2ProfileFullEvidence.lean`, `P2ProfileFullObservable.lean`, and
+   `P2ProfilePosteriorMeasure.lean`, without replacing physical allocation by
+   an atlas convention.
 
 This route exposes a genuine proof risk: the prior-shift inequality and the
 likelihood coercivity must leave a positive Gaussian exponent after choosing
