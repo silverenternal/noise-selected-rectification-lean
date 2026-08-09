@@ -79,9 +79,11 @@ does not supply positive-refresh kernel bounds or a zero-refresh quotient.
 the genuine positive-refresh objects.  It proves an exact three-piece source
 reassembly for every integrable Bochner integrand and specializes it both to
 the real scalar source kernel and to the actual vector posterior numerator.
-The scalar target-side `ENNReal` denominator conversion is deliberately still
-open: the result prevents inconsistent source splits, but it does not pretend
-that this conversion or any limiting estimate has already been proved.
+Using the existing target-to-source identity, it also proves that the genuine
+finite `posteriorDenominatorReal` is exactly the same three scalar components.
+Thus the numerator and denominator now share one literal source partition.
+This prevents inconsistent source splits, but it does not yet provide any
+regular/caustic/exterior limiting estimate.
 
 ## P2-R1: required terminal path construction
 

@@ -7,10 +7,10 @@ import Research.NoiseSelectedRectification.RadialTwistPositiveNoiseVelocity
 This file attaches the literal regular/caustic/exterior source allocation to
 the actual positive-refresh scalar kernel and vector numerator integrand.
 The main result is an exact three-piece Bochner reassembly for every
-integrable source function, followed by the concrete vector-numerator
-specialization.  It does not identify the scalar real source integral with the
-ENNReal target-side denominator; that change-of-measure identity remains a
-separate R0 bridge and must not be silently assumed.
+integrable source function, followed by concrete scalar-denominator and
+vector-numerator specializations.  The scalar specialization explicitly uses
+the existing target-to-source conversion for the genuine `ENNReal`
+denominator; it is not a surrogate source quantity.
 -/
 
 namespace VPSP.RadialTwistPreterminalPhysicalComponents
@@ -22,6 +22,7 @@ open VPSP.RadialTwistPreterminalPhysicalAllocation
 open VPSP.RadialTwistOUContractedMap
 open VPSP.RadialTwistPositiveNoisePosterior
 open VPSP.RadialTwistPositiveNoiseNumerator
+open VPSP.RadialTwistPositiveNoiseVelocity
 open VPSP.RadialTwistPosteriorDenominatorSpatialModulus
 
 noncomputable section
@@ -102,8 +103,7 @@ theorem posteriorNumerator_eq_preterminalVectorComponents
     (posteriorNumeratorIntegrand_integrable hc ht z)
 
 /-- The scalar positive-refresh source kernel has the same exact physical
-three-piece split.  This is intentionally stated before any target-side
-denominator conversion. -/
+three-piece split. -/
 theorem scalarSourceKernel_eq_preterminalScalarComponents
     {κ c t : ℝ} (hκ : 0 < κ) (hc : 0 < c) (ht : t < 1) (z : ℝ × ℝ) :
     (∫ x,
@@ -117,6 +117,18 @@ theorem scalarSourceKernel_eq_preterminalScalarComponents
     (additiveGaussianKernelReal_integrable_source
       (ouPosteriorVariance_pos hc ht) κ c t z)
 
+/-- The actual finite posterior denominator itself is the sum over the same
+regular, caustic, and exterior source components as the true vector
+numerator.  This is the exact common quotient denominator required by R0. -/
+theorem posteriorDenominatorReal_eq_preterminalScalarComponents
+    {κ c t : ℝ} (hκ : 0 < κ) (hc : 0 < c) (ht : t < 1) (z : ℝ × ℝ) :
+    posteriorDenominatorReal κ c t z =
+      preterminalScalarComponent κ c t z (preterminalRegularSourceSet κ) +
+        preterminalScalarComponent κ c t z (preterminalCausticSourceSet κ) +
+          preterminalScalarComponent κ c t z preterminalExteriorSourceSet := by
+  rw [posteriorDenominatorReal_eq_source_integral hc ht z]
+  exact scalarSourceKernel_eq_preterminalScalarComponents hκ hc ht z
+
 end
 
 end VPSP.RadialTwistPreterminalPhysicalComponents
@@ -124,3 +136,4 @@ end VPSP.RadialTwistPreterminalPhysicalComponents
 #print axioms VPSP.RadialTwistPreterminalPhysicalComponents.setIntegral_preterminal_three_way
 #print axioms VPSP.RadialTwistPreterminalPhysicalComponents.posteriorNumerator_eq_preterminalVectorComponents
 #print axioms VPSP.RadialTwistPreterminalPhysicalComponents.scalarSourceKernel_eq_preterminalScalarComponents
+#print axioms VPSP.RadialTwistPreterminalPhysicalComponents.posteriorDenominatorReal_eq_preterminalScalarComponents
