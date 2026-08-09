@@ -50,6 +50,13 @@ root in VS Code with the official Lean 4 extension; it detects `lean-toolchain`.
 - `todo.json` — active proof-order and claim gate; read it before extending a
   theorem or promoting a result.
 
+The active second-stage target and its strict non-conclusions are in
+[`Research/NoiseSelectedRectification/P2_PHASE_II_ROADMAP.md`](Research/NoiseSelectedRectification/P2_PHASE_II_ROADMAP.md).
+Its standalone F-side class is fixed in
+[`P2_G0_EXACT_CLASS.md`](Research/NoiseSelectedRectification/P2_G0_EXACT_CLASS.md);
+the near-level escape gate is checked in
+[`P2NearLevelGapCounterexample.lean`](Research/NoiseSelectedRectification/P2NearLevelGapCounterexample.lean).
+
 ## Formal boundary / 形式化边界
 
 `lake build` verifies the Lean declarations listed in `lakefile.lean`.  The
