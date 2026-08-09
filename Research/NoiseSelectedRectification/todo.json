@@ -129,10 +129,12 @@
         "RadialTwistPreterminalThreeWayQuotient packages those same six components into the actual posterior quotient and proves its equality to posteriorVelocity; the source partition is explicitly independent of (c,t,z).",
         "The same three-way quotient transports the exact finite-noise reflection cancellation at the midpoint target/time; this is a concrete calibration of the common allocation, not a claim of a general field limit.",
         "RadialTwistPreterminalUniformSourceTail records the genuine target-uniform scalar tail bound on every closed preterminal time interval and formally proves that the compact-bridge multiplier at R(c)=2/c diverges, so exp(1/c) cannot be reused as a uniform estimate.",
+        "RadialTwistBalancedGoodPhaseNumerator derives a target-sensitive separated actual first-moment bound on the regular good phase, while RadialTwistBalancedBadTubeMass derives the corresponding actual Gaussian first-moment control for the countable caustic tubes.",
+        "RadialTwistBalancedStripQuotient combines the real regular, all-integer caustic, and bounded-source pieces with one genuine denominator lower bound on its explicit balance strip; it is a conditional-moment calibration, not a zero-refresh posterior-field theorem.",
         "RadialTwistTerminalAdvectedEnvelope proves only fixed-centre terminal boundedness and a formal shrinking-spike obstruction to deriving a common L1 envelope from pointwise terminal convergence."
       ],
-      "remaining": "Derive actual target-sensitive regular-phase and caustic-phase bounds for both scalar and vector labelled components, then use them (with an explicit target/time regime) to prove the four component limits required by RadialTwistPreterminalFullBranchQuotientGate. The current scalar adaptive tail is only one outside ingredient; it cannot bound the vector numerator or close the full quotient. A terminal characteristic/RLF route remains separate until a common advected L1 envelope is proved.",
-      "status": "pending",
+      "remaining": "Translate the existing balance-strip first-moment bounds into limits of the six named `PreterminalPhysicalPart` scalar/vector components on a declared target/time regime; regular and caustic estimates must retain the same labels and cannot substitute the strip's target-adaptive core for the fixed three-way allocation. Then prove the four component limits required by `RadialTwistPreterminalFullBranchQuotientGate`. The current scalar adaptive tail is only one outside ingredient; it cannot bound the vector numerator or close the full quotient. A terminal characteristic/RLF route remains separate until a common advected L1 envelope is proved.",
+      "status": "in_progress",
       "depends_on": []
     },
     {
