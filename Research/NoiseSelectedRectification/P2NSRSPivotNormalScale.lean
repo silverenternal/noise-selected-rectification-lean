@@ -33,6 +33,15 @@ def pivotDerivativeGramEntry {d m : ℕ}
     (i j : {k : Fin m // k ∈ I}) (x : NSRSAmbient d) : ℝ :=
   inner ℝ (pivotDerivativeCoordinate f I i x) (pivotDerivativeCoordinate f I j x)
 
+/-- The whole finite Gram matrix on a prescribed pivot pattern.  Its index
+type is fixed before `x` is considered, which is precisely what prevents a
+variable-rank matrix object from concealing a choice. -/
+def pivotDerivativeGram {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) :
+    Matrix {j : Fin m // j ∈ I} {j : Fin m // j ∈ I} ℝ :=
+  fun i j => pivotDerivativeGramEntry f I i j x
+
 /-- The coordinate is Borel under the literal `C²` hypothesis.  This is the
 first nontrivial finite-minor fact: it is derived from `DF` and the existing
 Borel Gram--Schmidt frame, with no choice of a local inverse. -/
@@ -55,6 +64,16 @@ theorem measurable_pivotDerivativeGramEntry {d m : ℕ}
   exact continuous_inner.measurable.comp
     ((measurable_pivotDerivativeCoordinate f hf I i).prodMk
       (measurable_pivotDerivativeCoordinate f hf I j))
+
+/-- Matrix-valued Borelness is recorded entrywise because the current
+Mathlib Borel hierarchy does not install a `MeasurableSpace` instance for
+`Matrix I I ℝ`.  This is not a loss of information: the fixed index type is
+finite, and the adjugate/determinant node consumes exactly these entries. -/
+theorem measurable_pivotDerivativeGram_entry {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f)
+    (I : Finset (Fin m)) (i j : {k : Fin m // k ∈ I}) :
+    Measurable (fun x => pivotDerivativeGram f I x i j) :=
+  measurable_pivotDerivativeGramEntry f hf I i j
 
 end
 
