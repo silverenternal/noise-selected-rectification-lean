@@ -195,6 +195,32 @@ theorem measurableSet_canonicalOwnedCellImage
     (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))
     (canonicalOwnedCellRadius data hclean howner alpha x) hsource
 
+/-- The selected canonical image has the exact nonlinear square
+change-of-variables formula with its actual derivative.  This is the last
+ambient-volume identity available before passing to the zero normal slice:
+it deliberately keeps the square Jacobian visible, so it cannot be mistaken
+for the still-missing stratum Hausdorff/coarea formula. -/
+theorem integralOn_canonicalOwnedCellImage_eq_integralOn_actualDerivative
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) (x : data.stratum alpha)
+    (g : NSRSAmbient d → ℝ) :
+    ∫ w in localCOVCellImage data hclean (x : NSRSAmbient d)
+        (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))
+        (canonicalOwnedCellRadius data hclean howner alpha x), g w =
+      ∫ z in canonicalOwnedCellSource data hclean howner alpha x,
+        |(localCOVCellDerivative data hclean (x : NSRSAmbient d)
+          (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z).det| *
+          g (localCOVCellChart data hclean (x : NSRSAmbient d)
+            (canonicalTargetToAmbient data hclean (x : NSRSAmbient d)) z) := by
+  have hsource := (canonicalOwnedCell_spec data hclean howner alpha x).2.2.1
+  exact integralOn_localCOVCellImage_eq_integralOn_actualDerivative
+    data hclean (x : NSRSAmbient d)
+    (canonicalTargetToAmbient data hclean (x : NSRSAmbient d))
+    (canonicalOwnedCellRadius data hclean howner alpha x) hsource g
+
 /-- Lindelöf gives a countable cover by the actual canonical COV source
 balls, not only by ownership neighbourhoods. -/
 theorem exists_countable_canonicalOwnedCell_cover
@@ -271,4 +297,5 @@ end VPSP.P2NSRSCanonicalCellCover
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCell_spec
 #print axioms VPSP.P2NSRSCanonicalCellCover.canonicalOwnedCellChart_restrict_measurableEmbedding
 #print axioms VPSP.P2NSRSCanonicalCellCover.measurableSet_canonicalOwnedCellImage
+#print axioms VPSP.P2NSRSCanonicalCellCover.integralOn_canonicalOwnedCellImage_eq_integralOn_actualDerivative
 #print axioms VPSP.P2NSRSCanonicalCellCover.exists_enumerated_disjoint_canonicalOwnedCOVCells
