@@ -30,6 +30,16 @@ replaces the declared label by `forward = target` on that owner cell and
 uses the literal `C²` residual's continuity.  Thus this is not an additional
 stratum-measurability premise in the prospective coarea instantiation.
 
+The coefficient field itself now has the required Borel representative.
+On a live finite pivot cell, `P2NSRSPivotNormalScale` uses the Borel active
+orthonormal frame as an actual basis of the intrinsic normal subspace and
+proves that the determinant of its fixed derivative Gram matrix is precisely
+the square of the frame-free NSR-S `normalGram`.  Summing the determinant
+indicators across the finite, disjoint pivot partition yields a global Borel
+scalar whose nonnegative square root equals `normalGram`.  This closes the
+measurability prerequisite without a variable-rank matrix object or a
+pseudoinverse.  It does not add a nonlinear coarea identity.
+
 The complementary inverse-side identification is now also formal:
 `P2NSRSInverseProductOwnership.exists_owned_inverseProductBall` selects a
 literal range×kernel ball inside the existing chart target, and on that one

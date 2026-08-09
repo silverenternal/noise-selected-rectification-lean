@@ -16,6 +16,8 @@ namespace VPSP.P2NSRSPivotNormalScale
 
 open VPSP.P1CleanStratumBorelPivotAtlas
 open VPSP.P1FiniteDimensionalSubmersionNormal
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1RectangularNormalGram
 open VPSP.P2NSRSFibreSkeleton
 
 noncomputable section
@@ -767,8 +769,137 @@ theorem pivotDerivativeGram_quadratic_eq_norm_sq {d m : ℕ}
     (𝕜 := ℝ) (v := fun i : {j : Fin m // j ∈ I} =>
       pivotDerivativeCoordinate f I i x) c c
 
+/-- The fixed Borel pivot frame, viewed in the true normal subspace.  The
+membership proof is derived from the already-certified spanning equality;
+there is no pointwise choice of an inverse or of a variable-rank basis. -/
+def pivotNormalFrameSubtype {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    {i : Fin m // i ∈ I} → submersionNormalSpace f x :=
+  fun i => ⟨pivotNormalFrame f I x i, by
+    rw [← span_pivotNormalFrame_eq_submersionNormalSpace_on_cell f I x hx]
+    exact Submodule.subset_span ⟨i, rfl⟩⟩
+
+/-- On its live pivot cell this subtype-valued family is still orthonormal. -/
+theorem orthonormal_pivotNormalFrameSubtype_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    Orthonormal ℝ (pivotNormalFrameSubtype f I x hx) := by
+  change Orthonormal ℝ (pivotNormalFrame f I x)
+  exact pivotNormalFrame_orthonormal_on_cell f I x hx
+
+/-- The live fixed frame spans the entire intrinsic normal subspace. -/
+theorem span_pivotNormalFrameSubtype_eq_top_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    Submodule.span ℝ (Set.range (pivotNormalFrameSubtype f I x hx)) = ⊤ := by
+  apply (Submodule.span_range_subtype_eq_top_iff (submersionNormalSpace f x) _).mpr
+  exact span_pivotNormalFrame_eq_submersionNormalSpace_on_cell f I x hx
+
+/-- The cell's measurable orthonormal frame promoted to an actual normal
+basis.  This basis is used only pointwise to identify a determinant, not as
+a differentiable normal-bundle trivialization. -/
+def pivotNormalFrameBasis {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    OrthonormalBasis {i : Fin m // i ∈ I} ℝ (submersionNormalSpace f x) :=
+  OrthonormalBasis.mk (orthonormal_pivotNormalFrameSubtype_on_cell f I x hx)
+    (by rw [span_pivotNormalFrameSubtype_eq_top_on_cell f I x hx])
+
+theorem pivotNormalFrameBasis_apply {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I)
+    (i : {j : Fin m // j ∈ I}) :
+    pivotNormalFrameBasis f I x hx i = pivotNormalFrameSubtype f I x hx i := by
+  simp [pivotNormalFrameBasis]
+
+/-- The square of the intrinsic normal Gram equals the determinant of the
+fixed-frame derivative Gram on a live cell.  This is the decisive bridge from
+the frame-free NSR-S denominator to a finite Borel determinant formula. -/
+theorem normalGram_sq_eq_pivotDerivativeGram_det_on_cell {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (I : Finset (Fin m))
+    (x : NSRSAmbient d) (hx : x ∈ normalPivotCell f I) :
+    (normalGramFactor (submersionNormalRestriction f x)) ^ 2 =
+      (pivotDerivativeGram f I x).det := by
+  have h := LinearMap.normDet_sq_eq_det_gram
+    (submersionNormalRestriction f x).toLinearMap
+    (pivotNormalFrameBasis f I x hx)
+  change (submersionNormalRestriction f x).toLinearMap.normDet ^ 2 = _
+  have hreal : (submersionNormalRestriction f x).toLinearMap.normDet ^ 2 =
+      (Matrix.gram ℝ (fun i => (submersionNormalRestriction f x)
+        (pivotNormalFrameBasis f I x hx i))).det := by
+    exact_mod_cast h
+  rw [hreal]
+  congr 2
+  funext i
+  rw [pivotNormalFrameBasis_apply]
+  rfl
+
+/-- A global finite sum of fixed-pivot Gram determinants.  The pivot cells
+are a disjoint finite Borel partition, so exactly one summand is live at each
+point.  This is a total scalar representative, rather than a matrix whose
+index type changes with the point. -/
+def gluedPivotNormalGramSq {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) : ℝ :=
+  ∑ I : Finset (Fin m), Set.indicator (normalPivotCell f I)
+    (fun y => (pivotDerivativeGram f I y).det) x
+
+/-- The glued fixed-pivot Gram square is Borel under the literal C²
+hypothesis. -/
+theorem measurable_gluedPivotNormalGramSq {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f) :
+    Measurable (gluedPivotNormalGramSq f) := by
+  classical
+  unfold gluedPivotNormalGramSq
+  apply Finset.measurable_sum
+  intro I _
+  exact (measurable_pivotDerivativeGram_det f hf I).indicator
+    (measurableSet_normalPivotCell f (hf.of_le (by norm_num)) I)
+
+/-- The finite glued scalar is exactly the square of the intrinsic normal
+Gram factor.  The proof uses the unique active pivot set at the point and the
+cellwise orthonormal-basis calculation above. -/
+theorem gluedPivotNormalGramSq_eq_normalGram_sq {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (x : NSRSAmbient d) :
+    gluedPivotNormalGramSq f x =
+      (normalGramFactor (rankSelectedNormalRestriction f x)) ^ 2 := by
+  classical
+  let I : Finset (Fin m) := activeNormalPivotSet f x
+  have hx : x ∈ normalPivotCell f I := rfl
+  have hnot : ∀ J : Finset (Fin m), J ≠ I → x ∉ normalPivotCell f J := by
+    intro J hJI hxJ
+    apply hJI
+    exact hxJ.symm.trans hx
+  unfold gluedPivotNormalGramSq
+  rw [Finset.sum_eq_single I]
+  · rw [Set.indicator_of_mem hx]
+    rw [normalGramFactor_rankSelectedNormalRestriction_eq]
+    exact (normalGram_sq_eq_pivotDerivativeGram_det_on_cell f I x hx).symm
+  · intro J _ hJI
+    exact Set.indicator_of_notMem (hnot J hJI) _
+  · simp
+
+/-- The intrinsic NSR-S normal Gram itself is Borel: it is the nonnegative
+square root of the finite-pivot determinant representative.  This closes the
+previously missing measurability route for the live G_q denominator. -/
+theorem measurable_normalGramFactor_rankSelectedNormalRestriction {d m : ℕ}
+    (f : NSRSAmbient d → NSRSAmbient m) (hf : ContDiff ℝ 2 f) :
+    Measurable (fun x => normalGramFactor (rankSelectedNormalRestriction f x)) := by
+  have hrepr : (fun x => normalGramFactor (rankSelectedNormalRestriction f x)) =
+      fun x => √(gluedPivotNormalGramSq f x) := by
+    funext x
+    rw [gluedPivotNormalGramSq_eq_normalGram_sq]
+    simpa [abs_of_nonneg (normalGramFactor_nonneg (rankSelectedNormalRestriction f x))]
+      using (Real.sqrt_sq_eq_abs (normalGramFactor (rankSelectedNormalRestriction f x))).symm
+  rw [hrepr]
+  exact (measurable_gluedPivotNormalGramSq f hf).sqrt
+
 end
 
 end VPSP.P2NSRSPivotNormalScale
 
 #print axioms VPSP.P2NSRSPivotNormalScale.measurable_pivotDerivativeGramEntry
+#print axioms VPSP.P2NSRSPivotNormalScale.normalGram_sq_eq_pivotDerivativeGram_det_on_cell
+#print axioms VPSP.P2NSRSPivotNormalScale.measurable_gluedPivotNormalGramSq
+#print axioms VPSP.P2NSRSPivotNormalScale.gluedPivotNormalGramSq_eq_normalGram_sq
+#print axioms VPSP.P2NSRSPivotNormalScale.measurable_normalGramFactor_rankSelectedNormalRestriction

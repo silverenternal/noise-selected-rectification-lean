@@ -53,6 +53,14 @@ only cells that the global step may consume.
    at zero is the derivative restriction used in
    `P2NSRSNormalGramBase.lean`; therefore its linear Hausdorff multiplier is
    exactly `data.normalGram`, not the determinant of the ambientized chart.
+   The previously separate measurability prerequisite is now closed:
+   `P2NSRSPivotNormalScale` promotes every live fixed pivot frame to an
+   orthonormal basis of the intrinsic normal space and proves
+   `normalGram² = det(pivotDerivativeGram)` on that cell.  Its finite Borel
+   pivot-partition sum is globally equal to the intrinsic square, hence the
+   nonnegative square root proves the live `normalGram` denominator Borel.
+   This identifies a scalar field only; it neither chooses a variable-rank
+   pseudoinverse nor supplies the missing nonlinear Hausdorff formula.
 4. Use continuity of the derivative plus the selected radius to turn the
    base identity into a cellwise distortion bound.  The bound must be stated
    in terms of the one promoted `closedGridDerivedIntrinsicGqIntegrand`; a fresh cell-weight or summable
@@ -124,6 +132,13 @@ weaken the final claim.  Its falsification gate is equally explicit: if the
 residual-coordinate Taylor comparison needs a fresh cellwise summable
 coefficient, or if the pulled-back COV Jacobian cannot be bounded by the
 promoted `G_q`, this route must be abandoned rather than add a new envelope.
+
+The Borel entry condition for this route is now also explicit and checked:
+`P2NSRSClosedGridTaylor.measurable_closedGridDerivedIntrinsicGqIntegrand`
+combines the closed-grid Taylor selector, Borel Cramer scale, newly Borel
+intrinsic normal Gram, and literal Gaussian factor.  It is only a
+measurability theorem.  N2 must still prove one intrinsic *integrability*
+bound and then use that same bound for all numerator and denominator limits.
 
 ## Proof-work protocol
 

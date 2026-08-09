@@ -337,8 +337,52 @@ def closedGridDerivedIntrinsicGqIntegrand
   data.gaussianWeight x / data.normalGram x *
     (1 + radius⁻¹ ^ q + ((K + 1) / sigma) ^ q + ((K + 1) / sigma ^ 2) ^ q)
 
+/-- The literal Gaussian prior factor is Borel.  Keeping this elementary fact
+named prevents the N2 integrable-envelope step from silently treating the
+prior density as an external measurable weight. -/
+theorem measurable_gaussianWeight
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) :
+    Measurable data.gaussianWeight := by
+  unfold NSRSFibreSkeleton.gaussianWeight
+  fun_prop
+
+/-- The promoted closed-grid Cramer integrand is a genuine Borel scalar
+field.  In particular, its `normalGram` denominator is no longer merely a
+pointwise geometric definition: `P2NSRSPivotNormalScale` supplies its finite
+Borel determinant representation.  This proves measurability only; N2 must
+still establish the single intrinsic integrability bound. -/
+theorem measurable_closedGridDerivedIntrinsicGqIntegrand
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward) :
+    Measurable (closedGridDerivedIntrinsicGqIntegrand q data hC2) := by
+  let hgrid := hasClosedIntegerTaylorCertificates_of_contDiff data hC2
+  let sigma : NSRSAmbient d → ℝ := gluedPivotDerivativeCramerScale data.forward
+  let K : NSRSAmbient d → ℝ := canonicalClosedTaylorRemainder data hgrid
+  let radius : NSRSAmbient d → ℝ := closedGridDerivedUsableRadius data hC2
+  have hsigma : Measurable sigma :=
+    measurable_gluedPivotDerivativeCramerScale data.forward hC2
+  have hK : Measurable K :=
+    measurable_canonicalClosedTaylorRemainder_of_contDiff data hC2
+  have hradius : Measurable radius := measurable_closedGridDerivedUsableRadius data hC2
+  have hgram : Measurable data.normalGram := by
+    unfold NSRSFibreSkeleton.normalGram
+    exact measurable_normalGramFactor_rankSelectedNormalRestriction data.forward hC2
+  change Measurable (fun x => data.gaussianWeight x / data.normalGram x *
+    (1 + (radius x)⁻¹ ^ q + ((K x + 1) / sigma x) ^ q +
+      ((K x + 1) / sigma x ^ 2) ^ q))
+  have hinterior : Measurable (fun x =>
+      1 + (radius x)⁻¹ ^ q + ((K x + 1) / sigma x) ^ q +
+        ((K x + 1) / sigma x ^ 2) ^ q) := by
+    exact (((measurable_const.add (hradius.inv.pow_const q)).add
+      (((hK.add measurable_const).div hsigma).pow_const q)).add
+        (((hK.add measurable_const).div (hsigma.pow_const 2)).pow_const q))
+  exact ((measurable_gaussianWeight data).div hgram).mul hinterior
+
 end
 
 end VPSP.P2NSRSClosedGridTaylor
 
 #print axioms VPSP.P2NSRSClosedGridTaylor.isIntegerTaylorCertificate_of_closed
+#print axioms VPSP.P2NSRSClosedGridTaylor.measurable_gaussianWeight
+#print axioms VPSP.P2NSRSClosedGridTaylor.measurable_closedGridDerivedIntrinsicGqIntegrand
