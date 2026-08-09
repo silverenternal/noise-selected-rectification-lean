@@ -300,6 +300,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSGlobalPhysicalCover,
     `Research.NoiseSelectedRectification.P2NSRSNearLevelPhysicalAllocation,
     `Research.NoiseSelectedRectification.P2NSRSCanonicalComplementSuppression,
+    `Research.NoiseSelectedRectification.P2NSRSPromotedComplementTail,
     `Research.NoiseSelectedRectification.P2NSRSNormalGramBase,
     `Research.NoiseSelectedRectification.P2NSRSRealisedSharpness,
     `Research.NoiseSelectedRectification.P2NSRSWitnessAudit,
