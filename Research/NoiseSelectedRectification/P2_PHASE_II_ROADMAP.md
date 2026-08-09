@@ -167,14 +167,17 @@ also closed at posterior scale. `P2ProfileSheetObservable.lean` closes the
 bounded-continuous selected-sheet numerator DCT and exact closed-strip
 change-of-variables identity for the same ambient density. The shared
 physical three-piece assembly now also closes the profile's true global
-evidence and bounded-continuous posterior-expectation quotient; only a named
-probability-measure / bounded-Lipschitz wrapper remains at the calibration
-level, and it is not the arbitrary nonlinear theorem.
+evidence and bounded-continuous posterior-expectation quotient.
+`P2ProfilePosteriorMeasure.lean` constructs the actual finite-noise posterior
+probability measures, constructs the ambient limit as the pushforward of the
+normalized rescaled-sheet law through `(s,u) ↦ (s,0)`, and proves its named
+bounded-Lipschitz convergence.  This completes the profile calibration only;
+it is not the arbitrary nonlinear theorem.
 `P2ProfileSheetBoundary.lean` proves that the closed/strict discrepancy is
 precisely a null physical boundary and transports those limits to the strict
-root-disjoint allocation.  The next open quantitative step is the full
-numerator/evidence quotient and bounded-Lipschitz law; it must not be hidden
-by swapping the strict physical allocation for an atlas convention.
+root-disjoint allocation.  The next open quantitative step is the
+corresponding general geometric assembly; it must not be hidden by swapping
+the strict physical allocation for an atlas convention.
 
 One hidden prerequisite has now been closed rather than assumed:
 `P2ProfileSharedAllocation.lean` derives a single tube radius for both the

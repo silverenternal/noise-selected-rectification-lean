@@ -73,6 +73,38 @@ The first two stages are geometric; the third is a square COV theorem; the
 fourth is the analytic bridge needed by P2-G3.  None may be replaced by a
 bare reference to the coarea formula.
 
+## Blueprint-first execution rule
+
+Before a Lean declaration is promoted, write a short human proof with the
+same four numbered steps above and name the exact hypotheses used in each
+step.  This is the ``lower-case blueprint'' workflow advocated in Terence
+Tao's public Lean proof notes: first make the argument readable and check its
+telescoping/dependency structure, then formalize small proof obligations whose
+statements match that blueprint.  It prevents a local tactic success from
+being mistaken for a global normal-bundle theorem.
+
+For P2-G1 this gives three non-interchangeable gates:
+
+1. **Geometry gate.**  From the literal `C²` residual and embedded stratum,
+   construct a Borel source cell and an injective residual-coordinate chart.
+   The normal frame or frame-free construction must be measurable; merely
+   knowing the rank at each point is insufficient.
+2. **Volume gate.**  Prove the derivative of the inverse chart on that named
+   cell and identify its determinant with `tangentDensity / J_s`.  The
+   existing `P2InverseResidualChartCoV.lean` may be used only after this
+   identity is derived for the actual chart.
+3. **Uniformity gate.**  Bound the small-residual determinant/prior variation
+   by the `K/sigma` and usable-radius fields from P2-G0 on an integrable local
+   envelope.  A formula only at `w = 0` has no dominated-convergence content.
+
+The relevant external theory is used as a comparator, not as an untracked
+black box: standard Bayesian Laplace results justify the local Gaussian
+rescaling pattern, while the ordinary area/coarea formula identifies the
+Jacobian convention.  Neither supplies the noncompact countable tail or the
+variable-codimension allocation required by P2-G2/G3.  Any future appeal to
+such a theorem must record its exact source and instantiate every
+measurability, properness, and integrability hypothesis in this proof map.
+
 ## Reuse boundary
 
 `P1RectangularNormalGram.lean` is reusable for the linear facts:
