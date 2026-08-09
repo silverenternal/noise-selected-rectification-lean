@@ -125,8 +125,11 @@ The class has already passed three nontrivial calibration gates:
 - the new `Q(x,y)` witness has one regular sheet and a uniform normal scale,
   but violates near-level nonescape.
 
-The remaining P2-G0 obligation is to encode the strict literal-tube
-disjointness and measurability condition in finite-dimensional form, then
-verify it on the positive profile without importing a certified atlas.  Only
-after the resulting first theorem route is closed should an overlap/incidence
+The profile calibration now discharges the strict literal-tube disjointness,
+measurability, and literal low-energy-cover consequences directly from its
+F-side data, without importing a certified atlas.  The remaining P2-G0
+obligation is narrower and general: encode the same strict physical-tube
+condition for a finite-dimensional residual class *without* making an atlas,
+a summable envelope, a posterior law, or a coarea identity a structure field.
+Only after that first general route is closed should an overlap/incidence
 extension be designed.

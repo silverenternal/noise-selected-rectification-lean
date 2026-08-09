@@ -80,9 +80,11 @@ has three useful properties:
    outside the literal union of `|y|<1/2` and all root tubes, the actual
    two-dimensional energy is bounded below by
    `min(rho^2/4, eta^2/4)`.  Its half-gap sublevel cover and measurability are
-   also derived from physical separation.  What remains is the *likelihood*
-   assembly for the same cells: the local isolated-tube integral needs its
-   rank-two estimate, then it must be combined with the already-closed root
+   also derived from physical separation.  `P2ProfileIsolatedRescaling.lean`
+   now supplies the matching finite-noise rank-two exponent lower bound on
+   every root tube at that same radius.  What remains is the *integral*
+   assembly for the same cells: turn that uniform local bound into an actual
+   isolated-tube likelihood estimate, then combine it with the closed root
    budget and the actual Gaussian prior.
 
 ## General P2 restriction

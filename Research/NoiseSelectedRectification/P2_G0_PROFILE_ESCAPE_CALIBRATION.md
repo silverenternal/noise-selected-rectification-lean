@@ -87,12 +87,21 @@ an overlap.  `P2StrictProfileTubeGeometry.lean` formally proves these two
 disjointness statements, their common-radius extraction, and measurability of
 the physical cells.  This is the active P2 first-theorem incidence route.
 
-The first noncompact assembly consequence is now formalized in
-`P2ProfileRootCountability.lean`: the root set itself is countable because
-these literal root tubes are pairwise disjoint, open and nonempty in the
-separable plane.  This is intentionally only a countability result.  The
-Gaussian weighted packing estimate remains a separate quantitative theorem;
-it is not silently replaced by a chosen enumeration.
+The first noncompact assembly consequences are now formalized without a
+chosen enumeration.  `P2ProfileRootCountability.lean` derives root
+countability from pairwise-disjoint, open nonempty physical tubes, then uses
+strict separation/4 intervals and disjoint integral packing to prove the
+actual Gaussian root budget
+
+~~~
+sum_{z in Z_g} exp(-z^2/4) < infinity.
+~~~
+
+`P2ProfileLiteralComplementGap.lean` further proves that the same literal
+sheet/root allocation is measurable and that its physical complement has a
+strict positive two-dimensional energy gap.  Its half-gap sublevel cover is
+the correct near-level nonescape statement for this profile; it is not a
+posterior-tail premise.
 
 This particular residual uses exact identities more efficiently than the
 general P2-G1 Taylor/reach package. It is therefore a calibration instance,
