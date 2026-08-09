@@ -101,11 +101,11 @@ general inverse-chart or Hausdorff disintegration theorem.
 
 The same module now computes the derivative at a literal isolated root:
 it is diagonal in the two normal directions with entries `(g'(r),1)`, and is
-surjective whenever `g'(r) != 0`.  This gives a formal mixed-rank calibration
-of the profile.  Deriving that scalar derivative lower bound from the
-profile's finite-radius coercivity is a remaining local-regularity lemma; it
-must not be treated as already obtained merely because the global profile
-class stores a coercivity inequality.
+surjective whenever `g'(r) != 0`.  It also proves that the profile's stored
+finite-radius linear coercivity forces `g'(r) != 0` by a genuine
+small-increment/derivative-limit contradiction.  This gives a closed local
+mixed-rank calibration of the profile, while the general inverse-chart theorem
+remains open.
 
 ## Formal acceptance gate
 

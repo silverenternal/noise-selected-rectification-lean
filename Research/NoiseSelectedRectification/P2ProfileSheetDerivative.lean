@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P1UniformlySeparatedCleanFibreClass
+import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 
@@ -13,6 +14,7 @@ variable-rank normal-bundle or coarea theorem.
 
 namespace VPSP.P2ProfileSheetDerivative
 
+open Filter Topology
 open VPSP.P1UniformlySeparatedCleanFibreClass
 open VPSP.P1UniformlySeparatedCleanFibreClass.UniformlySeparatedSimpleRootProfile
 
@@ -118,6 +120,62 @@ theorem fderiv_profile_forward_on_isolatedRoot
     fderiv ℝ profile.forward (r, 1) = profileIsolatedDerivative profile r :=
   (hasFDerivAt_profile_forward_on_isolatedRoot profile hr).fderiv
 
+/-- The profile's literal finite-radius coercivity already forces a nonzero
+scalar derivative at every root.  This closes the local regularity premise
+used by the isolated rank-two derivative, rather than leaving it as a verbal
+consequence of the profile definition. -/
+theorem deriv_profile_ne_zero_of_uniform_coercivity
+    (profile : UniformlySeparatedSimpleRootProfile) {r : ℝ}
+    (hr : r ∈ profile.roots) :
+    deriv profile.g r ≠ 0 := by
+  rcases profile.exists_uniform_physical_geometry with
+    ⟨separation, c, rho, eta, hseparation, hc, hrho, hrho_separation,
+      hrho_quarter, heta, hseparated, hcoercive, hgap⟩
+  intro hzero
+  have hroot : profile.g r = 0 := (profile.root_iff r).mpr hr
+  have hderiv : HasDerivAt profile.g 0 r := by
+    simpa [hzero] using
+      ((profile.contDiff_three.differentiable (by norm_num)) r).hasDerivAt
+  have htend := hderiv.tendsto_slope_zero
+  have hevent : ∀ᶠ t : ℝ in 𝓝[≠] 0,
+      |t⁻¹ * (profile.g (r + t) - profile.g r)| < c / 2 := by
+    have hhalf : 0 < c / 2 := by linarith
+    simpa [smul_eq_mul] using (Metric.tendsto_nhds.mp htend (c / 2) hhalf)
+  rcases mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hevent with ⟨u, hu, husub⟩
+  rcases Metric.mem_nhds_iff.mp hu with ⟨delta, hdelta, hball⟩
+  let t : ℝ := min (delta / 2) (rho / 2)
+  have htpos : 0 < t := by
+    dsimp [t]
+    exact lt_min (by linarith) (by linarith)
+  have htne : t ≠ 0 := ne_of_gt htpos
+  have htdelta : dist t 0 < delta := by
+    calc
+      dist t 0 = |t| := by rw [Real.dist_eq, sub_zero]
+      _ = t := abs_of_pos htpos
+      _ ≤ delta / 2 := by
+        dsimp [t]
+        exact min_le_left _ _
+      _ < delta := by linarith
+  have htrho : |t| ≤ rho := by
+    rw [abs_of_pos htpos]
+    dsimp [t]
+    exact le_trans (min_le_right _ _) (by linarith)
+  have hsmall := husub ⟨hball htdelta, htne⟩
+  change |t⁻¹ * (profile.g (r + t) - profile.g r)| < c / 2 at hsmall
+  have hcoerce : c * |t| ≤ |profile.g (r + t)| := hcoercive hr htrho
+  have hinv_nonneg : 0 ≤ t⁻¹ := (inv_nonneg.mpr htpos.le)
+  have hlower : c ≤ |t⁻¹ * (profile.g (r + t) - profile.g r)| := by
+    calc
+      c = t⁻¹ * (c * |t|) := by
+        rw [abs_of_pos htpos]
+        field_simp [htne]
+      _ ≤ t⁻¹ * |profile.g (r + t)| :=
+        mul_le_mul_of_nonneg_left hcoerce hinv_nonneg
+      _ = |t⁻¹ * (profile.g (r + t) - profile.g r)| := by
+        rw [hroot]
+        simp [abs_mul, abs_of_pos htpos]
+  linarith [hsmall, hlower]
+
 /-- The isolated derivative is surjective exactly under the literal scalar
 root regularity condition.  This is the rank-two branch of the profile's
 mixed-codimension geometry. -/
@@ -138,6 +196,15 @@ theorem fderiv_profile_forward_on_isolatedRoot_surjective_of_regular
   rw [fderiv_profile_forward_on_isolatedRoot profile hr]
   exact profileIsolatedDerivative_surjective_of_regular profile r hregular
 
+/-- Consequently every literal isolated root of the profile has a surjective
+two-dimensional derivative derived entirely from the stored F-side geometry. -/
+theorem fderiv_profile_forward_on_isolatedRoot_surjective
+    (profile : UniformlySeparatedSimpleRootProfile) {r : ℝ}
+    (hr : r ∈ profile.roots) :
+    Function.Surjective (fderiv ℝ profile.forward (r, 1)) :=
+  fderiv_profile_forward_on_isolatedRoot_surjective_of_regular profile hr
+    (deriv_profile_ne_zero_of_uniform_coercivity profile hr)
+
 end
 
 end VPSP.P2ProfileSheetDerivative
@@ -146,4 +213,6 @@ end VPSP.P2ProfileSheetDerivative
 #print axioms VPSP.P2ProfileSheetDerivative.fderiv_profile_forward_on_sheet
 #print axioms VPSP.P2ProfileSheetDerivative.profileSheetDerivative_apply_vertical
 #print axioms VPSP.P2ProfileSheetDerivative.hasFDerivAt_profile_forward_on_isolatedRoot
+#print axioms VPSP.P2ProfileSheetDerivative.deriv_profile_ne_zero_of_uniform_coercivity
 #print axioms VPSP.P2ProfileSheetDerivative.fderiv_profile_forward_on_isolatedRoot_surjective_of_regular
+#print axioms VPSP.P2ProfileSheetDerivative.fderiv_profile_forward_on_isolatedRoot_surjective

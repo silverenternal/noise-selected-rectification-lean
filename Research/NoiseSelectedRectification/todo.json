@@ -35,7 +35,7 @@
       "id": "P2-G1",
       "title": "Close the nonlinear local normal-volume identity",
       "proof_map": "P2_G1_PROOF_MAP.md fixes the determinant direction: J is the direct normal-residual factor, while the inverse residual chart needed for the posterior carries 1/J. P1LocalNormalChartCoV is a full-output conditional bridge only and is not a drop-in proof.",
-      "completed_calibration": "P2ProfileSheetDerivative.lean derives the actual rank-one sheet derivative/vector (g(s),-1) and the rank-two isolated-root derivative/surjectivity conditional on g'(r) != 0. This confirms the mixed-codimension Gram source but does not close the general inverse-chart theorem or derive root regularity from finite-radius coercivity.",
+      "completed_calibration": "P2ProfileSheetDerivative.lean derives the actual rank-one sheet derivative/vector (g(s),-1), the rank-two isolated-root derivative, and its surjectivity. It formally derives g'(r) != 0 from the stored finite-radius coercivity by a derivative-limit contradiction. This closes the profile's local mixed-codimension calibration but not the general inverse-chart theorem.",
       "scope": "For the P2-G0 C2 variable-rank hypotheses, derive the derivative of the actual implicit product chart and its determinant factorization into the tangential density and J_alpha = sqrt(det((DF|N_s S_alpha)^* (DF|N_s S_alpha))). The shorthand sqrt(det(DF DF*)) is permitted only on a full-output submersion stratum. Do not treat a target-coordinate equivalence as volume preserving.",
       "acceptance": [
         "The local change-of-variables identity is instantiated for the actual chart, with measurable source/image and injectivity hypotheses.",
