@@ -80,6 +80,56 @@ theorem differentiable_positiveProductDirectCoordinate (scale : ℝ → ℝ)
     Differentiable ℝ (positiveProductDirectCoordinate scale) := by
   exact differentiable_fst.prodMk ((hscale.comp differentiable_fst).mul differentiable_snd)
 
+/-- The actual derivative of the joint tangential--normal coordinate.  The
+lower-left entry contains the tangential variation of the normal scale; it is
+kept visible so that the determinant identity below is not a frozen-fibre
+calculation in disguise. -/
+def positiveProductDirectCoordinateDerivative (scale : ℝ → ℝ) (scaleDeriv : ℝ → ℝ)
+    (p : ℝ × ℝ) : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
+  (Matrix.toLin (.finTwoProd ℝ) (.finTwoProd ℝ)
+    !![1, 0; p.2 * scaleDeriv p.1, scale p.1]).toContinuousLinearMap
+
+/-- The displayed matrix is the Frechet derivative whenever `scaleDeriv`
+really is the scalar derivative of `scale` at the tangential coordinate. -/
+theorem hasFDerivAt_positiveProductDirectCoordinate
+    (scale scaleDeriv : ℝ → ℝ) (p : ℝ × ℝ)
+    (hscale : HasDerivAt scale (scaleDeriv p.1) p.1) :
+    HasFDerivAt (positiveProductDirectCoordinate scale)
+      (positiveProductDirectCoordinateDerivative scale scaleDeriv p) p := by
+  have hfst : HasFDerivAt Prod.fst (ContinuousLinearMap.fst ℝ ℝ ℝ) p := hasFDerivAt_fst
+  have hsnd : HasFDerivAt Prod.snd (ContinuousLinearMap.snd ℝ ℝ ℝ) p := hasFDerivAt_snd
+  have hscale_lift := hscale.comp_hasFDerivAt p hfst
+  have hsecond := hscale_lift.mul hsnd
+  unfold positiveProductDirectCoordinate positiveProductForward
+    positiveProductDirectCoordinateDerivative
+  rw [Matrix.toLin_finTwoProd_toContinuousLinearMap]
+  convert HasFDerivAt.prodMk hfst hsecond using 1 <;> try rfl
+  apply ContinuousLinearMap.ext
+  intro w
+  apply Prod.ext
+  · simp
+  · simp
+    ring
+
+/-- The tangential derivative term cancels from the full square Jacobian.
+Thus the ambient chart multiplier is exactly the positive normal Gram factor,
+not merely its value on the zero-normal slice. -/
+theorem positiveProductDirectCoordinateDerivative_det
+    (scale scaleDeriv : ℝ → ℝ) (p : ℝ × ℝ) :
+    (positiveProductDirectCoordinateDerivative scale scaleDeriv p).det = scale p.1 := by
+  unfold positiveProductDirectCoordinateDerivative
+  rw [LinearMap.det_toContinuousLinearMap, LinearMap.det_toLin, Matrix.det_fin_two_of]
+  ring
+
+theorem fderiv_positiveProductDirectCoordinate_det
+    (scale scaleDeriv : ℝ → ℝ) (p : ℝ × ℝ)
+    (hscale : HasDerivAt scale (scaleDeriv p.1) p.1) :
+    (fderiv ℝ (positiveProductDirectCoordinate scale) p).det = scale p.1 := by
+  have hfderiv :=
+    (hasFDerivAt_positiveProductDirectCoordinate scale scaleDeriv p hscale).fderiv
+  rw [hfderiv]
+  exact positiveProductDirectCoordinateDerivative_det scale scaleDeriv p
+
 /-- The positive product residual admits a global joint tangential--normal
 homeomorphism whenever the normal scale is continuous and positive.  This is
 the fully formal product-model calibration for the later nonlinear coarea
@@ -206,6 +256,31 @@ theorem positiveProduct_normalGramFactor (scale : ℝ → ℝ)
   rw [LinearMap.normDet_smul, LinearMap.normDet_id, Module.finrank_self]
   simp [Real.norm_eq_abs, abs_of_pos (hscale s)]
 
+/-- For the genuine two-dimensional product coordinate, the square
+change-of-variables multiplier is pointwise the normal Gram factor.  This is
+stronger than the fixed-sheet inverse identity: it permits tangentially
+varying scales and nonzero normal coordinates, while retaining the physical
+normal factor without an auxiliary Jacobian weight. -/
+theorem integralOn_positiveProductDirectCoordinate_image_eq_integralOn_normalGram
+    (scale scaleDeriv : ℝ → ℝ)
+    (hscale : ∀ s, HasDerivAt scale (scaleDeriv s) s)
+    (hpositive : ∀ s, 0 < scale s)
+    [hvolume : Measure.IsAddHaarMeasure (volume : Measure (ℝ × ℝ))]
+    (u : Set (ℝ × ℝ)) (hu : MeasurableSet u) (g : ℝ × ℝ → ℝ) :
+    ∫ q in positiveProductDirectCoordinate scale '' u, g q =
+      ∫ p in u, normalGramFactor (positiveProductNormalDerivative scale p.1) *
+        g (positiveProductDirectCoordinate scale p) := by
+  rw [integralOn_positiveProductDirectCoordinate_image_eq_integralOn_actualDerivative
+    scale (fun s => (hscale s).differentiableAt) hpositive u hu g]
+  apply setIntegral_congr_fun hu
+  intro p _hp
+  change |(fderiv ℝ (positiveProductDirectCoordinate scale) p).det| *
+      g (positiveProductDirectCoordinate scale p) =
+    normalGramFactor (positiveProductNormalDerivative scale p.1) *
+      g (positiveProductDirectCoordinate scale p)
+  rw [fderiv_positiveProductDirectCoordinate_det scale scaleDeriv p (hscale p.1),
+    abs_of_pos (hpositive p.1), positiveProduct_normalGramFactor scale hpositive]
+
 theorem positiveProduct_inverseNormal_abs_det (scale : ℝ → ℝ)
     (hscale : ∀ s, 0 < scale s) (s : ℝ) :
     |(positiveProductInverseNormalDerivative scale s).det| =
@@ -239,5 +314,6 @@ end VPSP.P2PositiveProductNormalChart
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProductForward_zero_fibre
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProductCoordinateHomeomorph
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_image_eq_integralOn_actualDerivative
+#print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_image_eq_integralOn_normalGram
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProduct_inverseNormal_abs_det
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProduct_inverseNormalChart

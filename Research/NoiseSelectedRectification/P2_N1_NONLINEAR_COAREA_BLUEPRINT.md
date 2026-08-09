@@ -61,6 +61,22 @@ only cells that the global step may consume.
    proves that the resulting countable distortion is integrable and controls
    physical tails.
 
+## Completed nonlinear calibration: variable positive product scale
+
+The product residual \(F(s,v)=a(s)v\), with \(a(s)>0\), is now a fully
+kernel-checked calibration of the coefficient required in step 3.  In
+`P2PositiveProductNormalChart`, the global coordinate
+\((s,v)\mapsto(s,a(s)v)\) is differentiated without freezing the sheet:
+its lower-left entry is \(v a'(s)\), but the exact two-dimensional
+determinant is still \(a(s)\) at every normal offset.  Lean then proves that
+this multiplier is exactly the normal Gram factor of the literal normal
+derivative.  Thus the reciprocal-Gram orientation is not an artefact of a
+zero-slice calculation in this nonconstant-scale class.
+
+This is deliberately a calibration, not an invocation of a general coarea
+theorem: it supplies one globally invertible product model and leaves the
+countable nonlinear NSR-S disintegration and the common `G_q` assembly open.
+
 ## External theorem and Lean boundary
 
 The exact source-to-Lean hypotheses and the three formalization layers are
