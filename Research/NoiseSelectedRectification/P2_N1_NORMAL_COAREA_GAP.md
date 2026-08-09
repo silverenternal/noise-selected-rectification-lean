@@ -61,7 +61,7 @@ and nonperiodic witnesses before it is used in NSR-S.
 ## Source record at the proof bottleneck
 
 The relevant external theorem is Federer's Euclidean coarea formula (GMT,
-Theorem 3.2.11): for a Lipschitz map between Euclidean spaces, integration of
+Theorem 3.2.22): for a Lipschitz map between Euclidean spaces, integration of
 a nonnegative/measurable integrand multiplied by the appropriate Jacobian
 disintegrates over level sets with Hausdorff measure.  The public statement
 records the Jacobian factor and the Hausdorff fibre measure explicitly:

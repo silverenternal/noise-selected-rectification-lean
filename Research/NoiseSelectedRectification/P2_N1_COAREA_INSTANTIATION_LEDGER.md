@@ -46,8 +46,13 @@ not a configuration problem.
 ## Source boundary and failure tests
 
 The analytic source is H. Federer, *Geometric Measure Theory* (1979),
-§3.2.11; a public statement appears in the
+Theorem 3.2.22; a public statement appears in the
 [Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Coarea_formula).
+
+The source gate is exact: the input map must be Lipschitz on the compact
+cell, and the conclusion disintegrates against Hausdorff measure on level
+sets with the normal Jacobian `sqrt(det(Df * Df^*))`. The present square COV
+facts do not imply this theorem by themselves.
 
 - A supplied atlas, summable covering, posterior density, or target measure
   invalidates the intended F-side derivation.

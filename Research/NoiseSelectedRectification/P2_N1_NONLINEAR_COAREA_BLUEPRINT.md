@@ -44,7 +44,7 @@ The exact source-to-Lean hypotheses and the three formalization layers are
 frozen in `P2_N1_COAREA_INSTANTIATION_LEDGER.md`; it is the controlling
 ledger for this bridge.
 
-The analytic input is Federer's Euclidean coarea formula (GMT, 3.2.11) for a
+The analytic input is Federer's Euclidean coarea formula (GMT, Theorem 3.2.22) for a
 Lipschitz map, whose fibre side uses Hausdorff measure and the appropriate
 Jacobian.  It is not the square change-of-variables theorem.  The Mathlib
 source currently used here provides the latter and basic Hausdorff measures,
