@@ -194,3 +194,39 @@ describe the selector as Borel.
 in Tao's PFR formalization: fix a human statement and its predecessors first;
 a locally green lemma does not make a global theorem green until its ancestor
 chain closes.  See <https://terrytao.wordpress.com/tag/blueprint/>.
+
+**Witness check.**  `P2NSRSWitnessC2Entry` now instantiates this entire
+closed-grid Taylor route on the actual periodic mixed-codimension residual:
+the transported `F` is explicitly `C²`, every fixed layer is Borel, and the
+least index, radius, and remainder are Borel.  The escaping residual is not
+misdescribed as a second positive instance.  Its remaining witness obligation
+is a sharpness separation: establish the same *local* selector facts, then
+point to the exact global nonescape/complexity condition that fails.
+
+## 2026-08-10 bottleneck protocol: normal scale without a hidden choice
+
+**Statement.**  On each Borel pivot-pattern cell, construct a normal lower
+scale from a fixed finite Gram matrix of `DF`; its entries are Borel and the
+inverse is represented by an adjugate/determinant formula on the positive
+determinant cell.  Glue the finitely many values by the already-selected
+pivot pattern.  This must replace—not merely coexist with—the current
+choice-dependent inverse-equivalence scale in the live integrand.
+
+**Predecessors.**  `P1CleanStratumBorelPivotAtlas` supplies Borel pivot
+cells and a Borel active normal frame.  `P2NSRSDerivedNormalScale` supplies
+the analytic lower-bound target.  Fixed finite-dimensional linear algebra
+supplies `A^*A` positive definite and
+`A^\dagger=(A^*A)^{-1}A^*` under full column rank.
+
+**Proof decomposition.**  (i) fix a pivot pattern; (ii) form the finite Gram
+matrix in that fixed frame and prove Borelness of its entries; (iii) prove
+positivity of its determinant from the active-normal injectivity; (iv) define
+the inverse by adjugate/determinant, prove a conservative lower bound, and
+(v) glue over the finite Borel partition.  The final theorem must explicitly
+state measurability and the active-normal lower-bound inequality.
+
+**Failure gate.**  A theorem merely saying that a Moore--Penrose inverse
+exists, or a scale defined through a classical equivalence, is insufficient:
+it leaves the Borel claim unproved.  If fixed-frame dimensions cannot be
+kept constant on a cell, split the cells further; do not invoke a variable
+rank pseudoinverse as a black box.

@@ -52,9 +52,43 @@ theorem continuous_planeToPair : Continuous planeToPair := by
   unfold planeToPair
   fun_prop
 
+/-- The coordinate map used to transport the product witness is smooth.
+This is stated explicitly because N0's closed-grid selector needs a literal
+`C²` certificate for the transported forward map, rather than merely the
+continuity used by the ownership argument. -/
+theorem contDiff_planeToPair : ContDiff ℝ 2 planeToPair := by
+  unfold planeToPair
+  exact ((contDiff_apply ℝ ℝ (0 : Fin 2)).comp (EuclideanSpace.equiv (Fin 2) ℝ).contDiff).prodMk
+    ((contDiff_apply ℝ ℝ (1 : Fin 2)).comp (EuclideanSpace.equiv (Fin 2) ℝ).contDiff)
+
+/-- The inverse coordinate transport is also smooth.  The componentwise proof
+avoids treating a coordinate identification as an opaque measurable choice. -/
+theorem contDiff_pairToPlane : ContDiff ℝ 2 pairToPlane := by
+  unfold pairToPlane
+  apply ((EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff).comp
+  apply contDiff_pi'
+  intro i
+  fin_cases i
+  · simpa using (contDiff_fst : ContDiff ℝ 2 (fun z : ℝ × ℝ => z.1))
+  · simpa using (contDiff_snd : ContDiff ℝ 2 (fun z : ℝ × ℝ => z.2))
+
 def periodicPlaneForward (x : Plane) : Plane := pairToPlane (periodicMixedForward (planeToPair x))
 
 def periodicPlaneTarget : Plane := pairToPlane (0, 0)
+
+/-- The transported periodic mixed-codimension forward map is `C²`.
+This is the positive witness's concrete entry certificate for N0; it is not a
+generic smoothness assumption placed on an abstract skeleton. -/
+theorem contDiff_periodicPlaneForward : ContDiff ℝ 2 periodicPlaneForward := by
+  unfold periodicPlaneForward periodicMixedForward
+  have hfst : ContDiff ℝ 2 (fun z : ℝ × ℝ => z.1) := contDiff_fst
+  have hsnd : ContDiff ℝ 2 (fun z : ℝ × ℝ => z.2) := contDiff_snd
+  have hsin : ContDiff ℝ 2 (fun z : ℝ × ℝ => Real.sin (Real.pi * z.1)) := by
+    simpa using ((contDiff_const.mul hfst).sin)
+  have hbase : ContDiff ℝ 2 (fun z : ℝ × ℝ =>
+      (z.2 * Real.sin (Real.pi * z.1), z.2 * (z.2 - 1))) :=
+    (hsnd.mul hsin).prodMk (hsnd.mul (hsnd.sub contDiff_const))
+  exact contDiff_pairToPlane.comp (hbase.comp contDiff_planeToPair)
 
 def periodicPlaneStratum : Sum Unit ℤ → Set Plane
   | Sum.inl _ => {x | (planeToPair x).2 = 0}
