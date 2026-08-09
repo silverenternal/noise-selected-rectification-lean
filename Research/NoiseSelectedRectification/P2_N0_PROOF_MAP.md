@@ -138,21 +138,22 @@ classical `choose` witness is useful for pointwise radius algebra, but it is
 not a Borel construction and therefore cannot enter a Hausdorff integral.
 The next proof node must proceed in the following order.
 
-1. Prove that an explicitly **closed, bounded** truncated correspondence
-   `C_M(x)` has Borel graph (or prove the stronger lower-measurability
-   formulation needed below) from the `C²` residual. Strict balls and the
-   open condition `r>0` are not closed-valued, so they cannot simply be fed
-   into a selection theorem.
-2. Apply the Kuratowski--Ryll-Nardzewski theorem only after checking its
-   actual hypotheses: nonempty closed values in a Polish target and weak
+1. First attempt the stronger canonical route in
+   `P2_N0_CANONICAL_GRID_BLUEPRINT.md`: prove existence and Borelness of
+   integer-grid certificate layers, then take their least index. This avoids
+   a general selection theorem entirely.
+2. If that fails, prove that an explicitly **closed, bounded** truncated
+   correspondence `C_M(x)` has Borel graph (or the stronger
+   lower-measurability formulation) from the `C²` residual. Strict balls and
+   `r>0` are not closed-valued, so they cannot simply be fed into a selection
+   theorem.
+3. Apply Kuratowski--Ryll-Nardzewski only after checking its actual
+   hypotheses: nonempty closed values in a Polish target and weak
    measurability. If only a Borel/analytic graph is available, record the
-   weaker Jankov--von Neumann conclusion and do not call it a Borel selector.
-3. Select the first nonempty compact truncation measurably, then use a fixed
-   rational shrink (for example `r/2`) to recover a strict certified window.
-   This avoids asserting that a supremal radius is itself certified.
-4. Prove that this **specific** selector is finite and positive on every
-   literal stratum and replace the temporary classical-choice definition in
-   the global `G_q` path.
+   weaker Jankov--von Neumann conclusion and do not call it Borel.
+4. Use a fixed rational shrink (for example `r/2`) to recover a strict
+   certified window. This avoids asserting that a supremal radius is itself
+   certified.
 
 Reference boundary recorded before formalization: the classical
 Kuratowski--Ryll-Nardzewski selection theorem gives a measurable selector

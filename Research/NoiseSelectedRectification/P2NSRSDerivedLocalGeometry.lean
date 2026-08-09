@@ -47,6 +47,73 @@ def HasDerivedTaylorWindows
     (data : NSRSFibreSkeleton d m ι) : Prop :=
   ∀ x, ∃ r K, IsCertifiedTaylorWindow data x r K
 
+/-- A countable, canonical subfamily of Taylor certificates.  Its radius and
+remainder are fixed by the index, so a first-hit selection cannot hide a
+user-supplied local constant. -/
+def IsIntegerTaylorCertificate
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (x : NSRSAmbient d) (n : ℕ) : Prop :=
+  IsCertifiedTaylorWindow data x ((n + 1 : ℕ) : ℝ)⁻¹ (n + 1 : ℝ)
+
+/-- The analytic `C²` local-remainder step must establish this existence
+property.  It is still entirely a property of `forward` and `target`; no
+chosen scale is stored in the NSR-S data. -/
+def HasIntegerTaylorCertificates
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) : Prop :=
+  ∀ x, ∃ n, IsIntegerTaylorCertificate data x n
+
+/-- Least valid integer Taylor certificate.  This is the canonical
+replacement for a `Classical.choose` pair in the eventual global `G_q`
+path. -/
+noncomputable def canonicalTaylorCertificateIndex
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) : ℕ :=
+  by
+    classical
+    exact Nat.find (hgrid x)
+
+def canonicalTaylorWindow
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) : ℝ :=
+  ((canonicalTaylorCertificateIndex data hgrid x + 1 : ℕ) : ℝ)⁻¹
+
+def canonicalTaylorRemainder
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) : ℝ :=
+  canonicalTaylorCertificateIndex data hgrid x + 1
+
+theorem canonicalTaylorCertificate_spec
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) :
+    IsCertifiedTaylorWindow data x
+      (canonicalTaylorWindow data hgrid x) (canonicalTaylorRemainder data hgrid x) := by
+  classical
+  exact Nat.find_spec (hgrid x)
+
+theorem canonicalTaylorWindow_pos
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) : 0 < canonicalTaylorWindow data hgrid x := by
+  unfold canonicalTaylorWindow
+  positivity
+
+/-- The canonical first-hit `G_q` integrand.  The outstanding Borel-layer
+proof concerns this named construction, not an arbitrary chosen witness. -/
+def canonicalDerivedIntrinsicGqIntegrand
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hgrid : HasIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) : ℝ :=
+  let sigma := derivedNormalLowerScale data x
+  let K := canonicalTaylorRemainder data hgrid x
+  let radius := NSRSFibreSkeleton.usableRadiusFrom (canonicalTaylorWindow data hgrid x) sigma K
+  data.gaussianWeight x / data.normalGram x *
+    (1 + radius⁻¹ ^ q + ((K + 1) / sigma) ^ q + ((K + 1) / sigma ^ 2) ^ q)
+
 /-- The set of all literal-residual Taylor-window radii at `x`. -/
 def certifiedTaylorWindowSet
     {d m : ℕ} {ι : Type*} [Countable ι]
