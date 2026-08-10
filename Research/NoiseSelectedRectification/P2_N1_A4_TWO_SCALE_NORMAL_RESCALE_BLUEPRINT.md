@@ -116,6 +116,21 @@ the finite-head estimate (A4.3).  The proof must retain the comparison
 between `P_{x_i} ∘ DF(z)` and `DF(z)`; equality is obtained only at the limit
 of shrinking cells, not at arbitrary \(z\).
 
+The first half of this argument is now kernel-checked in
+`P2NSRSFrozenSliceKernel`.  On every owned fixed-level tangent ball it proves
+
+\[
+  DF(\tau(u))\,D\tau(u)=0,
+\]
+
+by differentiating the locally literal identity \(F\circ\tau\equiv
+\mathrm{target}\).  This establishes that the slice tangent block is inside
+the true kernel without treating the frozen residual as the true residual.
+It is deliberately only this inclusion: equality of the two kernels, rank
+stability of the frozen residual, and the resulting finite-head Gram modulus
+remain the next J2 theorem, rather than being inferred from a base-point
+calculation.
+
 **Formal sublemma package.**  The next J2 Lean file must establish, on a
 named owned inverse product cell:
 
