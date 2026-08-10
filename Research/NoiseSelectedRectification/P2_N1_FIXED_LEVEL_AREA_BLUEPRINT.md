@@ -165,6 +165,15 @@ made explicit.  It yields a genuine finite-mass/dominance estimate for every
 compact slice cell.  It is intentionally only an upper bound: it cannot be
 used to infer the exact area density or reciprocal normal-Gram coefficient.
 
+The linear base-point part of A4 is also closed, separately from A3.  In
+`P2NSRSNormalInverseVolume`, the inverse of the *actual rank-selected normal
+derivative* has `normDet = normalGram⁻¹`; its Euclidean Hausdorff image
+measure is consequently exactly `ofReal(normalGram⁻¹) * volume`.  This proves
+the inverse orientation and its measure normalization without choosing a
+frame or an ambient chart.  It does not rescale a nonlinear tube, identify the
+distinguished fibre measure, or justify Fubini/DCT; those remain the strict A4
+and A5 gates.
+
 This split follows the local-linearisation route for Lipschitz area formulas:
 its good pieces require both bi-Lipschitz/secant control and volumetric
 Jacobian control.  The source is used here as a proof-design reference, not

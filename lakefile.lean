@@ -303,6 +303,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSPromotedComplementTail,
     `Research.NoiseSelectedRectification.P2NSRSResidualCoordinateComparison,
     `Research.NoiseSelectedRectification.P2NSRSNormalGramBase,
+    `Research.NoiseSelectedRectification.P2NSRSNormalInverseVolume,
     `Research.NoiseSelectedRectification.P2NSRSRealisedSharpness,
     `Research.NoiseSelectedRectification.P2NSRSWitnessAudit,
     `Research.NoiseSelectedRectification.P2InverseResidualChartCoV,

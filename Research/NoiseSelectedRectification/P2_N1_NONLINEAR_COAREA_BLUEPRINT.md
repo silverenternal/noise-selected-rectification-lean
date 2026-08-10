@@ -61,6 +61,12 @@ only cells that the global step may consume.
    nonnegative square root proves the live `normalGram` denominator Borel.
    This identifies a scalar field only; it neither chooses a variable-rank
    pseudoinverse nor supplies the missing nonlinear Hausdorff formula.
+   The companion base-point inverse calibration is now kernel checked:
+   `P2NSRSNormalInverseVolume` proves that the inverse of the actual
+   rank-selected normal linear equivalence has determinant and Euclidean
+   Hausdorff multiplier exactly `normalGram⁻¹`.  This removes a possible
+   orientation ambiguity at a base point, but is not nonlinear rescaling and
+   cannot be promoted to a tube formula without the remaining hypotheses.
 4. Use continuity of the derivative plus the selected radius to turn the
    base identity into a cellwise distortion bound.  The bound must be stated
    in terms of the one promoted `closedGridDerivedIntrinsicGqIntegrand`; a fresh cell-weight or summable
