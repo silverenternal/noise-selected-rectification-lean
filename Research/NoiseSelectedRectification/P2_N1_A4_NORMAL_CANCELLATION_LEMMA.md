@@ -174,6 +174,13 @@ a base-point IFT extrapolation.  The still-open step is the
 finite-dimensional exterior-volume decomposition that converts these block
 identities into (C3)--(C5).
 
+The corresponding non-base derivative of \(\Psi_x\) is also now explicit in
+Lean: after the declared `WithLp 2` transport it is
+\((D R_x(\Xi_x(q)),K_x)\), where the first block is the **live** derivative
+of the frozen projected residual and \(K_x\) is the fixed orthogonal-kernel
+coordinate.  This records exactly where the normal block can vary and rules
+out a hidden replacement of \(D R_x(\Xi_x(q))\) by its value at the base.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;

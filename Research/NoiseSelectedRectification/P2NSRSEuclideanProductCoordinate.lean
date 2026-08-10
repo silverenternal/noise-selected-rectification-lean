@@ -179,6 +179,36 @@ theorem contDiff_euclideanRankSelectedProductCoordinate
   exact transport.contDiff.comp
     (contDiff_rankSelectedProductCoordinate f hf x)
 
+omit [FiniteDimensional ℝ F] in
+/-- Exact non-base derivative of the Euclidean residual/tangent coordinate.
+The first component is the *live* derivative of the frozen projected
+residual, while the second component is the fixed orthogonal kernel
+coordinate.  This is the block input for the fixed-normal calculation; it
+does not freeze the live residual derivative at the chart centre. -/
+theorem fderiv_euclideanRankSelectedProductCoordinate
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x z : E) :
+    fderiv ℝ (euclideanRankSelectedProductCoordinate f hf x) z =
+      ((WithLp.prodContinuousLinearEquiv 2 ℝ
+        ((fderiv ℝ f x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm.toContinuousLinearMap).comp
+        ((fderiv ℝ (derivativeRangeResidual f x) z).prod
+          (orthogonalKernelCoordinate
+            (fderiv ℝ (derivativeRangeResidual f x) x))) := by
+  let transport :
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) →L[ℝ]
+      WithLp 2
+        ((fderiv ℝ f x).toLinearMap.range ×
+          (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :=
+    (WithLp.prodContinuousLinearEquiv 2 ℝ
+      ((fderiv ℝ f x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm.toContinuousLinearMap
+  change fderiv ℝ
+      (transport ∘ fun w => (derivativeRangeResidual f x w,
+        orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (w - x))) z = _
+  exact (transport.hasFDerivAt.comp z
+    (hasFDerivAt_rankSelectedProductCoordinate_at f hf x z)).fderiv
+
 /-- The differentiable local inverse of the actual Euclidean rank-selected
 coordinate.  This is constructed directly from the strict inverse theorem in
 the same `WithLp 2` normed structure as the Gaussian/determinant calculation.
