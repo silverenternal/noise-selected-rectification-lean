@@ -4,6 +4,7 @@ import Research.NoiseSelectedRectification.P2NSRSGaussianPriorCompatibility
 import Research.NoiseSelectedRectification.P2NSRSGaussianDensityPrior
 import Research.NoiseSelectedRectification.P1PeriodicMixedCodimensionGaussianTail
 import Research.NoiseSelectedRectification.P1PeriodicMixedCodimensionFullRescaledLaw
+import Research.NoiseSelectedRectification.P1PeriodicMixedCodimensionAmbientLaw
 
 /-!
 # Exact periodic calibration between P1 and NSR-S
@@ -28,6 +29,8 @@ open MeasureTheory
 open VPSP.P1PeriodicMixedCodimensionWitness
 open VPSP.P1PeriodicMixedCodimensionGaussianTail
 open VPSP.P1PeriodicMixedCodimensionFullRescaledLaw
+open VPSP.P1PeriodicMixedCodimensionAmbientLaw
+open VPSP.P1StratifiedTaggedPosteriorLaw
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSPromotedComplementTail
 open VPSP.P2NSRSCanonicalComplementSuppression
@@ -314,6 +317,50 @@ theorem integral_test_periodicNSRSPosteriorMeasure_eq_normalizedObservable
     ring]
   exact (periodicNSRS_normalizedObservable_eq_periodicRatio test epsilon).symm
 
+/-- The ambient selected law of the periodic P1 witness, transported to the
+actual Euclidean NSR-S state space.  This is the proposed limiting law for
+the same finite-noise `periodicNSRSPosteriorMeasure`, not a tagged proxy. -/
+def periodicNSRSAmbientLimitMeasure : Measure Plane :=
+  Measure.map pairToPlane periodicAmbientLimitMeasure
+
+/-- The transported selected law is a genuine probability measure. -/
+theorem periodicNSRSAmbientLimitMeasure_isProbability :
+    IsProbabilityMeasure periodicNSRSAmbientLimitMeasure := by
+  unfold periodicNSRSAmbientLimitMeasure
+  letI : IsProbabilityMeasure periodicAmbientLimitMeasure :=
+    periodicAmbientLimitMeasure_isProbability
+  exact Measure.isProbabilityMeasure_map measurableEmbedding_pairToPlane.measurable.aemeasurable
+
+/-- Continuous observables of the Euclidean NSR-S limit are exactly the
+ambient P1 limit observables after the explicit coordinate transport. -/
+theorem integral_test_periodicNSRSAmbientLimitMeasure_eq_periodicAmbientLimit
+    (test : Plane → ℝ) (hcontinuous : Continuous test) :
+    (∫ x, test x ∂periodicNSRSAmbientLimitMeasure) =
+      ∫ z : ℝ × ℝ, test (pairToPlane z) ∂periodicAmbientLimitMeasure := by
+  unfold periodicNSRSAmbientLimitMeasure
+  rw [integral_map measurableEmbedding_pairToPlane.measurable.aemeasurable
+    hcontinuous.aestronglyMeasurable]
+
+/-- **Actual NSR-S periodic posterior selection.**  The true normalized
+Gaussian-prior posterior on `Plane` converges on every unit
+bounded-Lipschitz test to the transported sheet-selected probability law.
+The proof uses the P1 ambient-law theorem only through exact finite-noise and
+limit coordinate transports; no generic NSR-S coarea statement is assumed. -/
+theorem periodicNSRSPosteriorMeasure_boundedLipschitzConverges_ambientLimit :
+    BoundedLipschitzConverges periodicNSRSPosteriorMeasure
+      periodicNSRSAmbientLimitMeasure := by
+  intro test htest
+  rw [integral_test_periodicNSRSAmbientLimitMeasure_eq_periodicAmbientLimit
+    test htest.2.continuous]
+  have hsource := periodicPosteriorWeight_ambient_test_tendsto_periodicAmbientLimitMeasure
+    (fun z : ℝ × ℝ => test (pairToPlane z))
+    (htest.2.continuous.comp contDiff_pairToPlane.continuous) 1
+    (fun z => by simpa using htest.1 (pairToPlane z))
+  apply Filter.Tendsto.congr' ?_ hsource
+  filter_upwards with epsilon
+  rw [integral_test_periodicNSRSPosteriorMeasure_eq_periodicWeight
+    test htest.2.continuous]
+
 end
 
 end VPSP.P2NSRSPeriodicP1Calibration
@@ -328,3 +375,5 @@ end VPSP.P2NSRSPeriodicP1Calibration
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_normalizedObservable_eq_periodicRatio
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRSPosteriorMeasure_isProbability
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.integral_test_periodicNSRSPosteriorMeasure_eq_normalizedObservable
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRSAmbientLimitMeasure_isProbability
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRSPosteriorMeasure_boundedLipschitzConverges_ambientLimit
