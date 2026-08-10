@@ -359,6 +359,41 @@ theorem frozenDerivativeRangeResidual_apply_eq_zero_of_forward_apply_eq_zero
   rw [fderiv_frozenDerivativeRangeResidual_at f hf x z]
   simp [hw]
 
+/-- The frozen residual remains a submersion at a determinant-regular point
+of the rank-selected chart.  This does not invoke a variable-rank theorem:
+the inverse differential supplies an explicit preimage for each first-block
+direction. -/
+theorem range_fderiv_frozenDerivativeRangeResidual_eq_top_of_rankSelectedChart
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (target_to_ambient :
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) ≃L[ℝ] E)
+    (a : (fderiv ℝ f x).toLinearMap.range)
+    (u : (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)
+    (hu : (a, u) ∈ (rankSelectedOrthogonalProductChart f hf x).target)
+    (hdet : (fderiv ℝ (ambientizedRankSelectedProductChart f hf x target_to_ambient)
+      ((rankSelectedOrthogonalProductChart f hf x).symm (a, u))).det ≠ 0) :
+    (fderiv ℝ (derivativeRangeResidual f x)
+      ((rankSelectedOrthogonalProductChart f hf x).symm (a, u))).toLinearMap.range = ⊤ := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  let z := chart.symm (a, u)
+  rw [LinearMap.range_eq_top]
+  intro y
+  let w := fderiv ℝ chart.symm (a, u) (y, 0)
+  refine ⟨w, ?_⟩
+  have hcomp := fderiv_rankSelectedOrthogonalProductChart_comp_fderiv_symm_eq_id
+    f hf x target_to_ambient (a, u) hu hdet
+  have hfirst :
+      (fderiv ℝ chart z (fderiv ℝ chart.symm (a, u) (y, 0))).1 = y := by
+    have happly := congrArg (fun L => (L (y, 0)).1) hcomp
+    simpa [chart, z] using happly
+  change fderiv ℝ (derivativeRangeResidual f x) z w = y
+  rw [← fst_fderiv_rankSelectedOrthogonalProductChart_apply f hf x z w]
+  simpa [w] using hfirst
+
 /-- The abstract frozen-kernel bridge is realized on one actual NSR-S owned
 product ball.  On the distinguished fixed residual slice, every vector whose
 first frozen-chart derivative vanishes is killed by the true forward
@@ -590,4 +625,5 @@ end VPSP.P2NSRSFrozenSliceKernel
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_rankSelectedOrthogonalProductChart_comp_fderiv_symm_eq_id
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_rankSelectedOrthogonalProductChart_symm_comp_fderiv_eq_id
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_frozenDerivativeRangeResidual_at
+#print axioms VPSP.P2NSRSFrozenSliceKernel.range_fderiv_frozenDerivativeRangeResidual_eq_top_of_rankSelectedChart
 #print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_frozenResidualKernel_iff_forwardKernel_ball
