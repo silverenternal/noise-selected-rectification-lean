@@ -130,6 +130,37 @@ theorem summable_closedGridIntrinsicGqStratumMass_toNNReal
       (closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha).toNNReal) := by
   exact ENNReal.summable_toNNReal_of_tsum_ne_top hbudget
 
+/-- The single intrinsic budget supplies finite literal-stratum heads with an
+arbitrarily small tail.  This is the exact finite-head consequence of the
+budget: it controls every finite set disjoint from the selected head, without
+choosing a chart cover or assigning a second summable cell weight.
+
+It is deliberately stated at the literal stratum-mass level.  Passing this
+estimate to the near-level physical allocation still requires the N1
+Hausdorff/coarea bridge that bounds physical cell contributions by these
+intrinsic masses. -/
+set_option maxHeartbeats 800000 in
+theorem exists_finset_closedGridIntrinsicGqStratumMass_tail_lt
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {q : ℕ} {data : NSRSFibreSkeleton d m ι} {hC2 : ContDiff ℝ 2 data.forward}
+    {stratumDim : ι → ℕ}
+    (hbudget : HasClosedGridIntrinsicGqBudget q data hC2 stratumDim)
+    (eta : ℝ) (heta : 0 < eta) :
+    ∃ head : Finset ι, ∀ tail : Finset ι, Disjoint tail head →
+      ↑(∑ alpha ∈ tail,
+        (closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha).toNNReal) < eta := by
+  classical
+  let mass : ι → NNReal := fun alpha =>
+    (closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha).toNNReal
+  have hsum : Summable mass := by
+    simpa only [mass] using
+      (summable_closedGridIntrinsicGqStratumMass_toNNReal hbudget)
+  obtain ⟨head, htail⟩ := (summable_iff_vanishing_norm.mp hsum) eta heta
+  refine ⟨head, ?_⟩
+  intro tail hdisjoint
+  change ‖∑ alpha ∈ tail, mass alpha‖ < eta
+  exact htail tail hdisjoint
+
 /-- The promoted pointwise field used by the budget is Borel.  This named
 bridge prevents later integral arguments from replacing it by an unrelated
 measurable majorant. -/
@@ -146,5 +177,6 @@ end VPSP.P2NSRSIntrinsicGqBudget
 
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.closedGridIntrinsicGqStratumMass_ne_top
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.summable_closedGridIntrinsicGqStratumMass_toNNReal
+#print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_finset_closedGridIntrinsicGqStratumMass_tail_lt
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.measurable_closedGridIntrinsicGqBudgetIntegrand
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.hasClosedGridIntrinsicGqBudget_reindex_iff
