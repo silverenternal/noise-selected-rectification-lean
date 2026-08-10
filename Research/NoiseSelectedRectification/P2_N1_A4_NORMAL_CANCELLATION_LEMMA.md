@@ -267,6 +267,12 @@ tangent component of the unprojected C6 normal block.  The remaining C3 work
 is now to construct the particular live shear from that component and prove
 the resulting factorisation of \(D\Xi(q)\).
 
+`P2NSRSResidualNormalTangentAssembly` now also supplies the other generic
+C3 atom: for any live residual derivative \(B\), its canonical normal space
+\((\ker B)^\perp\) and kernel \(\ker B\) are assembled by literal ambient
+addition in `WithLp 2`, with unit metric Jacobian.  Thus neither the shear
+nor the normal/kernel orthogonal assembly carries an untracked volume term.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;
