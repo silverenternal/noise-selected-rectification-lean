@@ -128,6 +128,12 @@ Jacobian.  What it still cannot do by itself is bound the entrywise mass of
 the project’s selected Borel left inverse; that requires a finite-dimensional
 operator-to-coordinate estimate for the chosen orthonormal frame.
 
+The finite-dimensional consequence is now formal too: the same `fderiv` has
+range `top` and its intrinsic normal space has dimension two at every isolated
+root.  This is exactly the hypothesis needed to identify the live Borel pivot
+as full-cardinality; it is not yet the stronger quantitative statement on the
+selected pivot's inverse entries.
+
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
 \[

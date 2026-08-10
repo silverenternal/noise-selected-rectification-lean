@@ -25,6 +25,8 @@ open VPSP.P1PeriodicMixedCodimensionWitness
 open VPSP.P2NonperiodicSheetGeometry
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSStratumOwnership
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1FiniteDimensionalSubmersionNormal
 
 noncomputable section
 
@@ -231,6 +233,27 @@ theorem fderiv_periodicPlaneForward_injective_at_isolatedPoint (n : ℤ) :
   have hnorm : ‖u - v‖ = 0 := by
     nlinarith [norm_nonneg (u - v)]
   exact sub_eq_zero.mp (norm_eq_zero.mp hnorm)
+
+/-- The same literal derivative is surjective at every isolated root because
+the transported source and residual spaces are both the two-dimensional
+Euclidean `Plane`.  This is the F-side full-rank fact needed by any future
+normal-space or pivot-cardinality reduction. -/
+theorem fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint (n : ℤ) :
+    (fderiv ℝ periodicPlaneForward (pairToPlane (periodicIsolatedPoint n))).toLinearMap.range = ⊤ := by
+  apply LinearMap.range_eq_top.mpr
+  exact LinearMap.surjective_of_injective
+    (fderiv_periodicPlaneForward_injective_at_isolatedPoint n)
+
+/-- The full-rank isolated branches have intrinsic normal dimension two,
+derived from the literal derivative range rather than attached as a stratum
+label. -/
+theorem finrank_periodicPlaneForward_normalSpace_at_isolatedPoint (n : ℤ) :
+    Module.finrank ℝ
+      (submersionNormalSpace periodicPlaneForward (pairToPlane (periodicIsolatedPoint n))) = 2 := by
+  unfold submersionNormalSpace
+  rw [finrank_canonicalNormalSpace_eq_finrank_codomain]
+  · exact finrank_euclideanSpace_fin
+  · exact fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint n
 
 def periodicPlaneTarget : Plane := pairToPlane (0, 0)
 
@@ -470,3 +493,5 @@ end VPSP.P2NSRSPositiveWitnessOwnership
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.hasFDerivAt_periodicPlaneForward
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.inv_sqrt_two_norm_le_periodicPlaneDerivative_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.fderiv_periodicPlaneForward_injective_at_isolatedPoint
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.finrank_periodicPlaneForward_normalSpace_at_isolatedPoint
