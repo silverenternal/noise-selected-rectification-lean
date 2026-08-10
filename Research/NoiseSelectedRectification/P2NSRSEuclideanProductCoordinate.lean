@@ -40,6 +40,30 @@ noncomputable def euclideanRankSelectedProductDerivative
     ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm.toContinuousLinearMap.comp
       (rankSelectedOrthogonalProductDerivative f hf x)
 
+/-- The transported Euclidean derivative is itself a genuine continuous linear
+equivalence.  This is a topology-and-finite-dimension fact only; its metric
+Jacobian is calibrated separately through the explicit normal/tangent block
+form rather than through the raw max-norm product equivalence. -/
+noncomputable def euclideanRankSelectedProductDerivativeEquiv
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    E ≃L[ℝ] WithLp 2
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :=
+  (rankSelectedOrthogonalProductDerivativeEquiv f hf x).trans
+    (WithLp.prodContinuousLinearEquiv 2 ℝ
+      ((fderiv ℝ f x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm
+
+omit [FiniteDimensional ℝ F] in
+/-- The continuous-linear component of the preceding equivalence is exactly
+the Euclidean rank-selected derivative; no unverified coordinate replacement
+occurs in the transport. -/
+theorem coe_euclideanRankSelectedProductDerivativeEquiv
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    (euclideanRankSelectedProductDerivativeEquiv f hf x).toContinuousLinearMap =
+      euclideanRankSelectedProductDerivative f hf x := by
+  rfl
+
 /-- The actual rank-selected residual/tangent coordinate, transported to the
 Euclidean product used by normal Gaussian integration.  The underlying fibre
 recognition is unchanged from the IFT coordinate; `WithLp.toLp` only changes
@@ -178,6 +202,8 @@ end
 end VPSP.P2NSRSEuclideanProductCoordinate
 
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivative
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivativeEquiv
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.coe_euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_source
