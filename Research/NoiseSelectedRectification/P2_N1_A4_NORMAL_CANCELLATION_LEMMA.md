@@ -242,6 +242,14 @@ then sends that pure tangent coordinate back to the original vector.  This
 removes the last unproved range assertion needed to replace the combined
 normal/tangent columns by an orthogonal direct sum in C3.
 
+The same argument now promotes the tangent block to the checked continuous
+linear equivalence `fderivLocalInverseTangentEquiv` from the fixed tangent
+coordinate to the live \(\ker DR\).  Its injectivity is obtained by applying
+the coordinate derivative to a presumed tangent collision; its surjectivity
+is the preceding range equality.  Therefore the tangent factor has a genuine
+metric determinant at every qualified chart point, rather than a formal
+``rank equals dimension'' placeholder.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;

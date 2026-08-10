@@ -288,6 +288,21 @@ theorem euclideanProduct_eq_inr_of_fst_eq_zero
       rw [hfst]
       exact zero_add _
 
+/-- Pure tangent inclusion in the Euclidean product is injective.  Keeping
+this as a typed lemma prevents a later kernel argument from silently reverting
+to the raw product representation. -/
+theorem euclideanProductInr_injective
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    Function.Injective (euclideanProductInr A K) := by
+  intro k l hkl
+  let e := WithLp.prodContinuousLinearEquiv 2 ℝ A K
+  have hpair := congrArg e hkl
+  have hsnd : (0, k).2 = (0, l).2 := by
+    simpa [e, euclideanProductInr, ContinuousLinearMap.comp_apply] using
+      congrArg Prod.snd hpair
+  exact hsnd
+
 omit [FiniteDimensional ℝ F] in
 /-- The first block of the Euclidean coordinate derivative is exactly the
 live derivative of `derivativeRangeResidual`.  This is the formal C6 input:
