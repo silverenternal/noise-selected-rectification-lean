@@ -13,6 +13,7 @@ namespace VPSP.P2NSRSPeriodicSheetDerivative
 open VPSP.P1PeriodicMixedCodimensionWitness
 open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1CleanStratumBorelPivotAtlas
 open VPSP.P2NSRSPositiveWitnessOwnership
 open VPSP.P2NSRSPeriodicNormalGram
 
@@ -153,6 +154,27 @@ theorem periodicPlaneForward_normalSpace_eq_vertical_on_sheet (s : ℝ) :
         (EuclideanSpace.basisFun (Fin 2) ℝ 1) = 0 :=
       (EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.inner_eq_zero (by decide)
     rw [horth, mul_zero]
+
+/-- The derivative-defined sheet normal space is genuinely one-dimensional.
+This is kept separate from the derivative range rank: the next Borel-Cramer
+node needs the dimension of its *source* pivot frame. -/
+theorem finrank_periodicPlaneForward_normalSpace_on_sheet (s : ℝ) :
+    Module.finrank ℝ
+      (submersionNormalSpace periodicPlaneForward
+        (pairToPlane (periodicSheetPoint s))) = 1 := by
+  rw [periodicPlaneForward_normalSpace_eq_vertical_on_sheet]
+  exact finrank_span_singleton
+    ((EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.ne_zero 1)
+
+/-- Any actually selected Borel pivot pattern on the literal sheet has one
+active coordinate.  The result deliberately leaves the coordinate label
+unspecified: selector periodicity is not assumed or needed. -/
+theorem periodicSheet_pivotCard_eq_one (s : ℝ) (I : Finset (Fin 2))
+    (hx : pairToPlane (periodicSheetPoint s) ∈ normalPivotCell periodicPlaneForward I) :
+    Fintype.card {i : Fin 2 // i ∈ I} = 1 := by
+  exact pivotCard_eq_of_normalFinrank_eq periodicPlaneForward I
+    (pairToPlane (periodicSheetPoint s)) hx
+    (finrank_periodicPlaneForward_normalSpace_on_sheet s)
 
 /-- The selected sheet derivative has literal rank one.  This is derived from
 the verified kernel and finite-dimensional rank--nullity, not from reading a
@@ -465,6 +487,8 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.fderiv_periodicPlaneForward_ker_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_normalSpace_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_normalSpace_eq_vertical_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.finrank_periodicPlaneForward_normalSpace_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicSheet_pivotCard_eq_one
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.finrank_periodicPlaneForward_fderiv_range_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_le_fderiv_periodicPlaneForward_on_normal_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.fderiv_periodicPlaneForward_range_eq_normal_image_on_sheet
