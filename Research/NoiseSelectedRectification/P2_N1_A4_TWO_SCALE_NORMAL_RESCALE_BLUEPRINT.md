@@ -85,6 +85,50 @@ already checks the corresponding base normal/tangent block in the genuine
 would strengthen J2, but is not a license to alter the analytic formula above
 or to use Lean's raw max-norm product.
 
+### Why rank stability is an F-side consequence here
+
+The required local rank stability is not to be inserted as a new NSR-S
+structure field.  On the owned inverse-chart image the local recognition
+theorem gives the literal equality
+\[
+ \{F=\mathrm{target}\}=\{R_i=r_i\}.
+\]
+The right-hand side is a regular level set because the selected chart is a
+local diffeomorphism.  Consequently, at every point \(z\) of this local
+slice, a vector in \(\ker DR_i(z)\) is tangent to a C\(^1\) curve in the
+slice.  Since \(F\) is constant along that curve,
+\[
+ \ker DR_i(z)\subseteq\ker DF(z).
+\]
+The reverse inclusion is immediate from
+\(DR_i(z)=P_{x_i}DF(z)\).  Hence
+\[
+ \ker DR_i(z)=\ker DF(z),\qquad
+ \operatorname{rank}DF(z)=\operatorname{rank}DR_i(z)=r_i. \tag{A4.4}
+\]
+
+This is the exact place where local *original*-fibre recognition matters.
+Without it, a projected residual can have a larger level set and the first
+inclusion fails; a projected coordinate alone is not enough.  Equation
+(A4.4) identifies the normal dimensions and lets the continuity of the
+C\(^1\) derivative, together with finite-dimensional Gram continuity, give
+the finite-head estimate (A4.3).  The proof must retain the comparison
+between `P_{x_i} ∘ DF(z)` and `DF(z)`; equality is obtained only at the limit
+of shrinking cells, not at arbitrary \(z\).
+
+**Formal sublemma package.**  The next J2 Lean file must establish, on a
+named owned inverse product cell:
+
+1. `ker (D R_i z) = ker (D F z)` by differentiating the fixed-slice curve;
+2. equality of the corresponding normal subspaces and finite ranks;
+3. a compact-cell modulus for the two normal Gram factors from continuity of
+   `fderiv` and the fixed projection `P_{x_i}`.
+
+Items 1–2 are geometric consequences of existing F-side local recognition;
+item 3 is the only quantitative refinement.  If item 1 cannot be realised
+from the literal ownership equivalence, the general NSR-S class is too weak
+and must be narrowed rather than supplied a rank-stability axiom.
+
 ## Required two-scale order
 
 For a bounded Lipschitz observable \(\varphi\), the proof must take limits in
