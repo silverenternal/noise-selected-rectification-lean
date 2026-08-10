@@ -90,6 +90,18 @@ coarea axiom, posterior normalizer, or unproved interchange of integrals. It
 is a calibration only: general NSR-S still needs a verified product
 parametrisation and the fixed-level Hausdorff bridge.
 
+The inverse direction is now equally literal. The pair
+`integralOn_positiveProductInverseCoordinate_productCell_eq_reciprocalNormalGram`
+and
+`integralOn_positiveProductInverseCoordinate_productCell_eq_iterated_reciprocalNormalGram`
+first prove Borelness of the physical preimage by the actual product
+homeomorphism, then derive
+`ds dv = normalGramFactor(s)⁻¹ ds dw` on a coordinate product cell and only
+then invoke Fubini under an explicit integrability hypothesis. Thus the
+nonlinear product calibration has the exact reciprocal coefficient and the
+correct physical-to-normal orientation needed by A4. It does not establish
+the corresponding identity for an arbitrary NSR-S inverse chart.
+
 The direct-chart part of item (1) is now a proved Lean object, not an
 informal compactness assertion: `P2NSRSLocalCOVCell`
 `exists_compact_lipschitz_subcell_of_source_subset` takes any selected

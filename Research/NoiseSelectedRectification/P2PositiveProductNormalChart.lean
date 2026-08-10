@@ -309,6 +309,86 @@ theorem integralOn_positiveProductDirectCoordinate_productImage_eq_iterated_norm
       (fun p : ℝ × ℝ => normalGramFactor (positiveProductNormalDerivative scale p.1) *
         g (positiveProductDirectCoordinate scale p)) hintegrable)
 
+/-- The physical preimage of a normal-coordinate product cell has the exact
+reciprocal-normal-Gram change-of-variables identity.  Unlike a base-point
+calculation, this transports the full nonlinear positive product coordinate;
+the set image is proved Borel through the actual homeomorphism. -/
+theorem integralOn_positiveProductInverseCoordinate_productCell_eq_reciprocalNormalGram
+    (scale scaleDeriv : ℝ → ℝ)
+    (hscale : ∀ s, HasDerivAt scale (scaleDeriv s) s)
+    (hpositive : ∀ s, 0 < scale s)
+    [hvolume : Measure.IsAddHaarMeasure (volume : Measure (ℝ × ℝ))]
+    (s t : Set ℝ) (hs : MeasurableSet s) (ht : MeasurableSet t)
+    (phi : ℝ × ℝ → ℝ) :
+    ∫ p in positiveProductInverseCoordinate scale '' (s ×ˢ t), phi p =
+      ∫ q in s ×ˢ t,
+        (1 / normalGramFactor (positiveProductNormalDerivative scale q.1)) *
+          phi (positiveProductInverseCoordinate scale q) := by
+  have hdiff : Differentiable ℝ scale := fun s => (hscale s).differentiableAt
+  let coordinate := positiveProductCoordinateHomeomorph scale
+    hdiff.continuous hpositive
+  have hmeas : MeasurableSet (positiveProductInverseCoordinate scale '' (s ×ˢ t)) := by
+    change MeasurableSet (coordinate.symm '' (s ×ˢ t))
+    exact coordinate.symm.toMeasurableEquiv.measurableSet_image.mpr (hs.prod ht)
+  have himage : positiveProductDirectCoordinate scale ''
+      (positiveProductInverseCoordinate scale '' (s ×ˢ t)) = s ×ˢ t := by
+    ext q
+    constructor
+    · rintro ⟨p, ⟨r, hr, rfl⟩, rfl⟩
+      simpa only [positiveProductDirectCoordinate_comp_inverse scale hpositive] using hr
+    · intro hq
+      refine ⟨positiveProductInverseCoordinate scale q, ⟨q, hq, rfl⟩, ?_⟩
+      exact positiveProductDirectCoordinate_comp_inverse scale hpositive q
+  let g : ℝ × ℝ → ℝ := fun q =>
+    (1 / normalGramFactor (positiveProductNormalDerivative scale q.1)) *
+      phi (positiveProductInverseCoordinate scale q)
+  have hcov := integralOn_positiveProductDirectCoordinate_image_eq_integralOn_normalGram
+    scale scaleDeriv hscale hpositive
+    (positiveProductInverseCoordinate scale '' (s ×ˢ t)) hmeas g
+  rw [himage] at hcov
+  calc
+    ∫ p in positiveProductInverseCoordinate scale '' (s ×ˢ t), phi p =
+      ∫ p in positiveProductInverseCoordinate scale '' (s ×ˢ t),
+        normalGramFactor (positiveProductNormalDerivative scale p.1) *
+          g (positiveProductDirectCoordinate scale p) := by
+        refine (setIntegral_congr_fun hmeas fun p hp => ?_).symm
+        dsimp [g]
+        have hfst : (positiveProductDirectCoordinate scale p).1 = p.1 := rfl
+        rw [positiveProductInverseCoordinate_comp_direct scale hpositive p, hfst,
+          positiveProduct_normalGramFactor scale hpositive]
+        field_simp [ne_of_gt (hpositive p.1)]
+    _ = ∫ q in s ×ˢ t,
+        (1 / normalGramFactor (positiveProductNormalDerivative scale q.1)) *
+          phi (positiveProductInverseCoordinate scale q) := by
+        simpa only [g] using hcov.symm
+
+/-- The preceding physical inverse-coordinate identity in iterated
+tangential--normal form.  The only interchange premise is Mathlib's explicit
+integrability hypothesis on the coordinate-cell integrand. -/
+theorem integralOn_positiveProductInverseCoordinate_productCell_eq_iterated_reciprocalNormalGram
+    (scale scaleDeriv : ℝ → ℝ)
+    (hscale : ∀ s, HasDerivAt scale (scaleDeriv s) s)
+    (hpositive : ∀ s, 0 < scale s)
+    [hvolume : Measure.IsAddHaarMeasure (volume : Measure (ℝ × ℝ))]
+    (s t : Set ℝ) (hs : MeasurableSet s) (ht : MeasurableSet t)
+    (phi : ℝ × ℝ → ℝ)
+    (hintegrable : IntegrableOn
+      (fun q : ℝ × ℝ =>
+        (1 / normalGramFactor (positiveProductNormalDerivative scale q.1)) *
+          phi (positiveProductInverseCoordinate scale q))
+      (s ×ˢ t) ((volume : Measure ℝ).prod volume)) :
+    ∫ p in positiveProductInverseCoordinate scale '' (s ×ˢ t), phi p =
+      ∫ a in s, ∫ w in t,
+        (1 / normalGramFactor (positiveProductNormalDerivative scale a)) *
+          phi (positiveProductInverseCoordinate scale (a, w)) := by
+  rw [integralOn_positiveProductInverseCoordinate_productCell_eq_reciprocalNormalGram
+    scale scaleDeriv hscale hpositive s t hs ht phi]
+  simpa only [Measure.volume_eq_prod] using
+    (setIntegral_prod
+      (fun q : ℝ × ℝ =>
+        (1 / normalGramFactor (positiveProductNormalDerivative scale q.1)) *
+          phi (positiveProductInverseCoordinate scale q)) hintegrable)
+
 theorem positiveProduct_inverseNormal_abs_det (scale : ℝ → ℝ)
     (hscale : ∀ s, 0 < scale s) (s : ℝ) :
     |(positiveProductInverseNormalDerivative scale s).det| =
@@ -344,5 +424,7 @@ end VPSP.P2PositiveProductNormalChart
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_image_eq_integralOn_actualDerivative
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_image_eq_integralOn_normalGram
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_productImage_eq_iterated_normalGram
+#print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductInverseCoordinate_productCell_eq_reciprocalNormalGram
+#print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductInverseCoordinate_productCell_eq_iterated_reciprocalNormalGram
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProduct_inverseNormal_abs_det
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProduct_inverseNormalChart
