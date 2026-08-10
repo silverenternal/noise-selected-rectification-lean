@@ -153,6 +153,22 @@ theorem periodicPlaneForward_normalSpace_eq_vertical_on_sheet (s : ℝ) :
       (EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.inner_eq_zero (by decide)
     rw [horth, mul_zero]
 
+/-- The selected sheet derivative has literal rank one.  This is derived from
+the verified kernel and finite-dimensional rank--nullity, not from reading a
+nonzero matrix entry as a rank assertion. -/
+theorem finrank_periodicPlaneForward_fderiv_range_on_sheet (s : ℝ) :
+    Module.finrank ℝ
+      (fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s))).toLinearMap.range = 1 := by
+  have hkernel : Module.finrank ℝ
+      (fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s))).toLinearMap.ker = 1 := by
+    rw [fderiv_periodicPlaneForward_ker_on_sheet]
+    exact finrank_span_singleton
+      ((EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.ne_zero 0)
+  have hsum := (fderiv ℝ periodicPlaneForward
+    (pairToPlane (periodicSheetPoint s))).toLinearMap.finrank_range_add_finrank_ker
+  rw [finrank_euclideanSpace_fin, hkernel] at hsum
+  omega
+
 /-- The actual Euclidean image of the vertical coordinate is the literal
 sheet normal vector.  No product norm is used in this equality. -/
 theorem fderiv_periodicPlaneForward_apply_basis_one_on_sheet (s : ℝ) :
@@ -203,4 +219,5 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.fderiv_periodicPlaneForward_ker_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_normalSpace_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_normalSpace_eq_vertical_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.finrank_periodicPlaneForward_fderiv_range_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_fderiv_toMatrix_on_sheet

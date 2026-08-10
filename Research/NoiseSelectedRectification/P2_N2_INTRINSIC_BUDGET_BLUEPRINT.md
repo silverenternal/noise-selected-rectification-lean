@@ -268,11 +268,12 @@ following fixed dependency order.
 
 1. **Closed source-normal subnode.**  The transported Fréchet derivative is
    now computed as \(\begin{psmallmatrix}0&\sin(\pi s)\\0&-1\end{psmallmatrix}\),
-   its kernel is proved to be the horizontal tangent line, and its
-   derivative-defined normal space is proved to be the vertical line.  This
-   does *not* yet identify the selected codomain range or its normal Gram;
-   those must be obtained from the literal restriction, not inferred from
-   the matrix display.
+   its kernel is proved to be the horizontal tangent line, its
+   derivative-defined normal space is proved to be the vertical line, and
+   rank--nullity proves that the literal derivative range has dimension one.
+   This does *not* yet identify the selected codomain range or its normal
+   Gram; those must be obtained from the literal restriction, not inferred
+   from the matrix display.
 2. Prove the remaining rank-one codomain-range/normal-Gram bridge and then
    uniform bounds for the **actual Borel** rank-one Cramer selector and
    for the canonical Taylor selector on the sheet.  Periodicity of the raw
