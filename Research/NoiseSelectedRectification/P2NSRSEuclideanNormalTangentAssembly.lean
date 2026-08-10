@@ -88,6 +88,49 @@ noncomputable def euclideanNormalTangentProductBlockEquiv
   (((rankSelectedNormalRestrictionEquiv f x).toLinearEquiv.prodCongr
     (trueKernelToRankSelectedTangent f hf x).toLinearEquiv).withLpCongr 2).toContinuousLinearEquiv
 
+/-- A deliberately explicit auxiliary isometry from the selected derivative
+range back to the normal space.  It is used only to turn a rectangular
+normal block into an endomorphism for determinant algebra; no choice of this
+isometry enters the resulting `normDet`. -/
+noncomputable def rankSelectedRangeToNormalIsometry
+    (f : E → F) (x : E) :
+    (fderiv ℝ f x).toLinearMap.range ≃ₗᵢ[ℝ] submersionNormalSpace f x :=
+  let hdim : Module.finrank ℝ ((fderiv ℝ f x).toLinearMap.range) =
+      Module.finrank ℝ (submersionNormalSpace f x) :=
+    (rankSelectedNormalRestrictionEquiv f x).toLinearEquiv.finrank_eq.symm
+  (stdOrthonormalBasis ℝ ((fderiv ℝ f x).toLinearMap.range)).equiv
+    (stdOrthonormalBasis ℝ (submersionNormalSpace f x))
+    (Fin.castOrderIso hdim).toEquiv
+
+/-- The range-to-normal auxiliary map is genuinely an isometry, so it has
+unit metric determinant.  This is the coordinate-free cancellation used in
+the forthcoming product-determinant calculation. -/
+theorem normDet_rankSelectedRangeToNormalIsometry_eq_one
+    (f : E → F) (x : E) :
+    (rankSelectedRangeToNormalIsometry f x).toLinearIsometry.toLinearMap.normDet = 1 := by
+  exact (rankSelectedRangeToNormalIsometry f x).toLinearIsometry.normDet_eq_one
+
+/-- Product isometry used to close the codomain of the normal derivative
+block back to its domain.  The tangent transport is the inverse of the
+previously named subtype equality, so both its metric and its typing are
+visible in the determinant route. -/
+noncomputable def euclideanProductBlockClosingIsometry
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    WithLp 2 ((fderiv ℝ f x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) ≃ₗᵢ[ℝ]
+      WithLp 2 (submersionNormalSpace f x × (fderiv ℝ f x).toLinearMap.ker) :=
+  LinearIsometryEquiv.withLpProdCongr 2
+    (rankSelectedRangeToNormalIsometry f x)
+    (trueKernelToRankSelectedTangent f hf x).symm
+
+/-- Closing the codomain by the product isometry has unit metric determinant.
+This is the exact point at which the subsequent determinant proof is allowed
+to replace the rectangular product block by an endomorphism. -/
+theorem normDet_euclideanProductBlockClosingIsometry_eq_one
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    (euclideanProductBlockClosingIsometry f hf x).toLinearIsometry.toLinearMap.normDet = 1 := by
+  exact (euclideanProductBlockClosingIsometry f hf x).toLinearIsometry.normDet_eq_one
+
 /-- Exact block action of the Euclidean product factor. -/
 theorem euclideanNormalTangentProductBlockEquiv_apply
     (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
@@ -176,6 +219,10 @@ end VPSP.P2NSRSEuclideanNormalTangentAssembly
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.normDet_euclideanNormalTangentAssembly_eq_one
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.trueKernelToRankSelectedTangent
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanNormalTangentProductBlockEquiv
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.rankSelectedRangeToNormalIsometry
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.normDet_rankSelectedRangeToNormalIsometry_eq_one
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanProductBlockClosingIsometry
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.normDet_euclideanProductBlockClosingIsometry_eq_one
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanNormalTangentProductBlockEquiv_apply
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanRankSelectedProductDerivative_apply_assembly_block
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanRankSelectedProductDerivative_factorisation
