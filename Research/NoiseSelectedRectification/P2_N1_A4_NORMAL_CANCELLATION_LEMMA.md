@@ -221,6 +221,15 @@ the canonical normal inverse.  The sole open algebraic step remains the
 orthogonal exterior-volume factorisation for its direct sum with the actual
 tangent derivative.
 
+This identification is also instantiated at an arbitrary point of the
+strict Euclidean inverse chart.  In particular,
+`fderiv_projected_normalInverse_eq_intrinsic_normalInverse` starts with the
+literal C6 normal block \(D\Xi(q)\,\mathrm{inl}\), derives submersivity from
+its checked right-inverse relation, and concludes that its Gram projection is
+the inverse of the **live** canonical residual normal restriction.  Thus the
+remaining direct-sum factorisation is attached to the actual chart field,
+not merely to a standalone finite-dimensional template.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;

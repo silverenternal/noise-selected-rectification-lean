@@ -315,6 +315,65 @@ theorem fderiv_derivativeRangeResidual_comp_projected_normalInverse_eq_id
   exact comp_frozenResidualKernelProjector_comp_rightInverse_eq_id_of_submersion
     B L hsubmersion hright
 
+/-- On the actual Euclidean inverse chart, the Gram-projected C6 normal block
+is exactly the intrinsic inverse of the *live* residual normal restriction.
+This is stronger than the preceding right-inverse statement: it rules out a
+hidden complement choice before the remaining C3 exterior-volume argument. -/
+theorem fderiv_projected_normalInverse_eq_intrinsic_normalInverse
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) :
+    let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x q
+    let B := fderiv ℝ (derivativeRangeResidual data.forward x) z
+    let L := (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x) q).comp
+        (euclideanProductInl ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    let hsubmersion : B.toLinearMap.range = ⊤ :=
+      LinearMap.range_eq_top.mpr (fun a => ⟨L a, by
+        have hright := fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
+          data hclean x q hq hlocal hc1
+        have happly := congrArg (fun T : (fderiv ℝ data.forward x).toLinearMap.range →L[ℝ]
+            (fderiv ℝ data.forward x).toLinearMap.range => T a) hright
+        simpa [B, L, ContinuousLinearMap.comp_apply] using happly⟩)
+    (frozenResidualNormalRightInverse B L hsubmersion).toLinearMap =
+      (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+        B hsubmersion).symm.toLinearMap := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x q
+  let B := fderiv ℝ (derivativeRangeResidual data.forward x) z
+  let L := (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q).comp
+    (euclideanProductInl ((fderiv ℝ data.forward x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+  have hright : B.comp L = ContinuousLinearMap.id ℝ _ := by
+    dsimp [B, L, z]
+    rw [← ContinuousLinearMap.comp_assoc]
+    exact fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
+      data hclean x q hq hlocal hc1
+  have hsubmersion : B.toLinearMap.range = ⊤ := by
+    apply LinearMap.range_eq_top.mpr
+    intro a
+    refine ⟨L a, ?_⟩
+    have happly := congrArg (fun T : (fderiv ℝ data.forward x).toLinearMap.range →L[ℝ]
+        (fderiv ℝ data.forward x).toLinearMap.range => T a) hright
+    simpa [ContinuousLinearMap.comp_apply] using happly
+  exact frozenResidualNormalRightInverse_eq_canonicalNormalRestrictionEquiv_symm
+    B L hsubmersion hright
+
 /-- Both inverse differential identities hold throughout one literal-owned
 Euclidean ball, not only at its centre.  The radius is selected by intersecting
 the independently derived owned C¹ ball with the genuine inverse/chart germ
@@ -403,4 +462,5 @@ end VPSP.P2NSRSEuclideanInverseDifferential
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inr_eq_zero
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_projected_normalInverse_eq_id
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_projected_normalInverse_eq_intrinsic_normalInverse
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.exists_owned_euclideanLocalInverseDifferentialBall
