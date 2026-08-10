@@ -150,6 +150,17 @@ theorem residualPosteriorWeight_nonneg
   exact div_nonneg (Real.exp_nonneg _)
     (residualEvidence_pos data hclean mu hepsilon).le
 
+theorem measurable_residualPosteriorWeight
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (epsilon : ℝ) :
+    Measurable (residualPosteriorWeight data mu epsilon) := by
+  unfold residualPosteriorWeight
+  rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+  exact (VPSP.P1EnergyGapPosteriorTail.measurable_energyGapLikelihood
+    (measurable_residualEnergy data hclean) epsilon).div_const _
+
 theorem integrable_residualPosteriorWeight
     (data : NSRSFibreSkeleton d m ι)
     (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
@@ -205,6 +216,38 @@ theorem residualPosteriorMeasure_isProbability
     {epsilon : ℝ} (hepsilon : 0 < epsilon) :
     IsProbabilityMeasure (residualPosteriorMeasure data mu epsilon) :=
   ⟨residualPosteriorMeasure_univ data hclean mu hepsilon⟩
+
+/-- A measurable observable of the finite-noise posterior is exactly its true
+ambient likelihood numerator divided by full evidence. This is derived from
+the concrete withDensity posterior measure, not supplied as a posterior-law
+premise to the later BL assembly. -/
+theorem integral_test_residualPosteriorMeasure_eq_normalized_numerator
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon)
+    (test : NSRSAmbient d → ℝ) :
+    (∫ z, test z ∂residualPosteriorMeasure data mu epsilon) =
+      (∫ x, test x * residualGaussianLikelihood data epsilon x ∂mu) /
+        VPSP.P1EnergyGapPosteriorTail.energyGapEvidence mu (residualEnergy data) epsilon := by
+  have hweight_meas : Measurable (fun x =>
+      ENNReal.ofReal (residualPosteriorWeight data mu epsilon x)) :=
+    (measurable_residualPosteriorWeight data hclean mu epsilon).ennreal_ofReal
+  have hweight_finite : ∀ᵐ x : NSRSAmbient d ∂mu,
+      ENNReal.ofReal (residualPosteriorWeight data mu epsilon x) < ⊤ :=
+    Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top
+  unfold residualPosteriorMeasure
+  rw [integral_withDensity_eq_integral_toReal_smul hweight_meas hweight_finite]
+  have htoReal : ∀ x : NSRSAmbient d,
+      (ENNReal.ofReal (residualPosteriorWeight data mu epsilon x)).toReal =
+        residualPosteriorWeight data mu epsilon x := fun x =>
+    ENNReal.toReal_ofReal (residualPosteriorWeight_nonneg data hclean mu hepsilon x)
+  simp_rw [htoReal, smul_eq_mul]
+  unfold residualPosteriorWeight
+  rw [← MeasureTheory.integral_div]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards with x
+  field_simp [ne_of_gt (residualEvidence_pos data hclean mu hepsilon)]
 
 end GaussianPriorCompatibility
 
