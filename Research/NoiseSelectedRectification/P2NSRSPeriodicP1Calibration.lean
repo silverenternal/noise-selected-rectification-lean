@@ -102,7 +102,7 @@ theorem periodicNSRS_residual_pairToPlane (z : ℝ × ℝ) :
     periodicPlaneForward_pairToPlane,
     show periodicNSRSSkeleton.target = periodicPlaneTarget by rfl,
     periodicPlaneTarget_eq_zero]
-  simpa using (pairToPlane_sub (periodicMixedForward z) (0, 0)).symm
+  simp
 
 /-- Squared residual energy is invariant under the explicit coordinate
 transport.  Thus no proxy energy enters the NSR-S periodic calibration. -/
@@ -185,6 +185,64 @@ theorem periodicNSRS_standardGaussianEvidence_eq_normalizingConstant_mul_periodi
     _ = standardGaussianNormalizingConstant 2 * periodicEvidence epsilon := by
       rw [integral_periodicNSRS_volumeKernel_eq_periodicEvidence]
 
+/-- The finite-noise observable numerator transports with exactly the same
+Gaussian scalar as the evidence.  No boundedness or limiting assertion is
+used here: this is an exact integral identity at each noise level. -/
+theorem periodicNSRS_standardGaussian_numerator_eq_normalizingConstant_mul_periodicNumerator
+    (test : Plane → ℝ) (epsilon : ℝ) :
+    (∫ x, test x * residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂
+      gaussianDensityPrior periodicNSRSSkeleton (standardGaussianNormalizingConstant 2)) =
+      standardGaussianNormalizingConstant 2 *
+        ∫ z : ℝ × ℝ, test (pairToPlane z) * periodicPosteriorDensity epsilon z ∂volume := by
+  let prior := standardGaussianDensityPriorCompatibility periodicNSRSSkeleton
+  have hprior := prior.setIntegral_test_mul_residualGaussianLikelihood_eq_gaussianWeighted_volume
+    Set.univ MeasurableSet.univ test epsilon
+  have hprior_constant : prior.normalizingConstant = standardGaussianNormalizingConstant 2 := rfl
+  rw [hprior_constant] at hprior
+  simp only [MeasureTheory.setIntegral_univ] at hprior
+  rw [hprior]
+  calc
+    (∫ x : Plane,
+        (standardGaussianNormalizingConstant 2 * periodicNSRSSkeleton.gaussianWeight x) *
+          (test x * residualGaussianLikelihood periodicNSRSSkeleton epsilon x) ∂volume) =
+        standardGaussianNormalizingConstant 2 *
+          ∫ x : Plane, test x *
+            (periodicNSRSSkeleton.gaussianWeight x *
+              residualGaussianLikelihood periodicNSRSSkeleton epsilon x) ∂volume := by
+      rw [← integral_const_mul]
+      apply integral_congr_ae
+      filter_upwards with x
+      ring
+    _ = standardGaussianNormalizingConstant 2 *
+        ∫ z : ℝ × ℝ, test (pairToPlane z) * periodicPosteriorDensity epsilon z ∂volume := by
+      congr 1
+      have hcov := measurePreserving_pairToPlane.integral_comp
+        measurableEmbedding_pairToPlane
+        (fun x : Plane => test x *
+          (periodicNSRSSkeleton.gaussianWeight x *
+            residualGaussianLikelihood periodicNSRSSkeleton epsilon x))
+      rw [← hcov]
+      apply integral_congr_ae
+      filter_upwards with z
+      rw [periodicNSRS_volumeKernel_pairToPlane]
+
+/-- After dividing by their genuine finite-noise evidences, the scalar from
+the standard Gaussian prior cancels.  This is the exact posterior-expectation
+transport for the periodic calibration; it is intentionally stated as a ratio
+of true integrals until the generic NSR-S `withDensity` interface supplies
+the corresponding clean-stratum instance. -/
+theorem periodicNSRS_normalizedObservable_eq_periodicRatio
+    (test : Plane → ℝ) (epsilon : ℝ) :
+    ((∫ x, test x * residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂
+      gaussianDensityPrior periodicNSRSSkeleton (standardGaussianNormalizingConstant 2)) /
+      (∫ x, residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂
+        gaussianDensityPrior periodicNSRSSkeleton (standardGaussianNormalizingConstant 2))) =
+      (∫ z : ℝ × ℝ, test (pairToPlane z) * periodicPosteriorDensity epsilon z ∂volume) /
+        periodicEvidence epsilon := by
+  rw [periodicNSRS_standardGaussian_numerator_eq_normalizingConstant_mul_periodicNumerator,
+    periodicNSRS_standardGaussianEvidence_eq_normalizingConstant_mul_periodicEvidence]
+  field_simp [standardGaussianNormalizingConstant_pos 2 |>.ne', (periodicEvidence_pos epsilon).ne']
+
 end
 
 end VPSP.P2NSRSPeriodicP1Calibration
@@ -195,3 +253,5 @@ end VPSP.P2NSRSPeriodicP1Calibration
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.measurePreserving_pairToPlane
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.integral_periodicNSRS_volumeKernel_eq_periodicEvidence
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_standardGaussianEvidence_eq_normalizingConstant_mul_periodicEvidence
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_standardGaussian_numerator_eq_normalizingConstant_mul_periodicNumerator
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_normalizedObservable_eq_periodicRatio
