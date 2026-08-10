@@ -129,6 +129,38 @@ theorem normDet_forward_comp_residualNormalInverse_eq_forward_over_residual
       (normalGramFactor (canonicalNormalRestriction B))⁻¹ by
     exact normDet_residualNormalInverse_eq_inv_normalGram B hsubmersion]
 
+/-- The C4 coefficient for the concrete Gram-projected normal block used by
+the inverse chart.  A caller supplies the chart's residual right inverse
+`L`; the theorem proves that projecting it by the explicit `B†(BB†)⁻¹B`
+formula and then applying the true derivative has the same exact volume
+ratio as the canonical residual normal inverse. -/
+theorem normDet_forward_comp_frozenResidualNormalRightInverse_eq_forward_over_residual
+    {E G Y : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (F : E →L[ℝ] Y) (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hker : B.toLinearMap.ker = F.toLinearMap.ker)
+    (hsubmersion : B.toLinearMap.range = ⊤)
+    (hright : B.comp L = ContinuousLinearMap.id ℝ G) :
+    ((forwardOnResidualNormal F B).comp
+      (VPSP.P2NSRSFrozenGramProjection.frozenResidualNormalRightInverse
+        B L hsubmersion)).toLinearMap.normDet =
+      normalGramFactor (canonicalNormalRestriction F) *
+        (normalGramFactor (canonicalNormalRestriction B))⁻¹ := by
+  have hnormal :=
+    VPSP.P2NSRSFrozenGramProjection.frozenResidualNormalRightInverse_eq_canonicalNormalRestrictionEquiv_symm
+      B L hsubmersion hright
+  change ((forwardOnResidualNormal F B).toLinearMap.comp
+    (VPSP.P2NSRSFrozenGramProjection.frozenResidualNormalRightInverse
+      B L hsubmersion).toLinearMap).normDet = _
+  rw [show (VPSP.P2NSRSFrozenGramProjection.frozenResidualNormalRightInverse
+      B L hsubmersion).toLinearMap =
+      (canonicalNormalRestrictionEquiv B hsubmersion).symm.toLinearMap by
+    exact hnormal]
+  exact normDet_forward_comp_residualNormalInverse_eq_forward_over_residual
+    F B hker hsubmersion
+
 end
 
 end VPSP.P2NSRSForwardResidualNormalCancellation
@@ -136,3 +168,4 @@ end VPSP.P2NSRSForwardResidualNormalCancellation
 #print axioms VPSP.P2NSRSForwardResidualNormalCancellation.normalGramFactor_forwardOnResidualNormal_eq_forward_of_ker_eq
 #print axioms VPSP.P2NSRSForwardResidualNormalCancellation.normDet_residualNormalInverse_eq_inv_normalGram
 #print axioms VPSP.P2NSRSForwardResidualNormalCancellation.normDet_forward_comp_residualNormalInverse_eq_forward_over_residual
+#print axioms VPSP.P2NSRSForwardResidualNormalCancellation.normDet_forward_comp_frozenResidualNormalRightInverse_eq_forward_over_residual
