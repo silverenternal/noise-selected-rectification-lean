@@ -118,6 +118,17 @@ bi-Lipschitz comparison.  The independent metric-Jacobian comparison remains
 open; this distinction prevents the result being inflated into a completed
 A2b cell.
 
+The former pointwise regularity gap is now also closed without changing
+charts: `contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero`
+turns a nonzero determinant of the actual ambientized source chart into `C¹`
+regularity of that same inverse chart at the corresponding target point.
+`exists_owned_c1_inverseProductBall` transports this fact through the true
+chart inverse and local literal-stratum recognition, and
+`exists_owned_c1_inverseTangentSlice_ball` restricts it to the fixed residual
+slice.  Hence the remaining Jacobian node is genuinely about controlling the
+pointwise **tangential** derivative/Gram field on a compact cell, rather than
+about extending a base-point derivative away from its base.
+
 This split follows the local-linearisation route for Lipschitz area formulas:
 its good pieces require both bi-Lipschitz/secant control and volumetric
 Jacobian control.  The source is used here as a proof-design reference, not

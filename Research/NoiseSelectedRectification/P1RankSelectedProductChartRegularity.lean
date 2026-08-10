@@ -216,6 +216,60 @@ theorem eventually_det_fderiv_ambientizedRankSelectedProductChart_ne_zero
   exact hcontinuous.continuousAt.preimage_mem_nhds (isOpen_ne.mem_nhds hbase)
 
 omit [MeasureSpace E] [BorelSpace E] hvolume [FiniteDimensional ℝ F] in
+/-- A nonzero determinant of the *actual ambientized coordinate* at the
+preimage of a target point upgrades the same rank-selected inverse chart to
+`C¹` at that target point.  This is the missing pointwise bridge between a
+source-side square-Jacobian certificate and regularity of the fixed inverse
+chart; it does not replace the tangential metric-Jacobian calculation needed
+for an area formula. -/
+theorem contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (target_to_ambient :
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) ≃L[ℝ] E)
+    (y : ((fderiv ℝ f x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker))
+    (hy : y ∈ (rankSelectedOrthogonalProductChart f hf x).target)
+    (hdet : (fderiv ℝ (ambientizedRankSelectedProductChart f hf x target_to_ambient)
+      ((rankSelectedOrthogonalProductChart f hf x).symm y)).det ≠ 0) :
+    ContDiffAt ℝ 1 (rankSelectedOrthogonalProductChart f hf x).symm y := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  let ambient := ambientizedRankSelectedProductChart f hf x target_to_ambient
+  let z : E := chart.symm y
+  let A : E →L[ℝ] E := fderiv ℝ ambient z
+  have hunit_det : IsUnit A.toLinearMap.det :=
+    isUnit_iff_ne_zero.mpr (by simpa [A, ambient, z, chart] using hdet)
+  have hunit_lin : IsUnit A.toLinearMap :=
+    (LinearMap.isUnit_iff_isUnit_det A.toLinearMap).mpr hunit_det
+  have hunit : IsUnit A :=
+    ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap.mpr hunit_lin
+  have hbij : Function.Bijective A :=
+    ContinuousLinearMap.isUnit_iff_bijective.mp hunit
+  let eA : E ≃L[ℝ] E := ContinuousLinearEquiv.ofBijective A
+    (LinearMap.ker_eq_bot.mpr hbij.1) (LinearMap.range_eq_top.mpr hbij.2)
+  have heA : eA.toContinuousLinearMap = A := by
+    exact ContinuousLinearEquiv.coe_ofBijective A _ _
+  have hA : HasFDerivAt ambient A z := by
+    exact ((contDiff_ambientizedRankSelectedProductChart f hf x target_to_ambient).differentiable
+      one_ne_zero z).hasFDerivAt
+  have hchart : HasFDerivAt chart
+      ((eA.trans target_to_ambient.symm).toContinuousLinearMap) z := by
+    have h := target_to_ambient.symm.hasFDerivAt.comp z hA
+    have hfun : chart = target_to_ambient.symm ∘ ambient := by
+      funext w
+      exact (target_coordinate_of_ambientizedRankSelectedProductChart f hf x w target_to_ambient).symm
+    have hder : (eA.trans target_to_ambient.symm).toContinuousLinearMap =
+        target_to_ambient.symm.toContinuousLinearMap.comp A := by
+      rw [← heA]
+      rfl
+    rw [hfun, hder]
+    exact h
+  have hcoordinate : ContDiffAt ℝ 1 chart z := by
+    rw [← rankSelectedProductCoordinate_eq_chart f hf x]
+    exact (contDiff_rankSelectedProductCoordinate f hf x).contDiffAt
+  exact chart.contDiffAt_symm hy hchart hcoordinate
+
+omit [MeasureSpace E] [BorelSpace E] hvolume [FiniteDimensional ℝ F] in
 /-- A concrete coordinate neighbourhood exists on which the actual
 rank-selected IFT chart is defined and its ambientized Jacobian is nonzero.
 This is a pointwise chart radius, not a uniform smooth normal tube along a
@@ -418,6 +472,7 @@ end VPSP.P1RankSelectedProductChartRegularity
 #print axioms VPSP.P1RankSelectedProductChartRegularity.contDiff_two_ambientizedRankSelectedProductChart
 #print axioms VPSP.P1RankSelectedProductChartRegularity.exists_contDiffAt_ambientizedDerivativeEquiv_and_inverse
 #print axioms VPSP.P1RankSelectedProductChartRegularity.eventually_det_fderiv_ambientizedRankSelectedProductChart_ne_zero
+#print axioms VPSP.P1RankSelectedProductChartRegularity.contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
 #print axioms VPSP.P1RankSelectedProductChartRegularity.exists_pos_radius_ball_subset_rankSelectedChart_source_and_det_ne_zero
 #print axioms VPSP.P1RankSelectedProductChartRegularity.exists_pos_radius_det_lower_bound_on_rankSelectedChart
 #print axioms VPSP.P1RankSelectedProductChartRegularity.exists_pos_radius_originalFibreC1COVCell

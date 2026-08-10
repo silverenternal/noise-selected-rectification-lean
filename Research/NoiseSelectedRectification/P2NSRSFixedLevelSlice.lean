@@ -89,6 +89,53 @@ theorem contDiffAt_inverseTangentSlice
   rw [rankSelectedOrthogonalProductChart_fst]
   exact hcomp
 
+/-- The owned fixed-level slice has a genuine pointwise `C¹` field on a
+nontrivial tangent ball.  This does not reuse the base-point inverse theorem
+away from its centre: the product ball is first shrunk through the actual
+source-side nonzero ambient Jacobian, then the same inverse chart is shown
+`C¹` at every inserted target coordinate.  This is the differentiability
+input for the still-separate tangential metric-Jacobian node of A2b. -/
+theorem exists_owned_c1_inverseTangentSlice_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        inverseTangentSlice data hclean x u ∈ data.stratum alpha ∧
+        ContDiffAt ℝ 1 (inverseTangentSlice data hclean x) u := by
+  rcases exists_owned_c1_inverseProductBall data hclean howner alpha hx target_to_ambient with
+    ⟨r, hr, htarget, howned, hc1⟩
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let insert : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker →
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :=
+    Prod.mk (chart x).1
+  refine ⟨r, hr, ?_⟩
+  intro u hu
+  have hq : ((chart x).1, u) ∈
+      (Metric.ball (chart x).1 r ×ˢ Metric.ball (chart x).2 r) := by
+    exact ⟨Metric.mem_ball.mpr (by simp [hr]), hu⟩
+  have hstratum := howned ((chart x).1, u) hq
+  have hinverse := hc1 ((chart x).1, u) hq
+  have hinsert : ContDiffAt ℝ 1 insert u :=
+    contDiffAt_const.prodMk contDiffAt_id
+  constructor
+  · exact hstratum.mpr (by
+      rw [rankSelectedOrthogonalProductChart_fst])
+  · have hcomp := hinverse.comp u hinsert
+    change ContDiffAt ℝ 1 (fun v => chart.symm ((chart x).1, v)) u
+    rw [rankSelectedOrthogonalProductChart_fst]
+    exact hcomp
+
 /-- The fixed-target slice inherits a strict derivative, not merely a
 pointwise derivative.  Consequently its two-point secant error is little-o of
 the tangent-coordinate displacement near the selected base.  This is the
@@ -576,6 +623,7 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_borel_inverseTangentSlice_metric_cell
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_inverseTangentSlice_image_cell
 #print axioms VPSP.P2NSRSFixedLevelSlice.contDiffAt_inverseTangentSlice
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_c1_inverseTangentSlice_ball
 #print axioms VPSP.P2NSRSFixedLevelSlice.hasStrictFDerivAt_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_closedBall_inverseTangentSlice_remainder
 #print axioms VPSP.P2NSRSFixedLevelSlice.lower_secant_of_inverseTangentSlice_remainder

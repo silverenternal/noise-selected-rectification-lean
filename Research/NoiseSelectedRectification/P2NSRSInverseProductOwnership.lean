@@ -1,5 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSStratumOwnership
-import Research.NoiseSelectedRectification.P1RankSelectedInverseTubeDifferential
+import Research.NoiseSelectedRectification.P1RankSelectedProductChartRegularity
 
 /-!
 # Literal-stratum ownership on an inverse rank-selected product ball
@@ -21,6 +21,8 @@ open scoped NNReal
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P1RankSelectedInverseTubeDifferential
+open VPSP.P1RankSelectedProductCoV
+open VPSP.P1RankSelectedProductChartRegularity
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSStratumOwnership
@@ -83,6 +85,102 @@ theorem exists_owned_inverseProductBall
     have hrec := hu_recognition hq_all.1
     rw [chart.right_inv hq_all.2] at hrec
     simpa only [Set.mem_prod, Set.mem_singleton_iff, Set.mem_univ, and_true] using hrec
+
+/-- The literal-stratum-owned inverse product ball can be shrunk so that the
+*same* inverse IFT chart is `C¹` at every target point in the ball.  The
+regularity is derived from the actual ambientized chart determinant at the
+corresponding source point, rather than extrapolated from the base-point IFT
+derivative.  This is the pointwise-regularity half required before a
+tangential metric-Jacobian field can be assembled; no area formula is used.
+-/
+theorem exists_owned_c1_inverseProductBall
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      (Metric.ball (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).1 r ×ˢ
+        Metric.ball (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r) ⊆
+          (rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x).target ∧
+      (∀ q ∈
+        (Metric.ball (rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x x).1 r ×ˢ
+          Metric.ball (rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x x).2 r),
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm q ∈ data.stratum alpha ↔
+          q.1 = derivativeRangeProjection (fderiv ℝ data.forward x)
+            (data.forward x)) ∧
+      ∀ q ∈
+        (Metric.ball (rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x x).1 r ×ˢ
+          Metric.ball (rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x x).2 r),
+        ContDiffAt ℝ 1
+          (rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x).symm q := by
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  rcases exists_local_stratum_recognition data hclean howner alpha hx with
+    ⟨u, hu, _hu_source, hu_recognition⟩
+  have hx_source : x ∈ chart.source :=
+    mem_rankSelectedOrthogonalProductChart_source data.forward
+      (hclean.1.of_le (by norm_num)) x
+  have hx_target : chart x ∈ chart.target := chart.map_source hx_source
+  have hinverse_continuous : ContinuousAt chart.symm (chart x) :=
+    chart.continuousAt_symm hx_target
+  have hinverse_base : chart.symm (chart x) = x := chart.left_inv hx_source
+  have hu_at_inverse : u ∈ 𝓝 (chart.symm (chart x)) := by
+    rw [hinverse_base]
+    exact hu
+  have hrecognition_preimage : chart.symm ⁻¹' u ∈ 𝓝 (chart x) :=
+    hinverse_continuous hu_at_inverse
+  have hdet_source :
+      {z | (fderiv ℝ
+        (ambientizedRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x target_to_ambient) z).det ≠ 0} ∈ 𝓝 x :=
+    eventually_det_fderiv_ambientizedRankSelectedProductChart_ne_zero data.forward
+      (hclean.1.of_le (by norm_num)) x target_to_ambient
+  have hdet_at_inverse :
+      {z | (fderiv ℝ
+        (ambientizedRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x target_to_ambient) z).det ≠ 0} ∈
+        𝓝 (chart.symm (chart x)) := by
+    rw [hinverse_base]
+    exact hdet_source
+  have hdet_preimage : chart.symm ⁻¹'
+      {z | (fderiv ℝ
+        (ambientizedRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x target_to_ambient) z).det ≠ 0} ∈
+        𝓝 (chart x) := hinverse_continuous hdet_at_inverse
+  have htarget : chart.target ∈ 𝓝 (chart x) :=
+    chart.open_target.mem_nhds hx_target
+  rcases Metric.mem_nhds_iff.mp
+      (Filter.inter_mem (Filter.inter_mem hrecognition_preimage hdet_preimage) htarget) with
+    ⟨r, hr, hball⟩
+  refine ⟨r, hr, ?_, ?_, ?_⟩
+  · intro q hq
+    rw [ball_prod_same] at hq
+    exact (hball hq).2
+  · intro q hq
+    rw [ball_prod_same] at hq
+    have hq_all := hball hq
+    have hrec := hu_recognition hq_all.1.1
+    rw [chart.right_inv hq_all.2] at hrec
+    simpa only [Set.mem_prod, Set.mem_singleton_iff, Set.mem_univ, and_true] using hrec
+  · intro q hq
+    rw [ball_prod_same] at hq
+    have hq_all := hball hq
+    exact contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
+      data.forward (hclean.1.of_le (by norm_num)) x target_to_ambient q hq_all.2 hq_all.1.2
 
 /-- The local inverse product coordinates can be made simultaneously compact,
 Borel, Lipschitz, chart-valid, and literally stratum-owned.  This is the
@@ -196,4 +294,5 @@ end
 end VPSP.P2NSRSInverseProductOwnership
 
 #print axioms VPSP.P2NSRSInverseProductOwnership.exists_owned_inverseProductBall
+#print axioms VPSP.P2NSRSInverseProductOwnership.exists_owned_c1_inverseProductBall
 #print axioms VPSP.P2NSRSInverseProductOwnership.exists_compact_lipschitz_owned_inverseProductSubcell
