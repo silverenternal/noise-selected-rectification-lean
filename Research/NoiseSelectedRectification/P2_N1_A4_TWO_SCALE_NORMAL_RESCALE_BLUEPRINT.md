@@ -146,6 +146,17 @@ arbitrary vector in the frozen residual kernel through the tangent block of
 the inverse chart.  What remains is to carry that representation through the
 owned *fixed-level* slice; no statement here identifies normal factors merely
 from invertibility of the full chart.
+
+The complete local algebra for that final implication is also now checked:
+`forward_apply_eq_zero_of_frozen_first_derivative_zero` combines (i) the two
+inverse differential identities, (ii) a locally constant literal
+fixed-level slice, and (iii) vanishing first frozen-coordinate derivative to
+prove \(DF(z)w=0\).  Its concrete rank-selected-chart specialization keeps
+the determinant, target membership, literal-fibre equality, and first-block
+kernel condition all explicit.  The remaining task is therefore not a new
+chain-rule argument: NSR-S must return one owned finite-head cell carrying
+those four live facts simultaneously, then prove the Gram modulus on its
+refinements.
 It is deliberately only this inclusion: equality of the two kernels, rank
 stability of the frozen residual, and the resulting finite-head Gram modulus
 remain the next J2 theorem, rather than being inferred from a base-point

@@ -81,6 +81,122 @@ theorem fderiv_comp_eq_id_of_eventuallyEq_id
       ContinuousLinearMap.id ℝ E := hcomp.unique hsame
   exact congrArg ContinuousLinearMap.toLinearMap hderiv
 
+/-- Differentiating a fixed-first-coordinate restriction of a product chart
+selects exactly the pure tangent block of the inverse derivative.  This is
+the algebraic bridge between the chart inverse identities and an owned
+fixed-level slice. -/
+theorem hasFDerivAt_fixedFst_slice
+    {A K E : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (H : A × K → E) (a : A) (u : K)
+    (hH : HasFDerivAt H (fderiv ℝ H (a, u)) (a, u)) :
+    HasFDerivAt (fun v => H (a, v))
+      ((fderiv ℝ H (a, u)).comp (ContinuousLinearMap.inr ℝ A K)) u := by
+  have hinsertion : HasFDerivAt (fun v : K => (a, v))
+      (ContinuousLinearMap.inr ℝ A K) u := by
+    exact (hasFDerivAt_const (𝕜 := ℝ) (E := K) (F := A) a u).prodMk
+      (hasFDerivAt_id u)
+  exact hH.comp u hinsertion
+
+/-- Pointwise derivative formula for the fixed-first-coordinate restriction.
+It is deliberately expressed through `inr`, so it cannot silently acquire a
+normal coordinate contribution. -/
+theorem fderiv_fixedFst_slice_eq_pure_tangent_block
+    {A K E : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (H : A × K → E) (a : A) (u : K)
+  (hH : HasFDerivAt H (fderiv ℝ H (a, u)) (a, u)) :
+    fderiv ℝ (fun v => H (a, v)) u =
+      (fderiv ℝ H (a, u)).comp (ContinuousLinearMap.inr ℝ A K) :=
+  (hasFDerivAt_fixedFst_slice H a u hH).fderiv
+
+/-- Linear-algebraic kernel upgrade for a locally invertible product chart.
+If the first coordinate derivative kills `w`, the inverse differential writes
+`w` as a pure tangent block.  Any true residual derivative which annihilates
+that block must therefore annihilate `w`.  This isolates the exact
+finite-dimensional implication needed to promote slice tangency to the
+frozen-kernel inclusion. -/
+theorem apply_eq_zero_of_inverseProduct_tangent_kernel
+    {A K E X : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (DG : E →L[ℝ] (A × K)) (DH : (A × K) →L[ℝ] E) (DF : E →L[ℝ] X)
+    (hleft : DH.comp DG = ContinuousLinearMap.id ℝ E)
+    (hpure : ∀ k : K, DF (DH (0, k)) = 0)
+    (w : E) (hw : (DG w).1 = 0) :
+    DF w = 0 := by
+  have hcoords : DG w = (0, (DG w).2) := Prod.ext hw rfl
+  have hleft_apply := congrArg (fun L : E →L[ℝ] E => L w) hleft
+  have hleft_apply' : DH (DG w) = w := by
+    simpa using hleft_apply
+  calc
+    DF w = DF (DH (DG w)) := by rw [hleft_apply']
+    _ = DF (DH (0, (DG w).2)) := by rw [hcoords]
+    _ = 0 := hpure (DG w).2
+
+/-- The true residual annihilates the pure tangent block of an inverse
+product chart whenever the corresponding fixed-level slice is locally a
+literal fibre.  This is the analytic input for
+`apply_eq_zero_of_inverseProduct_tangent_kernel`. -/
+theorem forward_apply_inverse_pure_tangent_eq_zero_of_eventuallyEq_const
+    {A K E X : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (F : E → X) (H : A × K → E) (a : A) (u : K) (c : X)
+    (hforward : HasFDerivAt F (fderiv ℝ F (H (a, u))) (H (a, u)))
+    (hH : HasFDerivAt H (fderiv ℝ H (a, u)) (a, u))
+    (hvalue : (fun v => F (H (a, v))) =ᶠ[𝓝 u] fun _ => c)
+    (k : K) :
+    fderiv ℝ F (H (a, u)) (fderiv ℝ H (a, u) (0, k)) = 0 := by
+  let tau : K → E := fun v => H (a, v)
+  have hslice : HasFDerivAt tau
+      ((fderiv ℝ H (a, u)).comp (ContinuousLinearMap.inr ℝ A K)) u :=
+    hasFDerivAt_fixedFst_slice H a u hH
+  have hftau : fderiv ℝ tau u =
+      (fderiv ℝ H (a, u)).comp (ContinuousLinearMap.inr ℝ A K) := hslice.fderiv
+  have htangent : HasFDerivAt tau (fderiv ℝ tau u) u := by
+    rw [hftau]
+    exact hslice
+  have hzero := fderiv_comp_eq_zero_of_eventuallyEq_const F tau u c
+    hforward htangent hvalue
+  have happly := congrArg (fun L : K →ₗ[ℝ] X => L k) hzero
+  simpa [tau, hftau] using happly
+
+/-- A complete local frozen-kernel-to-true-kernel implication.  The only
+geometric requirements are an inverse differential pair and literal
+fixed-level ownership; the first-coordinate condition is left explicit so
+the theorem cannot accidentally use a projected residual as though it were
+the original forward map. -/
+theorem forward_apply_eq_zero_of_frozen_first_derivative_zero
+    {A K E X : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (F : E → X) (G : E → (A × K)) (H : (A × K) → E)
+    (a : A) (u : K) (c : X)
+    (hforward : HasFDerivAt F (fderiv ℝ F (H (a, u))) (H (a, u)))
+    (hH : HasFDerivAt H (fderiv ℝ H (a, u)) (a, u))
+    (hleft : (fderiv ℝ H (a, u)).comp (fderiv ℝ G (H (a, u))) =
+      ContinuousLinearMap.id ℝ E)
+    (hvalue : (fun v => F (H (a, v))) =ᶠ[𝓝 u] fun _ => c)
+    (w : E) (hw : (fderiv ℝ G (H (a, u)) w).1 = 0) :
+    fderiv ℝ F (H (a, u)) w = 0 := by
+  exact apply_eq_zero_of_inverseProduct_tangent_kernel
+    (fderiv ℝ G (H (a, u))) (fderiv ℝ H (a, u))
+    (fderiv ℝ F (H (a, u))) hleft
+    (fun k => forward_apply_inverse_pure_tangent_eq_zero_of_eventuallyEq_const
+      F H a u c hforward hH hvalue k)
+    w hw
+
 /-- On a point where the actual rank-selected chart inverse is `C¹`, the
 derivatives of the chart and its literal inverse compose to the identity.
 This exposes the inverse differential relation required for the frozen-kernel
@@ -148,6 +264,52 @@ theorem fderiv_rankSelectedOrthogonalProductChart_symm_comp_fderiv_eq_id
   have hvalue : (fun v => chart.symm (chart v)) =ᶠ[𝓝 z] id :=
     chart.eventually_left_inverse hz
   exact fderiv_comp_eq_id_of_eventuallyEq_id chart.symm chart z hinverse hforward hvalue
+
+/-- Concrete rank-selected-chart form of the preceding implication.  On an
+owned fixed residual slice, the kernel of the first frozen chart coordinate
+is contained in the kernel of the true forward derivative.  The literal
+fibre condition remains an explicit eventual equality, which is exactly what
+the NSR-S ownership layer supplies. -/
+theorem fderiv_forward_apply_eq_zero_of_rankSelectedChart_first_zero
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (target_to_ambient :
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) ≃L[ℝ] E)
+    (a : (fderiv ℝ f x).toLinearMap.range)
+    (u : (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)
+    (c : F)
+    (hu : (a, u) ∈ (rankSelectedOrthogonalProductChart f hf x).target)
+    (hdet : (fderiv ℝ (ambientizedRankSelectedProductChart f hf x target_to_ambient)
+      ((rankSelectedOrthogonalProductChart f hf x).symm (a, u))).det ≠ 0)
+    (hvalue : (fun v => f ((rankSelectedOrthogonalProductChart f hf x).symm (a, v))) =ᶠ[𝓝 u]
+      fun _ => c)
+    (w : E)
+    (hw : (fderiv ℝ (rankSelectedOrthogonalProductChart f hf x)
+      ((rankSelectedOrthogonalProductChart f hf x).symm (a, u)) w).1 = 0) :
+    fderiv ℝ f ((rankSelectedOrthogonalProductChart f hf x).symm (a, u)) w = 0 := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  have hforward : HasFDerivAt f (fderiv ℝ f (chart.symm (a, u)))
+      (chart.symm (a, u)) :=
+    ((hf.differentiable one_ne_zero) (chart.symm (a, u))).hasFDerivAt
+  have hH : HasFDerivAt chart.symm (fderiv ℝ chart.symm (a, u)) (a, u) :=
+    ((contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
+      f hf x target_to_ambient (a, u) hu hdet).differentiableAt (by norm_num)).hasFDerivAt
+  have hz : chart.symm (a, u) ∈ chart.source := chart.map_target hu
+  have hleft_raw := fderiv_rankSelectedOrthogonalProductChart_symm_comp_fderiv_eq_id
+    f hf x (chart.symm (a, u)) target_to_ambient hz hdet
+  have hright : chart (chart.symm (a, u)) = (a, u) := chart.right_inv hu
+  have hleft : (fderiv ℝ chart.symm (a, u)).comp
+      (fderiv ℝ chart (chart.symm (a, u))) = ContinuousLinearMap.id ℝ E := by
+    apply ContinuousLinearMap.ext
+    intro v
+    have happly := congrArg (fun L : E →ₗ[ℝ] E => L v) hleft_raw
+    rw [hright] at happly
+    exact happly
+  exact forward_apply_eq_zero_of_frozen_first_derivative_zero
+    f chart chart.symm a u c hforward hH hleft hvalue w hw
 
 /-- At the selected slice base, an owned local stratum makes the true forward
 map locally constant along the slice.  Hence the base tangent block belongs
