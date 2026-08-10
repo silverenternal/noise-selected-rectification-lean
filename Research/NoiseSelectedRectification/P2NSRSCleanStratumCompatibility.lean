@@ -37,6 +37,23 @@ def HasCleanStratumCompatibility {d m : ℕ} {ι : Type*} [Countable ι]
     ∀ alpha x, x ∈ data.stratum alpha →
       HasLocalProjectedFibreCompatibility data.forward x
 
+/-- The classical full-output-rank regime is a derived subcase of the NSR-S
+clean-stratum interface.  It needs neither a local chart nor an additional
+fibre-recognition hypothesis: at such a point the frozen range projection is
+injective, so it preserves the literal equality of residual values.  This
+lemma is deliberately pointwise in the declared strata, leaving genuinely
+rank-deficient branches to the separate geometry route. -/
+theorem hasCleanStratumCompatibility_of_fullOutputRank
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (hfull : ∀ alpha x, x ∈ data.stratum alpha →
+      (fderiv ℝ data.forward x).toLinearMap.range = ⊤) :
+    HasCleanStratumCompatibility data := by
+  refine ⟨hC2, ?_⟩
+  intro alpha x hx
+  exact hasLocalProjectedFibreCompatibility_of_fderiv_range_eq_top
+    data.forward x (hfull alpha x hx)
+
 /-- Literal membership in a declared stratum is enough to recover the
 residual target equation.  The target is therefore not duplicated as a
 second fibre field in the compatibility layer. -/
@@ -86,5 +103,6 @@ end
 end VPSP.P2NSRSCleanStratumCompatibility
 
 #print axioms VPSP.P2NSRSCleanStratumCompatibility.forward_eq_target_of_mem_stratum
+#print axioms VPSP.P2NSRSCleanStratumCompatibility.hasCleanStratumCompatibility_of_fullOutputRank
 #print axioms VPSP.P2NSRSCleanStratumCompatibility.normalGram_eq_trueNormalGram
 #print axioms VPSP.P2NSRSCleanStratumCompatibility.exists_local_original_target_fibre_recognition
