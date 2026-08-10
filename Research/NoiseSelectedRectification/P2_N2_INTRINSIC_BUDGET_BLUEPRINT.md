@@ -159,6 +159,31 @@ Thus the Cramer factor in the live `G_q` has now been closed.  The remaining
 root-side work is only the canonical closed-grid Taylor selector and the
 normal-Gram factor; the sheet integral remains a separate literal task.
 
+### Taylor source certificate now explicit
+
+`P2NSRSPeriodicTaylorCertificate` has also replaced the generic `C²`
+existence placeholder on the raw isolated branches by the identity
+
+\[
+R_n(u,v)=\bigl((1+v)(-1)^n\sin(\pi u)-\pi(-1)^n u,\ v^2\bigr).
+\]
+
+Mathlib's global inequality
+\( |t-\sin t|\le |t|^3/6 \), together with \(\pi\le4\), yields the
+checked uniform product-norm estimate
+
+\[
+  \lVert R_n(u,v)\rVert_\infty\le16(u^2+v^2) \qquad (|u|\le1).
+\]
+
+This transport and selector step is now closed.  The same file proves the
+Euclidean `Plane` estimate with its explicit `sqrt(2)` transport factor,
+certifies the literal closed-grid index `64` at every root, and invokes the
+existing least-selector theorems.  Consequently the actual canonical
+remainder is at most `65` and its canonical window is at least `1/65`,
+uniformly in the root index.  The only remaining root-side factor in the
+promoted `G_q` is the derived normal-Gram denominator.
+
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
 \[
