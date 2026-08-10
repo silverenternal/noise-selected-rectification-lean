@@ -946,6 +946,51 @@ theorem exists_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball
     data.forward x (chart.symm ((chart x).1, u)) delta hdelta hdelta_lt_one hrange hpos
       ⟨hlocal.2.1, hlocal.2.2⟩
 
+/-- A finite selected family of actual owned cells has one common reciprocal-
+Gram radius.  The family carries its genuine stratum witnesses and inverse
+coordinate equivalences pointwise; only the radius is assembled by a finite
+infimum.  Thus this theorem is a finite-head refinement, not an added atlas
+or a hidden global uniformity assumption. -/
+theorem exists_common_pos_radius_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball
+    {d m : ℕ} {ι κ : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (centres : κ → NSRSAmbient d) (labels : κ → ι)
+    (hcentre : ∀ i, centres i ∈ data.stratum (labels i))
+    (target_to_ambient : ∀ i,
+      ((fderiv ℝ data.forward (centres i)).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward (centres i)) (centres i)).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (head : Finset κ) (hhead : head.Nonempty)
+    (delta : ℝ) (hdelta : 0 < delta) (hdelta_lt_one : delta < 1) :
+    ∃ r : ℝ, 0 < r ∧ ∀ i ∈ head, ∀ u ∈ Metric.ball
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) (centres i) (centres i)).2 r,
+      let chart := rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) (centres i)
+      let z := chart.symm ((chart (centres i)).1, u)
+      fixedNormalGramFactor data.forward (centres i) z / (1 + delta) <
+        VPSP.P1RectangularNormalGram.normalGramFactor
+          (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction data.forward z) ∧
+      VPSP.P1RectangularNormalGram.normalGramFactor
+          (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction data.forward z) <
+        fixedNormalGramFactor data.forward (centres i) z / (1 - delta) := by
+  choose radius hradius hbound using fun i =>
+    exists_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball
+      data hclean howner (labels i) (hcentre i) (target_to_ambient i)
+        delta hdelta hdelta_lt_one
+  let r : ℝ := head.inf' hhead radius
+  refine ⟨r, ?_, ?_⟩
+  · exact (Finset.lt_inf'_iff _).mpr fun i _hi => hradius i
+  · intro i hi u hu
+    have hle : r ≤ radius i := Finset.inf'_le _ hi
+    have hu' : u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) (centres i) (centres i)).2 (radius i) :=
+      Metric.mem_ball.mpr (lt_of_lt_of_le hu hle)
+    exact hbound i u hu'
+
 end
 
 end VPSP.P2NSRSFrozenGramProjection
@@ -978,3 +1023,4 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_owned_frozenResidualKernelProjector_eq_liveNormalProjection_ball
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_owned_baseToLiveNormalGramFactor_two_sided_ball
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_common_pos_radius_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball
