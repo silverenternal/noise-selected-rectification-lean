@@ -54,6 +54,10 @@ Lean lemma
 `exists_compact_subset_stratum_closedGridIntrinsicGqMeasure_sdiff_lt`
 therefore uses the finite Radon inner-regular theorem directly and returns
 the subset certificate required to infer \(K\subset F^{-1}(F_*)\).
+For a prescribed finite stratum head, the Lean theorem
+`exists_finite_stratum_cores_and_common_canonical_source_head` carries out
+the finite union of the corresponding source heads and proves coverage by the
+one resulting open head.
 
 The actual common physical partition is then the **derived refinement**
 

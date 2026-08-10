@@ -113,6 +113,23 @@ theorem isOpen_canonicalSourceHeadRegion
   intro i _
   exact isOpen_canonicalSourceOfIndex data hclean howner i
 
+/-- Enlarging a finite canonical-source head only enlarges its open physical
+region.  This elementary monotonicity is kept with the source construction so
+the intrinsic-budget node can aggregate finitely many stratum cores without
+reimplementing allocation logic. -/
+theorem canonicalSourceHeadRegion_mono
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    {head₁ head₂ : Finset (CanonicalSourceIndex data)} (hhead : head₁ ⊆ head₂) :
+    canonicalSourceHeadRegion data hclean howner head₁ ⊆
+      canonicalSourceHeadRegion data hclean howner head₂ := by
+  intro x hx
+  rcases Set.mem_iUnion.1 hx with ⟨i, hx⟩
+  rcases Set.mem_iUnion.1 hx with ⟨hi, hxi⟩
+  exact Set.mem_iUnion.2 ⟨i, Set.mem_iUnion.2 ⟨hhead hi, hxi⟩⟩
+
 /-- Each canonical source selected from a raw envelope lies in that envelope. -/
 theorem canonicalSourceOfIndex_subset_canonicalPhysicalRegion
     {d m : ℕ} {ι : Type*} [Countable ι]

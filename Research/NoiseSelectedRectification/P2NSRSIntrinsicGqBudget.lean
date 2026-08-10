@@ -220,6 +220,39 @@ theorem exists_compact_stratum_core_and_finset_canonical_source_head
       (hKstratum.trans (stratum_subset_zeroFibre data alpha))
   exact ⟨K, head, hKstratum, hKcompact, hKtail, hKhead⟩
 
+/-- A prescribed finite literal-stratum head admits one finite canonical
+open-source head covering compact `G_q` cores of all of its strata.  The
+common head is the finite union of the existing per-stratum heads, while the
+tail charge remains the original one-budget stratum remainder.  This is a
+finite aggregation only; it does not enumerate or alter the countable
+near-level Borel allocation. -/
+theorem exists_finite_stratum_cores_and_common_canonical_source_head
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {q : ℕ} {data : NSRSFibreSkeleton d m ι} {hC2 : ContDiff ℝ 2 data.forward}
+    {stratumDim : ι → ℕ}
+    (hbudget : HasClosedGridIntrinsicGqBudget q data hC2 stratumDim)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (howner : VPSP.P2NSRSStratumOwnership.HasLocalStratumOwnership data)
+    (stratumHead : Finset ι) (eta : ℝ≥0∞) (heta : 0 < eta) :
+    ∃ (K : ι → Set (NSRSAmbient d))
+      (sourceHead : Finset (VPSP.P2NSRSNearLevelPhysicalAllocation.CanonicalSourceIndex data)),
+      ∀ alpha ∈ stratumHead,
+        K alpha ⊆ data.stratum alpha ∧ IsCompact (K alpha) ∧
+        closedGridIntrinsicGqStratumMeasure q data hC2 stratumDim alpha
+          (data.stratum alpha \ K alpha) < eta ∧
+        K alpha ⊆ VPSP.P2NSRSNearLevelPhysicalAllocation.canonicalSourceHeadRegion
+          data hclean howner sourceHead := by
+  classical
+  choose K localHead hKstratum hKcompact hKtail hKsource using
+    fun alpha => exists_compact_stratum_core_and_finset_canonical_source_head
+      hbudget hclean howner alpha eta heta
+  refine ⟨K, stratumHead.biUnion localHead, ?_⟩
+  intro alpha halpha
+  refine ⟨hKstratum alpha, hKcompact alpha, hKtail alpha, ?_⟩
+  exact (hKsource alpha).trans
+    (VPSP.P2NSRSNearLevelPhysicalAllocation.canonicalSourceHeadRegion_mono
+      data hclean howner (fun i hi => Finset.mem_biUnion.2 ⟨alpha, halpha, hi⟩))
+
 /-- The finite budget produces an honest summable real mass sequence.  This
 is the only summability fact exposed by this node; a later nonlinear coarea
 proof must map actual physical-cell contributions into this sequence. -/
