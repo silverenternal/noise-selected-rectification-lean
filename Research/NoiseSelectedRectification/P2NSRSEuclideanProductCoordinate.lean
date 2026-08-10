@@ -151,6 +151,29 @@ theorem sq_norm_euclideanRankSelectedProductDerivative_normal_add_tangent
     WithLp.prodContinuousLinearEquiv_symm_apply]
   exact WithLp.prod_norm_sq_eq_of_L2 _
 
+omit [FiniteDimensional ℝ F] in
+/-- The Euclidean derivative has the literal normal--tangent block form.  This
+is stronger than the norm identity: after the genuine orthogonal splitting of
+the source, the normal block is the true range-selected derivative and the
+tangent block is the identity.  It is the linear J1 input for a subsequent
+intrinsic `normDet` calculation. -/
+theorem euclideanRankSelectedProductDerivative_normal_add_tangent_apply
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (n : submersionNormalSpace f x)
+    (k : (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :
+    euclideanRankSelectedProductDerivative f hf x ((n : E) + (k : E)) =
+      WithLp.toLp 2 (rankSelectedNormalRestriction f x n, k) := by
+  simp only [euclideanRankSelectedProductDerivative, ContinuousLinearMap.comp_apply, map_add]
+  rw [rankSelectedOrthogonalProductDerivative_apply_originalNormal]
+  change (WithLp.prodContinuousLinearEquiv 2 ℝ
+      ((fderiv ℝ f x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm
+      (((rankSelectedNormalRestriction f x) n, 0) +
+        orthogonalSubmersionChartDerivative
+          (fderiv ℝ (derivativeRangeResidual f x) x) (k : E)) = _
+  rw [orthogonalSubmersionChartDerivative_apply_tangent]
+  simp
+
 end
 end VPSP.P2NSRSEuclideanProductCoordinate
 
@@ -163,3 +186,4 @@ end VPSP.P2NSRSEuclideanProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_apply
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.sq_norm_euclideanRankSelectedProductDerivative_normal_add_tangent
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivative_normal_add_tangent_apply
