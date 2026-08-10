@@ -1,6 +1,7 @@
 import Research.NoiseSelectedRectification.P2NSRSStratumOwnership
 import Research.NoiseSelectedRectification.P1PeriodicMixedCodimensionWitness
 import Research.NoiseSelectedRectification.P2NonperiodicSheetGeometry
+import Research.NoiseSelectedRectification.P1CleanStratumBorelPivotAtlas
 
 /-!
 # Literal local ownership for the NSR-S positive witnesses
@@ -27,6 +28,7 @@ open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSStratumOwnership
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1FiniteDimensionalSubmersionNormal
+open VPSP.P1CleanStratumBorelPivotAtlas
 
 noncomputable section
 
@@ -254,6 +256,26 @@ theorem finrank_periodicPlaneForward_normalSpace_at_isolatedPoint (n : ℤ) :
   rw [finrank_canonicalNormalSpace_eq_finrank_codomain]
   · exact finrank_euclideanSpace_fin
   · exact fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint n
+
+/-- Full intrinsic normal dimension forces the Borel pivot at an isolated
+root to use both residual coordinates.  The statement is about the actual
+finite pivot partition used by the live Cramer scale, not a preferred
+coordinate minor. -/
+theorem periodicIsolated_mem_normalPivotCell_univ (n : ℤ) :
+    pairToPlane (periodicIsolatedPoint n) ∈ normalPivotCell periodicPlaneForward Finset.univ := by
+  have hcover : pairToPlane (periodicIsolatedPoint n) ∈
+      ⋃ I : Finset (Fin 2), normalPivotCell periodicPlaneForward I := by
+    rw [iUnion_normalPivotCell_eq_univ]
+    exact Set.mem_univ _
+  rcases Set.mem_iUnion.mp hcover with ⟨I, hI⟩
+  have hcard : Fintype.card {i : Fin 2 // i ∈ I} = 2 :=
+    pivotCard_eq_of_normalFinrank_eq periodicPlaneForward I
+      (pairToPlane (periodicIsolatedPoint n)) hI
+      (finrank_periodicPlaneForward_normalSpace_at_isolatedPoint n)
+  have hcard' : I.card = 2 := by
+    simpa only [Fintype.card_coe] using hcard
+  have hfull : I = Finset.univ := (I.card_eq_iff_eq_univ).mp (by simpa using hcard')
+  simpa only [hfull] using hI
 
 def periodicPlaneTarget : Plane := pairToPlane (0, 0)
 
@@ -495,3 +517,4 @@ end VPSP.P2NSRSPositiveWitnessOwnership
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.fderiv_periodicPlaneForward_injective_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.finrank_periodicPlaneForward_normalSpace_at_isolatedPoint
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.periodicIsolated_mem_normalPivotCell_univ

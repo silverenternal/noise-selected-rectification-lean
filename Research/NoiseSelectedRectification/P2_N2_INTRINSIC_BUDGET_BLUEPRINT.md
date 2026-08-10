@@ -134,6 +134,11 @@ root.  This is exactly the hypothesis needed to identify the live Borel pivot
 as full-cardinality; it is not yet the stronger quantitative statement on the
 selected pivot's inverse entries.
 
+That cardinality reduction is now instantiated: the literal isolated root is
+proved to lie in the `normalPivotCell` labelled by `Finset.univ`.  Thus the
+future Cramer estimate has a single, actual full-pivot target at every root;
+it need not split into a hidden family of coordinate-minor cases.
+
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
 \[
