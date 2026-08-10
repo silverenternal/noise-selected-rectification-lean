@@ -364,20 +364,50 @@ Already checked in Lean:
   comparison, including a uniform bounded-normal-ball threshold;
 - the full variable-positive-product COV/Fubini calibration.
 
+### Euclidean inverse-germ coherence (new closed base node)
+
+`P2NSRSEuclideanProductCoordinate` now defines
+`euclideanRankSelectedProductCoordinateLocalInverse` directly through the
+strict inverse theorem for the Euclidean residual/tangent coordinate. Its
+strict derivative at the selected coordinate is the inverse of
+`euclideanRankSelectedProductDerivativeEquiv`. Consequently
+`P2NSRSBaseJointVolume` proves the full base metric identity
+
+\[
+  \operatorname{normDet}D\Xi_{\mathrm{Euc}}(0)
+  = J_F(x)^{-1}.
+\]
+
+This is more than a restatement of the normal-block calculation: it certifies
+that the inverse germ and Gaussian coordinates use one `WithLp 2` metric.
+`eventuallyEq_euclideanLocalInverse_euclideanChart_symm` additionally proves
+that this strict inverse and the existing literal-ownership chart inverse are
+the same germ. It also exposed an important Lean boundary. The existing
+`OpenPartialHomeomorph` transports literal source/target ownership through
+the product topology; that topology is equivalent to the L2 topology but is
+not definitionally the same Fréchet structure. Therefore one may not derive
+the Euclidean inverse derivative merely by rewriting the topological chart
+inverse. The germ comparison is now closed; the remaining first A4 step is to
+select a compatible compact owned physical domain/image for that germ. That
+bridge must be proved, not erased with a typeclass simplification.
+
 Still required for the general theorem:
 
-1. connect the checked finite selected-head theorem to the *actual* finite
+1. give the metric-coherent Euclidean inverse germ a compatible compact,
+   literally owned physical domain/image, then apply COV there; this is a
+   real geometry/metric compatibility statement, not a cosmetic transport;
+2. connect the checked finite selected-head theorem to the *actual* finite
    physical/`G_q` head chosen by the one-budget truncation; this is an
    interface and measure-bookkeeping step, not a second local Jacobian proof;
-2. formalise the pointwise exterior-product calculation in (A4.2) if it is
+3. formalise the pointwise exterior-product calculation in (A4.2) if it is
    needed to replace the analytic change-of-variables citation; this is a
    strengthening, not a prerequisite for the closed J2 comparison;
-3. prove the single-budget domination theorem that turns finite-head
+4. prove the single-budget domination theorem that turns finite-head
    identities into common evidence and bounded-Lipschitz numerator limits.
 
-The first is A4/N1 bookkeeping, the second is an optional local differential
-geometry strengthening, and the third belongs to N2.  No generic coarea axiom
-or per-cell posterior bound is permitted to bridge them.
+The first two are A4/N1 geometry and bookkeeping, the third is an optional
+local differential-geometry strengthening, and the fourth belongs to N2. No
+generic coarea axiom or per-cell posterior bound is permitted to bridge them.
 
 ## Source route
 

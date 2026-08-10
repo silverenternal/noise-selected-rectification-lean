@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P1CleanStratumLocalRecognition
+import Research.NoiseSelectedRectification.P1RankSelectedInverseTubeDifferential
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
@@ -16,11 +17,13 @@ choice explicit.
 
 namespace VPSP.P2NSRSEuclideanProductCoordinate
 
+open Filter Topology
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1CleanStratumLocalRecognition
 open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1OrthogonalSubmersionProductChart
 open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1RankSelectedInverseTubeDifferential
 
 noncomputable section
 
@@ -151,6 +154,65 @@ theorem hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
   exact transport.hasStrictFDerivAt.comp x
     (hasStrictFDerivAt_rankSelectedOrthogonalProductCoordinate f hf x)
 
+/-- The differentiable local inverse of the actual Euclidean rank-selected
+coordinate.  This is constructed directly from the strict inverse theorem in
+the same `WithLp 2` normed structure as the Gaussian/determinant calculation.
+It is intentionally separate from the topological `OpenPartialHomeomorph`:
+the latter transports literal ownership, while this map is the metric-coherent
+inverse germ used for Euclidean Jacobians. -/
+noncomputable def euclideanRankSelectedProductCoordinateLocalInverse
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    WithLp 2
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) → E :=
+  (hasStrictFDerivAt_euclideanRankSelectedProductCoordinate f hf x).localInverse
+    (euclideanRankSelectedProductCoordinate f hf x)
+    (euclideanRankSelectedProductDerivativeEquiv f hf x) x
+
+omit [FiniteDimensional ℝ F] in
+/-- The metric-coherent Euclidean local inverse has exactly the inverse of
+the Euclidean rank-selected derivative at the selected coordinate.  This
+closes the norm/topology coherence at the *germ* level; proving that this germ
+has the same owned physical image as the topological inverse chart is a later
+N1 COV-domain bridge, not something inferred by typeclass simplification. -/
+theorem hasStrictFDerivAt_euclideanRankSelectedProductCoordinateLocalInverse
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    HasStrictFDerivAt
+      (euclideanRankSelectedProductCoordinateLocalInverse f hf x)
+      ((euclideanRankSelectedProductDerivativeEquiv f hf x).symm).toContinuousLinearMap
+      (euclideanRankSelectedProductCoordinate f hf x x) := by
+  exact (hasStrictFDerivAt_euclideanRankSelectedProductCoordinate f hf x).to_localInverse
+
+omit [FiniteDimensional ℝ F] in
+/-- The metric-coherent Euclidean local inverse and the existing topological
+inverse chart agree as germs at the selected coordinate.  This is the exact
+bridge between Euclidean Jacobian calculations and the literal chart whose
+source/target ownership is used elsewhere.  It is a germ equality only: a
+common compact owned COV domain still has to be selected separately. -/
+theorem eventuallyEq_euclideanLocalInverse_euclideanChart_symm
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    euclideanRankSelectedProductCoordinateLocalInverse f hf x =ᶠ[
+      𝓝 (euclideanRankSelectedProductCoordinate f hf x x)]
+      (euclideanRankSelectedProductChart f hf x).symm := by
+  let rawChart := rankSelectedOrthogonalProductChart f hf x
+  let euclideanChart := euclideanRankSelectedProductChart f hf x
+  have hx : x ∈ rawChart.source :=
+    mem_rankSelectedOrthogonalProductChart_source f hf x
+  have hleft : ∀ᶠ z in 𝓝 x,
+      euclideanChart.symm (euclideanRankSelectedProductCoordinate f hf x z) = z := by
+    filter_upwards [rawChart.eventually_left_inverse hx] with z hz
+    change rawChart.symm (rankSelectedProductCoordinate f hf x z) = z
+    rw [rankSelectedProductCoordinate_eq_chart f hf x]
+    exact hz
+  let e := euclideanRankSelectedProductDerivativeEquiv f hf x
+  have hstrict : HasStrictFDerivAt (euclideanRankSelectedProductCoordinate f hf x)
+      e.toContinuousLinearMap x := by
+    simpa [e, coe_euclideanRankSelectedProductDerivativeEquiv] using
+      hasStrictFDerivAt_euclideanRankSelectedProductCoordinate f hf x
+  have hunique := hstrict.localInverse_unique hleft
+  filter_upwards [hunique] with y hy
+  simpa [euclideanRankSelectedProductCoordinateLocalInverse, e] using hy.symm
+
 omit [FiniteDimensional ℝ F] in
 /-- In the explicit Euclidean target, the actual derivative separates normal
 and tangent directions with the Pythagorean metric identity.  This is false
@@ -211,5 +273,8 @@ end VPSP.P2NSRSEuclideanProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_symm_apply
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_apply
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinateLocalInverse
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.hasStrictFDerivAt_euclideanRankSelectedProductCoordinateLocalInverse
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.eventuallyEq_euclideanLocalInverse_euclideanChart_symm
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.sq_norm_euclideanRankSelectedProductDerivative_normal_add_tangent
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivative_normal_add_tangent_apply
