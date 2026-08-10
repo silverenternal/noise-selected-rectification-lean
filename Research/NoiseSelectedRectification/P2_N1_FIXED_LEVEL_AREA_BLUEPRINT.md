@@ -165,6 +165,16 @@ made explicit.  It yields a genuine finite-mass/dominance estimate for every
 compact slice cell.  It is intentionally only an upper bound: it cannot be
 used to infer the exact area density or reciprocal normal-Gram coefficient.
 
+The complementary safe lower subnode is now closed as well.  The strict
+lower secant inequality defines an inverse only on the actual slice image;
+applying Mathlib's Lipschitz Hausdorff inequality to that restricted inverse
+gives the raw-Hausdorff lower estimate with factor `(1-delta)^(-k)`.  Together
+with the derived upper `(1+delta)^k` estimate, the theorem
+`exists_compact_borel_inverseTangentSlice_twoSidedRawHausdorff_cell` produces
+one literal compact Borel slice cell with a two-sided mass sandwich.  This is
+not an exact area formula: the local metric-Jacobian window has deliberately
+not been integrated or substituted for an equality.
+
 The linear base-point part of A4 is also closed, separately from A3.  In
 `P2NSRSNormalInverseVolume`, the inverse of the *actual rank-selected normal
 derivative* has `normDet = normalGram⁻¹`; its Euclidean Hausdorff image

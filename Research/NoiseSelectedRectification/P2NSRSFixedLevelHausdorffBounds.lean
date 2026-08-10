@@ -5,13 +5,15 @@ import Research.NoiseSelectedRectification.P2NSRSFixedLevelSlice
 
 Mathlib does not currently expose the nonlinear fixed-level Euclidean area
 formula required for the exact NSR-S `dH / J` density.  It does, however,
-provide the Lipschitz Hausdorff-image inequality.  This file transfers that
-inequality to the project's *Euclidean-normalized* Hausdorff convention for
-the actual inverse tangent slice.
+provide the Lipschitz Hausdorff-image inequality.  This file transfers the
+upper inequality to the project's *Euclidean-normalized* Hausdorff convention
+and derives a raw-Hausdorff lower inequality by constructing the actual
+restricted inverse on an image.
 
-The result is deliberately one-sided.  It certifies finite local Hausdorff
-mass and the correct normalization for later tightness/dominance work; it is
-not a surrogate coarea theorem and does not identify an area density.
+The result is deliberately an inequality package.  It certifies finite,
+nondegenerate local Hausdorff mass and the correct upper normalization for
+later tightness/dominance work; it is not a surrogate coarea theorem and does
+not identify an area density.
 -/
 
 namespace VPSP.P2NSRSFixedLevelHausdorffBounds
@@ -22,8 +24,119 @@ open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSFixedLevelSlice
+open VPSP.P2NSRSStratumOwnership
 
 noncomputable section
+
+/-- The inverse selected from an injective restriction.  It is deliberately
+defined on the ambient codomain only so that Mathlib's `LipschitzOnWith`
+Hausdorff theorem can be applied to the literal image; its value off that
+image is irrelevant and is never used as a chart extension. -/
+noncomputable def selectedInverseOnImage
+    {E F : Type*} [Zero E] (f : E → F) (s : Set E) (y : F) : E :=
+  by
+    classical
+    exact if hy : y ∈ f '' s then Classical.choose hy else 0
+
+/-- On the actual image, the selected inverse recovers the unique point of
+the original restricted domain. -/
+theorem selectedInverseOnImage_apply_image
+    {E F : Type*} [Zero E] (f : E → F) (s : Set E)
+    (hinj : Set.InjOn f s) {u : E} (hu : u ∈ s) :
+    selectedInverseOnImage f s (f u) = u := by
+  unfold selectedInverseOnImage
+  let hmem : f u ∈ f '' s := ⟨u, hu, rfl⟩
+  rw [dif_pos hmem]
+  apply hinj (Classical.choose_spec hmem).1 hu
+  exact Classical.choose_spec hmem |>.2
+
+/-- A positive lower secant bound makes the selected inverse Lipschitz on the
+literal image.  This proves only a restriction-level fact; it does not extend
+the inverse chart beyond its verified image. -/
+theorem lipschitzOnWith_selectedInverseOnImage_of_lower_secant
+    {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
+    (f : E → F) (s : Set E) (c : ℝ) (hc : 0 < c)
+    (hlower : ∀ u ∈ s, ∀ v ∈ s, c * ‖u - v‖ ≤ ‖f u - f v‖) :
+    LipschitzOnWith (Real.toNNReal c⁻¹) (selectedInverseOnImage f s) (f '' s) := by
+  have hinj : Set.InjOn f s := by
+    intro u hu v hv huv
+    have hle : c * ‖u - v‖ ≤ 0 := by
+      simpa [sub_eq_zero.mpr huv] using hlower u hu v hv
+    have hmul : c * ‖u - v‖ = 0 := le_antisymm hle
+      (mul_nonneg hc.le (norm_nonneg _))
+    have hnorm : ‖u - v‖ = 0 := (mul_eq_zero.mp hmul).resolve_left (ne_of_gt hc)
+    exact sub_eq_zero.mp (norm_eq_zero.mp hnorm)
+  rw [lipschitzOnWith_iff_dist_le_mul]
+  intro y hy z hz
+  rcases hy with ⟨u, hu, rfl⟩
+  rcases hz with ⟨v, hv, rfl⟩
+  rw [selectedInverseOnImage_apply_image f s hinj hu,
+    selectedInverseOnImage_apply_image f s hinj hv,
+    dist_eq_norm, dist_eq_norm,
+    Real.coe_toNNReal c⁻¹ (inv_nonneg.mpr hc.le)]
+  calc
+    ‖u - v‖ = c⁻¹ * (c * ‖u - v‖) := by
+      field_simp [ne_of_gt hc]
+    _ ≤ c⁻¹ * ‖f u - f v‖ :=
+      mul_le_mul_of_nonneg_left (hlower u hu v hv) (inv_nonneg.mpr hc.le)
+
+/-- The image selected by the restricted inverse is exactly the original
+cell.  This equality is what lets the image-measure inequality become a
+lower Hausdorff-mass bound rather than an estimate for a proxy set. -/
+theorem selectedInverseOnImage_image_image
+    {E F : Type*} [Zero E] (f : E → F) (s : Set E)
+    (hinj : Set.InjOn f s) :
+    selectedInverseOnImage f s '' (f '' s) = s := by
+  ext u
+  constructor
+  · rintro ⟨y, ⟨v, hv, rfl⟩, rfl⟩
+    rw [selectedInverseOnImage_apply_image f s hinj hv]
+    exact hv
+  · intro hu
+    refine ⟨f u, ⟨u, hu, rfl⟩, ?_⟩
+    exact selectedInverseOnImage_apply_image f s hinj hu
+
+/-- A two-sided metric cell provides the missing safe lower Hausdorff-mass
+bound.  This is obtained by applying the ordinary Lipschitz image inequality
+to the *actual restricted inverse* on the actual image.  It is a quantitative
+bi-Lipschitz estimate, not the nonlinear area formula: it does not identify
+the metric-Jacobian density or replace A3's exact equality. -/
+theorem hausdorffMeasure_domain_le_image_of_lower_secant
+    {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
+    [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
+    (f : E → F) (s : Set E) (c : ℝ) (hc : 0 < c)
+    (hinj : Set.InjOn f s)
+    (hlower : ∀ u ∈ s, ∀ v ∈ s, c * ‖u - v‖ ≤ ‖f u - f v‖)
+    {n : ℝ} (hn : 0 ≤ n) :
+    μH[n] s ≤ (Real.toNNReal c⁻¹ : ℝ≥0∞) ^ n * μH[n] (f '' s) := by
+  have hLip := lipschitzOnWith_selectedInverseOnImage_of_lower_secant f s c hc hlower
+  have hmass := hLip.hausdorffMeasure_image_le hn
+  rw [selectedInverseOnImage_image_image f s hinj] at hmass
+  exact hmass
+
+/-- The preceding generic inverse-image argument on the real NSR-S fixed
+slice.  The lower secant factor is kept explicit because it is supplied by
+the strict derivative metric cell, independently of the tangential
+metric-Jacobian window. -/
+theorem hausdorffMeasure_inverseTangentSlice_domain_le_image_of_lower_secant
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    [MeasurableSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    [BorelSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    (cell : Set (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+    (c : ℝ) (hc : 0 < c)
+    (hinj : Set.InjOn (inverseTangentSlice data hclean x) cell)
+    (hlower : ∀ u ∈ cell, ∀ v ∈ cell,
+      c * ‖u - v‖ ≤ ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖) :
+    μH[(finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ)] cell ≤
+      (Real.toNNReal c⁻¹ : ℝ≥0∞) ^
+          (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ) *
+        μH[(finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ)]
+          ((inverseTangentSlice data hclean x) '' cell) := by
+  exact hausdorffMeasure_domain_le_image_of_lower_secant
+    (inverseTangentSlice data hclean x) cell c hc hinj hlower (by positivity)
 
 /-- A Lipschitz restriction of the actual fixed-level inverse slice controls
 the Euclidean Hausdorff mass of its image by the corresponding intrinsic
@@ -62,8 +175,65 @@ theorem euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz
         (Measure.addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin n))) μH[(n : ℝ)] *
           μH[(n : ℝ)] cell) := by ac_rfl
 
+/-- The certified NSR-S metric cell yields an honest two-sided local raw
+Hausdorff-mass sandwich in one and the same physical slice.  The constants
+come respectively from the lower and upper secant estimates, so they do not
+silently reuse the ambient square determinant or the normal Gram.  This is
+the strongest fixed-level mass statement available before the exact nonlinear
+area formula: the metric-Jacobian window remains visible in the construction
+but is not falsely integrated here. -/
+theorem exists_compact_borel_inverseTangentSlice_twoSidedRawHausdorff_cell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    [MeasurableSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [BorelSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [MeasurableSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    [BorelSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (delta : ℝ) (hdelta : 0 < delta) (hdelta_lt_one : delta < 1) :
+    ∃ cell : Set (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker,
+      IsCompact cell ∧ MeasurableSet cell ∧
+      Set.InjOn (inverseTangentSlice data hclean x) cell ∧
+      (∀ u ∈ cell, inverseTangentSlice data hclean x u ∈ data.stratum alpha) ∧
+      μH[(finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ)] cell ≤
+        (Real.toNNReal (1 - delta)⁻¹ : ℝ≥0∞) ^
+            (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ) *
+          μH[(finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ)]
+            ((inverseTangentSlice data hclean x) '' cell) ∧
+      μH[(finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ)]
+          ((inverseTangentSlice data hclean x) '' cell) ≤
+        (Real.toNNReal (1 + delta) : ℝ≥0∞) ^
+            (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ) *
+          μH[(finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ)] cell := by
+  rcases exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
+      data hclean howner alpha hx target_to_ambient delta hdelta hdelta_lt_one with
+    ⟨_K, cell, hcompact, hmeas, _hlip, hinj, howned, hlower_pos, _hjac_pos,
+      hsec_lower, hsec_upper, _hjac_window⟩
+  have hupper_lip : LipschitzOnWith (Real.toNNReal (1 + delta))
+      (inverseTangentSlice data hclean x) cell := by
+    rw [lipschitzOnWith_iff_dist_le_mul]
+    intro u hu v hv
+    rw [dist_eq_norm, dist_eq_norm,
+      Real.coe_toNNReal (1 + delta) (by linarith : 0 ≤ 1 + delta)]
+    exact hsec_upper u hu v hv
+  have hupper_mass := hupper_lip.hausdorffMeasure_image_le
+    (d := (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ))
+    (by positivity)
+  exact ⟨cell, hcompact, hmeas, hinj, howned,
+    hausdorffMeasure_inverseTangentSlice_domain_le_image_of_lower_secant
+      data hclean x cell (1 - delta) hlower_pos hinj hsec_lower,
+    hupper_mass⟩
+
 end
 
 end VPSP.P2NSRSFixedLevelHausdorffBounds
 
 #print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz
+#print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.hausdorffMeasure_domain_le_image_of_lower_secant
+#print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.exists_compact_borel_inverseTangentSlice_twoSidedRawHausdorff_cell

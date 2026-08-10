@@ -148,6 +148,13 @@ fixed-level slice on any certified compact cell.  This contributes the finite
 local-mass half of later domination arguments, but it remains only an
 inequality and is never used as an ersatz `dH / J` formula.
 
+The same module now also derives a raw-Hausdorff lower estimate by applying
+the image inequality to the genuine inverse selected only on the injective
+slice image.  On the A2b cell the lower and upper secant estimates give a
+single-cell two-sided mass sandwich.  This eliminates local mass collapse but
+does not identify a Jacobian density, perform a normal rescaling, or permit
+the countable/pseudo-Fubini assembly.
+
 ## Parallel ambient-posterior route (not a substitute for coarea)
 
 There is a narrower route that can advance the **ambient finite-noise
