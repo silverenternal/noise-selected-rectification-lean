@@ -234,6 +234,13 @@ stratum label.  Thus any later cell-to-stratum mass estimate has one fixed
 label to discharge, while no off-fibre point is incorrectly called a stratum
 point.
 
+Finally, `zeroFibre_eq_iUnion_nearLevelCanonicalAllocatedStratumSlice` turns
+this into a single countable labelled zero-fibre decomposition.  It reuses the
+promoted N2 cells and their existing near-level coverage, so there is no
+second zero-fibre cover.  This is the exact bookkeeping interface for a
+future coarea proof to group physical slice integrals by literal stratum;
+the absent inequality is still a *mass* transfer, not an ownership issue.
+
 ### Fixed-rank minor route (historical alternative)
 
 The live Borel pivot frame must **not** be promoted to a continuous frame:
