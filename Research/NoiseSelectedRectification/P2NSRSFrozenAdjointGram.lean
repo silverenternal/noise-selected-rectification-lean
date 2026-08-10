@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSFrozenSliceKernel
+import Research.NoiseSelectedRectification.P1FiniteOutputNormalGram
 
 /-!
 # Fixed-codomain adjoint Gram field for an NSR-S frozen residual
@@ -16,6 +17,7 @@ namespace VPSP.P2NSRSFrozenAdjointGram
 
 open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P1RectangularNormalGram
+open VPSP.P1FiniteOutputNormalGram
 
 noncomputable section
 
@@ -70,6 +72,35 @@ theorem frozenAdjointGramFactor_eq_normalGramFactor_adjoint
     (Real.sqrt_sq_eq_abs
       (normalGramFactor (fderiv ℝ (derivativeRangeResidual f x) z).adjoint))
 
+/-- At the selected base point, the fixed-codomain field is exactly the
+frame-free residual Gram factor of the frozen residual.  This is an equality
+of the two *fixed-residual* descriptions.  It deliberately does not identify
+this factor with the normal factor of the varying original derivative away
+from the base point. -/
+theorem frozenAdjointGramFactor_eq_frozenResidualNormalGram
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    frozenAdjointGramFactor f x z =
+      residualNormalGramFactor (fderiv ℝ (derivativeRangeResidual f x) z) := by
+  rw [frozenAdjointGramFactor_eq_normalGramFactor_adjoint]
+  rfl
+
+/-- The selected frozen residual has a strictly positive fixed-codomain
+adjoint Gram factor.  This uses the genuine range-selected submersion theorem
+at the base point and therefore adds no separate Gram nondegeneracy axiom. -/
+theorem frozenAdjointGramFactor_pos_at_base
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    0 < frozenAdjointGramFactor f x x := by
+  rw [frozenAdjointGramFactor_eq_frozenResidualNormalGram]
+  exact residualNormalGramFactor_pos_of_submersion
+    (fderiv ℝ (derivativeRangeResidual f x) x)
+    (derivativeRangeResidual_submersion f hf x)
+
 /-- A surjective frozen derivative has strictly positive fixed-codomain
 adjoint Gram factor.  This is the positive centre bound used before turning
 an additive compact-cell modulus into a relative one. -/
@@ -119,6 +150,34 @@ theorem continuous_frozenAdjointGramFactor
     Continuous (frozenAdjointGramFactor f x) := by
   exact (continuous_frozenAdjointGramDet f hf x).sqrt
 
+/-- Positivity of the frozen Gram factor persists on one genuine ambient
+ball.  This is the finite-head lower-bound atom: its radius is derived from
+continuity and the base submersion, rather than supplied as a conditioning
+field. -/
+theorem exists_pos_radius_frozenAdjointGramFactor_pos_on_ball
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      0 < frozenAdjointGramFactor f x z := by
+  have hbase : 0 < frozenAdjointGramFactor f x x :=
+    frozenAdjointGramFactor_pos_at_base f hf x
+  have hcontinuous : ContinuousAt (fun z => frozenAdjointGramFactor f x z) x :=
+    (continuous_frozenAdjointGramFactor f hf x).continuousAt
+  obtain ⟨r, hr, hball⟩ := Metric.continuousAt_iff.mp hcontinuous
+    (frozenAdjointGramFactor f x x / 2) (half_pos hbase)
+  refine ⟨r, hr, ?_⟩
+  intro z hz
+  have hlt : |frozenAdjointGramFactor f x z -
+      frozenAdjointGramFactor f x x| <
+      frozenAdjointGramFactor f x x / 2 := by
+    simpa [Real.dist_eq] using hball hz
+  have hlower : -(frozenAdjointGramFactor f x x / 2) <
+      frozenAdjointGramFactor f x z - frozenAdjointGramFactor f x x :=
+    (abs_lt.mp hlt).1
+  linarith
+
 /-- The preceding fixed-codomain determinant has an explicit local modulus:
 every positive tolerance is met on a positive ambient ball.  The later
 finite-head refinement applies this fact finitely many times; it does not use
@@ -143,6 +202,9 @@ end VPSP.P2NSRSFrozenAdjointGram
 #print axioms VPSP.P2NSRSFrozenAdjointGram.continuous_frozenAdjointGramDet
 #print axioms VPSP.P2NSRSFrozenAdjointGram.frozenAdjointGramDet_eq_normalGramFactor_adjoint_sq
 #print axioms VPSP.P2NSRSFrozenAdjointGram.frozenAdjointGramFactor_eq_normalGramFactor_adjoint
+#print axioms VPSP.P2NSRSFrozenAdjointGram.frozenAdjointGramFactor_eq_frozenResidualNormalGram
+#print axioms VPSP.P2NSRSFrozenAdjointGram.frozenAdjointGramFactor_pos_at_base
+#print axioms VPSP.P2NSRSFrozenAdjointGram.exists_pos_radius_frozenAdjointGramFactor_pos_on_ball
 #print axioms VPSP.P2NSRSFrozenAdjointGram.normalGramFactor_adjoint_pos_of_range_eq_top
 #print axioms VPSP.P2NSRSFrozenAdjointGram.continuous_frozenAdjointGramFactor
 #print axioms VPSP.P2NSRSFrozenAdjointGram.exists_pos_radius_frozenAdjointGramDet_sub_lt
