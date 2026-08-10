@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2InverseResidualChartCoV
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Positive product residuals: a reusable local P2-G1 class
@@ -281,6 +282,33 @@ theorem integralOn_positiveProductDirectCoordinate_image_eq_integralOn_normalGra
   rw [fderiv_positiveProductDirectCoordinate_det scale scaleDeriv p (hscale p.1),
     abs_of_pos (hpositive p.1), positiveProduct_normalGramFactor scale hpositive]
 
+/-- The global positive-product calibration admits the exact tangential--normal
+Fubini form on every measurable product cell.  The integrability hypothesis
+is explicit and the normal Gram is retained inside the integrand: this is a
+proved product-model rescaling identity, not a declaration of general NSR-S
+coarea or posterior convergence. -/
+theorem integralOn_positiveProductDirectCoordinate_productImage_eq_iterated_normalGram
+    (scale scaleDeriv : ℝ → ℝ)
+    (hscale : ∀ s, HasDerivAt scale (scaleDeriv s) s)
+    (hpositive : ∀ s, 0 < scale s)
+    [hvolume : Measure.IsAddHaarMeasure (volume : Measure (ℝ × ℝ))]
+    (s t : Set ℝ) (hs : MeasurableSet s) (ht : MeasurableSet t)
+    (g : ℝ × ℝ → ℝ)
+    (hintegrable : IntegrableOn
+      (fun p : ℝ × ℝ => normalGramFactor (positiveProductNormalDerivative scale p.1) *
+        g (positiveProductDirectCoordinate scale p))
+      (s ×ˢ t) ((volume : Measure ℝ).prod volume)) :
+    ∫ q in positiveProductDirectCoordinate scale '' (s ×ˢ t), g q =
+      ∫ a in s, ∫ w in t,
+        normalGramFactor (positiveProductNormalDerivative scale a) *
+          g (positiveProductDirectCoordinate scale (a, w)) := by
+  rw [integralOn_positiveProductDirectCoordinate_image_eq_integralOn_normalGram
+    scale scaleDeriv hscale hpositive (s ×ˢ t) (hs.prod ht) g]
+  simpa only [Measure.volume_eq_prod] using
+    (setIntegral_prod
+      (fun p : ℝ × ℝ => normalGramFactor (positiveProductNormalDerivative scale p.1) *
+        g (positiveProductDirectCoordinate scale p)) hintegrable)
+
 theorem positiveProduct_inverseNormal_abs_det (scale : ℝ → ℝ)
     (hscale : ∀ s, 0 < scale s) (s : ℝ) :
     |(positiveProductInverseNormalDerivative scale s).det| =
@@ -315,5 +343,6 @@ end VPSP.P2PositiveProductNormalChart
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProductCoordinateHomeomorph
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_image_eq_integralOn_actualDerivative
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_image_eq_integralOn_normalGram
+#print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProductDirectCoordinate_productImage_eq_iterated_normalGram
 #print axioms VPSP.P2PositiveProductNormalChart.positiveProduct_inverseNormal_abs_det
 #print axioms VPSP.P2PositiveProductNormalChart.integralOn_positiveProduct_inverseNormalChart

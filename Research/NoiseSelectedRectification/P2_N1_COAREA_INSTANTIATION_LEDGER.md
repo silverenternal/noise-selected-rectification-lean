@@ -79,6 +79,17 @@ from an explicitly triangular product residual
 to an arbitrary NSR-S inverse chart still requires the nonlinear Hausdorff
 coarea theorem above.
 
+The product calibration now also has an exact finite-cell Fubini identity:
+`integralOn_positiveProductDirectCoordinate_productImage_eq_iterated_normalGram`
+combines the actual two-dimensional COV formula with Mathlib's
+`setIntegral_prod`. For a measurable product cell `s × t` and an explicitly
+integrable observable, it writes the physical integral as the iterated
+tangential--normal integral with the literal `normalGramFactor` retained in
+the integrand. This closes the product-model Fubini/rescaling atom with no
+coarea axiom, posterior normalizer, or unproved interchange of integrals. It
+is a calibration only: general NSR-S still needs a verified product
+parametrisation and the fixed-level Hausdorff bridge.
+
 The direct-chart part of item (1) is now a proved Lean object, not an
 informal compactness assertion: `P2NSRSLocalCOVCell`
 `exists_compact_lipschitz_subcell_of_source_subset` takes any selected
