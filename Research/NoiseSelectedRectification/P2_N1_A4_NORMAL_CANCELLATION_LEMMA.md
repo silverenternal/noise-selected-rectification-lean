@@ -210,6 +210,17 @@ restriction itself.  Thus the residual-side normal-volume factor in C3/C4 is
 closed; the remaining step is to factor the full ambient inverse volume into
 this normal factor and the fixed-slice tangential factor.
 
+There is now no ambiguity between that projected construction and the
+intrinsic inverse.  The new checked theorem
+`frozenResidualNormalRightInverse_eq_canonicalNormalRestrictionEquiv_symm`
+identifies the Gram-projected, normal-valued C6 right inverse *exactly* with
+the inverse of the true restriction
+\(DR|_{N_u}:N_u\to\operatorname{range}DR\).  Hence the reciprocal factor is
+not attached to an auxiliary pseudoinverse: it is the metric determinant of
+the canonical normal inverse.  The sole open algebraic step remains the
+orthogonal exterior-volume factorisation for its direct sum with the actual
+tangent derivative.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;

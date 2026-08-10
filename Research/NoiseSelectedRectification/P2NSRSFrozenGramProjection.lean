@@ -410,6 +410,38 @@ theorem canonicalNormalRestriction_comp_frozenResidualNormalRightInverse_eq_id
       B L hsubmersion hright)
   simpa [ContinuousLinearMap.comp_apply] using happly
 
+/-- The projected Gram right inverse is not merely some normal-valued right
+inverse: it is exactly the inverse of the derivative restricted to the
+canonical normal space.  This identifies the C7 construction with the
+intrinsic normal inverse used by the fixed-slice geometry. -/
+theorem frozenResidualNormalRightInverse_eq_canonicalNormalRestrictionEquiv_symm
+    {E G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hsubmersion : B.toLinearMap.range = ⊤)
+    (hright : B.comp L = ContinuousLinearMap.id ℝ G) :
+    (frozenResidualNormalRightInverse B L hsubmersion).toLinearMap =
+      (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+        B hsubmersion).symm.toLinearMap := by
+  apply LinearMap.ext
+  intro g
+  apply VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction_injective B
+  have hleft := congrArg (fun T : G →L[ℝ] G => T g)
+    (canonicalNormalRestriction_comp_frozenResidualNormalRightInverse_eq_id
+      B L hsubmersion hright)
+  have hright_apply :
+      VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction B
+        ((VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+          B hsubmersion).symm g) = g := by
+    change (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+      B hsubmersion)
+        ((VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+          B hsubmersion).symm g) = g
+    exact (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+      B hsubmersion).apply_symm_apply g
+  simpa [ContinuousLinearMap.comp_apply] using hleft.trans hright_apply.symm
+
 /-- Exact normal-volume reciprocal identity for the canonical normal-valued
 right inverse.  This is a finite-dimensional determinant theorem, not yet a
 nonlinear fixed-slice or coarea statement. -/
@@ -1134,6 +1166,7 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.continuousAt_frozenResidualKernelProjector_at_base
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_frozenResidualKernelProjector_sub_norm_lt
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_common_pos_radius_frozenResidualKernelProjector_sub_norm_lt
+#print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualNormalRightInverse_eq_canonicalNormalRestrictionEquiv_symm
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_normal_starProjection_of_submersion
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_at_base_eq_original_normalProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenAmbientBaseNormalProjection_at_base
