@@ -19,6 +19,8 @@ open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P1OrthogonalSubmersionProductChart
 open VPSP.P1RankSelectedInverseTubeDifferential
 open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1RankSelectedProductChartRegularity
+open VPSP.P1RankSelectedProductCoV
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSFixedLevelSlice
@@ -53,6 +55,99 @@ theorem fderiv_comp_eq_zero_of_eventuallyEq_const
   intro v
   have happly := congrArg (fun L : E →L[ℝ] B => L v) hderiv
   simpa using happly
+
+/-- A companion inverse-chart calculus atom.  It turns an actual local
+right-inverse relation into the derivative identity needed to identify the
+frozen residual kernel.  It is stated independently of NSR-S so that the
+later rank argument has no hidden geometric premise. -/
+theorem fderiv_comp_eq_id_of_eventuallyEq_id
+    {E A : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (G : A → E) (H : E → A) (u : E)
+    (hforward : HasFDerivAt G (fderiv ℝ G (H u)) (H u))
+    (hinverse : HasFDerivAt H (fderiv ℝ H u) u)
+    (hvalue : (fun v => G (H v)) =ᶠ[𝓝 u] id) :
+    (fderiv ℝ G (H u)).toLinearMap.comp (fderiv ℝ H u).toLinearMap =
+      LinearMap.id := by
+  have hcomp : HasFDerivAt (fun v => G (H v))
+      ((fderiv ℝ G (H u)).comp (fderiv ℝ H u)) u := by
+    exact hforward.comp u hinverse
+  have hid : HasFDerivAt (id : E → E) (ContinuousLinearMap.id ℝ E) u :=
+    hasFDerivAt_id u
+  have hsame : HasFDerivAt (fun v => G (H v)) (ContinuousLinearMap.id ℝ E) u := by
+    exact hid.congr_of_eventuallyEq hvalue
+  have hderiv : (fderiv ℝ G (H u)).comp (fderiv ℝ H u) =
+      ContinuousLinearMap.id ℝ E := hcomp.unique hsame
+  exact congrArg ContinuousLinearMap.toLinearMap hderiv
+
+/-- On a point where the actual rank-selected chart inverse is `C¹`, the
+derivatives of the chart and its literal inverse compose to the identity.
+This exposes the inverse differential relation required for the frozen-kernel
+half of J2; it is not yet a statement about the true forward kernel. -/
+theorem fderiv_rankSelectedOrthogonalProductChart_comp_fderiv_symm_eq_id
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (target_to_ambient :
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) ≃L[ℝ] E)
+    (u : ((fderiv ℝ f x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker))
+    (hu : u ∈ (rankSelectedOrthogonalProductChart f hf x).target)
+    (hdet : (fderiv ℝ (ambientizedRankSelectedProductChart f hf x target_to_ambient)
+      ((rankSelectedOrthogonalProductChart f hf x).symm u)).det ≠ 0) :
+    (fderiv ℝ (rankSelectedOrthogonalProductChart f hf x)
+      ((rankSelectedOrthogonalProductChart f hf x).symm u)).toLinearMap.comp
+      (fderiv ℝ (rankSelectedOrthogonalProductChart f hf x).symm u).toLinearMap =
+        LinearMap.id := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  have hchart_diff : Differentiable ℝ chart := by
+    rw [← rankSelectedProductCoordinate_eq_chart f hf x]
+    exact (contDiff_rankSelectedProductCoordinate f hf x).differentiable one_ne_zero
+  have hforward : HasFDerivAt chart (fderiv ℝ chart (chart.symm u)) (chart.symm u) :=
+    (hchart_diff (chart.symm u)).hasFDerivAt
+  have hinverse : HasFDerivAt chart.symm (fderiv ℝ chart.symm u) u :=
+    ((contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
+      f hf x target_to_ambient u hu hdet).differentiableAt (by norm_num)).hasFDerivAt
+  have hvalue : (fun v => chart (chart.symm v)) =ᶠ[𝓝 u] id :=
+    chart.eventually_right_inverse hu
+  exact fderiv_comp_eq_id_of_eventuallyEq_id chart chart.symm u hforward hinverse hvalue
+
+/-- The reverse derivative identity on the literal source side.  Together
+with the preceding target-side identity, this gives a genuine local inverse
+differential pair rather than merely a nonzero determinant slogan. -/
+theorem fderiv_rankSelectedOrthogonalProductChart_symm_comp_fderiv_eq_id
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x z : E)
+    (target_to_ambient :
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) ≃L[ℝ] E)
+    (hz : z ∈ (rankSelectedOrthogonalProductChart f hf x).source)
+    (hdet : (fderiv ℝ (ambientizedRankSelectedProductChart f hf x target_to_ambient) z).det ≠ 0) :
+    (fderiv ℝ (rankSelectedOrthogonalProductChart f hf x).symm
+      ((rankSelectedOrthogonalProductChart f hf x) z)).toLinearMap.comp
+      (fderiv ℝ (rankSelectedOrthogonalProductChart f hf x) z).toLinearMap =
+        LinearMap.id := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  have hy : chart z ∈ chart.target := chart.map_source hz
+  have hdet_target : (fderiv ℝ
+      (ambientizedRankSelectedProductChart f hf x target_to_ambient)
+      (chart.symm (chart z))).det ≠ 0 := by
+    rw [chart.left_inv hz]
+    exact hdet
+  have hforward : HasFDerivAt chart (fderiv ℝ chart z) z := by
+    rw [← rankSelectedProductCoordinate_eq_chart f hf x]
+    exact ((contDiff_rankSelectedProductCoordinate f hf x).differentiable one_ne_zero z).hasFDerivAt
+  have hinverse : HasFDerivAt chart.symm (fderiv ℝ chart.symm (chart z)) (chart z) := by
+    exact ((contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
+      f hf x target_to_ambient (chart z) hy hdet_target).differentiableAt (by norm_num)).hasFDerivAt
+  have hvalue : (fun v => chart.symm (chart v)) =ᶠ[𝓝 z] id :=
+    chart.eventually_left_inverse hz
+  exact fderiv_comp_eq_id_of_eventuallyEq_id chart.symm chart z hinverse hforward hvalue
 
 /-- At the selected slice base, an owned local stratum makes the true forward
 map locally constant along the slice.  Hence the base tangent block belongs
@@ -144,3 +239,5 @@ end VPSP.P2NSRSFrozenSliceKernel
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_of_eventually_mem_stratum
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_inverseTangentSlice_apply_mem_forward_ker_of_eventually_mem_stratum
 #print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_on_ball
+#print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_rankSelectedOrthogonalProductChart_comp_fderiv_symm_eq_id
+#print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_rankSelectedOrthogonalProductChart_symm_comp_fderiv_eq_id

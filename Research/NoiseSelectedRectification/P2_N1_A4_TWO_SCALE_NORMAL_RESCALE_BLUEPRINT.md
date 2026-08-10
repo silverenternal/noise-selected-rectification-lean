@@ -130,6 +130,22 @@ Its pointwise companion records this as
 \(D\tau(u)v\in\ker DF(\tau(u))\), so the later rank-nullity step can use a
 direct kernel membership certificate rather than replaying a chain-rule
 argument.
+
+`P2NSRSFrozenSliceKernel` additionally verifies both derivative inverse
+relations for the actual rank-selected chart wherever its ambientized
+determinant is nonzero:
+
+\[
+  D\Gamma(\Gamma^{-1}q)D\Gamma^{-1}(q)=I,
+  \qquad
+  D\Gamma^{-1}(\Gamma z)D\Gamma(z)=I.
+\]
+
+Thus the remaining kernel-equality proof can legitimately express an
+arbitrary vector in the frozen residual kernel through the tangent block of
+the inverse chart.  What remains is to carry that representation through the
+owned *fixed-level* slice; no statement here identifies normal factors merely
+from invertibility of the full chart.
 It is deliberately only this inclusion: equality of the two kernels, rank
 stability of the frozen residual, and the resulting finite-head Gram modulus
 remain the next J2 theorem, rather than being inferred from a base-point
