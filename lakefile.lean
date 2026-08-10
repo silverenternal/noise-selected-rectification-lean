@@ -419,6 +419,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSDerivedNormalScale,
     `Research.NoiseSelectedRectification.P2NSRSDerivedLocalGeometry,
     `Research.NoiseSelectedRectification.P2NSRSClosedGridTaylor,
+    `Research.NoiseSelectedRectification.P2NSRSIntrinsicGqBudget,
     `Research.NoiseSelectedRectification.P2NSRSPivotNormalScale,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelSlice,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelHausdorffBounds,

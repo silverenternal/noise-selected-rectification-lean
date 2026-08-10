@@ -1,0 +1,77 @@
+# N2 intrinsic-budget bridge
+
+## Exact node
+
+For the literal NSR-S decomposition `stratum : iota -> Set R^d`, define
+
+\[
+ M_\alpha(F,q)=\int_{S_\alpha}
+   G_q^{\mathrm{closed}}(F;s)\,d\mathcal H^{d_\alpha}(s),
+ \qquad
+ G_q^{\mathrm{closed}}=
+ \frac{e^{-\lVert s\rVert^2/2}}{J(s)}
+ \left[1+u(s)^{-q}+
+ \left(\frac{K(s)+1}{\sigma(s)}\right)^q+
+ \left(\frac{K(s)+1}{\sigma(s)^2}\right)^q\right].
+\]
+
+Here `u`, `K`, and `sigma` are the least closed-grid radius, remainder, and
+finite-pivot Cramer scale already derived from the literal `C²` forward map;
+`J` is its derived normal Gram factor.  The condition is
+
+\[
+  \sum_\alpha M_\alpha(F,q)<\infty.
+\]
+
+`P2NSRSIntrinsicGqBudget.lean` makes this exact quantity a Lean proposition
+over literal Hausdorff stratum measures.  It proves only the valid consequence
+that the `toNNReal` stratum masses are summable.  It does **not** claim that
+`C²` alone proves the budget.
+
+## Why the condition is necessary to state
+
+The classical coarea formula identifies the normal Jacobian as the factor
+relating ambient and level-set integrals, but it does not turn arbitrary
+noncompact `C²` fibres into finite Gaussian inverse-Jacobian mass.  The
+existing escaping witness is the project-side falsification test: local
+regularity can hold while global posterior mass escapes.  Thus replacing this
+condition by an undeclared chartwise `Summable` sequence would hide precisely
+the global hypothesis that the theorem needs.
+
+## Dependencies and next proof edges
+
+1. **Closed now:** the pointwise field is Borel and the one budget yields a
+   summable sequence of literal stratum masses.
+2. **N1/A3 (open):** prove, or externally cite in the human theorem, the
+   compact injective nonlinear area/coarea identity in the project
+   Euclidean-Hausdorff normalization.  Current Lean has only square COV and
+   two-sided bi-Lipschitz Hausdorff bounds.
+3. **N1/A4 (open):** transfer the field through a named normal product cell,
+   with distortion bounded by this same `G_q`.
+4. **N2 (open):** use the resulting local bound to inject allocated physical
+   cells into `M_alpha`; then P1's existing one-integral tail machinery yields
+   the shared numerator/denominator tail.
+5. **Positive-instance gate:** prove the periodic mixed witness satisfies the
+   budget from its literal bounded geometry and Gaussian packing.  Do not
+   promote the generic theorem before this gate closes.
+
+## External theorem boundary
+
+The human proof may cite Federer's coarea formula only with its rectifiability,
+measurability, and Jacobian hypotheses instantiated on each compact canonical
+cell.  The standard formula is described by the [Encyclopedia of
+Mathematics](https://encyclopediaofmath.org/wiki/Coarea_formula).  Mathlib's
+[Hausdorff API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Hausdorff.html)
+defines the relevant measure, while the checked project boundary currently
+contains linear Hausdorff image formulas and square change-of-variables, not a
+nonlinear coarea theorem.  No axiom is introduced for that gap.
+
+## Falsification gate
+
+Reject any proposed continuation that:
+
+- adds a `Summable` cell sequence or an atlas field to `NSRSFibreSkeleton`;
+- replaces Hausdorff stratum mass by ambient Lebesgue mass;
+- treats the product calibration as a proof for arbitrary NSR-S geometry; or
+- claims the budget from local `C²` regularity without a positive-instance
+  proof.
