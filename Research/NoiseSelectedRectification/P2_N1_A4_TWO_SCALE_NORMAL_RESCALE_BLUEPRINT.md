@@ -415,11 +415,22 @@ change-of-variables/area calculation.  It does not assert that calculation:
 the remaining obstruction is normal/Hausdorff disintegration, not an implicit
 max-norm-to-L² substitution.
 
+`P2NSRSEuclideanInverseCOV` then applies Mathlib's ordinary square COV on
+this cell in the only type-correct form: it pulls the `WithLp 2` cell back
+through the actual base Euclidean rank-selected derivative equivalence and
+changes variables through `Xi ∘ DΦ_x`.  This gives a literal ambient-volume
+identity with the full Jacobian `|det D(Xi ∘ DΦ_x)|`; no arbitrary ambient
+equivalence, raw-product determinant, or invisible normal-volume factor is
+used.  The formula is a completed COV node, but it is intentionally **not**
+called the selected-fibre formula.  The remaining A3/A4 task is to pass from
+this ambient formula to the fixed normal slice and identify the resulting
+pointwise coefficient with `dH / J_F`.
+
 Still required for the general theorem:
 
-1. apply the nonlinear joint change-of-variables/area calculation on the
-   now-compatible compact, literally owned Euclidean inverse cell; this is a
-   genuine analytic statement, not a cosmetic coordinate transport;
+1. derive the fixed-normal-slice area identity from the completed ambient COV
+   node and Simon's injective area formula, retaining the live tangent
+   Jacobian and the J2 normal-Gram comparison;
 2. connect the checked finite selected-head theorem to the *actual* finite
    physical/`G_q` head chosen by the one-budget truncation; this is an
    interface and measure-bookkeeping step, not a second local Jacobian proof;
