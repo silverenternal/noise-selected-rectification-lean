@@ -103,6 +103,24 @@ not a single-output-minor selector: it builds an orthonormal source normal
 frame and its left inverse from the full output Gram matrix, so an apparent
 `sin(πs)` coordinate zero is not by itself a scale singularity.
 
+The coordinate issue behind that statement is now also closed at the literal
+derivative level. `P2NSRSPositiveWitnessOwnership` bundles
+`planeToPair` and `pairToPlane` as continuous linear maps, proves the true
+Fréchet chain rule for the transported residual, and derives at every isolated
+root the native Euclidean estimate
+
+\[
+  2^{-1/2}\lVert u\rVert
+  \leq \lVert D F_{\mathrm{plane}}(z_n)u\rVert .
+\]
+
+It is obtained from the raw product-coordinate lower bound and the explicit
+window `max-norm ≤ Euclidean-norm ≤ sqrt(2) max-norm`; no coordinate is called
+an isometry.  This proves uniform full-rank geometry at the roots, but it is
+deliberately **not** yet a bound for the selected Borel Cramer frame or for the
+least closed-grid Taylor selector.  Those two live reductions remain the next
+proof edge.
+
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
 \[

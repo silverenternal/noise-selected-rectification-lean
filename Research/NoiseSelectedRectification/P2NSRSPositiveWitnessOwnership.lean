@@ -36,6 +36,29 @@ def planeToPair (x : Plane) : ℝ × ℝ :=
 def pairToPlane (x : ℝ × ℝ) : Plane :=
   (EuclideanSpace.equiv (Fin 2) ℝ).symm ![x.1, x.2]
 
+/-- The product-to-plane transport as an explicit continuous linear map.
+The witness originally used plain functions because only the fibre geometry
+was needed there.  The bundled form is added for the NSR-S derivative route:
+it makes the Euclidean/product transport visible rather than silently
+identifying their norms. -/
+noncomputable def pairToPlaneLinear : (ℝ × ℝ) →L[ℝ] Plane :=
+  (EuclideanSpace.equiv (Fin 2) ℝ).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.pi fun i : Fin 2 =>
+      if i = 0 then ContinuousLinearMap.fst ℝ ℝ ℝ else ContinuousLinearMap.snd ℝ ℝ ℝ)
+
+/-- The reverse coordinate transport as an explicit continuous linear map. -/
+noncomputable def planeToPairLinear : Plane →L[ℝ] (ℝ × ℝ) :=
+  ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).prod
+    (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)))
+
+theorem pairToPlaneLinear_apply (x : ℝ × ℝ) : pairToPlaneLinear x = pairToPlane x := by
+  apply (EuclideanSpace.equiv (Fin 2) ℝ).injective
+  ext i
+  fin_cases i <;> simp [pairToPlaneLinear, pairToPlane]
+
+theorem planeToPairLinear_apply (x : Plane) : planeToPairLinear x = planeToPair x := by
+  apply Prod.ext <;> simp [planeToPairLinear, planeToPair]
+
 theorem planeToPair_pairToPlane (x : ℝ × ℝ) : planeToPair (pairToPlane x) = x := by
   apply Prod.ext <;> simp [planeToPair, pairToPlane]
 
@@ -47,6 +70,53 @@ theorem pairToPlane_planeToPair (x : Plane) : pairToPlane (planeToPair x) = x :=
 theorem pairToPlane_injective : Function.Injective pairToPlane := by
   intro x y hxy
   simpa only [planeToPair_pairToPlane] using congrArg planeToPair hxy
+
+/-- Each literal Euclidean coordinate is controlled by the ambient norm. -/
+theorem abs_planeToPair_fst_le_norm (x : Plane) : |(planeToPair x).1| ≤ ‖x‖ := by
+  change ‖x.ofLp 0‖ ≤ ‖x‖
+  exact PiLp.norm_apply_le _ _
+
+/-- The second coordinate bound is recorded separately so later transport
+arguments do not appeal to an implicit coordinate symmetry. -/
+theorem abs_planeToPair_snd_le_norm (x : Plane) : |(planeToPair x).2| ≤ ‖x‖ := by
+  change ‖x.ofLp 1‖ ≤ ‖x‖
+  exact PiLp.norm_apply_le _ _
+
+/-- The native product max norm is bounded by the actual Euclidean norm. -/
+theorem prod_norm_le_norm_pairToPlane (w : ℝ × ℝ) : ‖w‖ ≤ ‖pairToPlane w‖ := by
+  rw [Prod.norm_def]
+  apply max_le
+  · have h := abs_planeToPair_fst_le_norm (pairToPlane w)
+    simpa [planeToPair_pairToPlane] using h
+  · have h := abs_planeToPair_snd_le_norm (pairToPlane w)
+    simpa [planeToPair_pairToPlane] using h
+
+/-- The reverse transport has the explicit dimension-two comparison constant
+`sqrt 2`; raw product coordinates are not treated as Euclidean isometries. -/
+theorem norm_pairToPlane_le_sqrt_two_prod_norm (w : ℝ × ℝ) :
+    ‖pairToPlane w‖ ≤ Real.sqrt 2 * ‖w‖ := by
+  have hw1 : |w.1| ≤ ‖w‖ := by
+    rw [Prod.norm_def]
+    exact le_max_left _ _
+  have hw2 : |w.2| ≤ ‖w‖ := by
+    rw [Prod.norm_def]
+    exact le_max_right _ _
+  have hw1sq : w.1 ^ 2 ≤ ‖w‖ ^ 2 := by
+    have := (sq_le_sq₀ (abs_nonneg w.1) (norm_nonneg w)).mpr hw1
+    simpa [sq_abs] using this
+  have hw2sq : w.2 ^ 2 ≤ ‖w‖ ^ 2 := by
+    have := (sq_le_sq₀ (abs_nonneg w.2) (norm_nonneg w)).mpr hw2
+    simpa [sq_abs] using this
+  have hplane_sq : ‖pairToPlane w‖ ^ 2 ≤ 2 * ‖w‖ ^ 2 := by
+    rw [EuclideanSpace.real_norm_sq_eq]
+    simp [pairToPlane]
+    nlinarith
+  have hsqrt : (Real.sqrt 2) ^ 2 = 2 := by norm_num
+  have hright_nonneg : 0 ≤ Real.sqrt 2 * ‖w‖ := by positivity
+  have hsquares : ‖pairToPlane w‖ ^ 2 ≤ (Real.sqrt 2 * ‖w‖) ^ 2 := by
+    rw [mul_pow, hsqrt]
+    exact hplane_sq
+  exact (sq_le_sq₀ (norm_nonneg _) hright_nonneg).mp hsquares
 
 theorem continuous_planeToPair : Continuous planeToPair := by
   unfold planeToPair
@@ -73,6 +143,62 @@ theorem contDiff_pairToPlane : ContDiff ℝ 2 pairToPlane := by
   · simpa using (contDiff_snd : ContDiff ℝ 2 (fun z : ℝ × ℝ => z.2))
 
 def periodicPlaneForward (x : Plane) : Plane := pairToPlane (periodicMixedForward (planeToPair x))
+
+/-- The transported periodic residual has the literal chain-rule derivative
+in the actual Euclidean NSR-S ambient.  This is the bridge which lets later
+normal-Gram and Cramer arguments consume the product witness's explicit
+derivative without treating the product max norm as Euclidean. -/
+theorem hasFDerivAt_periodicPlaneForward (x : Plane) :
+    HasFDerivAt periodicPlaneForward
+      (pairToPlaneLinear.comp
+        ((periodicMixedForwardDerivative (planeToPair x)).comp planeToPairLinear)) x := by
+  have hpre : HasFDerivAt planeToPair planeToPairLinear x := by
+    have hfun : planeToPair = planeToPairLinear := by
+      funext y
+      exact (planeToPairLinear_apply y).symm
+    simpa only [hfun] using planeToPairLinear.hasFDerivAt
+  have hmiddle : HasFDerivAt periodicMixedForward
+      (periodicMixedForwardDerivative (planeToPair x)) (planeToPair x) :=
+    hasFDerivAt_periodicMixedForward (planeToPair x)
+  have hpost : HasFDerivAt pairToPlane pairToPlaneLinear
+      (periodicMixedForward (planeToPair x)) := by
+    have hfun : pairToPlane = pairToPlaneLinear := by
+      funext y
+      exact (pairToPlaneLinear_apply y).symm
+    simpa only [hfun] using pairToPlaneLinear.hasFDerivAt
+  exact hpost.comp x (hmiddle.comp x hpre)
+
+/-- At every isolated periodic branch, the actual Euclidean derivative keeps
+a uniform lower metric scale.  The factor `sqrt 2` is exactly the recorded
+product-to-Euclidean norm comparison; it is not an unproved coordinate
+isometry.  This is the native quantitative input required before the live
+Cramer and normal-Gram factors can be bounded uniformly. -/
+theorem inv_sqrt_two_norm_le_periodicPlaneDerivative_at_isolatedPoint
+    (n : ℤ) (u : Plane) :
+    (Real.sqrt 2)⁻¹ * ‖u‖ ≤
+      ‖(pairToPlaneLinear.comp
+        ((periodicMixedForwardDerivative (periodicIsolatedPoint n)).comp planeToPairLinear)) u‖ := by
+  have hsqrt : 0 < Real.sqrt 2 := by positivity
+  have htransport : ‖u‖ ≤ Real.sqrt 2 * ‖planeToPair u‖ := by
+    have h := norm_pairToPlane_le_sqrt_two_prod_norm (planeToPair u)
+    simpa only [pairToPlane_planeToPair] using h
+  have hinv : (Real.sqrt 2)⁻¹ * ‖u‖ ≤ ‖planeToPair u‖ := by
+    rw [mul_comm, ← div_eq_mul_inv, div_le_iff₀ hsqrt]
+    simpa only [mul_comm] using htransport
+  have hraw : ‖planeToPair u‖ ≤
+      ‖periodicMixedForwardDerivative (periodicIsolatedPoint n) (planeToPair u)‖ :=
+    norm_le_periodicMixedForwardDerivative_at_isolatedPoint n (planeToPair u)
+  have houtput : ‖periodicMixedForwardDerivative (periodicIsolatedPoint n) (planeToPair u)‖ ≤
+      ‖pairToPlane (periodicMixedForwardDerivative (periodicIsolatedPoint n) (planeToPair u))‖ :=
+    prod_norm_le_norm_pairToPlane _
+  calc
+    (Real.sqrt 2)⁻¹ * ‖u‖ ≤ ‖planeToPair u‖ := hinv
+    _ ≤ ‖periodicMixedForwardDerivative (periodicIsolatedPoint n) (planeToPair u)‖ := hraw
+    _ ≤ ‖pairToPlane (periodicMixedForwardDerivative (periodicIsolatedPoint n) (planeToPair u))‖ := houtput
+    _ = ‖(pairToPlaneLinear.comp
+        ((periodicMixedForwardDerivative (periodicIsolatedPoint n)).comp planeToPairLinear)) u‖ := by
+      congr 1
+      simp only [ContinuousLinearMap.comp_apply, planeToPairLinear_apply, pairToPlaneLinear_apply]
 
 def periodicPlaneTarget : Plane := pairToPlane (0, 0)
 
@@ -309,3 +435,5 @@ end VPSP.P2NSRSPositiveWitnessOwnership
 
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.periodicNSRSSkeleton_hasLocalStratumOwnership
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.nonperiodicNSRSSkeleton_hasLocalStratumOwnership
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.hasFDerivAt_periodicPlaneForward
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.inv_sqrt_two_norm_le_periodicPlaneDerivative_at_isolatedPoint

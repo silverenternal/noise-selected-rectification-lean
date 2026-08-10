@@ -22,13 +22,6 @@ open VPSP.P2NSRSPositiveWitnessOwnership
 
 noncomputable section
 
-/-- A coordinate of the actual Euclidean `Plane` is bounded by its Euclidean
-norm.  This uses the `PiLp` norm on `EuclideanSpace`; it deliberately does
-not identify the target product's max norm with the ambient norm. -/
-theorem abs_planeToPair_fst_le_norm (x : Plane) : |(planeToPair x).1| ≤ ‖x‖ := by
-  change ‖x.ofLp 0‖ ≤ ‖x‖
-  exact PiLp.norm_apply_le _ _
-
 /-- The genuine Gaussian factor in the live NSR-S integrand at the `n`-th
 isolated branch is bounded by the corresponding integer Gaussian.  This is
 an ambient-Euclidean statement, so it remains valid independently of how a
@@ -52,5 +45,4 @@ end
 
 end VPSP.P2NSRSPeriodicBudgetGeometry
 
-#print axioms VPSP.P2NSRSPeriodicBudgetGeometry.abs_planeToPair_fst_le_norm
 #print axioms VPSP.P2NSRSPeriodicBudgetGeometry.periodicIsolated_gaussianWeight_le_integerGaussian

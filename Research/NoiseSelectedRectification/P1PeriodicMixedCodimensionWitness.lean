@@ -280,9 +280,47 @@ theorem periodicMixedForwardDerivative_det_at_isolatedPoint_ne_zero (n : ℤ) :
   rw [periodicMixedForwardDerivative_det_at_isolatedPoint]
   exact mul_ne_zero Real.pi_ne_zero (zpow_ne_zero _ (by norm_num))
 
+/-- The isolated derivative has a uniform, coordinate-independent volume
+scale: orientation alternates with the integer root, while the absolute
+Jacobian is always `pi`.  This is the raw full-rank geometry later consumed
+by the NSR-S live-Cramer bound; it is deliberately stated before any choice
+of Borel pivot frame. -/
+theorem abs_periodicMixedForwardDerivative_det_at_isolatedPoint (n : ℤ) :
+    |(periodicMixedForwardDerivative (periodicIsolatedPoint n)).det| = Real.pi := by
+  rw [periodicMixedForwardDerivative_det_at_isolatedPoint, abs_mul]
+  have hsign : |(-1 : ℝ) ^ n| = 1 := by
+    rw [abs_zpow]
+    norm_num
+  rw [hsign, mul_one, abs_of_pos Real.pi_pos]
+
+/-- Before choosing any normal frame, the full-rank isolated derivative has
+a uniform lower metric bound in the native product coordinates.  The first
+component gains a factor `pi` and the second is unchanged, so alternating
+orientation cannot degrade the lower scale.  A later NSR-S transport must
+still account explicitly for the Euclidean/product norm comparison. -/
+theorem norm_le_periodicMixedForwardDerivative_at_isolatedPoint
+    (n : ℤ) (w : ℝ × ℝ) :
+    ‖w‖ ≤ ‖periodicMixedForwardDerivative (periodicIsolatedPoint n) w‖ := by
+  rw [periodicMixedForwardDerivative_at_isolatedPoint]
+  rw [Prod.norm_def, Prod.norm_def]
+  apply max_le
+  · calc
+      ‖w.1‖ = 1 * ‖w.1‖ := by ring
+      _ ≤ Real.pi * ‖w.1‖ := by
+        gcongr
+        linarith [Real.pi_gt_three]
+      _ = ‖Real.pi * ((-1 : ℝ) ^ n) * w.1‖ := by
+        rw [norm_mul, norm_mul]
+        simp [Real.norm_of_nonneg Real.pi_pos.le]
+      _ ≤ max ‖(Real.pi * ((-1 : ℝ) ^ n) * w.1, w.2).1‖
+          ‖(Real.pi * ((-1 : ℝ) ^ n) * w.1, w.2).2‖ := le_max_left _ _
+  · exact le_max_right _ _
+
 end
 
 #print axioms VPSP.P1PeriodicMixedCodimensionWitness.periodicMixedForward_eq_zero_iff
 #print axioms VPSP.P1PeriodicMixedCodimensionWitness.hasFDerivAt_periodicMixedForward
 #print axioms VPSP.P1PeriodicMixedCodimensionWitness.periodicMixedEnergy_at_isolated
 #print axioms VPSP.P1PeriodicMixedCodimensionWitness.periodicMixedForwardDerivative_det_at_isolatedPoint_ne_zero
+#print axioms VPSP.P1PeriodicMixedCodimensionWitness.abs_periodicMixedForwardDerivative_det_at_isolatedPoint
+#print axioms VPSP.P1PeriodicMixedCodimensionWitness.norm_le_periodicMixedForwardDerivative_at_isolatedPoint
