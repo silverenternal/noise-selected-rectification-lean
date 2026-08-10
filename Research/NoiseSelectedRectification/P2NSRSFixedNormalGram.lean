@@ -225,6 +225,105 @@ theorem exists_pos_radius_fixedNormalRestriction_injective_on_ball
     simpa [normalGramFactor] using hzero
   exact LinearMap.ker_eq_bot.mp hker
 
+/-- Injectivity of the live derivative on the fixed base normal space is
+equivalent to transverse intersection with its live kernel in the direction
+needed below. -/
+theorem normalSpace_inf_fderivKer_eq_bot_of_fixedNormalRestriction_injective
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hinjective : Function.Injective (fixedNormalRestriction f x z)) :
+    submersionNormalSpace f x ⊓ (fderiv ℝ f z).toLinearMap.ker = ⊥ := by
+  apply le_bot_iff.mp
+  intro u hu
+  have hnormal : u ∈ submersionNormalSpace f x := hu.1
+  have hkernel : (fderiv ℝ f z) u = 0 := hu.2
+  have hrestricted : fixedNormalRestriction f x z ⟨u, hnormal⟩ = 0 := by
+    exact hkernel
+  have hsubtype : (⟨u, hnormal⟩ : submersionNormalSpace f x) = 0 := by
+    apply hinjective
+    simpa using hrestricted
+  simpa using congrArg Subtype.val hsubtype
+
+/-- The derived transversality ball has trivial intersection between the
+fixed base normal space and every live derivative kernel. -/
+theorem exists_pos_radius_normalSpace_inf_fderivKer_eq_bot_on_ball
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      submersionNormalSpace f x ⊓ (fderiv ℝ f z).toLinearMap.ker = ⊥ := by
+  obtain ⟨r, hr, hinjective⟩ :=
+    exists_pos_radius_fixedNormalRestriction_injective_on_ball f hf x
+  refine ⟨r, hr, ?_⟩
+  intro z hz
+  exact normalSpace_inf_fderivKer_eq_bot_of_fixedNormalRestriction_injective f x z
+    (hinjective z hz)
+
+/-- The dimension-stable transverse pair is a genuine direct-sum
+decomposition of the ambient space. This is the linear normal-graph
+prerequisite: the fixed base normal space complements the live kernel even
+though the kernel itself need not be constant. -/
+theorem normalSpace_sup_fderivKer_eq_top_of_transverse_of_finrank_range_eq
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hinf : submersionNormalSpace f x ⊓ (fderiv ℝ f z).toLinearMap.ker = ⊥)
+    (hrange : Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range =
+      Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range) :
+    submersionNormalSpace f x ⊔ (fderiv ℝ f z).toLinearMap.ker = ⊤ := by
+  have hnormal_rank : Module.finrank ℝ (submersionNormalSpace f x) =
+      Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range := by
+    rw [submersionNormalSpace, canonicalNormalSpace_eq_adjoint_range]
+    simpa using LinearMap.finrank_range_adjoint (fderiv ℝ f x).toLinearMap
+  have hsum : Module.finrank ℝ E =
+      Module.finrank ℝ (submersionNormalSpace f x) +
+        Module.finrank ℝ (fderiv ℝ f z).toLinearMap.ker := by
+    calc
+      Module.finrank ℝ E =
+          Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range +
+            Module.finrank ℝ (fderiv ℝ f z).toLinearMap.ker :=
+        (LinearMap.finrank_range_add_finrank_ker (fderiv ℝ f z).toLinearMap).symm
+      _ = Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range +
+            Module.finrank ℝ (fderiv ℝ f z).toLinearMap.ker := by rw [hrange]
+      _ = Module.finrank ℝ (submersionNormalSpace f x) +
+            Module.finrank ℝ (fderiv ℝ f z).toLinearMap.ker := by rw [hnormal_rank]
+  apply Submodule.eq_top_of_disjoint
+    (submersionNormalSpace f x) (fderiv ℝ f z).toLinearMap.ker
+  · exact Nat.le_of_eq hsum
+  · rw [disjoint_iff]
+    exact hinf
+
+/-- If the derivative rank is locally constant, the derived transversality
+ball can be refined to a ball on which the fixed base normal space is a
+complement of every live kernel. This is the exact finite-dimensional
+normal-graph condition; it does not impose kernel constancy. -/
+theorem exists_pos_radius_normalSpace_sup_fderivKer_eq_top_on_ball
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (hrank : ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range =
+        Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      submersionNormalSpace f x ⊔ (fderiv ℝ f z).toLinearMap.ker = ⊤ := by
+  obtain ⟨r_transverse, hr_transverse, htransverse⟩ :=
+    exists_pos_radius_normalSpace_inf_fderivKer_eq_bot_on_ball f hf x
+  obtain ⟨r_rank, hr_rank, hrank_ball⟩ := hrank
+  refine ⟨min r_transverse r_rank, lt_min hr_transverse hr_rank, ?_⟩
+  intro z hz
+  have hz_transverse : z ∈ Metric.ball x r_transverse :=
+    Metric.mem_ball.mpr (lt_of_lt_of_le hz (min_le_left _ _))
+  have hz_rank : z ∈ Metric.ball x r_rank :=
+    Metric.mem_ball.mpr (lt_of_lt_of_le hz (min_le_right _ _))
+  apply normalSpace_sup_fderivKer_eq_top_of_transverse_of_finrank_range_eq f x z
+  · exact htransverse z hz_transverse
+  · exact (hrank_ball z hz_rank).symm
+
 end
 
 end VPSP.P2NSRSFixedNormalGram
@@ -237,3 +336,7 @@ end VPSP.P2NSRSFixedNormalGram
 #print axioms VPSP.P2NSRSFixedNormalGram.continuous_fixedNormalGramFactor
 #print axioms VPSP.P2NSRSFixedNormalGram.exists_pos_radius_fixedNormalGramFactor_pos_on_ball
 #print axioms VPSP.P2NSRSFixedNormalGram.exists_pos_radius_fixedNormalRestriction_injective_on_ball
+#print axioms VPSP.P2NSRSFixedNormalGram.normalSpace_inf_fderivKer_eq_bot_of_fixedNormalRestriction_injective
+#print axioms VPSP.P2NSRSFixedNormalGram.exists_pos_radius_normalSpace_inf_fderivKer_eq_bot_on_ball
+#print axioms VPSP.P2NSRSFixedNormalGram.normalSpace_sup_fderivKer_eq_top_of_transverse_of_finrank_range_eq
+#print axioms VPSP.P2NSRSFixedNormalGram.exists_pos_radius_normalSpace_sup_fderivKer_eq_top_on_ball
