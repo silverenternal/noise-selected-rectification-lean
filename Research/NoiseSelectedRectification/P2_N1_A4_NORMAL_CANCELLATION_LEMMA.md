@@ -1,0 +1,168 @@
+# N1/A4 local normal-Jacobian cancellation lemma
+
+## Role
+
+This is the paper-level local calculation connecting the checked fixed-slice
+area node (A3) to normal rescaling (A4). A residual coordinate frozen at a
+cell centre must **not** be identified pointwise with the intrinsic normal
+Gram of the original forward map. The two quantities cancel in different
+parts of the likelihood calculation.
+
+The lemma is finite-dimensional and local. It neither supplies a countable
+tail bound nor changes the fixed-slice area-formula boundary.
+
+## Statement
+
+Let `E` and `Y` be Euclidean spaces, \(F:E\to Y\) be \(C^1\), and work in
+one regular literal NSR-S stratum cell. In an actual rank-selected inverse
+chart write
+
+\[
+  \Xi:(r,u)\in U_R\times U_K\longmapsto z\in E,
+  \qquad \tau(u)=\Xi(0,u),
+\]
+
+where the first coordinate is the frozen projected residual \(R\), so
+\(R\circ\Xi(r,u)=r\). At \(z=\tau(u)\), the verified local-fibre and
+regularity conditions are
+
+\[
+ F(\tau(u))=F_*,\qquad
+ \operatorname{range}D\tau(u)=\ker DF(\tau(u))=\ker DR(\tau(u)). \tag{C1}
+\]
+
+The last equality is exactly the owned-ball result
+`exists_owned_range_fderiv_inverseTangentSlice_eq_forward_ker_ball`, together
+with the checked frozen/true kernel equality. Let
+
+\[
+ N_u=(\ker DF(\tau(u)))^\perp,
+ \quad J_\tau(u)=\operatorname{normDet}D\tau(u),
+\]
+\[
+ J_R(u)=\operatorname{normDet}(DR(\tau(u))|_{N_u}),
+ \quad J_F(u)=\operatorname{normDet}(DF(\tau(u))|_{N_u}). \tag{C2}
+\]
+
+All factors are positive after the existing local shrinking. Then
+
+\[
+ \left|\det D\Xi(0,u)\right|=\frac{J_\tau(u)}{J_R(u)}, \tag{C3}
+\]
+
+and for \(M_u=DF(\tau(u))D_r\Xi(0,u)\),
+
+\[
+ \operatorname{normDet}M_u=\frac{J_F(u)}{J_R(u)}. \tag{C4}
+\]
+
+Consequently
+
+\[
+ \frac{|\det D\Xi(0,u)|}{\operatorname{normDet}M_u}
+ =\frac{J_\tau(u)}{J_F(u)}. \tag{C5}
+\]
+
+No frozen normal coefficient remains in (C5).
+
+## Proof
+
+Set \(A_u=D_u\Xi(0,u)\), \(B_u=D_r\Xi(0,u)\), and
+\(T_u=\ker DF(\tau(u))=\ker DR(\tau(u))\). Differentiating
+\(R\circ\Xi(r,u)=r\) gives
+
+\[
+ DR\,A_u=0,\qquad DR\,B_u=I. \tag{C6}
+\]
+
+By (C1), the range of \(A_u\) is \(T_u\). Project the second identity in
+(C6) onto \(N_u=T_u^\perp\). Because \(DR\) vanishes on \(T_u\),
+
+\[
+ P_{N_u}B_u=(DR|_{N_u})^{-1}. \tag{C7}
+\]
+
+Replacing \(B_u\) by its normal projection does not change the exterior
+volume of the combined columns \((B_u,A_u)\): the removed component lies in
+the span of \(A_u\). Orthogonal factorisation therefore gives
+
+\[
+ |\det D\Xi(0,u)|
+ =\operatorname{normDet}A_u\,
+   \operatorname{normDet}(P_{N_u}B_u)
+ =J_\tau(u)J_R(u)^{-1},
+\]
+
+which proves (C3). Differentiating \(F\circ\tau\equiv F_*\) gives
+\(DF\,A_u=0\). Thus
+
+\[
+ M_u=(DF|_{N_u})(DR|_{N_u})^{-1}.
+\]
+
+Both normal spaces have the same finite dimension by (C1), so metric
+determinant multiplicativity proves (C4), and (C5) follows.
+
+The proof does **not** claim \(J_R=J_F\). Typically
+\(J_R=J_F J(P_{N_u}|_{N_x})\). The J2 projector theorem controls that factor
+on finite heads, but cancellation (C5) itself is exact.
+
+## Rescaled Gaussian consequence
+
+Let \(C\subset U_K\) be one compact owned tangent cell and \(\rho\) a
+continuous prior density. Under the local uniform Taylor/DCT hypotheses
+represented by the closed-grid certificate, make \(r=\varepsilon v\) in the
+physical integral. The C\(^1\) ambient change-of-variables theorem and the
+normal Gaussian integral give
+
+\[
+\begin{aligned}
+ &\varepsilon^{-q}
+ \int_{\Xi(\varepsilon V\times C)}\phi(z)\rho(z)
+ e^{-\|F(z)-F_*\|^2/(2\varepsilon^2)}dz\\
+ &\quad\longrightarrow
+ (2\pi)^{q/2}\int_C
+ \phi(\tau(u))\rho(\tau(u))\frac{J_\tau(u)}{J_F(u)}du,
+ \tag{C6'}
+\end{aligned}
+\]
+
+where \(q=\dim U_R\). The normal integral contributes
+\((2\pi)^{q/2}/\operatorname{normDet}M_u\), while the physical chart
+contributes \(|\det D\Xi|\); (C5) is their exact cancellation. Normal
+exhaustion is legal only after the same `closedGridDerivedIntrinsicGq`
+majorant controls compact and tail pieces. This is still N2 work.
+
+The already instantiated injective fixed-slice area formula yields
+
+\[
+ \int_C \phi(\tau(u))\rho(\tau(u))\frac{J_\tau(u)}{J_F(u)}du
+ =\int_{\tau(C)}\phi(z)\rho(z)J_F(z)^{-1}
+ \,d\mathcal H^{\dim C}(z). \tag{C7'}
+\]
+
+So the local limiting coefficient is precisely \(d\mathcal H/J_F\), with
+no chart-centre freezing.
+
+## Checked and external boundary
+
+Lean checks the inverse chart, literal ownership, compact slice cell, slice
+metric Jacobian, normal Gram fields, normal/tangent base block, and owned-ball
+tangent equality (C1). The remaining generic Lean rendering of (C3)--(C5) is
+a pointwise `WithLp` exterior-volume lemma, not a probabilistic assumption.
+
+The following remain explicit external analytic applications:
+
+1. C\(^1\) ambient change of variables on the compact inverse product cell;
+2. Simon, Chapter 2, Theorem 3.3, for the injective fixed-slice area formula;
+3. dominated convergence and normal exhaustion under the single N2 \(G_q\)
+   budget.
+
+This does not evaluate an a.e.-level coarea formula at the distinguished
+target fibre.
+
+## Implementation consequence
+
+The next Lean atom is the actual inverse-chart version of (C3)--(C5), keeping
+pointwise \(J_\tau\), \(J_R\), and \(J_F\). It must not freeze any of them,
+add a frame/reach field, or add a second summable allocation.

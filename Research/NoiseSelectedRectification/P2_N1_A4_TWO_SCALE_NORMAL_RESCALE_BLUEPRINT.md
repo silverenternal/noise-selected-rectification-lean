@@ -79,6 +79,15 @@ orthogonal as coordinate columns; the orthogonal projection is taken only in
 the target ambient tangent decomposition.  This is exactly why the formula
 uses the metric Jacobian rather than a naive block determinant.
 
+`P2_N1_A4_NORMAL_CANCELLATION_LEMMA.md` records the following indispensable
+second half.  The normal Gaussian linearisation has metric determinant
+\(J_F/J_{\rm frozen}\), so its reciprocal Gaussian integral cancels the
+physical chart factor \(J_\tau/J_{\rm frozen}\) in (A4.2) exactly and leaves
+\(J_\tau/J_F\).  A3 then converts that tangent-coordinate expression to
+\(d\mathcal H/J_F\).  J2 remains necessary for uniform finite-head windows
+and the single-\(G_q\) domination, but it is not a licence to set the two
+normal Grams equal on a positive cell.
+
 For the formal track, `euclideanRankSelectedProductDerivative_normal_add_tangent_apply`
 already checks the corresponding base normal/tangent block in the genuine
 `WithLp 2` metric.  Formalising this pointwise exterior-product calculation
