@@ -135,6 +135,13 @@ Accordingly, no theorem may be declared as a completed NSR-S coarea result
 until this bridge is proved or an upstream, source-verified Mathlib theorem is
 available and instantiated with the above objects.
 
+One safe fragment has now been extracted in
+`P2NSRSFixedLevelHausdorffBounds`: Mathlib's Lipschitz Hausdorff image
+inequality yields a Euclidean-normalized upper mass bound for the actual
+fixed-level slice on any certified compact cell.  This contributes the finite
+local-mass half of later domination arguments, but it remains only an
+inequality and is never used as an ersatz `dH / J` formula.
+
 ## Parallel ambient-posterior route (not a substitute for coarea)
 
 There is a narrower route that can advance the **ambient finite-noise

@@ -156,6 +156,15 @@ the project Hausdorff normalisation, and A4 must still combine its result with
 the separately derived normal-rescaling analysis.  In particular, the local
 window is not yet a posterior density theorem.
 
+The first A3 subnode that does not require the missing nonlinear theorem is
+now closed in `P2NSRSFixedLevelHausdorffBounds`.  Its
+`euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz` theorem
+transfers Mathlib's Lipschitz image bound from raw Hausdorff measure to the
+project's Euclidean-normalized Hausdorff measure, with the scalar conversion
+made explicit.  It yields a genuine finite-mass/dominance estimate for every
+compact slice cell.  It is intentionally only an upper bound: it cannot be
+used to infer the exact area density or reciprocal normal-Gram coefficient.
+
 This split follows the local-linearisation route for Lipschitz area formulas:
 its good pieces require both bi-Lipschitz/secant control and volumetric
 Jacobian control.  The source is used here as a proof-design reference, not

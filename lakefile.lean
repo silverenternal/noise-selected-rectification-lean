@@ -420,6 +420,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSClosedGridTaylor,
     `Research.NoiseSelectedRectification.P2NSRSPivotNormalScale,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelSlice,
+    `Research.NoiseSelectedRectification.P2NSRSFixedLevelHausdorffBounds,
     `Research.NoiseSelectedRectification.P2StrictDerivativeMetricCell,
     `Research.NoiseSelectedRectification.P2NSRSWitnessC2Entry,
     `Research.NoiseSelectedRectification.P2NSRSEscapingWitnessC2Entry,
