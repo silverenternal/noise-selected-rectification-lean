@@ -1,4 +1,6 @@
 import Research.NoiseSelectedRectification.P2NSRSClosedGridTaylor
+import Research.NoiseSelectedRectification.P2NSRSNearLevelPhysicalAllocation
+import Mathlib.MeasureTheory.Measure.Tight
 
 /-!
 # Intrinsic closed-grid `G_q` budgets for NSR-S
@@ -66,6 +68,31 @@ def closedGridIntrinsicGqStratumMass
     ENNReal.ofReal (closedGridDerivedIntrinsicGqIntegrand q data hC2 x)
       ∂ Measure.euclideanHausdorffMeasure (stratumDim alpha)
 
+/-- The literal finite measure whose total mass is one stratum contribution
+to the single intrinsic `G_q` budget.  It is introduced only to use the
+ordinary tightness theorem on Euclidean space; it carries no chart index,
+allocation, or additional envelope. -/
+def closedGridIntrinsicGqStratumMeasure
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (stratumDim : ι → ℕ) (alpha : ι) : Measure (NSRSAmbient d) :=
+  (Measure.euclideanHausdorffMeasure (stratumDim alpha)).restrict (data.stratum alpha) |>.withDensity
+    (fun x => ENNReal.ofReal (closedGridDerivedIntrinsicGqIntegrand q data hC2 x))
+
+/-- The measure just defined has exactly the literal stratum mass as total
+mass.  This closes the measure-theoretic typing bridge before compact
+truncation; it is a definitional `withDensity` calculation, not a new
+integrability premise. -/
+theorem closedGridIntrinsicGqStratumMeasure_univ
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (stratumDim : ι → ℕ) (alpha : ι) :
+    closedGridIntrinsicGqStratumMeasure q data hC2 stratumDim alpha Set.univ =
+      closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha := by
+  unfold closedGridIntrinsicGqStratumMeasure closedGridIntrinsicGqStratumMass
+  rw [MeasureTheory.withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
+  rfl
+
 /-- The single NSR-S global complexity condition.  Written as a `tsum`, it is
 literally the countable sum of Hausdorff stratum integrals appearing in the
 human proof.  No countable chart allocation, `Summable` majorant, or posterior
@@ -117,6 +144,81 @@ theorem closedGridIntrinsicGqStratumMass_ne_top
     (hbudget : HasClosedGridIntrinsicGqBudget q data hC2 stratumDim) (alpha : ι) :
     closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha ≠ ∞ := by
   exact ENNReal.ne_top_of_tsum_ne_top hbudget alpha
+
+/-- The one global budget makes each literal stratum `G_q` measure finite.
+This is derived from its actual integral, so compact truncation below does
+not introduce a hidden finite-measure or tail hypothesis. -/
+theorem isFiniteMeasure_closedGridIntrinsicGqStratumMeasure
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {q : ℕ} {data : NSRSFibreSkeleton d m ι} {hC2 : ContDiff ℝ 2 data.forward}
+    {stratumDim : ι → ℕ}
+    (hbudget : HasClosedGridIntrinsicGqBudget q data hC2 stratumDim) (alpha : ι) :
+    IsFiniteMeasure (closedGridIntrinsicGqStratumMeasure q data hC2 stratumDim alpha) := by
+  apply MeasureTheory.isFiniteMeasure_withDensity
+  rw [← closedGridIntrinsicGqStratumMeasure_univ q data hC2 stratumDim alpha]
+  exact closedGridIntrinsicGqStratumMass_ne_top hbudget alpha
+
+/-- Every literal stratum contribution of the one intrinsic budget admits an
+*inner* compact truncation with arbitrarily small remaining `G_q` mass.
+
+The subset conclusion is essential: ordinary tightness would only produce a
+compact ambient set, which need not lie in a merely measurable stratum and
+therefore cannot be sent to the zero-fibre source-cover theorem.  Here finite
+Euclidean Radon inner regularity is applied directly to the original literal
+stratum.  No compactness claim is made for the disjoint Borel allocation
+cells themselves. -/
+theorem exists_compact_subset_stratum_closedGridIntrinsicGqMeasure_sdiff_lt
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {q : ℕ} {data : NSRSFibreSkeleton d m ι} {hC2 : ContDiff ℝ 2 data.forward}
+    {stratumDim : ι → ℕ}
+    (hbudget : HasClosedGridIntrinsicGqBudget q data hC2 stratumDim)
+    (alpha : ι) (eta : ℝ≥0∞) (heta : 0 < eta) :
+    ∃ K : Set (NSRSAmbient d), K ⊆ data.stratum alpha ∧ IsCompact K ∧
+      closedGridIntrinsicGqStratumMeasure q data hC2 stratumDim alpha
+        (data.stratum alpha \ K) < eta := by
+  letI : IsFiniteMeasure (closedGridIntrinsicGqStratumMeasure q data hC2 stratumDim alpha) :=
+    isFiniteMeasure_closedGridIntrinsicGqStratumMeasure hbudget alpha
+  exact (data.stratum_measurable alpha).exists_isCompact_sdiff_lt
+    (measure_ne_top _ _) heta.ne'
+
+/-- Each literal stratum is contained in the exact zero fibre.  This follows
+from the declared fibre decomposition and is recorded separately so the N2
+compact-head construction never has to recover it from an allocated Borel
+cell. -/
+theorem stratum_subset_zeroFibre
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι) :
+    data.stratum alpha ⊆ data.zeroFibre := by
+  rw [data.zeroFibre_eq_iUnion]
+  exact Set.subset_iUnion (fun beta => data.stratum beta) alpha
+
+/-- A finite intrinsic-budget stratum has a compact core lying in the literal
+stratum, with arbitrarily small leftover budget mass; that core is covered by
+finitely many pre-existing canonical open sources.  This is the exact N2
+compact-head bridge.  It does not claim that the countable disjoint Borel
+allocation is open, nor does it add a chartwise summable sequence. -/
+theorem exists_compact_stratum_core_and_finset_canonical_source_head
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {q : ℕ} {data : NSRSFibreSkeleton d m ι} {hC2 : ContDiff ℝ 2 data.forward}
+    {stratumDim : ι → ℕ}
+    (hbudget : HasClosedGridIntrinsicGqBudget q data hC2 stratumDim)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (howner : VPSP.P2NSRSStratumOwnership.HasLocalStratumOwnership data)
+    (alpha : ι) (eta : ℝ≥0∞) (heta : 0 < eta) :
+    ∃ (K : Set (NSRSAmbient d))
+      (head : Finset (VPSP.P2NSRSNearLevelPhysicalAllocation.CanonicalSourceIndex data)),
+      K ⊆ data.stratum alpha ∧ IsCompact K ∧
+      closedGridIntrinsicGqStratumMeasure q data hC2 stratumDim alpha
+        (data.stratum alpha \ K) < eta ∧
+      K ⊆ VPSP.P2NSRSNearLevelPhysicalAllocation.canonicalSourceHeadRegion data hclean howner head := by
+  obtain ⟨K, hKstratum, hKcompact, hKtail⟩ :=
+    exists_compact_subset_stratum_closedGridIntrinsicGqMeasure_sdiff_lt
+      hbudget alpha eta heta
+  obtain ⟨head, hKhead⟩ :=
+    VPSP.P2NSRSNearLevelPhysicalAllocation.exists_finset_canonicalSourceOfIndex_cover_compact_zeroFibre
+      data hclean howner K hKcompact
+      (hKstratum.trans (stratum_subset_zeroFibre data alpha))
+  exact ⟨K, head, hKstratum, hKcompact, hKtail, hKhead⟩
 
 /-- The finite budget produces an honest summable real mass sequence.  This
 is the only summability fact exposed by this node; a later nonlinear coarea
@@ -195,5 +297,6 @@ end VPSP.P2NSRSIntrinsicGqBudget
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.summable_closedGridIntrinsicGqStratumMass_toNNReal
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_finset_closedGridIntrinsicGqStratumMass_tail_lt
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt
+#print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_compact_stratum_core_and_finset_canonical_source_head
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.measurable_closedGridIntrinsicGqBudgetIntegrand
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.hasClosedGridIntrinsicGqBudget_reindex_iff

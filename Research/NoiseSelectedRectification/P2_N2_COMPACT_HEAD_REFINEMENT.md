@@ -41,11 +41,19 @@ Let
 
 be the literal measure induced by the one intrinsic budget.  The budget first
 chooses a finite stratum head with small mass outside it.  Since each
-\(\nu_\alpha\) in that head is finite on a Euclidean space, its restriction
-is tight; choose compact \(K_\alpha\subset S_\alpha\) so the finite-head
-remainder has arbitrarily small total \(\nu_\alpha\)-mass.  Put
+\(\nu_\alpha\) in that head is a finite Euclidean Radon measure, **inner
+regularity on the original measurable stratum** (not ambient tightness)
+chooses compact \(K_\alpha\subset S_\alpha\) so the finite-head remainder
+has arbitrarily small total \(\nu_\alpha\)-mass.  Put
 \(K=\bigcup K_\alpha\), apply the checked atom above, and obtain one finite
 open source head \(U_H\supset K\).
+
+This distinction is material.  Tightness alone produces an ambient compact
+set whose intersection with a merely Borel stratum need not be compact.  The
+Lean lemma
+`exists_compact_subset_stratum_closedGridIntrinsicGqMeasure_sdiff_lt`
+therefore uses the finite Radon inner-regular theorem directly and returns
+the subset certificate required to infer \(K\subset F^{-1}(F_*)\).
 
 The actual common physical partition is then the **derived refinement**
 
