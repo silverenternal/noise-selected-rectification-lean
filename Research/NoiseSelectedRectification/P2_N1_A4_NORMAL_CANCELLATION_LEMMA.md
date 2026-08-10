@@ -199,9 +199,16 @@ The algebraic half of C7 is now also formalized.  The existing Gram operator
 \(B^*(BB^*)^{-1}B\) is proved to be the live normal orthogonal projection at
 a same-point submersion.  Applying it to the C6 normal right inverse produces
 another right inverse of \(DR\), with no frame choice.  What remains is the
-nontrivial metric statement: identify the rectangular volume of this
-projected right inverse with the reciprocal normal Gram factor and combine it
-with the tangential exterior volume.
+nontrivial combination with the tangential exterior volume.  More precisely,
+the projected map is now lifted into the canonical normal subtype, and Lean
+proves its rectangular Gram factor is exactly
+\[
+ \operatorname{normDet}(B_{\rm normal}^{-1})=J_R^{-1}.
+\]
+The positivity needed to divide is derived from the canonical normal
+restriction itself.  Thus the residual-side normal-volume factor in C3/C4 is
+closed; the remaining step is to factor the full ambient inverse volume into
+this normal factor and the fixed-slice tangential factor.
 
 The following remain explicit external analytic applications:
 

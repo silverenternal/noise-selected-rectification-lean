@@ -373,6 +373,102 @@ theorem comp_frozenResidualKernelProjector_comp_rightInverse_eq_id_of_submersion
   rw [← ContinuousLinearMap.comp_assoc]
   exact frozenResidualGram_mul_inverse_eq_id_of_submersion B hsubmersion
 
+/-- The Gram-projected right inverse, with its codomain restricted to the
+canonical normal space.  Its membership proof comes from the proved
+orthogonal-projection identity, so the construction does not select a frame
+or a complement by choice. -/
+noncomputable def frozenResidualNormalRightInverse
+    {E G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hsubmersion : B.toLinearMap.range = ⊤) :
+    G →L[ℝ] VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalSpace B :=
+  ContinuousLinearMap.codRestrict ((frozenResidualKernelProjector B).comp L)
+    (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalSpace B) (fun g => by
+      rw [frozenResidualKernelProjector_eq_normal_starProjection_of_submersion B hsubmersion]
+      exact Submodule.starProjection_apply_mem _ _)
+
+/-- The normal-valued Gram right inverse is a genuine inverse on the residual
+side.  This packages C7 in the canonical normal subtype, ready for a volume
+calculation. -/
+theorem canonicalNormalRestriction_comp_frozenResidualNormalRightInverse_eq_id
+    {E G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hsubmersion : B.toLinearMap.range = ⊤)
+    (hright : B.comp L = ContinuousLinearMap.id ℝ G) :
+    (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction B).comp
+      (frozenResidualNormalRightInverse B L hsubmersion) =
+        ContinuousLinearMap.id ℝ G := by
+  apply ContinuousLinearMap.ext
+  intro g
+  change B ((frozenResidualKernelProjector B) (L g)) = g
+  have happly := congrArg (fun T : G →L[ℝ] G => T g)
+    (comp_frozenResidualKernelProjector_comp_rightInverse_eq_id_of_submersion
+      B L hsubmersion hright)
+  simpa [ContinuousLinearMap.comp_apply] using happly
+
+/-- Exact normal-volume reciprocal identity for the canonical normal-valued
+right inverse.  This is a finite-dimensional determinant theorem, not yet a
+nonlinear fixed-slice or coarea statement. -/
+theorem normalGramFactor_mul_normalGramFactor_frozenResidualNormalRightInverse_eq_one
+    {E G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hsubmersion : B.toLinearMap.range = ⊤)
+    (hright : B.comp L = ContinuousLinearMap.id ℝ G) :
+    VPSP.P1RectangularNormalGram.normalGramFactor
+      (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction B) *
+      VPSP.P1RectangularNormalGram.normalGramFactor
+        (frozenResidualNormalRightInverse B L hsubmersion) = 1 := by
+  let A := VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction B
+  let N := frozenResidualNormalRightInverse B L hsubmersion
+  have hcomp : A.toLinearMap.comp N.toLinearMap = LinearMap.id := by
+    apply LinearMap.ext
+    intro g
+    have happly := congrArg (fun T : G →L[ℝ] G => T g)
+      (canonicalNormalRestriction_comp_frozenResidualNormalRightInverse_eq_id
+        B L hsubmersion hright)
+    simpa [A, N, ContinuousLinearMap.comp_apply] using happly
+  have hdim : Module.finrank ℝ G = Module.finrank ℝ
+      (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalSpace B) := by
+    exact (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+      B hsubmersion).symm.finrank_eq
+  have hdet := LinearMap.normDet_comp_of_finrank_eq N.toLinearMap A.toLinearMap hdim
+  rw [hcomp, LinearMap.normDet_id] at hdet
+  simpa [VPSP.P1RectangularNormalGram.normalGramFactor, A, N] using hdet.symm
+
+/-- Reciprocal form of the preceding normal-volume identity.  Positivity of
+the canonical normal restriction is derived from geometry, so division here
+does not hide a nondegeneracy assumption. -/
+theorem normalGramFactor_frozenResidualNormalRightInverse_eq_inv
+    {E G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hsubmersion : B.toLinearMap.range = ⊤)
+    (hright : B.comp L = ContinuousLinearMap.id ℝ G) :
+    VPSP.P1RectangularNormalGram.normalGramFactor
+        (frozenResidualNormalRightInverse B L hsubmersion) =
+      (VPSP.P1RectangularNormalGram.normalGramFactor
+        (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction B))⁻¹ := by
+  let J := VPSP.P1RectangularNormalGram.normalGramFactor
+    (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction B)
+  let I := VPSP.P1RectangularNormalGram.normalGramFactor
+    (frozenResidualNormalRightInverse B L hsubmersion)
+  have hJ : J ≠ 0 := by
+    exact ne_of_gt
+      (VPSP.P1FiniteDimensionalSubmersionNormal.normalGramFactor_canonicalNormalRestriction_pos B)
+  apply mul_left_cancel₀ hJ
+  calc
+    J * I = 1 := by
+      exact normalGramFactor_mul_normalGramFactor_frozenResidualNormalRightInverse_eq_one
+        B L hsubmersion hright
+    _ = J * J⁻¹ := (mul_inv_cancel₀ hJ).symm
+
 /-- At the selected point, the explicit frozen-residual projector is the
 orthogonal projector onto the original map's intrinsic normal space.  The
 identification uses the proved kernel equality of the rank-selected residual
