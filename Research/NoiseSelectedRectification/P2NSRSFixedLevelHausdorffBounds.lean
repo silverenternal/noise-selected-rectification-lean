@@ -371,6 +371,7 @@ theorem exists_compact_borel_inverseTangentSlice_areaSqueeze_cell
       (∀ u ∈ cell, 0 < inverseTangentSliceMetricJacobian data hclean x u) ∧
       (∀ u ∈ cell,
         |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta) ∧
+      ContinuousOn (inverseTangentSliceMetricJacobian data hclean x) cell ∧
       (∀ u ∈ cell, ∀ v ∈ cell,
         (1 - delta) * ‖u - v‖ ≤
           ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖) ∧
@@ -393,19 +394,54 @@ theorem exists_compact_borel_inverseTangentSlice_areaSqueeze_cell
             (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) cell := by
   rcases exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
       data hclean howner alpha hx target_to_ambient delta hdelta hdelta_lt_one with
-    ⟨_K, cell, hcompact, hmeas, _hlip, hinj, howned, hlower_pos, hjac_pos,
+    ⟨_K, metric_cell, hcompact, hmeas, _hlip, hinj, howned, hlower_pos, hjac_pos,
       hsec_lower, hsec_upper, hjac_window⟩
+  rcases exists_owned_closedBall_inverseTangentSliceMetricJacobian_continuous_window
+      data hclean howner alpha hx target_to_ambient delta hdelta with
+    ⟨r, hr, hwindow, hcontinuous⟩
+  let base := (P1CleanStratumLocalGeometry.rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x x).2
+  let jacobian_cell := Metric.closedBall base r
+  let cell := metric_cell ∩ jacobian_cell
+  have hcompact_cell : IsCompact cell :=
+    hcompact.inter (isCompact_closedBall _ _)
+  have hmeas_cell : MeasurableSet cell :=
+    hmeas.inter Metric.isClosed_closedBall.measurableSet
+  have hinj_cell : Set.InjOn (inverseTangentSlice data hclean x) cell :=
+    hinj.mono Set.inter_subset_left
+  have howned_cell : ∀ u ∈ cell, inverseTangentSlice data hclean x u ∈ data.stratum alpha := by
+    intro u hu
+    exact howned u hu.1
+  have hjac_pos_cell : ∀ u ∈ cell, 0 < inverseTangentSliceMetricJacobian data hclean x u := by
+    intro u hu
+    exact hjac_pos u hu.1
+  have hjac_window_cell : ∀ u ∈ cell,
+      |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta := by
+    intro u hu
+    exact hwindow u hu.2 |>.2
+  have hcontinuous_cell : ContinuousOn (inverseTangentSliceMetricJacobian data hclean x) cell :=
+    hcontinuous.mono Set.inter_subset_right
+  have hsec_lower_cell : ∀ u ∈ cell, ∀ v ∈ cell,
+      (1 - delta) * ‖u - v‖ ≤
+        ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖ := by
+    intro u hu v hv
+    exact hsec_lower u hu.1 v hv.1
+  have hsec_upper_cell : ∀ u ∈ cell, ∀ v ∈ cell,
+      ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖ ≤
+        (1 + delta) * ‖u - v‖ := by
+    intro u hu v hv
+    exact hsec_upper u hu.1 v hv.1
   have hupper_lip : LipschitzOnWith (Real.toNNReal (1 + delta))
       (inverseTangentSlice data hclean x) cell := by
     rw [lipschitzOnWith_iff_dist_le_mul]
     intro u hu v hv
     rw [dist_eq_norm, dist_eq_norm,
       Real.coe_toNNReal (1 + delta) (by linarith : 0 ≤ 1 + delta)]
-    exact hsec_upper u hu v hv
-  refine ⟨cell, hcompact, hmeas, hinj, howned, hjac_pos, hjac_window,
-    hsec_lower, hsec_upper, ?_, ?_⟩
+    exact hsec_upper_cell u hu v hv
+  refine ⟨cell, hcompact_cell, hmeas_cell, hinj_cell, howned_cell, hjac_pos_cell,
+    hjac_window_cell, hcontinuous_cell, hsec_lower_cell, hsec_upper_cell, ?_, ?_⟩
   · exact euclideanHausdorffMeasure_inverseTangentSlice_domain_le_image_of_lower_secant
-      data hclean x cell (1 - delta) hlower_pos hinj hsec_lower
+      data hclean x cell (1 - delta) hlower_pos hinj_cell hsec_lower_cell
   · exact euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz
       data hclean x (Real.toNNReal (1 + delta)) cell hupper_lip
 

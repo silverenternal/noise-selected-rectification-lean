@@ -516,6 +516,49 @@ theorem exists_owned_closedBall_inverseTangentSliceMetricJacobian_window
   · exact hstratum u hu_all.2
   · simpa [Real.dist_eq] using hu_all.1
 
+/-- The Jacobian window can be chosen on a closed owned ball which still
+inherits continuity from the same inverse-chart `C¹` neighbourhood.  This is
+kept separate from the bare window theorem because later area arguments need
+both facts on one set: pointwise closeness alone is not a measurability or
+integrability certificate. -/
+theorem exists_owned_closedBall_inverseTangentSliceMetricJacobian_continuous_window
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (delta : ℝ) (hdelta : 0 < delta) :
+    ∃ r : ℝ, 0 < r ∧
+      (∀ u ∈ Metric.closedBall (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 r,
+        inverseTangentSlice data hclean x u ∈ data.stratum alpha ∧
+        |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta) ∧
+      ContinuousOn (inverseTangentSliceMetricJacobian data hclean x)
+        (Metric.closedBall (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r) := by
+  rcases exists_owned_continuousOn_inverseTangentSliceMetricJacobian_ball
+      data hclean howner alpha hx target_to_ambient with
+    ⟨r_cont, hr_cont, howned_cont, hcont⟩
+  rcases exists_owned_closedBall_inverseTangentSliceMetricJacobian_window
+      data hclean howner alpha hx target_to_ambient delta hdelta with
+    ⟨r_window, hr_window, hwindow⟩
+  let r := min (r_cont / 2) r_window
+  have hr : 0 < r := by
+    dsimp [r]
+    exact lt_min (by linarith) hr_window
+  refine ⟨r, hr, ?_, ?_⟩
+  · intro u hu
+    exact hwindow u (Metric.closedBall_subset_closedBall (min_le_right _ _) hu)
+  · apply hcont.mono
+    intro u hu
+    exact Metric.closedBall_subset_ball (show r < r_cont by
+      dsimp [r]
+      exact lt_of_le_of_lt (min_le_left _ _) (by linarith)) hu
+
 /-- On a sufficiently small neighbourhood of the tangent base, the actual
 fixed-level slice is `(1 + δ)`-Lipschitz for every positive tolerance `δ`.
 This is a quantitative consequence of strict differentiability and the
@@ -977,6 +1020,7 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_continuousOn_fderiv_inverseTangentSlice_ball
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_continuousOn_inverseTangentSliceMetricJacobian_ball
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_closedBall_inverseTangentSliceMetricJacobian_window
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_closedBall_inverseTangentSliceMetricJacobian_continuous_window
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_borel_inverseTangentSlice_area_cell
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_neighborhood_lipschitzOnWith_inverseTangentSlice

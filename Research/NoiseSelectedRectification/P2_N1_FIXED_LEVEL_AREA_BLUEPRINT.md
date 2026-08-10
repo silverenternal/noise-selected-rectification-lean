@@ -173,6 +173,14 @@ argument. It is not called an area formula: the missing theorem is precisely
 the integration/exhaustion step that converts these local squeezes into the
 exact Jacobian-weighted Hausdorff identity.
 
+The package now also exports `ContinuousOn J_tau` on that exact compact cell.
+This was not inferred from the pointwise window: it is obtained by first
+shrinking a genuine `C¹` inverse-chart neighbourhood to a closed Jacobian
+window, then intersecting that closed ball with the independently selected
+bi-Lipschitz metric cell.  Therefore the subsequent area-formula integrand is
+measurable on the very set on which injectivity and the two metric bounds are
+used.
+
 The first A3 subnode that does not require the missing nonlinear theorem is
 now closed in `P2NSRSFixedLevelHausdorffBounds`.  Its
 `euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz` theorem
