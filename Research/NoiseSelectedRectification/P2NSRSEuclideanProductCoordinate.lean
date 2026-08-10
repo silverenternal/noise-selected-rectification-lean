@@ -18,7 +18,7 @@ choice explicit.
 
 namespace VPSP.P2NSRSEuclideanProductCoordinate
 
-open Filter Topology
+open Filter Topology MeasureTheory
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1CleanStratumLocalRecognition
 open VPSP.P1FiniteDimensionalSubmersionNormal
@@ -32,6 +32,32 @@ noncomputable section
 variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+
+/-- The explicit `WithLp 2` transport used by NSR-S is volume preserving
+between the raw product's product Lebesgue measure and its Euclidean product
+realisation.  This is the missing measure-level counterpart to the existing
+metric transport: it permits a later Fubini calculation in raw normal×tangent
+coordinates without silently replacing the max-norm product by an L2 space. -/
+theorem measurePreserving_withLpProd_toLp
+    (A K : Type*)
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A] [MeasurableSpace A] [BorelSpace A]
+    [FiniteDimensional ℝ A]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K] [MeasurableSpace K] [BorelSpace K]
+    [FiniteDimensional ℝ K] :
+    MeasurePreserving (WithLp.toLp 2 : A × K → WithLp 2 (A × K)) volume volume := by
+  exact WithLp.volume_preserving_toLp A K
+
+/-- The reverse Euclidean-to-product transport is also volume preserving.
+Together with `measurePreserving_withLpProd_toLp`, this exposes an actual
+Fubini-compatible coordinate change rather than an untracked norm coercion. -/
+theorem measurePreserving_withLpProd_ofLp
+    (A K : Type*)
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A] [MeasurableSpace A] [BorelSpace A]
+    [FiniteDimensional ℝ A]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K] [MeasurableSpace K] [BorelSpace K]
+    [FiniteDimensional ℝ K] :
+    MeasurePreserving (@WithLp.ofLp 2 (A × K) : WithLp 2 (A × K) → A × K) volume volume := by
+  exact WithLp.volume_preserving_ofLp A K
 
 /-- The rank-selected derivative, transported from the IFT's max-norm product
 target to its explicit Euclidean `L²` product realisation. -/
@@ -499,6 +525,8 @@ end
 end VPSP.P2NSRSEuclideanProductCoordinate
 
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivative
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.measurePreserving_withLpProd_toLp
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.measurePreserving_withLpProd_ofLp
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.coe_euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinate
