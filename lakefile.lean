@@ -454,6 +454,8 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSEuclideanInverseCOV,
     `Research.NoiseSelectedRectification.P2NSRSEuclideanLocalGaussianCOV,
     `Research.NoiseSelectedRectification.P2NSRSEuclideanInverseDifferential,
+    `Research.NoiseSelectedRectification.P2NSRSNormalGaussianIntegrability,
+    `Research.NoiseSelectedRectification.P2NSRSForwardResidualNormalCancellation,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelSlice,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelHausdorffBounds,
     `Research.NoiseSelectedRectification.P2StrictDerivativeMetricCell,
