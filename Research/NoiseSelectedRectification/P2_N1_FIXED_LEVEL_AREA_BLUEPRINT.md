@@ -105,6 +105,24 @@ live (G_q) field.  In particular, this pointwise sandwich alone does not
 justify dominated convergence: after the normal substitution its exponent
 must be controlled uniformly on the same physical allocation.
 
+One local normal-coordinate coercivity subnode is now also formalized, rather
+than left as an intended consequence of nondegeneracy.  For a literal normal
+vector `u` with norm strictly below the F-derived usable radius,
+`residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum` proves
+
+\[
+ \exp\!\left[-\frac{\|F(x+u)-y\|^2}{2\varepsilon^2}\right]
+ \le
+ \exp\!\left[-\frac{(\sigma_x\|u\|/2)^2}{2\varepsilon^2}\right],
+ \qquad
+ \sigma_x=(1+\|(DF(x)|_{N_x})^{-1}\|)^{-1}.
+\]
+
+The lower scale and the Taylor radius/remainder here are all derived from
+`F`; no atlas-scale field is supplied.  This is the actual-likelihood local
+dominator needed by A4, but not yet the cellwise change-of-variables or the
+summable common envelope required for N2/N3.
+
 ## A2b: the required metric-cell split
 
 The checked area-formula proof pattern separates two facts which are often

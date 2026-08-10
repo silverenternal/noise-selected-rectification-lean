@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P2NSRSDerivedLocalGeometry
 import Research.NoiseSelectedRectification.P2NSRSCleanStratumCompatibility
+import Research.NoiseSelectedRectification.P1QuadraticNormalEnvelope
 
 /-!
 # Literal residual versus linear normal coordinate
@@ -17,6 +18,10 @@ namespace VPSP.P2NSRSResidualCoordinateComparison
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSDerivedLocalGeometry
+open VPSP.P2NSRSDerivedNormalScale
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1FiniteDimensionalSubmersionNormal
+open VPSP.P1QuadraticNormalEnvelope
 
 noncomputable section
 
@@ -194,6 +199,56 @@ theorem residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum
     (abs_sq_norm_residual_sub_sq_norm_linear_le_certifiedTaylor_of_mem_stratum
       data alpha hx hTaylor hz)
 
+/-- On the F-derived normal window, the actual nonlinear residual retains half
+of the derivative-derived normal scale.  This connects the literal NSR-S
+residual to the existing quadratic-normal envelope without giving the caller
+a scale or a reach: both are already the F-side Taylor certificate and the
+rank-selected normal inverse.  The strict radius is intentional, because the
+certificate is valid on an open ball. -/
+theorem residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K epsilon : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (hepsilon : 0 < epsilon)
+    (u : submersionNormalSpace data.forward x)
+    (hu : ‖u‖ < NSRSFibreSkeleton.usableRadiusFrom r
+      (derivedNormalLowerScale data x) K) :
+    Real.exp (-(‖data.residual (x + (u : NSRSAmbient d))‖ ^ 2) /
+        (2 * epsilon ^ 2)) ≤
+      Real.exp (-(((derivedNormalLowerScale data x / 2) * ‖u‖) ^ 2) /
+        (2 * epsilon ^ 2)) := by
+  let sigma := derivedNormalLowerScale data x
+  have hsigma : 0 < sigma := derivedNormalLowerScale_pos data x
+  have hK : 0 ≤ K := hTaylor.2.2.1
+  have hu_scale : ‖u‖ ≤ sigma / (2 * (K + 1)) := by
+    have hmin := (lt_min_iff.mp hu).2
+    exact hmin.le
+  have hu_radius : ‖u‖ < r := by
+    exact (lt_min_iff.mp hu).1
+  have hz : x + (u : NSRSAmbient d) ∈ Metric.ball x r := by
+    rw [Metric.mem_ball, dist_eq_norm]
+    simpa using hu_radius
+  apply gaussian_likelihood_le_of_linear_scale_and_quadratic_remainder
+    (fun v : submersionNormalSpace data.forward x => data.residual (x + (v : NSRSAmbient d)))
+    (fun v : submersionNormalSpace data.forward x => fderiv ℝ data.forward x (v : NSRSAmbient d))
+    sigma K epsilon u hsigma hK hepsilon
+  · calc
+      sigma * ‖u‖ ≤ ‖rankSelectedNormalRestriction data.forward x u‖ :=
+        derivedNormalLowerScale_mul_norm_le_rankSelectedNormalRestriction data x u
+      _ = ‖submersionNormalRestriction data.forward x u‖ :=
+        norm_rankSelectedNormalRestriction_apply data.forward x u
+      _ = ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ := rfl
+  · rw [show data.residual (x + (u : NSRSAmbient d)) -
+        fderiv ℝ data.forward x (u : NSRSAmbient d) =
+        residualTaylorError data x (x + (u : NSRSAmbient d)) by
+          rw [residual_eq_linear_add_taylorError_of_mem_stratum data alpha hx]
+          abel]
+    have hdiff : x + (u : NSRSAmbient d) - x = (u : NSRSAmbient d) := by abel
+    simpa only [hdiff, Submodule.norm_coe] using
+      hTaylor.2.2.2 (x + (u : NSRSAmbient d)) hz
+  · exact hu_scale
+
 end
 
 end VPSP.P2NSRSResidualCoordinateComparison
@@ -204,3 +259,4 @@ end VPSP.P2NSRSResidualCoordinateComparison
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.abs_sq_norm_residual_sub_sq_norm_linear_le_certifiedTaylor_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.gaussianKernel_squeeze_of_abs_sub_le
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
