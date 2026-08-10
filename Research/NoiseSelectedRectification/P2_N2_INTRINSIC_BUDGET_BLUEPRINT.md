@@ -259,6 +259,32 @@ The imported live-series bridge then proves
 the entire periodic **root** gate is complete.  The only positive-instance
 budget gate still open is the one-dimensional literal sheet integral.
 
+### Remaining sheet gate: fixed proof order
+
+The sheet cannot borrow the root proof: its normal rank is one, its normal
+Gram varies with the sheet coordinate, and the required measure is literal
+one-dimensional Hausdorff measure.  The next nodes therefore have the
+following fixed dependency order.
+
+1. Calculate the transported Fréchet derivative on the literal sheet and
+   prove its derivative-defined normal line/range and selected normal Gram
+   agree with the actual vector \((\sin(\pi s),-1)\).  Only then may the
+   familiar bound \(1\le J(s)\le\sqrt2\) be used.
+2. Prove uniform bounds for the **actual Borel** rank-one Cramer selector and
+   for the canonical Taylor selector on the sheet.  Periodicity of the raw
+   residual is not by itself periodicity of those selectors; any transport
+   statement must be proved for the selected objects.
+3. Instantiate the project-normalized one-dimensional Hausdorff integral on
+   the sheet from a named parametrisation, and dominate it by the ambient
+   Gaussian after the preceding live factors have been bounded.  This is the
+   point at which the N1 nonlinear area/coarea bridge must be used or an
+   explicit periodic-sheet parametrisation must prove the exact convention.
+
+This order follows the blueprint discipline: it isolates the genuinely new
+rank-one/noncompact issue, preserves the literal fields, and prevents the
+existing posterior rescaling proof from being misreported as a `G_q` budget
+proof.
+
 ## External theorem boundary
 
 The human proof may cite Federer's coarea formula only with its rectifiability,
