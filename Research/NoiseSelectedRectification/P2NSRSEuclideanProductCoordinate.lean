@@ -3,6 +3,7 @@ import Research.NoiseSelectedRectification.P1RankSelectedInverseTubeDifferential
 import Research.NoiseSelectedRectification.P1RankSelectedProductChartRegularity
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
+import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
 /-!
@@ -58,6 +59,31 @@ theorem measurePreserving_withLpProd_ofLp
     [FiniteDimensional ℝ K] :
     MeasurePreserving (@WithLp.ofLp 2 (A × K) : WithLp 2 (A × K) → A × K) volume volume := by
   exact WithLp.volume_preserving_ofLp A K
+
+/-- The volume-preserving Euclidean product transport gives the exact Fubini
+identity used by the ambient-COV route.  Integrability is a visible premise:
+the theorem does not manufacture the common NSR-S envelope that later proves
+it for nonlinear likelihoods. -/
+theorem integral_withLpProd_eq_iterated
+    (A K : Type*)
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A] [MeasurableSpace A] [BorelSpace A]
+    [FiniteDimensional ℝ A]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K] [MeasurableSpace K] [BorelSpace K]
+    [FiniteDimensional ℝ K]
+    (g : WithLp 2 (A × K) → ℝ)
+    (hg : Integrable (fun p : A × K => g (WithLp.toLp 2 p))) :
+    (∫ q, g q ∂volume) =
+      ∫ a : A, ∫ k : K, g (WithLp.toLp 2 (a, k)) := by
+  have hemb : MeasurableEmbedding (WithLp.toLp 2 : A × K → WithLp 2 (A × K)) := by
+    change MeasurableEmbedding ((WithLp.homeomorphProd 2 A K).symm)
+    exact (WithLp.homeomorphProd 2 A K).symm.measurableEmbedding
+  calc
+    (∫ q, g q ∂volume) = ∫ p : A × K, g (WithLp.toLp 2 p) ∂volume :=
+      (measurePreserving_withLpProd_toLp A K).integral_comp hemb g |>.symm
+    _ = ∫ a : A, ∫ k : K, g (WithLp.toLp 2 (a, k)) := by
+      rw [MeasureTheory.Measure.volume_eq_prod]
+      exact MeasureTheory.integral_prod
+        (fun p : A × K => g (WithLp.toLp 2 p)) hg
 
 /-- The rank-selected derivative, transported from the IFT's max-norm product
 target to its explicit Euclidean `L²` product realisation. -/
@@ -527,6 +553,7 @@ end VPSP.P2NSRSEuclideanProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivative
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.measurePreserving_withLpProd_toLp
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.measurePreserving_withLpProd_ofLp
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.integral_withLpProd_eq_iterated
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.coe_euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinate
