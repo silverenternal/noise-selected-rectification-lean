@@ -3,6 +3,7 @@ import Research.NoiseSelectedRectification.P2NSRSPeriodicTaylorCertificate
 import Research.NoiseSelectedRectification.P2NSRSGaussianPriorCompatibility
 import Research.NoiseSelectedRectification.P2NSRSGaussianDensityPrior
 import Research.NoiseSelectedRectification.P1PeriodicMixedCodimensionGaussianTail
+import Research.NoiseSelectedRectification.P1PeriodicMixedCodimensionFullRescaledLaw
 
 /-!
 # Exact periodic calibration between P1 and NSR-S
@@ -26,6 +27,7 @@ namespace VPSP.P2NSRSPeriodicP1Calibration
 open MeasureTheory
 open VPSP.P1PeriodicMixedCodimensionWitness
 open VPSP.P1PeriodicMixedCodimensionGaussianTail
+open VPSP.P1PeriodicMixedCodimensionFullRescaledLaw
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSPromotedComplementTail
 open VPSP.P2NSRSCanonicalComplementSuppression
@@ -243,6 +245,75 @@ theorem periodicNSRS_normalizedObservable_eq_periodicRatio
     periodicNSRS_standardGaussianEvidence_eq_normalizingConstant_mul_periodicEvidence]
   field_simp [standardGaussianNormalizingConstant_pos 2 |>.ne', (periodicEvidence_pos epsilon).ne']
 
+/-- The periodic calibration's genuine finite-noise posterior, transported to
+the NSR-S Euclidean ambient.  This is a true probability measure obtained by
+mapping the already-normalized product-coordinate posterior; it does not
+pretend to instantiate the still-open generic clean-stratum interface on the
+rank-one sheet. -/
+def periodicNSRSPosteriorMeasure (epsilon : ℝ) : Measure Plane :=
+  Measure.map pairToPlane (periodicPosteriorMeasure epsilon)
+
+/-- The transported periodic posterior retains its exact probability mass.
+The proof uses the explicit measurable coordinate equivalence, not an
+informal identification of product and Euclidean coordinates. -/
+theorem periodicNSRSPosteriorMeasure_isProbability (epsilon : ℝ) :
+    IsProbabilityMeasure (periodicNSRSPosteriorMeasure epsilon) := by
+  unfold periodicNSRSPosteriorMeasure
+  letI : IsProbabilityMeasure (periodicPosteriorMeasure epsilon) :=
+    periodicPosteriorMeasure_isProbability epsilon
+  exact Measure.isProbabilityMeasure_map measurableEmbedding_pairToPlane.measurable.aemeasurable
+
+/-- Continuous observables of the transported finite-noise law are
+exactly the original product-coordinate posterior observables.  The result
+is stated before the NSR-S ratio comparison so the measure transport remains
+separate from the likelihood algebra. -/
+theorem integral_test_periodicNSRSPosteriorMeasure_eq_periodicWeight
+    (test : Plane → ℝ) (hcontinuous : Continuous test) (epsilon : ℝ) :
+    (∫ x, test x ∂periodicNSRSPosteriorMeasure epsilon) =
+      ∫ z : ℝ × ℝ, test (pairToPlane z) * periodicPosteriorWeight epsilon z ∂volume := by
+  unfold periodicNSRSPosteriorMeasure
+  rw [integral_map measurableEmbedding_pairToPlane.measurable.aemeasurable
+    hcontinuous.aestronglyMeasurable]
+  unfold periodicPosteriorMeasure
+  have hdensity_meas : Measurable (fun z : ℝ × ℝ =>
+      ENNReal.ofReal (periodicPosteriorWeight epsilon z)) :=
+    (ENNReal.continuous_ofReal.comp
+      (continuous_periodicPosteriorWeight epsilon)).measurable
+  have hdensity_finite : ∀ᵐ z : ℝ × ℝ ∂volume,
+      ENNReal.ofReal (periodicPosteriorWeight epsilon z) < ⊤ :=
+    Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top
+  rw [integral_withDensity_eq_integral_toReal_smul hdensity_meas hdensity_finite]
+  have htoReal : ∀ z : ℝ × ℝ,
+      (ENNReal.ofReal (periodicPosteriorWeight epsilon z)).toReal =
+        periodicPosteriorWeight epsilon z := fun z =>
+    ENNReal.toReal_ofReal (periodicPosteriorWeight_nonneg epsilon z)
+  simp_rw [htoReal, smul_eq_mul]
+  apply integral_congr_ae
+  filter_upwards with z
+  ring
+
+/-- The actual NSR-S finite-noise posterior expectation agrees with the true
+Gaussian-prior likelihood numerator divided by its true evidence.  Thus the
+periodic positive instance is a genuine ambient posterior-law calibration,
+not merely an equality between unnormalised kernels. -/
+theorem integral_test_periodicNSRSPosteriorMeasure_eq_normalizedObservable
+    (test : Plane → ℝ) (hcontinuous : Continuous test) (epsilon : ℝ) :
+    (∫ x, test x ∂periodicNSRSPosteriorMeasure epsilon) =
+      ((∫ x, test x * residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂
+        gaussianDensityPrior periodicNSRSSkeleton (standardGaussianNormalizingConstant 2)) /
+        (∫ x, residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂
+          gaussianDensityPrior periodicNSRSSkeleton (standardGaussianNormalizingConstant 2))) := by
+  rw [integral_test_periodicNSRSPosteriorMeasure_eq_periodicWeight test hcontinuous]
+  rw [show (∫ z : ℝ × ℝ, test (pairToPlane z) * periodicPosteriorWeight epsilon z ∂volume) =
+      (∫ z : ℝ × ℝ, test (pairToPlane z) * periodicPosteriorDensity epsilon z ∂volume) /
+        periodicEvidence epsilon by
+    unfold periodicPosteriorWeight
+    rw [← MeasureTheory.integral_div]
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with z
+    ring]
+  exact (periodicNSRS_normalizedObservable_eq_periodicRatio test epsilon).symm
+
 end
 
 end VPSP.P2NSRSPeriodicP1Calibration
@@ -255,3 +326,5 @@ end VPSP.P2NSRSPeriodicP1Calibration
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_standardGaussianEvidence_eq_normalizingConstant_mul_periodicEvidence
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_standardGaussian_numerator_eq_normalizingConstant_mul_periodicNumerator
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_normalizedObservable_eq_periodicRatio
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRSPosteriorMeasure_isProbability
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.integral_test_periodicNSRSPosteriorMeasure_eq_normalizedObservable
