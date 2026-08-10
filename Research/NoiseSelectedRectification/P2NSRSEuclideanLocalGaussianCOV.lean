@@ -92,6 +92,62 @@ theorem measurableSet_euclideanLocalInverse_image
   exact measurable_image_of_fderivWithin hS
     (fun w hw => hphi_derivative w hw) hphi_inj
 
+/-- A compact Euclidean inverse-coordinate cell has a compact physical image.
+The continuity hypothesis is the actual local `C¹` regularity already needed
+by the square COV theorem; no global inverse extension or second chart is
+introduced.  This is the compactness input that makes fixed-noise local
+Gaussian evidence genuinely integrable before Fubini is used. -/
+theorem isCompact_euclideanLocalInverse_image_of_isCompact
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (C : Set (WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)))
+    (hC : IsCompact C)
+    (hc1 : ∀ q ∈ C,
+      ContDiffAt ℝ 1
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x) q) :
+    IsCompact
+      ((euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) '' C) := by
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+    (hclean.1.of_le (by norm_num)) x
+  have hXi : ContinuousOn Xi C := by
+    intro q hq
+    exact (hc1 q hq).continuousAt.continuousWithinAt
+  exact hC.image_of_continuousOn hXi
+
+/-- The literal physical image of a compact COV cell has finite Gaussian
+evidence at every fixed noise level.  This is the left-side integrability
+needed by the real local COV/Fubini route.  It deliberately says nothing
+about rescaled normal tails or a countable-cell envelope. -/
+theorem integrableOn_euclideanLocalInverse_image_gaussianWeightedLikelihood
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {data : NSRSFibreSkeleton d m ι} {mu : Measure (NSRSAmbient d)}
+    (hclean : HasCleanStratumCompatibility data)
+    (prior : GaussianPriorCompatibility data mu)
+    (x : NSRSAmbient d)
+    (C : Set (WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)))
+    (hC : IsCompact C)
+    (hc1 : ∀ q ∈ C,
+      ContDiffAt ℝ 1
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x) q)
+    (epsilon : ℝ) :
+    IntegrableOn (fun z =>
+      (prior.normalizingConstant * data.gaussianWeight z) *
+        residualGaussianLikelihood data epsilon z)
+      ((euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) '' C) volume := by
+  exact prior.integrableOn_gaussianDensity_mul_residualGaussianLikelihood_of_isCompact
+    hclean epsilon _
+    (isCompact_euclideanLocalInverse_image_of_isCompact data hclean x C hC hc1)
+
 /-- Exact finite-noise evidence identity on one actual Euclidean inverse COV
 cell.  The left side is integrated against the genuine compatible prior; the
 right side is a volume integral pulled back through the literal map
@@ -213,5 +269,7 @@ end
 end VPSP.P2NSRSEuclideanLocalGaussianCOV
 
 #print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.measurableSet_euclideanLocalInverse_image
+#print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.isCompact_euclideanLocalInverse_image_of_isCompact
+#print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.integrableOn_euclideanLocalInverse_image_gaussianWeightedLikelihood
 #print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.integralOn_euclideanLocalInverse_image_residualGaussianLikelihood_eq_gaussianCOV
 #print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.integralOn_euclideanLocalInverse_image_test_mul_residualGaussianLikelihood_eq_gaussianCOV
