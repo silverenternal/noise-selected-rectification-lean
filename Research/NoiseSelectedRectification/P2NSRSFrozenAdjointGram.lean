@@ -15,6 +15,7 @@ needed for that comparison.
 namespace VPSP.P2NSRSFrozenAdjointGram
 
 open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1RectangularNormalGram
 
 noncomputable section
 
@@ -28,6 +29,61 @@ def frozenAdjointGramDet
     (f : E → F) (x z : E) : ℝ :=
   ((fderiv ℝ (derivativeRangeResidual f x) z) ∘L
     (fderiv ℝ (derivativeRangeResidual f x) z).adjoint).det
+
+/-- The nonnegative square-root representative of the fixed-codomain
+adjoint Gram determinant.  It is the norm determinant of the adjoint
+frozen derivative; the later submersion lemma will identify it with the
+intrinsic frozen normal Gram. -/
+def frozenAdjointGramFactor
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) : ℝ :=
+  √(frozenAdjointGramDet f x z)
+
+/-- The determinant field is exactly the square of the rectangular volume
+factor of the adjoint frozen derivative.  This is a fixed-domain
+statement and therefore does not select a variable normal frame. -/
+theorem frozenAdjointGramDet_eq_normalGramFactor_adjoint_sq
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    frozenAdjointGramDet f x z =
+      (normalGramFactor (fderiv ℝ (derivativeRangeResidual f x) z).adjoint) ^ 2 := by
+  symm
+  simpa [frozenAdjointGramDet] using
+    (normalGramFactor_sq_eq_det_adjoint_comp
+      (fderiv ℝ (derivativeRangeResidual f x) z).adjoint)
+
+/-- The square-root representative is exactly the rectangular volume factor
+of the adjoint frozen derivative. -/
+theorem frozenAdjointGramFactor_eq_normalGramFactor_adjoint
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    frozenAdjointGramFactor f x z =
+      normalGramFactor (fderiv ℝ (derivativeRangeResidual f x) z).adjoint := by
+  rw [frozenAdjointGramFactor, frozenAdjointGramDet_eq_normalGramFactor_adjoint_sq]
+  simpa [abs_of_nonneg (normalGramFactor_nonneg _)] using
+    (Real.sqrt_sq_eq_abs
+      (normalGramFactor (fderiv ℝ (derivativeRangeResidual f x) z).adjoint))
+
+/-- A surjective frozen derivative has strictly positive fixed-codomain
+adjoint Gram factor.  This is the positive centre bound used before turning
+an additive compact-cell modulus into a relative one. -/
+theorem normalGramFactor_adjoint_pos_of_range_eq_top
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (B : E →L[ℝ] F) (hrange : B.toLinearMap.range = ⊤) :
+    0 < normalGramFactor B.adjoint := by
+  apply normalGramFactor_pos_of_injective
+  apply LinearMap.ker_eq_bot.mp
+  rw [← ContinuousLinearMap.adjoint_toLinearMap]
+  rw [← B.toLinearMap.orthogonal_range, hrange]
+  simp
 
 /-- The frozen adjoint Gram determinant is continuous under the actual `C¹`
 residual hypothesis.  Its proof uses only continuity of the derivative,
@@ -54,6 +110,15 @@ theorem continuous_frozenAdjointGramDet
     houter.clm_apply hadjoint
   exact ContinuousLinearMap.continuous_det.comp hcomp
 
+/-- The fixed-codomain square-root Gram representative is continuous. -/
+theorem continuous_frozenAdjointGramFactor
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    Continuous (frozenAdjointGramFactor f x) := by
+  exact (continuous_frozenAdjointGramDet f hf x).sqrt
+
 /-- The preceding fixed-codomain determinant has an explicit local modulus:
 every positive tolerance is met on a positive ambient ball.  The later
 finite-head refinement applies this fact finitely many times; it does not use
@@ -76,4 +141,8 @@ end
 end VPSP.P2NSRSFrozenAdjointGram
 
 #print axioms VPSP.P2NSRSFrozenAdjointGram.continuous_frozenAdjointGramDet
+#print axioms VPSP.P2NSRSFrozenAdjointGram.frozenAdjointGramDet_eq_normalGramFactor_adjoint_sq
+#print axioms VPSP.P2NSRSFrozenAdjointGram.frozenAdjointGramFactor_eq_normalGramFactor_adjoint
+#print axioms VPSP.P2NSRSFrozenAdjointGram.normalGramFactor_adjoint_pos_of_range_eq_top
+#print axioms VPSP.P2NSRSFrozenAdjointGram.continuous_frozenAdjointGramFactor
 #print axioms VPSP.P2NSRSFrozenAdjointGram.exists_pos_radius_frozenAdjointGramDet_sub_lt
