@@ -85,6 +85,49 @@ theorem integral_withLpProd_eq_iterated
       exact MeasureTheory.integral_prod
         (fun p : A × K => g (WithLp.toLp 2 p)) hg
 
+/-- The same Fubini transport for a Borel Euclidean cell.  This is the form
+consumed by an actual local COV image: the domain need not be a rectangle,
+and the indicator stays inside the iterated integral.  Consequently no later
+NSR-S argument may replace an owned curved cell by an unproved product set. -/
+theorem integralOn_withLpProd_eq_iterated_indicator
+    (A K : Type*)
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A] [MeasurableSpace A] [BorelSpace A]
+    [FiniteDimensional ℝ A]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K] [MeasurableSpace K] [BorelSpace K]
+    [FiniteDimensional ℝ K]
+    (C : Set (WithLp 2 (A × K))) (hC : MeasurableSet C)
+    (g : WithLp 2 (A × K) → ℝ)
+    (hg : Integrable (((WithLp.toLp 2) ⁻¹' C).indicator
+      (fun p : A × K => g (WithLp.toLp 2 p)))) :
+    (∫ q in C, g q ∂volume) =
+      ∫ a : A, ∫ k : K,
+        ((WithLp.toLp 2) ⁻¹' C).indicator
+          (fun p : A × K => g (WithLp.toLp 2 p)) (a, k) := by
+  have hemb : MeasurableEmbedding (WithLp.toLp 2 : A × K → WithLp 2 (A × K)) := by
+    change MeasurableEmbedding ((WithLp.homeomorphProd 2 A K).symm)
+    exact (WithLp.homeomorphProd 2 A K).symm.measurableEmbedding
+  have hindicator : (fun p : A × K => C.indicator g (WithLp.toLp 2 p)) =
+      ((WithLp.toLp 2) ⁻¹' C).indicator
+        (fun p : A × K => g (WithLp.toLp 2 p)) := by
+    funext p
+    by_cases hp : WithLp.toLp 2 p ∈ C <;> simp [Set.indicator, hp]
+  have hg' : Integrable (fun p : A × K =>
+      C.indicator g (WithLp.toLp 2 p)) := by
+    rw [hindicator]
+    exact hg
+  calc
+    (∫ q in C, g q ∂volume) = ∫ q, C.indicator g q ∂volume :=
+      (integral_indicator hC).symm
+    _ = ∫ p : A × K, C.indicator g (WithLp.toLp 2 p) ∂volume :=
+      ((measurePreserving_withLpProd_toLp A K).integral_comp hemb (C.indicator g)).symm
+    _ = ∫ a : A, ∫ k : K,
+        ((WithLp.toLp 2) ⁻¹' C).indicator
+          (fun p : A × K => g (WithLp.toLp 2 p)) (a, k) := by
+      rw [MeasureTheory.Measure.volume_eq_prod]
+      rw [hindicator]
+      exact MeasureTheory.integral_prod
+        ((WithLp.toLp 2 ⁻¹' C).indicator (fun p : A × K => g (WithLp.toLp 2 p))) hg
+
 /-- The rank-selected derivative, transported from the IFT's max-norm product
 target to its explicit Euclidean `L²` product realisation. -/
 noncomputable def euclideanRankSelectedProductDerivative
@@ -554,6 +597,7 @@ end VPSP.P2NSRSEuclideanProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.measurePreserving_withLpProd_toLp
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.measurePreserving_withLpProd_ofLp
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.integral_withLpProd_eq_iterated
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.integralOn_withLpProd_eq_iterated_indicator
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.coe_euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinate
