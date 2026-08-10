@@ -273,6 +273,15 @@ C3 atom: for any live residual derivative \(B\), its canonical normal space
 addition in `WithLp 2`, with unit metric Jacobian.  Thus neither the shear
 nor the normal/kernel orthogonal assembly carries an untracked volume term.
 
+The source of the remaining shear is likewise formalized.  The generic
+`continuousLinearMap_eq_projectedNormal_tangent_remainder` splits any
+Euclidean product derivative into projected normal, tangent, and normal-input
+remainder blocks.  The companion
+`comp_rightInverse_sub_projectedRightInverse_eq_zero` proves that for the
+actual Gram-projected C6 right inverse, this remainder is killed by the live
+residual derivative.  It therefore has a canonical codomain in the checked
+tangent kernel; no off-diagonal component is being assumed away.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;

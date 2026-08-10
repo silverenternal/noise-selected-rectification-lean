@@ -373,6 +373,28 @@ theorem comp_frozenResidualKernelProjector_comp_rightInverse_eq_id_of_submersion
   rw [← ContinuousLinearMap.comp_assoc]
   exact frozenResidualGram_mul_inverse_eq_id_of_submersion B hsubmersion
 
+/-- The tangent remainder of a residual right inverse is killed by the
+residual derivative after subtracting its Gram-projected normal component.
+This is the exact kernel-valued defect from which the C3 product shear is
+constructed. -/
+theorem comp_rightInverse_sub_projectedRightInverse_eq_zero
+    {E G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hsubmersion : B.toLinearMap.range = ⊤)
+    (hright : B.comp L = ContinuousLinearMap.id ℝ G) :
+    B.comp (L - (frozenResidualKernelProjector B).comp L) = 0 := by
+  apply ContinuousLinearMap.ext
+  intro g
+  have hL := congrArg (fun T : G →L[ℝ] G => T g) hright
+  have hP := congrArg (fun T : G →L[ℝ] G => T g)
+    (comp_frozenResidualKernelProjector_comp_rightInverse_eq_id_of_submersion
+      B L hsubmersion hright)
+  have hEq : B (L g) = B ((frozenResidualKernelProjector B) (L g)) := by
+    exact hL.trans hP.symm
+  simpa [ContinuousLinearMap.comp_apply] using sub_eq_zero.mpr hEq
+
 /-- The Gram-projected right inverse, with its codomain restricted to the
 canonical normal space.  Its membership proof comes from the proved
 orthogonal-projection identity, so the construction does not select a frame
@@ -1167,6 +1189,7 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_frozenResidualKernelProjector_sub_norm_lt
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_common_pos_radius_frozenResidualKernelProjector_sub_norm_lt
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualNormalRightInverse_eq_canonicalNormalRestrictionEquiv_symm
+#print axioms VPSP.P2NSRSFrozenGramProjection.comp_rightInverse_sub_projectedRightInverse_eq_zero
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_normal_starProjection_of_submersion
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_at_base_eq_original_normalProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenAmbientBaseNormalProjection_at_base

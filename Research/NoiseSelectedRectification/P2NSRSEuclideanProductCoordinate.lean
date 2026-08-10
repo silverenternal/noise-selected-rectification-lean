@@ -219,6 +219,14 @@ noncomputable def euclideanProductFst
   (ContinuousLinearMap.fst ℝ A K).comp
     (WithLp.prodContinuousLinearEquiv 2 ℝ A K).toContinuousLinearMap
 
+/-- The genuine second projection of an `L²` product coordinate. -/
+noncomputable def euclideanProductSnd
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    WithLp 2 (A × K) →L[ℝ] K :=
+  (ContinuousLinearMap.snd ℝ A K).comp
+    (WithLp.prodContinuousLinearEquiv 2 ℝ A K).toContinuousLinearMap
+
 /-- Normal-coordinate inclusion into an `L²` product. -/
 noncomputable def euclideanProductInl
     (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -253,6 +261,25 @@ theorem euclideanProductFst_comp_inr
   apply ContinuousLinearMap.ext
   intro k
   simp [euclideanProductFst, euclideanProductInr, ContinuousLinearMap.comp_apply]
+
+/-- The Euclidean second projection annihilates a pure normal coordinate. -/
+theorem euclideanProductSnd_comp_inl
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    (euclideanProductSnd A K).comp (euclideanProductInl A K) = 0 := by
+  apply ContinuousLinearMap.ext
+  intro a
+  simp [euclideanProductSnd, euclideanProductInl, ContinuousLinearMap.comp_apply]
+
+/-- The Euclidean second projection sends a pure tangent coordinate to itself. -/
+theorem euclideanProductSnd_comp_inr
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    (euclideanProductSnd A K).comp (euclideanProductInr A K) =
+      ContinuousLinearMap.id ℝ K := by
+  apply ContinuousLinearMap.ext
+  intro k
+  simp [euclideanProductSnd, euclideanProductInr, ContinuousLinearMap.comp_apply]
 
 /-- Exact normal--tangent reconstruction in the Euclidean product.  This is
 the typed `WithLp 2` replacement for silently decomposing a raw product
@@ -302,6 +329,50 @@ theorem euclideanProductInr_injective
     simpa [e, euclideanProductInr, ContinuousLinearMap.comp_apply] using
       congrArg Prod.snd hpair
   exact hsnd
+
+/-- Every continuous linear map out of the Euclidean product is exactly the
+sum of its normal and tangent blocks.  This is the typed block expansion used
+to expose the shear component of the live inverse differential. -/
+theorem continuousLinearMap_eq_euclideanProduct_blocks
+    (A K E : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (D : WithLp 2 (A × K) →L[ℝ] E) :
+    D = ((D.comp (euclideanProductInl A K)).comp (euclideanProductFst A K)) +
+      ((D.comp (euclideanProductInr A K)).comp (euclideanProductSnd A K)) := by
+  apply ContinuousLinearMap.ext
+  intro q
+  let k := (WithLp.prodContinuousLinearEquiv 2 ℝ A K q).2
+  change D q = D ((euclideanProductInl A K) ((euclideanProductFst A K) q)) +
+    D ((euclideanProductInr A K) k)
+  exact (congrArg D (euclideanProduct_inl_fst_add_inr_snd A K q).symm).trans
+    (map_add D _ _)
+
+/-- Exact projected-normal/tangent/remainder decomposition of any Euclidean
+product map.  The third term is the part of the normal block missed by an
+arbitrary ambient linear projection `P`; when that part is later shown to be
+tangent-valued it becomes the unit-volume shear parameter in C3. -/
+theorem continuousLinearMap_eq_projectedNormal_tangent_remainder
+    (A K E : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (D : WithLp 2 (A × K) →L[ℝ] E) (P : E →L[ℝ] E) :
+    D = ((P.comp (D.comp (euclideanProductInl A K))).comp (euclideanProductFst A K)) +
+      ((D.comp (euclideanProductInr A K)).comp (euclideanProductSnd A K)) +
+      (((D.comp (euclideanProductInl A K) - P.comp (D.comp (euclideanProductInl A K))).comp
+        (euclideanProductFst A K))) := by
+  apply ContinuousLinearMap.ext
+  intro q
+  have hblocks := congrArg (fun M : WithLp 2 (A × K) →L[ℝ] E => M q)
+    (continuousLinearMap_eq_euclideanProduct_blocks A K E D)
+  simpa [ContinuousLinearMap.comp_apply] using hblocks.trans
+    (by abel :
+      D ((euclideanProductInl A K) ((euclideanProductFst A K) q)) +
+        D ((euclideanProductInr A K) ((euclideanProductSnd A K) q)) =
+        P (D ((euclideanProductInl A K) ((euclideanProductFst A K) q))) +
+          D ((euclideanProductInr A K) ((euclideanProductSnd A K) q)) +
+          (D ((euclideanProductInl A K) ((euclideanProductFst A K) q)) -
+            P (D ((euclideanProductInl A K) ((euclideanProductFst A K) q)))) )
 
 omit [FiniteDimensional ℝ F] in
 /-- The first block of the Euclidean coordinate derivative is exactly the
@@ -431,6 +502,8 @@ end VPSP.P2NSRSEuclideanProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.coe_euclideanRankSelectedProductDerivativeEquiv
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinate
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.continuousLinearMap_eq_euclideanProduct_blocks
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.continuousLinearMap_eq_projectedNormal_tangent_remainder
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_source
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.mem_euclideanRankSelectedProductChart_target_iff
