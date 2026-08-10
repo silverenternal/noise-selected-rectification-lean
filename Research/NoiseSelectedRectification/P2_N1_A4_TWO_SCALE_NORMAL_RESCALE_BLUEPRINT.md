@@ -172,6 +172,14 @@ quantitative finite-head comparison of the frozen and intrinsic normal Gram
 factors under cell refinement; the kernel-level exterior-product form is a
 useful strengthening, not a substitute for that comparison.
 
+The rank statement is now literal as well:
+`exists_owned_forward_finrank_range_eq_base_ball` combines the kernel equality
+with chart-induced surjectivity of the frozen residual and finite-dimensional
+rank--nullity to certify
+\(operatorname{rank} DF(z)=operatorname{rank} DF(x)\) throughout a
+possibly smaller owned ball.  Thus the fixed (r) in the minor route below
+is an output of the F-side geometry, not a hidden regularity hypothesis.
+
 **Formal sublemma package.**  The next J2 Lean file must establish, on a
 named owned inverse product cell:
 

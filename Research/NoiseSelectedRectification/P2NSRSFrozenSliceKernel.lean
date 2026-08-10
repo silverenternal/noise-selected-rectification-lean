@@ -394,6 +394,26 @@ theorem range_fderiv_frozenDerivativeRangeResidual_eq_top_of_rankSelectedChart
   rw [← fst_fderiv_rankSelectedOrthogonalProductChart_apply f hf x z w]
   simpa [w] using hfirst
 
+/-- Finite-dimensional rank stability from an exact kernel identity and a
+surjective comparison map.  This is the algebraic step that turns the owned
+kernel equivalence into an actual constant-rank certificate, with no appeal
+to a pseudoinverse. -/
+theorem finrank_range_eq_of_ker_eq_of_comparison_range_eq_top
+    {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
+    (A : E →ₗ[ℝ] F) (B : E →ₗ[ℝ] G)
+    (hker : A.ker = B.ker) (hrange : B.range = ⊤) :
+    Module.finrank ℝ A.range = Module.finrank ℝ G := by
+  have hA := A.finrank_range_add_finrank_ker
+  have hB := B.finrank_range_add_finrank_ker
+  have hker_dim : Module.finrank ℝ A.ker = Module.finrank ℝ B.ker := by rw [hker]
+  have hrange_dim : Module.finrank ℝ B.range = Module.finrank ℝ G := by
+    rw [hrange]
+    exact _root_.finrank_top ℝ G
+  omega
+
 /-- The abstract frozen-kernel bridge is realized on one actual NSR-S owned
 product ball.  On the distinguished fixed residual slice, every vector whose
 first frozen-chart derivative vanishes is killed by the true forward
@@ -532,6 +552,65 @@ theorem exists_owned_frozenResidualKernel_iff_forwardKernel_ball
   · exact frozenDerivativeRangeResidual_apply_eq_zero_of_forward_apply_eq_zero
       data.forward (hclean.1.of_le (by norm_num)) x _ w
 
+/-- The owned fixed-slice ball carries a literal constant-rank certificate:
+the true live derivative has the same range dimension as the derivative at
+the selected stratum point.  It is derived from the checked kernel equality
+and the chart-induced surjectivity of the frozen residual, not assumed as a
+stratum field. -/
+theorem exists_owned_forward_finrank_range_eq_base_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        Module.finrank ℝ (fderiv ℝ data.forward
+          ((rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x).symm
+              ((rankSelectedOrthogonalProductChart data.forward
+                (hclean.1.of_le (by norm_num)) x x).1, u))).toLinearMap.range =
+          Module.finrank ℝ (fderiv ℝ data.forward x).toLinearMap.range := by
+  rcases exists_owned_frozenResidualKernel_iff_forwardKernel_ball
+    data hclean howner alpha hx target_to_ambient with ⟨r₁, hr₁, hiff⟩
+  rcases exists_owned_c1_inverseProductBall data hclean howner alpha hx target_to_ambient with
+    ⟨r₂, hr₂, htarget, _howned, hregular⟩
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let a := (chart x).1
+  refine ⟨min r₁ r₂, lt_min hr₁ hr₂, ?_⟩
+  intro u hu
+  have hu₁ : u ∈ Metric.ball (chart x).2 r₁ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (min_le_left _ _))
+  have hu₂ : u ∈ Metric.ball (chart x).2 r₂ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (min_le_right _ _))
+  have hq₂ : (a, u) ∈ Metric.ball (chart x).1 r₂ ×ˢ Metric.ball (chart x).2 r₂ := by
+    exact ⟨Metric.mem_ball.mpr (by simpa [a] using hr₂), hu₂⟩
+  have htarget_q : (a, u) ∈ chart.target := htarget hq₂
+  have hdet_q : (fderiv ℝ
+      (ambientizedRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x target_to_ambient)
+      (chart.symm (a, u))).det ≠ 0 := (hregular (a, u) hq₂).1
+  have hker :
+      (fderiv ℝ data.forward (chart.symm (a, u))).toLinearMap.ker =
+        (fderiv ℝ (derivativeRangeResidual data.forward x) (chart.symm (a, u))).toLinearMap.ker := by
+    ext w
+    change fderiv ℝ data.forward (chart.symm (a, u)) w = 0 ↔
+      fderiv ℝ (derivativeRangeResidual data.forward x) (chart.symm (a, u)) w = 0
+    exact (hiff u (by simpa [chart] using hu₁) w).symm
+  have hsurj := range_fderiv_frozenDerivativeRangeResidual_eq_top_of_rankSelectedChart
+    data.forward (hclean.1.of_le (by norm_num)) x target_to_ambient a u htarget_q hdet_q
+  exact finrank_range_eq_of_ker_eq_of_comparison_range_eq_top
+    (fderiv ℝ data.forward (chart.symm (a, u))).toLinearMap
+    (fderiv ℝ (derivativeRangeResidual data.forward x) (chart.symm (a, u))).toLinearMap
+    hker hsurj
+
 /-- At the selected slice base, an owned local stratum makes the true forward
 map locally constant along the slice.  Hence the base tangent block belongs
 to the true `DF` kernel.  This is an F-side statement; no nonlinear coarea
@@ -627,3 +706,4 @@ end VPSP.P2NSRSFrozenSliceKernel
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_frozenDerivativeRangeResidual_at
 #print axioms VPSP.P2NSRSFrozenSliceKernel.range_fderiv_frozenDerivativeRangeResidual_eq_top_of_rankSelectedChart
 #print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_frozenResidualKernel_iff_forwardKernel_ball
+#print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_forward_finrank_range_eq_base_ball
