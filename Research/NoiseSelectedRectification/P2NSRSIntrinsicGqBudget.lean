@@ -31,6 +31,29 @@ open VPSP.P2NSRSClosedGridTaylor
 
 noncomputable section
 
+/-- Reindex a literal fibre decomposition without changing its forward map or
+target.  This is a geometric relabelling, not a new atlas construction. -/
+def reindexedSkeleton
+    {d m : ℕ} {ι κ : Type*} [Countable ι] [Countable κ]
+    (data : NSRSFibreSkeleton d m ι) (e : κ ≃ ι) : NSRSFibreSkeleton d m κ where
+  forward := data.forward
+  target := data.target
+  stratum := fun beta => data.stratum (e beta)
+  stratum_measurable := fun beta => data.stratum_measurable (e beta)
+  strata_pairwise_disjoint := by
+    intro alpha beta hab
+    exact data.strata_pairwise_disjoint (fun h => hab (e.injective h))
+  fibre_eq_iUnion := by
+    rw [data.fibre_eq_iUnion]
+    ext x
+    simp only [Set.mem_iUnion]
+    constructor
+    · rintro ⟨alpha, hx⟩
+      obtain ⟨beta, rfl⟩ := e.surjective alpha
+      exact ⟨beta, hx⟩
+    · rintro ⟨beta, hx⟩
+      exact ⟨e beta, hx⟩
+
 /-- The exact contribution of one literal stratum to the promoted NSR-S
 complexity.  `stratumDim` is intentionally an argument: compatibility of the
 literal stratum dimension with the derivative kernel is an N1 theorem, not a
@@ -52,6 +75,38 @@ def HasClosedGridIntrinsicGqBudget
     (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
     (stratumDim : ι → ℕ) : Prop :=
   (∑' alpha : ι, closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha) ≠ ∞
+
+/-- Every stratum mass is invariant under a literal bijective relabelling.
+The equality is definitional after reducing the reindexed forward map, but it
+is named here because it prevents a later proof from smuggling a chosen
+enumeration into the claimed intrinsic quantity. -/
+theorem closedGridIntrinsicGqStratumMass_reindex
+    {d m : ℕ} {ι κ : Type*} [Countable ι] [Countable κ]
+    (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (stratumDim : ι → ℕ) (e : κ ≃ ι) (beta : κ) :
+    closedGridIntrinsicGqStratumMass q (reindexedSkeleton data e) hC2
+      (fun beta => stratumDim (e beta)) beta =
+      closedGridIntrinsicGqStratumMass q data hC2 stratumDim (e beta) := by
+  rfl
+
+/-- The one Hausdorff `G_q` budget is invariant under any bijective
+relabelling of the literal strata.  Consequently it depends on the geometric
+decomposition, not on an arbitrary countable code for its branches. -/
+theorem hasClosedGridIntrinsicGqBudget_reindex_iff
+    {d m : ℕ} {ι κ : Type*} [Countable ι] [Countable κ]
+    (q : ℕ) (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (stratumDim : ι → ℕ) (e : κ ≃ ι) :
+    HasClosedGridIntrinsicGqBudget q (reindexedSkeleton data e) hC2
+      (fun beta => stratumDim (e beta)) ↔
+      HasClosedGridIntrinsicGqBudget q data hC2 stratumDim := by
+  unfold HasClosedGridIntrinsicGqBudget
+  rw [show (fun beta : κ =>
+      closedGridIntrinsicGqStratumMass q (reindexedSkeleton data e) hC2
+        (fun beta => stratumDim (e beta)) beta) =
+      fun beta => closedGridIntrinsicGqStratumMass q data hC2 stratumDim (e beta) by
+        funext beta
+        exact closedGridIntrinsicGqStratumMass_reindex q data hC2 stratumDim e beta]
+  rw [e.tsum_eq]
 
 /-- A finite global budget makes every literal stratum contribution finite.
 This is a derived fact, not a separate finiteness assumption for each chart. -/
@@ -92,3 +147,4 @@ end VPSP.P2NSRSIntrinsicGqBudget
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.closedGridIntrinsicGqStratumMass_ne_top
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.summable_closedGridIntrinsicGqStratumMass_toNNReal
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.measurable_closedGridIntrinsicGqBudgetIntegrand
+#print axioms VPSP.P2NSRSIntrinsicGqBudget.hasClosedGridIntrinsicGqBudget_reindex_iff

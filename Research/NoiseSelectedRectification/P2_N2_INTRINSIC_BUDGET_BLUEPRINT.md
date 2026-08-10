@@ -28,6 +28,11 @@ over literal Hausdorff stratum measures.  It proves only the valid consequence
 that the `toNNReal` stratum masses are summable.  It does **not** claim that
 `C²` alone proves the budget.
 
+The same file also proves invariance under every bijective reindexing of the
+literal strata.  This closes a basic but important blueprint check: the global
+condition is a property of the geometric decomposition, not of a convenient
+natural-number coding chosen later for a physical allocation.
+
 ## Why the condition is necessary to state
 
 The classical coarea formula identifies the normal Jacobian as the factor
