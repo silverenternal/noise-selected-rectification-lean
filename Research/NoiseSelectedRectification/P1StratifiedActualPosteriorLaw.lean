@@ -240,7 +240,73 @@ theorem fullTubeNumerator_eq_tsum_allocated_add_cemetery
   change (∫ x, f x ∂baseMeasure) = _
   rw [hsplit, hiUnion, ← allocation.cemetery_eq_compl_iUnion epsilon]
 
-/-- **Actual variable-codimension posterior-law bridge.**
+/-- Transport-general actual variable-codimension posterior-law bridge.
+
+Unlike the tagged specialization below, this theorem does not require a
+transport to collapse the physical complement to a cemetery point.  Once the
+same literal complement numerator is shown to vanish, it is therefore usable
+with the ambient identity transport and cannot turn an ambient posterior-law
+claim into a tagged proxy law. -/
+theorem boundedLipschitzConverges_of_actualTracePartitionedTubeAllocation_without_cemeteryTransport
+    {Target Base : Type*} [NormedAddCommGroup Target] [MeasurableSpace Target]
+    [MeasurableSpace Base]
+    (certificate : SingleIntegralEnergyAtlasCertificate (Y := Target) baseMeasure)
+    (kernel : NormalizedPosteriorKernel baseMeasure)
+    (allocation : PhysicalTubeAllocation Source)
+    (transport : ℝ → Source → X) (htransport : ∀ epsilon, Measurable (transport epsilon))
+    (baseMeasureForTrace : Measure Base) (partition : BaseTracePartition baseMeasureForTrace)
+    (limitLaw : Measure X)
+    (chartNumeratorLimit : (X → ℝ) → ℕ → ℝ)
+    (baseCoefficient : (X → ℝ) → Base → ℝ)
+    (denominatorLimit : ℝ)
+    (hlocalLimit : ∀ test : X → ℝ, IsUnitBoundedLipschitz test → ∀ i,
+      Tendsto (fun epsilon : ℝ =>
+        allocatedTubeNumerator allocation kernel transport test epsilon i)
+        (𝓝[>] (0 : ℝ)) (𝓝 (chartNumeratorLimit test i)))
+    (hchartDom : ∀ test : X → ℝ, IsUnitBoundedLipschitz test →
+      ∀ᶠ epsilon : ℝ in 𝓝[>] (0 : ℝ), ∀ i,
+        ‖allocatedTubeNumerator allocation kernel transport test epsilon i‖ ≤
+          certificate.allocatedGeometricMass i)
+    (hcemetery : ∀ test : X → ℝ, IsUnitBoundedLipschitz test →
+      Tendsto (fun epsilon : ℝ => cemeteryTubeNumerator allocation kernel transport test epsilon)
+        (𝓝[>] (0 : ℝ)) (𝓝 0))
+    (hdenominator : Tendsto kernel.evidence (𝓝[>] (0 : ℝ)) (𝓝 denominatorLimit))
+    (hdenominator_ne : denominatorLimit ≠ 0)
+    (hbaseIntegrable : ∀ test : X → ℝ, IsUnitBoundedLipschitz test →
+      Integrable (baseCoefficient test) baseMeasureForTrace)
+    (hchartLimit : ∀ test : X → ℝ, IsUnitBoundedLipschitz test → ∀ i,
+      chartNumeratorLimit test i =
+        ∫ s, partition.trace i s * baseCoefficient test s ∂baseMeasureForTrace)
+    (hlimitLaw : ∀ test : X → ℝ, IsUnitBoundedLipschitz test →
+      (∫ x, test x ∂limitLaw) =
+        (∫ s, baseCoefficient test s ∂baseMeasureForTrace) / denominatorLimit) :
+    BoundedLipschitzConverges (fun epsilon => pushedPosteriorLaw kernel transport epsilon)
+      limitLaw := by
+  apply boundedLipschitzConverges_of_tracePartitionedSingleIntegralTubeUnion
+    certificate baseMeasureForTrace partition
+    (fun epsilon => pushedPosteriorLaw kernel transport epsilon) limitLaw
+    (fun test epsilon => fullTubeNumerator kernel transport test epsilon)
+    kernel.evidence
+    (fun test epsilon => cemeteryTubeNumerator allocation kernel transport test epsilon)
+    (fun test epsilon i => allocatedTubeNumerator allocation kernel transport test epsilon i)
+    chartNumeratorLimit baseCoefficient denominatorLimit
+  · exact hlocalLimit
+  · exact hchartDom
+  · exact hcemetery
+  · intro test htest
+    exact Filter.Eventually.of_forall fun epsilon =>
+      fullTubeNumerator_eq_tsum_allocated_add_cemetery allocation kernel transport htransport
+        test htest epsilon
+  · exact hdenominator
+  · exact hdenominator_ne
+  · intro test htest epsilon
+    exact integral_test_pushedPosteriorLaw_eq_normalized_fullNumerator
+      kernel transport htransport test htest epsilon
+  · exact hbaseIntegrable
+  · exact hchartLimit
+  · exact hlimitLaw
+
+/-- **Tagged/cemetery specialization of the preceding general bridge.**
 
 This is the public O2 theorem for the final analytic step.  Its finite-noise
 laws are already defined as pushforwards of normalized ambient posterior
@@ -293,29 +359,10 @@ theorem boundedLipschitzConverges_of_actualTracePartitionedTubeAllocation
       limitLaw := by
   have _cemetery_semantics : ∀ epsilon x, x ∈ allocation.cemetery epsilon →
       transport epsilon x = cemeteryPoint := htransport_cemetery
-  apply boundedLipschitzConverges_of_tracePartitionedSingleIntegralTubeUnion
-    certificate baseMeasureForTrace partition
-    (fun epsilon => pushedPosteriorLaw kernel transport epsilon) limitLaw
-    (fun test epsilon => fullTubeNumerator kernel transport test epsilon)
-    kernel.evidence
-    (fun test epsilon => cemeteryTubeNumerator allocation kernel transport test epsilon)
-    (fun test epsilon i => allocatedTubeNumerator allocation kernel transport test epsilon i)
-    chartNumeratorLimit baseCoefficient denominatorLimit
-  · exact hlocalLimit
-  · exact hchartDom
-  · exact hcemetery
-  · intro test htest
-    exact Filter.Eventually.of_forall fun epsilon =>
-      fullTubeNumerator_eq_tsum_allocated_add_cemetery allocation kernel transport htransport
-        test htest epsilon
-  · exact hdenominator
-  · exact hdenominator_ne
-  · intro test htest epsilon
-    exact integral_test_pushedPosteriorLaw_eq_normalized_fullNumerator
-      kernel transport htransport test htest epsilon
-  · exact hbaseIntegrable
-  · exact hchartLimit
-  · exact hlimitLaw
+  exact boundedLipschitzConverges_of_actualTracePartitionedTubeAllocation_without_cemeteryTransport
+    certificate kernel allocation transport htransport baseMeasureForTrace partition limitLaw
+    chartNumeratorLimit baseCoefficient denominatorLimit hlocalLimit hchartDom hcemetery
+    hdenominator hdenominator_ne hbaseIntegrable hchartLimit hlimitLaw
 
 end
 
@@ -324,4 +371,5 @@ end VPSP.P1StratifiedActualPosteriorLaw
 #print axioms VPSP.P1StratifiedActualPosteriorLaw.NormalizedPosteriorKernel.posteriorMeasure_isProbability
 #print axioms VPSP.P1StratifiedActualPosteriorLaw.integral_test_pushedPosteriorLaw_eq_normalized_fullNumerator
 #print axioms VPSP.P1StratifiedActualPosteriorLaw.fullTubeNumerator_eq_tsum_allocated_add_cemetery
+#print axioms VPSP.P1StratifiedActualPosteriorLaw.boundedLipschitzConverges_of_actualTracePartitionedTubeAllocation_without_cemeteryTransport
 #print axioms VPSP.P1StratifiedActualPosteriorLaw.boundedLipschitzConverges_of_actualTracePartitionedTubeAllocation
