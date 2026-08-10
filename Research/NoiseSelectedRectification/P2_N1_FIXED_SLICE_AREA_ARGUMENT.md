@@ -12,6 +12,18 @@ Measure Theory*, Theorem 3.3 (injective area formula), used on a compact
 fixed-level cell.  This is deliberately not an a.e.-level application of
 coarea.
 
+### Metric convention is part of the theorem
+
+The existing IFT chart has target `range × kernel` with Lean's default
+max-norm product.  That chart remains the source of topology, ownership and
+measurability, but its raw norm is not the Euclidean normal-product norm used
+by Gaussian integration.  `P2NSRSEuclideanProductCoordinate` therefore
+introduces the explicit `WithLp 2` transport.  It kernel-checks the
+normal--tangent Pythagorean identity in that transported target.  Every
+Jacobian, normal Gaussian integral and Fubini statement below refers to this
+Euclidean transport; treating the raw max-norm chart as if it already had
+that metric is invalid.
+
 ## The one-cell calculation
 
 Fix a literal stratum point \(x\), its canonical inverse chart, and the

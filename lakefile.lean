@@ -434,6 +434,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSPeriodicSheetEnvelope,
     `Research.NoiseSelectedRectification.P2NSRSPeriodicSheetParametrization,
     `Research.NoiseSelectedRectification.P2NSRSPeriodicSheetHausdorffBudget,
+    `Research.NoiseSelectedRectification.P2NSRSEuclideanProductCoordinate,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelSlice,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelHausdorffBounds,
     `Research.NoiseSelectedRectification.P2StrictDerivativeMetricCell,
