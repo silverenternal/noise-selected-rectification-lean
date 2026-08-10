@@ -663,6 +663,156 @@ theorem fderiv_inverseTangentSlice_apply_mem_forward_ker_of_eventually_mem_strat
   have happly := congrArg (fun L => L v) hcomp
   simpa using happly
 
+/-- Finite-dimensional completion of a pointwise tangency certificate.
+
+The nonlinear argument first proves only that the differential of a local
+slice is contained in the true derivative kernel.  Equality is not automatic:
+it additionally needs that the slice differential has no collapsed tangent
+direction and that its parameter space has the true kernel dimension.  This
+lemma makes those two missing hypotheses explicit and upgrades inclusion to
+an equality of subspaces.  It is deliberately independent of a chosen chart,
+so later J3 code cannot hide a rank argument inside a coordinate rewrite. -/
+theorem range_eq_ker_of_comp_eq_zero_of_injective_of_finrank_eq
+    {K E F : Type*}
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A : K →ₗ[ℝ] E) (B : E →ₗ[ℝ] F)
+    (hcomp : B.comp A = 0)
+    (hinj : Function.Injective A)
+    (hdim : Module.finrank ℝ K = Module.finrank ℝ B.ker) :
+    A.range = B.ker := by
+  have hle : A.range ≤ B.ker := by
+    intro y hy
+    rcases hy with ⟨k, rfl⟩
+    have happly := congrArg (fun L : K →ₗ[ℝ] F => L k) hcomp
+    simpa using happly
+  apply Submodule.eq_of_le_of_finrank_eq hle
+  calc
+    Module.finrank ℝ A.range = Module.finrank ℝ K :=
+      LinearMap.finrank_range_of_inj hinj
+    _ = Module.finrank ℝ B.ker := hdim
+
+/-- A fixed-first-coordinate inverse slice has injective differential whenever
+the ambient inverse differential has a certified linear left inverse.  This
+is the precise regular-chart input required by the preceding range/kernel
+upgrade; it does not assume that an injective nonlinear map has injective
+derivative. -/
+theorem injective_fderiv_fixedFst_of_leftInverse
+    {A K E : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (H : A × K → E) (a : A) (u : K)
+    (hH : HasFDerivAt H (fderiv ℝ H (a, u)) (a, u))
+    (L : E →L[ℝ] A × K)
+    (hleft : L.comp (fderiv ℝ H (a, u)) = ContinuousLinearMap.id ℝ (A × K)) :
+    Function.Injective (fderiv ℝ (fun v => H (a, v)) u) := by
+  intro v w hvw
+  rw [fderiv_fixedFst_slice_eq_pure_tangent_block H a u hH] at hvw
+  have hprod : (ContinuousLinearMap.inr ℝ A K) v =
+      (ContinuousLinearMap.inr ℝ A K) w := by
+    have happly := congrArg (fun q : E => L q) hvw
+    change L (fderiv ℝ H (a, u) ((ContinuousLinearMap.inr ℝ A K) v)) =
+      L (fderiv ℝ H (a, u) ((ContinuousLinearMap.inr ℝ A K) w)) at happly
+    simpa [← ContinuousLinearMap.comp_apply, hleft] using happly
+  exact congrArg Prod.snd hprod
+
+/-- At every regular target coordinate of the actual rank-selected inverse
+chart, the fixed-residual slice differential has no collapsed tangent
+direction.  This is derived from the chart's differentiated right-inverse,
+not from nonlinear injectivity of the slice. -/
+theorem injective_fderiv_inverseTangentSlice_of_ambientDet_ne_zero
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (u : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+    (hu : ((rankSelectedOrthogonalProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x x).1, u) ∈
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).target)
+    (hdet : (fderiv ℝ
+      (ambientizedRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x target_to_ambient)
+      ((rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x).symm
+          ((rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x x).1, u))).det ≠ 0) :
+    Function.Injective (fderiv ℝ (inverseTangentSlice data hclean x) u) := by
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let q : ((fderiv ℝ data.forward x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :=
+    ((chart x).1, u)
+  have hq : q ∈ chart.target := by simpa [chart, q] using hu
+  have hdet_q : (fderiv ℝ
+      (ambientizedRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x target_to_ambient)
+      (chart.symm q)).det ≠ 0 := by
+    simpa [chart, q] using hdet
+  have hH : HasFDerivAt chart.symm (fderiv ℝ chart.symm q) q := by
+    have hcont : ContDiffAt ℝ 1 chart.symm q := by
+      simpa [chart] using
+        (contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
+          data.forward (hclean.1.of_le (by norm_num)) x target_to_ambient q hq hdet_q)
+    exact (hcont.differentiableAt (by norm_num)).hasFDerivAt
+  have hleft_raw := fderiv_rankSelectedOrthogonalProductChart_comp_fderiv_symm_eq_id
+    data.forward (hclean.1.of_le (by norm_num)) x target_to_ambient q hq hdet_q
+  have hleft : (fderiv ℝ chart (chart.symm q)).comp (fderiv ℝ chart.symm q) =
+      ContinuousLinearMap.id ℝ _ := by
+    apply ContinuousLinearMap.ext
+    intro v
+    have happly := congrArg (fun L => L v) hleft_raw
+    simpa [chart, ContinuousLinearMap.comp_apply] using happly
+  change Function.Injective (fderiv ℝ (fun v => chart.symm ((chart x).1, v)) u)
+  simpa [q] using
+    (injective_fderiv_fixedFst_of_leftInverse chart.symm (chart x).1 u hH
+      (fderiv ℝ chart (chart.symm q)) hleft)
+
+/-- The fixed-residual slice is the full true tangent space at a regular
+owned point once the already-certified local rank stability is supplied.
+
+This is the local geometric endpoint of the kernel route: the slice is not
+merely tangent to the true fibre, and no tangent direction of that fibre is
+missing.  The theorem intentionally keeps the composition, injectivity, and
+rank hypotheses visible; the next J3 determinant step still has to compare
+the resulting *metric* tangent Jacobian with the live normal factor. -/
+theorem range_fderiv_inverseTangentSlice_eq_forward_ker_of_rank_eq
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (u : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+    (hzero :
+      (fderiv ℝ data.forward (inverseTangentSlice data hclean x u)).toLinearMap.comp
+        (fderiv ℝ (inverseTangentSlice data hclean x) u).toLinearMap = 0)
+    (hinj : Function.Injective (fderiv ℝ (inverseTangentSlice data hclean x) u))
+    (hrank : Module.finrank ℝ
+      (fderiv ℝ data.forward (inverseTangentSlice data hclean x u)).toLinearMap.range =
+        Module.finrank ℝ (fderiv ℝ data.forward x).toLinearMap.range) :
+    (fderiv ℝ (inverseTangentSlice data hclean x) u).toLinearMap.range =
+      (fderiv ℝ data.forward (inverseTangentSlice data hclean x u)).toLinearMap.ker := by
+  let A := (fderiv ℝ (inverseTangentSlice data hclean x) u).toLinearMap
+  let B := (fderiv ℝ data.forward (inverseTangentSlice data hclean x u)).toLinearMap
+  let B0 := (fderiv ℝ data.forward x).toLinearMap
+  let K := (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker
+  have hbase_ker : K = B0.ker := by
+    simpa [K, B0] using
+      (ker_fderiv_derivativeRangeResidual_eq data.forward
+        (hclean.1.of_le (by norm_num)) x)
+  have hbase_dim : Module.finrank ℝ K = Module.finrank ℝ B0.ker := by rw [hbase_ker]
+  have hbase_sum := LinearMap.finrank_range_add_finrank_ker B0
+  have hlive_sum := LinearMap.finrank_range_add_finrank_ker B
+  have hdim : Module.finrank ℝ K = Module.finrank ℝ B.ker := by
+    change Module.finrank ℝ B.range = Module.finrank ℝ B0.range at hrank
+    omega
+  exact range_eq_ker_of_comp_eq_zero_of_injective_of_finrank_eq A B hzero hinj hdim
+
 /-- An owned fixed-level ball carries a true F-side tangency certificate at
 every point of that ball.  The normal coordinate is still frozen at `x`; the
 statement only establishes the inclusion supplied by the literal fibre, and
@@ -694,13 +844,77 @@ theorem exists_owned_fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_on_b
   · exact ((hclean.1.differentiable (by norm_num)) _).hasFDerivAt
   · exact ((hball u hu).2.differentiableAt (by norm_num)).hasFDerivAt
 
+/-- One literal owned tangent ball carries the complete pointwise tangent
+identification needed by the nonlinear joint-Jacobian calculation: the range
+of the actual fixed-level slice differential is exactly the live `DF` kernel.
+The radius is the explicit minimum of the independently derived target
+regularity, tangency, and rank-stability radii.  No area formula, moving frame,
+or frozen positive-cell Jacobian enters this result. -/
+theorem exists_owned_range_fderiv_inverseTangentSlice_eq_forward_ker_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        (fderiv ℝ (inverseTangentSlice data hclean x) u).toLinearMap.range =
+          (fderiv ℝ data.forward (inverseTangentSlice data hclean x u)).toLinearMap.ker := by
+  rcases exists_owned_c1_inverseProductBall data hclean howner alpha hx target_to_ambient with
+    ⟨rreg, hrreg, htarget, _howned, hregular⟩
+  rcases exists_owned_fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_on_ball
+    data hclean howner alpha hx target_to_ambient with ⟨rtan, hrtan, htangent⟩
+  rcases exists_owned_forward_finrank_range_eq_base_ball
+    data hclean howner alpha hx target_to_ambient with ⟨rrank, hrrank, hrank⟩
+  let r := min rreg (min rtan rrank)
+  refine ⟨r, lt_min hrreg (lt_min hrtan hrrank), ?_⟩
+  intro u hu
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let a := (chart x).1
+  have hu_reg : u ∈ Metric.ball (chart x).2 rreg := by
+    exact Metric.mem_ball.mpr
+      (lt_of_lt_of_le hu (min_le_left _ _))
+  have hu_tan : u ∈ Metric.ball (chart x).2 rtan := by
+    exact Metric.mem_ball.mpr
+      (lt_of_lt_of_le hu (le_trans (min_le_right _ _) (min_le_left _ _)))
+  have hu_rank : u ∈ Metric.ball (chart x).2 rrank := by
+    exact Metric.mem_ball.mpr
+      (lt_of_lt_of_le hu (le_trans (min_le_right _ _) (min_le_right _ _)))
+  have hq : (a, u) ∈ Metric.ball (chart x).1 rreg ×ˢ
+      Metric.ball (chart x).2 rreg := by
+    exact ⟨Metric.mem_ball.mpr (by simpa [a] using hrreg), hu_reg⟩
+  have htarget_q : (a, u) ∈ chart.target := htarget hq
+  have hdet_q : (fderiv ℝ
+      (ambientizedRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x target_to_ambient)
+      (chart.symm (a, u))).det ≠ 0 := (hregular (a, u) hq).1
+  have hinj : Function.Injective (fderiv ℝ (inverseTangentSlice data hclean x) u) := by
+    apply injective_fderiv_inverseTangentSlice_of_ambientDet_ne_zero
+      data hclean x target_to_ambient u
+    · simpa [chart, a] using htarget_q
+    · simpa [chart, a] using hdet_q
+  apply range_fderiv_inverseTangentSlice_eq_forward_ker_of_rank_eq
+    data hclean x u (htangent u (by simpa [chart] using hu_tan)) hinj
+  exact hrank u (by simpa [chart] using hu_rank)
+
 end
 
 end VPSP.P2NSRSFrozenSliceKernel
 
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_of_eventually_mem_stratum
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_inverseTangentSlice_apply_mem_forward_ker_of_eventually_mem_stratum
+#print axioms VPSP.P2NSRSFrozenSliceKernel.range_eq_ker_of_comp_eq_zero_of_injective_of_finrank_eq
+#print axioms VPSP.P2NSRSFrozenSliceKernel.injective_fderiv_inverseTangentSlice_of_ambientDet_ne_zero
+#print axioms VPSP.P2NSRSFrozenSliceKernel.range_fderiv_inverseTangentSlice_eq_forward_ker_of_rank_eq
 #print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_on_ball
+#print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_range_fderiv_inverseTangentSlice_eq_forward_ker_ball
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_rankSelectedOrthogonalProductChart_comp_fderiv_symm_eq_id
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_rankSelectedOrthogonalProductChart_symm_comp_fderiv_eq_id
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_frozenDerivativeRangeResidual_at

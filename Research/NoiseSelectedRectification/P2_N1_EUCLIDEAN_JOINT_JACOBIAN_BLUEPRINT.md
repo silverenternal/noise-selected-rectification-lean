@@ -83,7 +83,15 @@ Lipschitz, literally stratum-owned physical cell into that target.
   window, and a common window on a finite head of the actual near-level
   allocation.  This controls normal rotation after finite refinement; it is
   not the missing joint-chart determinant identity.
-* **J3 (next Lean/analytic node):** factor `D\Psi_x` pointwise through the orthogonal
+* **J3 (partially closed; next Lean/analytic node):** the true tangent side
+  is now explicit.  `P2NSRSFrozenSliceKernel` proves that a regular
+  fixed-first-coordinate inverse slice has injective differential from the
+  differentiated chart right-inverse, and that an injective slice
+  differential whose range lies in the live `DF` kernel equals that kernel
+  as soon as the already-derived local rank equality is supplied.  The
+  radius-minimum construction now packages those facts on one literal owned
+  ball.  Thus J3 cannot silently lose tangent directions.  What remains is to factor
+  `D\Psi_x` pointwise through the orthogonal
   decomposition
   \(E=N_x\oplus^{\perp}\ker DR_x\), the normal equivalence
   \(DF_x|_{N_x}\), and the live tangent slice derivative.  The proof must
