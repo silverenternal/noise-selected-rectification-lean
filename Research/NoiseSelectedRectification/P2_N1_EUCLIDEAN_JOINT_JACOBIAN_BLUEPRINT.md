@@ -21,14 +21,24 @@ Lipschitz, literally stratum-owned physical cell into that target.
 
 * **J0 (closed):** establish the `WithLp 2` coordinate and transport chart
   ownership without identifying max-norm and Euclidean balls.
-* **J1 (next Lean node):** factor `D\Psi_x` through the orthogonal
+* **J1 (partially closed):** the base linear decomposition has the required
+  orthogonal normal/tangent orientation: the tangent block is the identity
+  and the normal inverse-volume factor is the reciprocal normal Gram.  The
+  remaining statement is to factor the **full nonlinear joint chart**
+  derivative in the transported Euclidean coordinate, rather than merely its
+  base derivative.
+* **J2 (closed local comparison):** the frozen-to-intrinsic normal factor is
+  now handled without a moving frame.  `P2NSRSFrozenGramProjection` proves
+  its same-point projector identity, its positive-cell reciprocal Gram
+  window, and a common window on a finite head of the actual near-level
+  allocation.  This controls normal rotation after finite refinement; it is
+  not the missing joint-chart determinant identity.
+* **J3 (next Lean/analytic node):** factor `D\Psi_x` pointwise through the orthogonal
   decomposition
   \(E=N_x\oplus^{\perp}\ker DR_x\), the normal equivalence
-  \(DF_x|_{N_x}\), and the identity tangent block.  Every non-normal map in
-  this factorisation is a linear isometry.
-* **J2 (next Lean node):** derive the corresponding finite-dimensional
-  `normDet` identity.  The only non-unit factor must be the already-defined
-  `normalGram`; this is an orientation/calibration statement, not coarea.
+  \(DF_x|_{N_x}\), and the live tangent slice derivative.  The proof must
+  retain the pointwise tangent metric Jacobian and the J2 rotation factor;
+  it cannot freeze either one on a positive-size cell.
 * **A3 (external analytic node):** on an injective compact fixed tangent
   slice, apply the injective area formula with the pointwise coefficient
   `normalGram (tau u)⁻¹`.  The coefficient must not be frozen at the base
@@ -48,7 +58,7 @@ inserted to bridge that gap.
 
 1. If J1 uses a raw product norm, stop: the claimed Euclidean determinant has
    the wrong metric.
-2. If J2 obtains a determinant only after an arbitrary ambient equivalence,
+2. If J3 obtains a determinant only after an arbitrary ambient equivalence,
    stop: the normal-Gram coefficient is then coordinate-dependent.
 3. If A3 evaluates a coarea formula at a fixed level without an injective area
    formula or an independently proved level regularity theorem, stop.

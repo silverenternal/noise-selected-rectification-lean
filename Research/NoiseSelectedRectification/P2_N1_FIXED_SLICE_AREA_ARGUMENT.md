@@ -83,8 +83,10 @@ version
    =\frac{J_\tau(u)}{J(\tau(u))}. \tag{A3.2'}
 \]
 
-The two component calibrations entering (A3.2) are kernel-checked, but their
-composition into this joint `normDet` equality is the live J2 Lean node in
+The two component calibrations entering (A3.2) are kernel-checked.  The
+normal-rotation comparison needed after finite refinement is also closed in
+`P2NSRSFrozenGramProjection`, but their composition into the full pointwise
+joint `normDet` equality remains the live J3 node in
 `P2_N1_EUCLIDEAN_JOINT_JACOBIAN_BLUEPRINT.md`; it must not be cited as already
 formalized.  Proving the pointwise extension (A3.2') is the remaining
 joint-chart determinant task.  It may not be
