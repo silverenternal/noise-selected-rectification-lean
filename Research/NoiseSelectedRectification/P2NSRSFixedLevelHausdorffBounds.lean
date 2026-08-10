@@ -445,6 +445,67 @@ theorem exists_compact_borel_inverseTangentSlice_areaSqueeze_cell
   · exact euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz
       data hclean x (Real.toNNReal (1 + delta)) cell hupper_lip
 
+/-- The metric-Jacobian integrand used in the fixed-level area formula is
+actually measurable for the restricted project Hausdorff measure whenever it
+is continuous on the selected Borel cell.  This is stated separately from the
+area theorem: it closes the analytic side condition without asserting any
+Jacobian identity. -/
+theorem aemeasurable_inverseTangentSliceMetricJacobian_of_continuousOn
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    {x : NSRSAmbient d}
+    (cell : Set (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+    (hmeas : MeasurableSet cell)
+    (hcontinuous : ContinuousOn (inverseTangentSliceMetricJacobian data hclean x) cell) :
+    AEMeasurable
+      (fun u => ENNReal.ofReal (inverseTangentSliceMetricJacobian data hclean x u))
+      ((Measure.euclideanHausdorffMeasure
+        (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)).restrict
+          cell) :=
+  (hcontinuous.aemeasurable hmeas).ennreal_ofReal
+
+/-- A same-cell Jacobian window gives the exact integral squeeze needed by
+the `delta → 0` stage of the injective area-formula argument.  This remains
+only an inequality: the nonlinear equality between image Hausdorff mass and
+this integral is the external A3 theorem, deliberately not manufactured in
+Lean. -/
+theorem setLIntegral_inverseTangentSliceMetricJacobian_squeeze_of_window
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    {x : NSRSAmbient d}
+    (cell : Set (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+    (hmeas : MeasurableSet cell)
+    (delta : ℝ)
+    (hwindow : ∀ u ∈ cell,
+      |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta) :
+    (ENNReal.ofReal (1 - delta)) *
+        Measure.euclideanHausdorffMeasure
+          (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) cell ≤
+      ∫⁻ u in cell, ENNReal.ofReal (inverseTangentSliceMetricJacobian data hclean x u) ∂
+        Measure.euclideanHausdorffMeasure
+          (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ∧
+    (∫⁻ u in cell, ENNReal.ofReal (inverseTangentSliceMetricJacobian data hclean x u) ∂
+        Measure.euclideanHausdorffMeasure
+          (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) ≤
+      (ENNReal.ofReal (1 + delta)) *
+        Measure.euclideanHausdorffMeasure
+          (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) cell := by
+  constructor
+  · rw [← MeasureTheory.setLIntegral_const]
+    apply MeasureTheory.lintegral_mono_ae
+    filter_upwards [MeasureTheory.ae_restrict_mem hmeas] with u hu
+    apply ENNReal.ofReal_le_ofReal
+    exact (inverseTangentSliceMetricJacobian_bounds_of_window
+      data hclean x u delta (hwindow u hu)).1.le
+  · rw [← MeasureTheory.setLIntegral_const]
+    apply MeasureTheory.lintegral_mono_ae
+    filter_upwards [MeasureTheory.ae_restrict_mem hmeas] with u hu
+    apply ENNReal.ofReal_le_ofReal
+    exact (inverseTangentSliceMetricJacobian_bounds_of_window
+      data hclean x u delta (hwindow u hu)).2.le
+
 end
 
 end VPSP.P2NSRSFixedLevelHausdorffBounds
@@ -456,3 +517,5 @@ end VPSP.P2NSRSFixedLevelHausdorffBounds
 #print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.euclideanHausdorffMeasure_inverseTangentSlice_domain_le_image_of_lower_secant
 #print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.exists_compact_borel_inverseTangentSlice_twoSidedEuclideanHausdorff_cell
 #print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.exists_compact_borel_inverseTangentSlice_areaSqueeze_cell
+#print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.aemeasurable_inverseTangentSliceMetricJacobian_of_continuousOn
+#print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.setLIntegral_inverseTangentSliceMetricJacobian_squeeze_of_window

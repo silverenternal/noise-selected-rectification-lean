@@ -181,6 +181,21 @@ bi-Lipschitz metric cell.  Therefore the subsequent area-formula integrand is
 measurable on the very set on which injectivity and the two metric bounds are
 used.
 
+`P2NSRSFixedLevelHausdorffBounds` moreover turns that output into the two
+literal analytic prerequisites that A3 will consume: the restricted
+project-Hausdorff measure sees `ENNReal.ofReal J_tau` as AEMeasurable, and
+`setLIntegral_inverseTangentSliceMetricJacobian_squeeze_of_window` proves
+
+\[
+ (1-\delta)\,\mu(K)\ \le\ \int_K J_\tau\,d\mu\ \le\
+ (1+\delta)\,\mu(K).
+\]
+
+These are genuine integrals on the selected cell, not a heuristic passage
+from secants to volume.  The still-missing equality is exactly the cited
+injective area formula which identifies the middle integral with the image's
+Hausdorff mass.
+
 The first A3 subnode that does not require the missing nonlinear theorem is
 now closed in `P2NSRSFixedLevelHausdorffBounds`.  Its
 `euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz` theorem
