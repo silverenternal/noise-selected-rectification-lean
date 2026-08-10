@@ -166,11 +166,16 @@ states that, at a literal stratum point,
        +\frac{K\varepsilon^2\|u\|^2}{2}\right).
 \]
 
-Thus the local energy error is genuinely \(O(\varepsilon)\) on every
-bounded normal ball, rather than merely pointwise small.  Combining this
-with the common compact-head threshold above gives the local DCT part of A4.
-It still does **not** create a noncompact majorant or a physical cell
-Jacobian; those remain the N1/N2 global obligations.
+The companion theorem
+`abs_rescaledResidualEnergy_sub_linearEnergy_le_linear_on_normalBall`
+then takes \(\|u\|\le M\) and \(0<\varepsilon\le1\), and bounds this by
+\(\varepsilon C_{x,K,M}\), where the checked constant uses only
+\(K\), \(M\), and \(\|DF_x\|\).  Thus the local energy error is genuinely
+uniformly \(O(\varepsilon)\) on every bounded normal ball, rather than
+merely pointwise small.  Combining this with the common compact-head
+threshold above gives the local DCT part of A4.  It still does **not** create
+a noncompact majorant or a physical cell Jacobian; those remain the N1/N2
+global obligations.
 
 ## A2b: the required metric-cell split
 

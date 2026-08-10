@@ -289,6 +289,69 @@ theorem abs_rescaledResidualEnergy_sub_linearEnergy_le_certifiedTaylor_of_mem_st
           K * epsilon ^ 2 * ‖u‖ ^ 2 / 2) := by
       field_simp [ne_of_gt hepsilon]
 
+/-- The preceding rescaled energy defect is uniformly `O(epsilon)` on every
+fixed normal ball.  The coefficient is fully explicit: it uses only the
+same Taylor coefficient, the ball radius, and the operator norm of the
+literal derivative at the stratum base.  This closes the compact-head
+uniformity step without pretending to control a noncompact normal tail. -/
+theorem abs_rescaledResidualEnergy_sub_linearEnergy_le_linear_on_normalBall
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K epsilon M : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (hepsilon : 0 < epsilon) (hepsilon_one : epsilon ≤ 1) (hM : 0 ≤ M)
+    (u : submersionNormalSpace data.forward x)
+    (hu : ‖u‖ ≤ M) (hu_window : epsilon * ‖u‖ < r) :
+    |(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+        NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2) -
+        ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ^ 2 / 2| ≤
+      epsilon * ((K * M ^ 2) *
+        (‖fderiv ℝ data.forward x‖ * M + K * M ^ 2 / 2)) := by
+  have hbase := abs_rescaledResidualEnergy_sub_linearEnergy_le_certifiedTaylor_of_mem_stratum
+    data alpha hx hTaylor hepsilon u hu_window
+  have hK : 0 ≤ K := hTaylor.2.2.1
+  have hu_nonneg : 0 ≤ ‖u‖ := norm_nonneg _
+  have hu_sq : ‖u‖ ^ 2 ≤ M ^ 2 := by
+    exact (sq_le_sq₀ hu_nonneg hM).mpr hu
+  have hlinear : ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ≤
+      ‖fderiv ℝ data.forward x‖ * ‖u‖ := by
+    simpa only [Submodule.norm_coe] using (fderiv ℝ data.forward x).le_opNorm (u : NSRSAmbient d)
+  have hlinear_M : ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ≤
+      ‖fderiv ℝ data.forward x‖ * M := by
+    calc
+      ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ≤
+          ‖fderiv ℝ data.forward x‖ * ‖u‖ := hlinear
+      _ ≤ ‖fderiv ℝ data.forward x‖ * M :=
+        mul_le_mul_of_nonneg_left hu (norm_nonneg _)
+  have hepsilon_sq : epsilon ^ 2 ≤ epsilon := by
+    nlinarith
+  have hinner :
+      epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ +
+          K * epsilon ^ 2 * ‖u‖ ^ 2 / 2 ≤
+        epsilon * (‖fderiv ℝ data.forward x‖ * M + K * M ^ 2 / 2) := by
+    calc
+      epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ +
+          K * epsilon ^ 2 * ‖u‖ ^ 2 / 2 ≤
+          epsilon * (‖fderiv ℝ data.forward x‖ * M) +
+            K * epsilon ^ 2 * (M ^ 2) / 2 := by
+              gcongr
+      _ ≤ epsilon * (‖fderiv ℝ data.forward x‖ * M) +
+            K * epsilon * (M ^ 2) / 2 := by
+              gcongr
+      _ = epsilon * (‖fderiv ℝ data.forward x‖ * M + K * M ^ 2 / 2) := by ring
+  calc
+    |(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+        NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2) -
+        ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ^ 2 / 2| ≤
+        (K * ‖u‖ ^ 2) *
+          (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ +
+            K * epsilon ^ 2 * ‖u‖ ^ 2 / 2) := hbase
+    _ ≤ (K * M ^ 2) *
+          (epsilon * (‖fderiv ℝ data.forward x‖ * M + K * M ^ 2 / 2)) := by
+            gcongr
+    _ = epsilon * ((K * M ^ 2) *
+        (‖fderiv ℝ data.forward x‖ * M + K * M ^ 2 / 2)) := by ring
+
 /-- On the F-derived normal window, the actual nonlinear residual retains half
 of the derivative-derived normal scale.  This connects the literal NSR-S
 residual to the existing quadratic-normal envelope without giving the caller
@@ -461,6 +524,7 @@ end VPSP.P2NSRSResidualCoordinateComparison
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.gaussianKernel_squeeze_of_abs_sub_le
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.abs_rescaledResidualEnergy_sub_linearEnergy_le_certifiedTaylor_of_mem_stratum
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.abs_rescaledResidualEnergy_sub_linearEnergy_le_linear_on_normalBall
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.exists_eventually_rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
