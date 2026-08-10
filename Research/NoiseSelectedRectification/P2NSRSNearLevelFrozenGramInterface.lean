@@ -109,6 +109,27 @@ theorem nearLevelCanonicalAllocationSource_eq_canonicalSourceOfIndex
         (nearLevelCanonicalAllocationIndex data hclean howner hnonescape hne n) := by
   rfl
 
+/-- Each actual disjoint physical allocation cell remains inside the exact
+canonical source whose base is exported above.  Disjointification removes
+overlap only; it never changes the underlying local chart. -/
+theorem nearLevelCanonicalAllocatedCell_subset_canonicalSourceOfIndex
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) :
+    nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n ⊆
+      canonicalSourceOfIndex data hclean howner
+        (nearLevelCanonicalAllocationIndex data hclean howner hnonescape hne n) := by
+  intro z hz
+  change z ∈ nearLevelCanonicalAllocationSource data hclean howner hnonescape hne n \
+    ⋃ k ∈ (Finset.range n : Set ℕ),
+      nearLevelCanonicalAllocationSource data hclean howner hnonescape hne k at hz
+  rw [← nearLevelCanonicalAllocationSource_eq_canonicalSourceOfIndex
+    data hclean howner hnonescape hne n]
+  exact hz.1
+
 /-- A finite head of the actual near-level allocation has the same derived
 common reciprocal-Gram control as any finite selected family.  The theorem
 does not claim that the allocation cells themselves are tangent slices; it
@@ -152,4 +173,5 @@ end
 end VPSP.P2NSRSNearLevelFrozenGramInterface
 
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocationSource_eq_canonicalSourceOfIndex
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedCell_subset_canonicalSourceOfIndex
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.exists_common_pos_radius_nearLevelAllocation_head_liveNormalGramFactor

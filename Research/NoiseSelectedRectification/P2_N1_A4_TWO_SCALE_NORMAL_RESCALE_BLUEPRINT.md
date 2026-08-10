@@ -221,6 +221,13 @@ a finite head or infer a tail bound: the one-budget truncation that supplies
 the head remains the N2 task.  This separation prevents a local radius proof
 from being mistaken for a countable allocation or domination theorem.
 
+The allocation-to-chart ownership is now explicit rather than implicit:
+`nearLevelCanonicalAllocatedCell_subset_canonicalSourceOfIndex` proves that
+disjointifying a near-level source removes only overlap.  Each resulting
+physical Borel cell remains in precisely the canonical source whose centre is
+used by the finite-head Gram comparison.  This establishes the required
+geometric provenance link; it is still not an area formula or a mass bound.
+
 ### Fixed-rank minor route (historical alternative)
 
 The live Borel pivot frame must **not** be promoted to a continuous frame:
