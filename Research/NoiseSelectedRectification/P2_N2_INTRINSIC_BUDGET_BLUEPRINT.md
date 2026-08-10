@@ -121,6 +121,13 @@ deliberately **not** yet a bound for the selected Borel Cramer frame or for the
 least closed-grid Taylor selector.  Those two live reductions remain the next
 proof edge.
 
+The formal result is stated at the actual `fderiv` as well: every transported
+isolated root has an injective derivative.  Hence a future pivot-cardinality
+or full-rank reduction must consume this theorem, not a duplicate coordinate
+Jacobian.  What it still cannot do by itself is bound the entrywise mass of
+the project’s selected Borel left inverse; that requires a finite-dimensional
+operator-to-coordinate estimate for the chosen orthonormal frame.
+
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
 \[

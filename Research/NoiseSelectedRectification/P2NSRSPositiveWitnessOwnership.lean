@@ -200,6 +200,38 @@ theorem inv_sqrt_two_norm_le_periodicPlaneDerivative_at_isolatedPoint
       congr 1
       simp only [ContinuousLinearMap.comp_apply, planeToPairLinear_apply, pairToPlaneLinear_apply]
 
+/-- The preceding chain-rule certificate identifies the literal `fderiv`, so
+subsequent rank arguments do not reason about a parallel hand-written
+Jacobian. -/
+theorem fderiv_periodicPlaneForward (x : Plane) :
+    fderiv ℝ periodicPlaneForward x =
+      pairToPlaneLinear.comp
+        ((periodicMixedForwardDerivative (planeToPair x)).comp planeToPairLinear) :=
+  (hasFDerivAt_periodicPlaneForward x).fderiv
+
+/-- Every isolated branch of the transported periodic residual is genuinely
+full rank in the NSR-S Euclidean ambient.  This turns the uniform metric
+estimate into an injectivity statement for the *actual* derivative, while
+leaving the later Borel-pivot/Cramer mass estimate as a distinct task. -/
+theorem fderiv_periodicPlaneForward_injective_at_isolatedPoint (n : ℤ) :
+    Function.Injective
+      (fderiv ℝ periodicPlaneForward (pairToPlane (periodicIsolatedPoint n))) := by
+  rw [fderiv_periodicPlaneForward]
+  intro u v huv
+  let D : Plane →L[ℝ] Plane :=
+    pairToPlaneLinear.comp
+      ((periodicMixedForwardDerivative (periodicIsolatedPoint n)).comp planeToPairLinear)
+  have hsub : D (u - v) = 0 := by
+    rw [map_sub]
+    exact sub_eq_zero.mpr huv
+  have hmetric := inv_sqrt_two_norm_le_periodicPlaneDerivative_at_isolatedPoint n (u - v)
+  change (Real.sqrt 2)⁻¹ * ‖u - v‖ ≤ ‖D (u - v)‖ at hmetric
+  rw [hsub, norm_zero] at hmetric
+  have hsqrt_inv : 0 < (Real.sqrt 2)⁻¹ := inv_pos.mpr (by positivity)
+  have hnorm : ‖u - v‖ = 0 := by
+    nlinarith [norm_nonneg (u - v)]
+  exact sub_eq_zero.mp (norm_eq_zero.mp hnorm)
+
 def periodicPlaneTarget : Plane := pairToPlane (0, 0)
 
 /-- The transported periodic mixed-codimension forward map is `C²`.
@@ -437,3 +469,4 @@ end VPSP.P2NSRSPositiveWitnessOwnership
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.nonperiodicNSRSSkeleton_hasLocalStratumOwnership
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.hasFDerivAt_periodicPlaneForward
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.inv_sqrt_two_norm_le_periodicPlaneDerivative_at_isolatedPoint
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.fderiv_periodicPlaneForward_injective_at_isolatedPoint
