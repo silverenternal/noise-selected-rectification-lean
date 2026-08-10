@@ -129,6 +129,53 @@ theorem residualEvidence_eq_tsum_promotedAllocatedCells_add_complement
     energyGapLikelihood, P1ActualEnergyAtlasReassembly.atlasOutside,
     P1ActualEnergyAtlasReassembly.atlasUnion] using hraw
 
+/-- The same promoted allocation reassembles every bounded measurable
+observable numerator, not only scalar evidence.  This is an exact identity
+for the genuine residual Gaussian likelihood under the actual prior.  The
+boundedness hypothesis is used only to establish integrability of the true
+observable product; it does not supply a chart envelope or alter the cells. -/
+theorem integral_test_mul_residualGaussianLikelihood_eq_tsum_promotedAllocatedCells_add_complement
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (test : NSRSAmbient d → ℝ) (htest : Measurable test)
+    (bound : ℝ) (hbound : ∀ x, ‖test x‖ ≤ bound)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    (∫ x, test x * residualGaussianLikelihood data epsilon x ∂mu) =
+      (∑' n, ∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+        test x * residualGaussianLikelihood data epsilon x ∂mu) +
+      ∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ,
+        test x * residualGaussianLikelihood data epsilon x ∂mu := by
+  let f : NSRSAmbient d → ℝ := fun x => test x * residualGaussianLikelihood data epsilon x
+  have hlike_integrable : Integrable (residualGaussianLikelihood data epsilon) mu := by
+    rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+    exact integrable_energyGapLikelihood mu (measurable_residualEnergy data hclean)
+      (residualEnergy_nonneg data) hepsilon
+  have hf : Integrable f mu := by
+    exact hlike_integrable.bdd_mul htest.aestronglyMeasurable
+      (Filter.Eventually.of_forall hbound)
+  have hsplit : (∫ x, f x ∂mu) =
+      (∫ x in nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne, f x ∂mu) +
+        ∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ, f x ∂mu :=
+    (integral_add_compl
+      (measurableSet_nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne) hf).symm
+  have hiUnion : (∫ x in nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne,
+      f x ∂mu) =
+      ∑' n, ∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+        f x ∂mu := by
+    change (∫ x in ⋃ n, nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+      f x ∂mu) = _
+    exact integral_iUnion
+      (measurableSet_nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne)
+      (pairwiseDisjoint_nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne)
+      hf.integrableOn
+  change (∫ x, f x ∂mu) = _
+  rw [hsplit, hiUnion]
+
 /-- The promoted allocation gives a true unnormalised posterior-tail bound
 under every probability prior.  The integration region is exactly the
 complement of the Borel near-level allocation; no second radius, envelope, or
@@ -295,6 +342,7 @@ end VPSP.P2NSRSPromotedComplementTail
 
 #print axioms VPSP.P2NSRSPromotedComplementTail.continuous_residualEnergy
 #print axioms VPSP.P2NSRSPromotedComplementTail.residualEvidence_eq_tsum_promotedAllocatedCells_add_complement
+#print axioms VPSP.P2NSRSPromotedComplementTail.integral_test_mul_residualGaussianLikelihood_eq_tsum_promotedAllocatedCells_add_complement
 #print axioms VPSP.P2NSRSPromotedComplementTail.setIntegral_residualGaussianLikelihood_le_promoted_gap_exponential
 #print axioms VPSP.P2NSRSPromotedComplementTail.norm_setIntegral_test_mul_residualGaussianLikelihood_le_promoted_gap
 #print axioms VPSP.P2NSRSPromotedComplementTail.promotedComplement_posteriorWeight_tendsto_zero_of_evidence_floor
