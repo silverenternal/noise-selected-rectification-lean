@@ -209,6 +209,66 @@ theorem fderiv_euclideanRankSelectedProductCoordinate
   exact (transport.hasFDerivAt.comp z
     (hasFDerivAt_rankSelectedProductCoordinate_at f hf x z)).fderiv
 
+/-- The genuine first projection of an `L²` product coordinate.  Naming this
+map prevents a later proof from applying the ordinary max-norm-product
+projection directly to a `WithLp 2` coordinate. -/
+noncomputable def euclideanProductFst
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    WithLp 2 (A × K) →L[ℝ] A :=
+  (ContinuousLinearMap.fst ℝ A K).comp
+    (WithLp.prodContinuousLinearEquiv 2 ℝ A K).toContinuousLinearMap
+
+/-- Normal-coordinate inclusion into an `L²` product. -/
+noncomputable def euclideanProductInl
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    A →L[ℝ] WithLp 2 (A × K) :=
+  (WithLp.prodContinuousLinearEquiv 2 ℝ A K).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.inl ℝ A K)
+
+/-- Tangent-coordinate inclusion into an `L²` product. -/
+noncomputable def euclideanProductInr
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    K →L[ℝ] WithLp 2 (A × K) :=
+  (WithLp.prodContinuousLinearEquiv 2 ℝ A K).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.inr ℝ A K)
+
+/-- The Euclidean first projection sends a pure normal coordinate to itself. -/
+theorem euclideanProductFst_comp_inl
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    (euclideanProductFst A K).comp (euclideanProductInl A K) =
+      ContinuousLinearMap.id ℝ A := by
+  apply ContinuousLinearMap.ext
+  intro a
+  simp [euclideanProductFst, euclideanProductInl, ContinuousLinearMap.comp_apply]
+
+/-- The Euclidean first projection annihilates a pure tangent coordinate. -/
+theorem euclideanProductFst_comp_inr
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] :
+    (euclideanProductFst A K).comp (euclideanProductInr A K) = 0 := by
+  apply ContinuousLinearMap.ext
+  intro k
+  simp [euclideanProductFst, euclideanProductInr, ContinuousLinearMap.comp_apply]
+
+omit [FiniteDimensional ℝ F] in
+/-- The first block of the Euclidean coordinate derivative is exactly the
+live derivative of `derivativeRangeResidual`.  This is the formal C6 input:
+the normal equation uses `D R_x(z)`, not a base-point surrogate. -/
+theorem euclideanProductFst_comp_fderiv_euclideanRankSelectedProductCoordinate
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x z : E) :
+    (euclideanProductFst ((fderiv ℝ f x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).comp
+      (fderiv ℝ (euclideanRankSelectedProductCoordinate f hf x) z) =
+        fderiv ℝ (derivativeRangeResidual f x) z := by
+  rw [fderiv_euclideanRankSelectedProductCoordinate]
+  apply ContinuousLinearMap.ext
+  intro w
+  simp [euclideanProductFst, ContinuousLinearMap.comp_apply]
+
 /-- The differentiable local inverse of the actual Euclidean rank-selected
 coordinate.  This is constructed directly from the strict inverse theorem in
 the same `WithLp 2` normed structure as the Gaussian/determinant calculation.

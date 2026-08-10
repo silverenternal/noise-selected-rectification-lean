@@ -153,6 +153,113 @@ theorem fderiv_localInverse_comp_fderiv_euclideanCoordinate_eq_id
     exact (hasFDerivAt_id (Xi q)).congr_of_eventuallyEq hidentity
   exact hcomposition.unique hid
 
+/-- The first C6 block, expressed without choosing a normal frame.  The live
+derivative of the frozen projected residual, evaluated at the physical point
+`Xi(q)`, sends the inverse differential back to the literal first `WithLp`
+coordinate projection.  This is a pointwise identity on the actual chart,
+not a frozen-base approximation. -/
+theorem fderiv_derivativeRangeResidual_comp_fderiv_localInverse_eq_euclideanProductFst
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) :
+    (fderiv ℝ (derivativeRangeResidual data.forward x)
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x q)).comp
+      (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) =
+        euclideanProductFst ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let Psi := euclideanRankSelectedProductCoordinate data.forward hf x
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+  let P := euclideanProductFst ((fderiv ℝ data.forward x).toLinearMap.range)
+    ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+  have hfirst : P.comp (fderiv ℝ Psi (Xi q)) =
+      fderiv ℝ (derivativeRangeResidual data.forward x) (Xi q) := by
+    exact euclideanProductFst_comp_fderiv_euclideanRankSelectedProductCoordinate
+      data.forward hf x (Xi q)
+  have hright := fderiv_euclideanCoordinate_comp_fderiv_localInverse_eq_id
+    data hclean x q hq hlocal hc1
+  rw [← hfirst]
+  rw [ContinuousLinearMap.comp_assoc, hright]
+  simp [P]
+
+/-- Pure normal input is recovered by the live residual derivative after the
+strict inverse differential.  With the paper notation this is the
+`D R B = I` half of C6. -/
+theorem fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) :
+    ((fderiv ℝ (derivativeRangeResidual data.forward x)
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x q)).comp
+      (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q)).comp
+        (euclideanProductInl ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) =
+      ContinuousLinearMap.id ℝ ((fderiv ℝ data.forward x).toLinearMap.range) := by
+  rw [fderiv_derivativeRangeResidual_comp_fderiv_localInverse_eq_euclideanProductFst
+    data hclean x q hq hlocal hc1]
+  exact euclideanProductFst_comp_inl _ _
+
+/-- Pure tangent input is annihilated by the live residual derivative after
+the strict inverse differential.  With the paper notation this is the
+`D R A = 0` half of C6. -/
+theorem fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inr_eq_zero
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) :
+    ((fderiv ℝ (derivativeRangeResidual data.forward x)
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x q)).comp
+      (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q)).comp
+        (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) = 0 := by
+  rw [fderiv_derivativeRangeResidual_comp_fderiv_localInverse_eq_euclideanProductFst
+    data hclean x q hq hlocal hc1]
+  exact euclideanProductFst_comp_inr _ _
+
 /-- Both inverse differential identities hold throughout one literal-owned
 Euclidean ball, not only at its centre.  The radius is selected by intersecting
 the independently derived owned C¹ ball with the genuine inverse/chart germ
@@ -237,4 +344,7 @@ end VPSP.P2NSRSEuclideanInverseDifferential
 
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_euclideanCoordinate_comp_fderiv_localInverse_eq_id
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_localInverse_comp_fderiv_euclideanCoordinate_eq_id
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_eq_euclideanProductFst
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inr_eq_zero
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.exists_owned_euclideanLocalInverseDifferentialBall

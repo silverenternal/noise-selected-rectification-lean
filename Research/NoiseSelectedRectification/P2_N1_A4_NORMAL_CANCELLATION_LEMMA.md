@@ -181,6 +181,20 @@ of the frozen projected residual and \(K_x\) is the fixed orthogonal-kernel
 coordinate.  This records exactly where the normal block can vary and rules
 out a hidden replacement of \(D R_x(\Xi_x(q))\) by its value at the base.
 
+Consequently C6 itself is now machine-checked in the declared product order.
+If `inl` inserts a residual/normal coordinate and `inr` inserts a
+tangent coordinate, Lean proves
+
+\[
+ DR_x(\Xi_x(q))D\Xi_x(q)\,\mathrm{inl}=I,
+ \qquad
+ DR_x(\Xi_x(q))D\Xi_x(q)\,\mathrm{inr}=0.
+\]
+
+This is precisely \(DR\,B_u=I\) and \(DR\,A_u=0\) in the notation above.
+Only the subsequent exterior-volume calculation, not the differential block
+identity, remains open.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;
