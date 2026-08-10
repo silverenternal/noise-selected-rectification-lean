@@ -88,11 +88,15 @@ physical chart factor \(J_\tau/J_{\rm frozen}\) in (A4.2) exactly and leaves
 and the single-\(G_q\) domination, but it is not a licence to set the two
 normal Grams equal on a positive cell.
 
-For the formal track, `euclideanRankSelectedProductDerivative_normal_add_tangent_apply`
-already checks the corresponding base normal/tangent block in the genuine
-`WithLp 2` metric.  Formalising this pointwise exterior-product calculation
-would strengthen J2, but is not a license to alter the analytic formula above
-or to use Lean's raw max-norm product.
+For the formal track, the former base block has been strengthened to the
+pointwise theorem
+`normDet_fderiv_localInverse_eq_inv_normalGram_mul_tangent` in the genuine
+`WithLp 2` metric.  It factors the live inverse derivative through the actual
+normal inverse, live tangent equivalence, and a unit-volume shear.  What it
+does not do is turn the frozen residual normal Gram into the true `DF` normal
+Gram on a positive-size cell; the finite-head comparison and the analytic
+normal-rescaling argument above remain necessary.  In particular, no raw
+max-norm product may re-enter the proof.
 
 ### Why rank stability is an F-side consequence here
 
