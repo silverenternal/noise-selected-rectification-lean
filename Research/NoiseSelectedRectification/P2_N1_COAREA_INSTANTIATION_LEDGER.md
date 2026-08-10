@@ -20,6 +20,35 @@ coarea theorem (Simon, Theorem 7.3) remains relevant to the surrounding
 ambient normal decomposition, but it is an integral over target values and
 must not be evaluated pointwise at the selected target.
 
+### 2026-08-10 primary-source check: the fixed-slice theorem
+
+The bottleneck was checked against Simon's original lecture text, rather than
+a secondary coarea summary: [*Lectures on Geometric Measure Theory*,
+Chapter 2, §3, Theorem 3.3](https://lwmath.github.io/files/Simon_GMT.pdf).
+It assumes an
+open Euclidean domain \(U\subset\mathbb R^n\), a locally Lipschitz map
+\(f:U\to\mathbb R^m\) with \(n\le m\), and a Lebesgue-measurable subset
+\(A\subset U\).  Its injective special case identifies
+
+\[
+  \int_A J_f\,d\mathcal L^n=\mathcal H^n(f(A)).
+\]
+
+For NSR-S A3, the checked compact tangent cell is Borel (hence Lebesgue
+measurable after the fixed finite-dimensional coordinate identification), is
+contained in the open inverse-chart domain, and carries a locally Lipschitz,
+injective inverse slice.  The paper proof must retain the restriction to an
+open neighbourhood on which that locally Lipschitz map is defined;
+compactness is not substituted for Simon's domain hypothesis.  The project's
+`euclideanHausdorffMeasure` normalization is handled by the existing scalar
+conversion lemmas, rather than claimed definitionally identical to Simon's
+Hausdorff convention.
+
+This source verifies only the fixed-slice tangential identity.  It does not
+provide A4 frozen-to-live normal comparison, distinguished-target normal
+rescaling, or the countable `G_q` tail bound; those retain their independent
+NSR-S nodes.
+
 For a Lipschitz map `f : R^d -> R^r`, the Euclidean coarea formula is
 
 ```
