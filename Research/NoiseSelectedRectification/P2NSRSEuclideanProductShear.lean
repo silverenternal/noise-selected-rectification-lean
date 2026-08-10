@@ -47,6 +47,16 @@ noncomputable def euclideanProductShear
     ((rawProductShear A K S).comp
       (WithLp.prodContinuousLinearEquiv 2 ℝ A K).toContinuousLinearMap)
 
+/-- Literal `WithLp 2` action of the Euclidean shear. -/
+theorem euclideanProductShear_apply
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (S : A →L[ℝ] K) (a : A) (k : K) :
+    euclideanProductShear A K S (WithLp.toLp 2 (a, k)) =
+      WithLp.toLp 2 (a, S a + k) := by
+  change WithLp.toLp 2 (rawProductShear A K S (a, k)) = _
+  rw [rawProductShear_apply]
+
 /-- The raw product shear is unipotent, hence has determinant one.  This is
 proved in arbitrary finite-dimensional real factors by the explicit
 lower-block determinant formula. -/
@@ -94,5 +104,6 @@ end
 end VPSP.P2NSRSEuclideanProductShear
 
 #print axioms VPSP.P2NSRSEuclideanProductShear.det_rawProductShear_eq_one
+#print axioms VPSP.P2NSRSEuclideanProductShear.euclideanProductShear_apply
 #print axioms VPSP.P2NSRSEuclideanProductShear.det_euclideanProductShear_eq_one
 #print axioms VPSP.P2NSRSEuclideanProductShear.normDet_euclideanProductShear_eq_one

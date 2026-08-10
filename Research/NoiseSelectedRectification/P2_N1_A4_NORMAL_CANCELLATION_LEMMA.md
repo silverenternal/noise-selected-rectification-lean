@@ -298,11 +298,24 @@ literal identity
   Lr=N_R^{-1}r+T(Sr).
 \]
 
-Thus the off-diagonal entry is now a concrete, live-derived map.  The next
-atom is only the composition equality putting this (S) into the already
-proved unit-volume shear ((r,k)\mapsto(r,Sr+k)), then the independent
-block-determinant calculation.  No selection of a complement, frame, or
+Thus the off-diagonal entry is now a concrete, live-derived map.  The
+composition equality is also closed: `inverseDerivative_eq_normalTangentShear`
+proves that any C6 inverse derivative factors as
+
+\[
+ D\Xi=\mathcal A_B\circ(N_B^{-1}\times T)\circ\operatorname{Shear}_{S},
+\]
+
+and `fderiv_localInverse_eq_normalTangentShear` instantiates it on every
+qualified point of the actual strict NSR-S Euclidean inverse chart.  Here
+\(\mathcal A_B:(\ker B)^\perp\times\ker B\to E\) is the literal orthogonal
+assembly.  Both \(\mathcal A_B\) and \(\operatorname{Shear}_{S}\) already
+have checked unit metric Jacobian.  No selection of a complement, frame, or
 auxiliary atlas remains in this step.
+
+The only remaining C3 factor is the metric Jacobian of the normal/tangent
+block equivalence \(N_B^{-1}\times T\), followed separately by the
+fixed-slice area and noncompact-domination arguments.
 
 The following remain explicit external analytic applications:
 
