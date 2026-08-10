@@ -329,9 +329,13 @@ the following order.
    `tendsto_rescaledResidualEnergy_to_linearEnergy_of_mem_stratum` and
    `tendsto_rescaledResidualGaussianKernel_to_linearGaussian_of_mem_stratum`
    now prove convergence of the *actual* nonlinear energy and likelihood to
-   their derivative-normal counterparts.  The checked normal Gaussian
-   envelope controls the compact head.  This is the permitted DCT input; it
-   still does not replace the physical area formula or control a noncompact
+   their derivative-normal counterparts.  The kernel-checked theorem
+   `P2NSRSNormalGaussianIntegrability.integrable_normalScaleEnvelope_euclideanHausdorff_of_mem_stratum`
+   now transports this envelope through an orthonormal normal-coordinate
+   isometry and proves intrinsic Euclidean-Hausdorff integrability.  Before
+   calling DCT on a physical cell, the remaining task is to transport that
+   normal measure through the actual inverse chart with its joint Jacobian.
+   This does not replace the physical area formula or control a noncompact
    normal tail.
 4. **Remove the normal truncation and then the geometric refinement.**  The
    normal tails and physical-cell tails are dominated by the same promoted
