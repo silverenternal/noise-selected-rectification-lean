@@ -148,6 +148,64 @@ theorem integrableOn_euclideanLocalInverse_image_gaussianWeightedLikelihood
     hclean epsilon _
     (isCompact_euclideanLocalInverse_image_of_isCompact data hclean x C hC hc1)
 
+/-- The live-Jacobian integrand on a compact inverse COV cell is integrable
+once the same physical inverse is locally `C²`.  This is the precise
+right-side Fubini precondition for the square COV formula: it keeps the full
+nonlinear determinant, derives its continuity from the actual inverse, and
+does not freeze it at the cell base.  It remains a fixed-cell statement and
+therefore does not provide N2's common rescaled `G_q` domination. -/
+theorem integrableOn_euclideanLocalInverse_gaussianCOVIntegrand_of_isCompact
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {data : NSRSFibreSkeleton d m ι} {mu : Measure (NSRSAmbient d)}
+    (hclean : HasCleanStratumCompatibility data)
+    (prior : GaussianPriorCompatibility data mu)
+    (x : NSRSAmbient d)
+    (C : Set (WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)))
+    (hC : IsCompact C)
+    (hc2 : ∀ q ∈ C,
+      ContDiffAt ℝ 2
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x) q)
+    (epsilon : ℝ) :
+    let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x
+    let e := euclideanRankSelectedProductDerivativeEquiv data.forward
+      (hclean.1.of_le (by norm_num)) x
+    IntegrableOn (fun w =>
+      |(fderiv ℝ (fun v => Xi (e v)) w).det| *
+        ((prior.normalizingConstant * data.gaussianWeight (Xi (e w))) *
+          residualGaussianLikelihood data epsilon (Xi (e w))))
+      (e ⁻¹' C) volume := by
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let e := euclideanRankSelectedProductDerivativeEquiv data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let phi : NSRSAmbient d → NSRSAmbient d := fun w => Xi (e w)
+  let S : Set (NSRSAmbient d) := e ⁻¹' C
+  let density : NSRSAmbient d → ℝ := fun z =>
+    (prior.normalizingConstant * data.gaussianWeight z) *
+      residualGaussianLikelihood data epsilon z
+  have hScompact : IsCompact S := by
+    exact e.toHomeomorph.isCompact_preimage.mpr hC
+  have hphi_c2 : ∀ w ∈ S, ContDiffAt ℝ 2 phi w := by
+    intro w hw
+    exact (hc2 (e w) hw).comp w e.contDiff.contDiffAt
+  have hdet : ContinuousOn (fun w => |(fderiv ℝ phi w).det|) S := by
+    intro w hw
+    exact (ContinuousLinearMap.continuous_det.continuousAt.comp_continuousWithinAt
+      ((hphi_c2 w hw).continuousAt_fderiv (by norm_num)).continuousWithinAt).abs
+  have hdensity : Continuous density :=
+    (prior.continuous_gaussianDensity).mul
+      (continuous_residualGaussianLikelihood data hclean epsilon)
+  have hweight : ContinuousOn (fun w => density (phi w)) S := by
+    intro w hw
+    exact hdensity.continuousAt.comp_continuousWithinAt (hphi_c2 w hw).continuousAt.continuousWithinAt
+  have hintegrable : IntegrableOn (fun w => |(fderiv ℝ phi w).det| * density (phi w)) S volume :=
+    (hdet.mul hweight).integrableOn_compact hScompact
+  simpa [Xi, e, phi, S, density] using hintegrable
+
 /-- Exact finite-noise evidence identity on one actual Euclidean inverse COV
 cell.  The left side is integrated against the genuine compatible prior; the
 right side is a volume integral pulled back through the literal map
@@ -271,5 +329,6 @@ end VPSP.P2NSRSEuclideanLocalGaussianCOV
 #print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.measurableSet_euclideanLocalInverse_image
 #print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.isCompact_euclideanLocalInverse_image_of_isCompact
 #print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.integrableOn_euclideanLocalInverse_image_gaussianWeightedLikelihood
+#print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.integrableOn_euclideanLocalInverse_gaussianCOVIntegrand_of_isCompact
 #print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.integralOn_euclideanLocalInverse_image_residualGaussianLikelihood_eq_gaussianCOV
 #print axioms VPSP.P2NSRSEuclideanLocalGaussianCOV.integralOn_euclideanLocalInverse_image_test_mul_residualGaussianLikelihood_eq_gaussianCOV
