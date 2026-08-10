@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSPeriodicNormalGram
+import Research.NoiseSelectedRectification.P2NSRSPivotNormalScale
 
 /-!
 # Literal derivative on the periodic noncompact sheet
@@ -16,6 +17,7 @@ open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1CleanStratumBorelPivotAtlas
 open VPSP.P2NSRSPositiveWitnessOwnership
 open VPSP.P2NSRSPeriodicNormalGram
+open VPSP.P2NSRSPivotNormalScale
 
 noncomputable section
 
@@ -478,6 +480,39 @@ theorem periodicNSRSSkeleton_normalGram_on_sheet_le_sqrt_two (s : ℝ) :
   have hright : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg _
   nlinarith
 
+/-- Every vector used by an *actual* Borel pivot on the periodic sheet is a
+unit vector in the derivative-defined normal line.  This is the bridge from
+the selector's measurable frame to the literal lower singular estimate; it
+does not choose, or presume periodicity of, the active pivot coordinate. -/
+theorem pivotNormalFrame_mem_periodicSheet_normalSpace (s : ℝ) (I : Finset (Fin 2))
+    (hx : pairToPlane (periodicSheetPoint s) ∈ normalPivotCell periodicPlaneForward I)
+    (i : {j : Fin 2 // j ∈ I}) :
+    pivotNormalFrame periodicPlaneForward I (pairToPlane (periodicSheetPoint s)) i ∈
+      submersionNormalSpace periodicPlaneForward (pairToPlane (periodicSheetPoint s)) := by
+  rw [← span_pivotNormalFrame_eq_submersionNormalSpace_on_cell periodicPlaneForward I
+    (pairToPlane (periodicSheetPoint s)) hx]
+  exact Submodule.subset_span ⟨i, rfl⟩
+
+/-- The image of every live Borel pivot-frame vector has norm at least one on
+the periodic sheet.  Together with the proved one-element pivot cardinality,
+this supplies the nondegenerate rank-one input for the remaining explicit
+Cramer's-rule entry-mass calculation. -/
+theorem one_le_norm_pivotDerivativeCoordinate_on_periodicSheet (s : ℝ)
+    (I : Finset (Fin 2))
+    (hx : pairToPlane (periodicSheetPoint s) ∈ normalPivotCell periodicPlaneForward I)
+    (i : {j : Fin 2 // j ∈ I}) :
+    1 ≤ ‖pivotDerivativeCoordinate periodicPlaneForward I i
+      (pairToPlane (periodicSheetPoint s))‖ := by
+  have hnormal := pivotNormalFrame_mem_periodicSheet_normalSpace s I hx i
+  have hlower := norm_le_fderiv_periodicPlaneForward_on_normal_sheet s
+    (pivotNormalFrame periodicPlaneForward I (pairToPlane (periodicSheetPoint s)) i) hnormal
+  have hunit : ‖pivotNormalFrame periodicPlaneForward I
+      (pairToPlane (periodicSheetPoint s)) i‖ = 1 :=
+    (pivotNormalFrame_orthonormal_on_cell periodicPlaneForward I
+      (pairToPlane (periodicSheetPoint s)) hx).norm_eq_one i
+  rw [hunit] at hlower
+  simpa [pivotDerivativeCoordinate] using hlower
+
 end
 
 end VPSP.P2NSRSPeriodicSheetDerivative
@@ -505,3 +540,5 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicNSRSSkeleton_normalGram_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.one_le_periodicNSRSSkeleton_normalGram_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicNSRSSkeleton_normalGram_on_sheet_le_sqrt_two
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.pivotNormalFrame_mem_periodicSheet_normalSpace
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.one_le_norm_pivotDerivativeCoordinate_on_periodicSheet
