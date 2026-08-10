@@ -431,6 +431,36 @@ noncomputable def fderivLocalInverseTangentEquiv
     apply Subtype.ext
     exact hk
 
+/-- The promoted tangent equivalence has exactly the original inverse-chart
+tangent derivative as its ambient representative. -/
+theorem fderivLocalInverseTangentEquiv_apply_coe
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q)
+    (k : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :
+    ((fderivLocalInverseTangentEquiv data hclean x q hq hlocal hc1 k :
+      (fderiv ℝ (derivativeRangeResidual data.forward x)
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x q)).toLinearMap.ker) : NSRSAmbient d) =
+      (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q)
+        (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) k) := by
+  rfl
+
 /-- The C6 normal block, projected by the explicit Gram formula, is a true
 right inverse of the live residual derivative.  This is the C7 algebraic
 bridge on the actual Euclidean inverse chart: the projection is identified by
@@ -632,6 +662,7 @@ end VPSP.P2NSRSEuclideanInverseDifferential
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inr_eq_zero
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.range_fderiv_localInverse_tangentBlock_eq_frozenResidual_ker
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderivLocalInverseTangentEquiv
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderivLocalInverseTangentEquiv_apply_coe
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_projected_normalInverse_eq_id
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_projected_normalInverse_eq_intrinsic_normalInverse
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.exists_owned_euclideanLocalInverseDifferentialBall

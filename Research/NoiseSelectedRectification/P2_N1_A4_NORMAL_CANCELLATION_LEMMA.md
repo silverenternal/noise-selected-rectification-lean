@@ -249,6 +249,10 @@ the coordinate derivative to a presumed tangent collision; its surjectivity
 is the preceding range equality.  Therefore the tangent factor has a genuine
 metric determinant at every qualified chart point, rather than a formal
 ``rank equals dimension'' placeholder.
+Its companion `fderivLocalInverseTangentEquiv_apply_coe` preserves the exact
+ambient representative \(D\Xi(q)\,\mathrm{inr}\), so subsequent product
+determinant calculations may use the equivalence without replacing the
+nonlinear chart derivative by an abstract isomorphism.
 
 The following remain explicit external analytic applications:
 
