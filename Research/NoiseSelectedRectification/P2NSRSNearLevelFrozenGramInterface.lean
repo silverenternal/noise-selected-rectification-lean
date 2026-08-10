@@ -155,6 +155,18 @@ theorem forward_eq_target_iff_mem_stratum_of_mem_nearLevelCanonicalAllocatedCell
     (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n)
     (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n) hsource
 
+/-- The labelled zero slice attached to one promoted physical allocation cell.
+The label is derived from the cell's already-selected canonical source. -/
+noncomputable def nearLevelCanonicalAllocatedStratumSlice
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) : Set (NSRSAmbient d) :=
+  nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n ∩
+    data.stratum (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n)
+
 /-- The zero slice of an allocated near-level cell is exactly its intersection
 with the one literal stratum label carried by that cell. -/
 theorem nearLevelCanonicalAllocatedCell_inter_zeroFibre_eq_inter_stratum
@@ -165,8 +177,10 @@ theorem nearLevelCanonicalAllocatedCell_inter_zeroFibre_eq_inter_stratum
     (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
     (hne : data.zeroFibre.Nonempty) (n : ℕ) :
     nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n ∩ data.zeroFibre =
-      nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n ∩
-        data.stratum (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n) := by
+      nearLevelCanonicalAllocatedStratumSlice data hclean howner hnonescape hne n := by
+  change nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n ∩ data.zeroFibre =
+    nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n ∩
+      data.stratum (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n)
   ext z
   constructor
   · rintro ⟨hzcell, hzero⟩
@@ -195,8 +209,7 @@ theorem zeroFibre_eq_iUnion_nearLevelCanonicalAllocatedStratumSlice
     (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
     (hne : data.zeroFibre.Nonempty) :
     data.zeroFibre = ⋃ n,
-      nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n ∩
-        data.stratum (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n) := by
+      nearLevelCanonicalAllocatedStratumSlice data hclean howner hnonescape hne n := by
   ext z
   constructor
   · intro hzero
@@ -217,6 +230,23 @@ theorem zeroFibre_eq_iUnion_nearLevelCanonicalAllocatedStratumSlice
         data hclean howner hnonescape hne n]
       exact hslice
     exact hzero_slice.2
+
+/-- The labelled zero slices inherit disjointness from the single promoted
+physical allocation.  This is a genuine partition property, not a
+stratumwise cover chosen afterwards. -/
+theorem pairwiseDisjoint_nearLevelCanonicalAllocatedStratumSlice
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) :
+    Pairwise (Function.onFun Disjoint
+      (nearLevelCanonicalAllocatedStratumSlice data hclean howner hnonescape hne)) := by
+  intro i j hij
+  have hcells := pairwiseDisjoint_nearLevelCanonicalAllocatedCell
+    data hclean howner hnonescape hne hij
+  exact hcells.mono (inter_subset_left) (inter_subset_left)
 
 /-- A finite head of the actual near-level allocation has the same derived
 common reciprocal-Gram control as any finite selected family.  The theorem
@@ -263,6 +293,8 @@ end VPSP.P2NSRSNearLevelFrozenGramInterface
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocationSource_eq_canonicalSourceOfIndex
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedCell_subset_canonicalSourceOfIndex
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.forward_eq_target_iff_mem_stratum_of_mem_nearLevelCanonicalAllocatedCell
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedStratumSlice
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedCell_inter_zeroFibre_eq_inter_stratum
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.zeroFibre_eq_iUnion_nearLevelCanonicalAllocatedStratumSlice
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.pairwiseDisjoint_nearLevelCanonicalAllocatedStratumSlice
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.exists_common_pos_radius_nearLevelAllocation_head_liveNormalGramFactor

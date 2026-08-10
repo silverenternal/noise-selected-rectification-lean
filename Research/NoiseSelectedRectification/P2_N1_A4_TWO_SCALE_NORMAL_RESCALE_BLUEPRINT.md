@@ -240,6 +240,10 @@ promoted N2 cells and their existing near-level coverage, so there is no
 second zero-fibre cover.  This is the exact bookkeeping interface for a
 future coarea proof to group physical slice integrals by literal stratum;
 the absent inequality is still a *mass* transfer, not an ownership issue.
+The named `nearLevelCanonicalAllocatedStratumSlice` family is also pairwise
+disjoint, inherited directly from the promoted physical allocation.  Thus its
+future series expansion cannot double-count a point even when different cells
+carry the same literal stratum label.
 
 ### Fixed-rank minor route (historical alternative)
 
