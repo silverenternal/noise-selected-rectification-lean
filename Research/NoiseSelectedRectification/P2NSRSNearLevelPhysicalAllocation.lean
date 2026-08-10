@@ -303,6 +303,27 @@ theorem residualNearLevelSet_subset_nearLevelCanonicalAllocatedRegion
   have hspec := nearLevelCanonicalAllocation_spec data hclean howner hnonescape hne
   exact hspec.2.2.2.1
 
+/-- The promoted near-level allocation contains the exact zero fibre as well
+as its residual neighbourhood.  This is the interface needed later when the
+same physical partition is used both for a fibre-side normal calculation and
+for the genuine finite-noise posterior.  It is derived from the positive
+F-side nonescape level; no second zero-fibre allocation is chosen. -/
+theorem zeroFibre_subset_nearLevelCanonicalAllocatedRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) :
+    data.zeroFibre ⊆ nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne := by
+  intro x hx
+  apply residualNearLevelSet_subset_nearLevelCanonicalAllocatedRegion
+    data hclean howner hnonescape hne
+  change ‖data.residual x‖ < Classical.choose hnonescape
+  change data.residual x = 0 at hx
+  rw [hx]
+  simpa using (Classical.choose_spec hnonescape).1
+
 theorem measurableSet_nearLevelCanonicalAllocatedRegion
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι)
@@ -366,4 +387,5 @@ end VPSP.P2NSRSNearLevelPhysicalAllocation
 #print axioms VPSP.P2NSRSNearLevelPhysicalAllocation.exists_countable_nearLevel_canonical_cover
 #print axioms VPSP.P2NSRSNearLevelPhysicalAllocation.exists_enumerated_disjoint_nearLevelCanonicalAllocation
 #print axioms VPSP.P2NSRSNearLevelPhysicalAllocation.measurableSet_nearLevelCanonicalAllocatedRegion
+#print axioms VPSP.P2NSRSNearLevelPhysicalAllocation.zeroFibre_subset_nearLevelCanonicalAllocatedRegion
 #print axioms VPSP.P2NSRSNearLevelPhysicalAllocation.residual_sq_lower_bound_outside_nearLevelCanonicalAllocatedRegion
