@@ -230,6 +230,18 @@ the inverse of the **live** canonical residual normal restriction.  Thus the
 remaining direct-sum factorisation is attached to the actual chart field,
 not merely to a standalone finite-dimensional template.
 
+The required tangential completeness is now checked at the same live chart
+point.  `range_fderiv_localInverse_tangentBlock_eq_frozenResidual_ker` proves
+\[
+ \operatorname{range}(D\Xi(q)\,\mathrm{inr})=\ker DR_x(\Xi(q)).
+\]
+Its reverse inclusion is constructive: a vector in the residual kernel is
+first mapped by the derivative of the coordinate, whose first `WithLp 2`
+block vanishes by the exact live derivative formula; the inverse differential
+then sends that pure tangent coordinate back to the original vector.  This
+removes the last unproved range assertion needed to replace the combined
+normal/tangent columns by an orthogonal direct sum in C3.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;

@@ -262,6 +262,88 @@ theorem fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inr_eq_zero
     data hclean x q hq hlocal hc1]
   exact euclideanProductFst_comp_inr _ _
 
+/-- The tangent block of the actual strict Euclidean inverse has image equal
+to the kernel of the live frozen residual derivative.  The forward inclusion
+is C6; the reverse inclusion uses the *other* local differential identity to
+pull a residual-kernel vector back to a coordinate vector with zero first
+block.  This closes the tangent-completeness part of C1 for the C3 volume
+factorisation. -/
+theorem range_fderiv_localInverse_tangentBlock_eq_frozenResidual_ker
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) :
+    let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x q
+    let B := fderiv ℝ (derivativeRangeResidual data.forward x) z
+    let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x) q
+    let T := D.comp
+      (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    T.toLinearMap.range = B.toLinearMap.ker := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x q
+  let B := fderiv ℝ (derivativeRangeResidual data.forward x) z
+  let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q
+  let T := D.comp
+    (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+  apply le_antisymm
+  · intro y hy
+    obtain ⟨k, rfl⟩ := hy
+    rw [LinearMap.mem_ker]
+    have hzero := fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inr_eq_zero
+      data hclean x q hq hlocal hc1
+    have happly := congrArg (fun M :
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) →L[ℝ]
+          (fderiv ℝ data.forward x).toLinearMap.range => M k) hzero
+    simpa [B, D, T, ContinuousLinearMap.comp_apply] using happly
+  · intro y hy
+    rw [LinearMap.mem_ker] at hy
+    let C := fderiv ℝ (euclideanRankSelectedProductCoordinate data.forward hf x) z
+    let p := C y
+    let k : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker :=
+      ((WithLp.prodContinuousLinearEquiv 2 ℝ
+        ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) p).2
+    refine ⟨k, ?_⟩
+    have hfst_map :
+        (euclideanProductFst ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)).comp C = B := by
+      dsimp [C, B]
+      exact euclideanProductFst_comp_fderiv_euclideanRankSelectedProductCoordinate
+        data.forward hf x z
+    have hfst :
+        euclideanProductFst ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) p = 0 := by
+      have happly := congrArg (fun M : NSRSAmbient d →L[ℝ]
+          (fderiv ℝ data.forward x).toLinearMap.range => M y) hfst_map
+      simpa [p, C, B, ContinuousLinearMap.comp_apply] using happly.trans hy
+    have hp : p = euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) k := by
+      exact euclideanProduct_eq_inr_of_fst_eq_zero _ _ p hfst
+    have hid := fderiv_localInverse_comp_fderiv_euclideanCoordinate_eq_id
+      data hclean x q hq hlocal hc1
+    have happly := congrArg (fun M : NSRSAmbient d →L[ℝ] NSRSAmbient d => M y) hid
+    calc
+      T k = D (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+          ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) k) := rfl
+      _ = D p := by rw [hp]
+      _ = y := by simpa [D, C, p, ContinuousLinearMap.comp_apply] using happly
+
 /-- The C6 normal block, projected by the explicit Gram formula, is a true
 right inverse of the live residual derivative.  This is the C7 algebraic
 bridge on the actual Euclidean inverse chart: the projection is identified by
@@ -461,6 +543,7 @@ end VPSP.P2NSRSEuclideanInverseDifferential
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_eq_euclideanProductFst
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inr_eq_zero
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.range_fderiv_localInverse_tangentBlock_eq_frozenResidual_ker
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_projected_normalInverse_eq_id
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_projected_normalInverse_eq_intrinsic_normalInverse
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.exists_owned_euclideanLocalInverseDifferentialBall

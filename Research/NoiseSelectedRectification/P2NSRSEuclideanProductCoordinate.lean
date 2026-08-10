@@ -254,6 +254,40 @@ theorem euclideanProductFst_comp_inr
   intro k
   simp [euclideanProductFst, euclideanProductInr, ContinuousLinearMap.comp_apply]
 
+/-- Exact normal--tangent reconstruction in the Euclidean product.  This is
+the typed `WithLp 2` replacement for silently decomposing a raw product
+vector into its two coordinates. -/
+theorem euclideanProduct_inl_fst_add_inr_snd
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (q : WithLp 2 (A × K)) :
+    euclideanProductInl A K (euclideanProductFst A K q) +
+      euclideanProductInr A K
+        ((WithLp.prodContinuousLinearEquiv 2 ℝ A K) q).2 = q := by
+  let e := WithLp.prodContinuousLinearEquiv 2 ℝ A K
+  rw [show q = e.symm (e q) from (e.symm_apply_apply q).symm]
+  simp [e, euclideanProductFst, euclideanProductInl, euclideanProductInr,
+    ContinuousLinearMap.comp_apply, ← WithLp.toLp_add]
+  exact WithLp.toLp_ofLp 2 q
+
+/-- A Euclidean product vector with vanishing first block is exactly a pure
+tangent inclusion.  This lemma is used to recover the full live residual
+kernel from the tangent derivative of the local inverse. -/
+theorem euclideanProduct_eq_inr_of_fst_eq_zero
+    (A K : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    (q : WithLp 2 (A × K))
+    (hfst : euclideanProductFst A K q = 0) :
+    q = euclideanProductInr A K
+      ((WithLp.prodContinuousLinearEquiv 2 ℝ A K) q).2 := by
+  calc
+    q = euclideanProductInl A K (euclideanProductFst A K q) +
+        euclideanProductInr A K ((WithLp.prodContinuousLinearEquiv 2 ℝ A K) q).2 :=
+      (euclideanProduct_inl_fst_add_inr_snd A K q).symm
+    _ = euclideanProductInr A K ((WithLp.prodContinuousLinearEquiv 2 ℝ A K) q).2 := by
+      rw [hfst]
+      exact zero_add _
+
 omit [FiniteDimensional ℝ F] in
 /-- The first block of the Euclidean coordinate derivative is exactly the
 live derivative of `derivativeRangeResidual`.  This is the formal C6 input:
