@@ -1,0 +1,118 @@
+# N1 A4: two-scale normal rescaling on physical cells
+
+## The obstruction that must not be hidden
+
+An NSR-S inverse chart at a cell centre \(x\) freezes the derivative-range
+projection at \(x\).  At another stratum point \(z\) in the same cell, the
+normal Jacobian of that frozen projected residual need not be *equal* to the
+intrinsic quantity \(J_F(z)=\texttt{data.normalGram}(z)\).  It may only be
+close after the tangential cell is made small.
+
+The variable product calibration
+\[
+ F(s,v)=a(s)v,\qquad a(s)>0,
+\]
+is the required falsification test.  Its full physical coordinate has
+Jacobian \(a(s)\) at every offset, while the normal scale changes with \(s\).
+Thus an argument that freezes the coefficient at a cell centre and later
+identifies it with \(a(s)\) pointwise is false unless it includes an explicit
+cell-oscillation limit.  `P2PositiveProductNormalChart` and
+`P2NonperiodicSheetGeometry` are kernel-checked calibrations of this fact.
+
+## Local statement to prove
+
+Let \(C_i\) be an owned compact tangent cell with centre \(x_i\), and let
+\(\Xi_i(r,u)\) be the inverse of its actual Euclidean rank-selected chart.
+For the frozen residual coordinate \(r\) and tangential coordinate \(u\),
+the standard finite-dimensional C\(^1\) change-of-variables theorem gives
+
+\[
+ \int_{\Xi_i(D_i)} \phi(z)\,dz
+ =\int_{D_i}\phi(\Xi_i(r,u))
+      |\det D\Xi_i(r,u)|\,dr\,du. \tag{A4.1}
+\]
+
+At \(r=r_i\), the A3 fixed-slice area formula identifies the tangential
+factor.  The remaining differential identity is
+
+\[
+ |\det D\Xi_i(r_i,u)|
+ =\frac{J_{\tau_i}(u)}{J_{i,\mathrm{frozen}}(u)}, \tag{A4.2}
+\]
+
+where \(J_{\tau_i}\) is the A3 metric Jacobian and
+\(J_{i,\mathrm{frozen}}\) is the normal Jacobian of the **frozen**
+projected residual.  A4 must then prove, on a sufficiently small cell,
+
+\[
+ \left|J_{i,\mathrm{frozen}}(u)/J_F(\tau_i(u))-1\right|<\delta. \tag{A4.3}
+\]
+
+Equation (A4.3), not an assertion that the two Jacobians are definitionally
+equal, is the correct bridge from a frozen IFT coordinate to the intrinsic
+normal-Gram density.
+
+## Required two-scale order
+
+For a bounded Lipschitz observable \(\varphi\), the proof must take limits in
+the following order.
+
+1. **Truncate by the single intrinsic budget.**  Choose a finite physical
+   head whose complement has `G_q` mass below \(\eta\).  The same head is
+   used for evidence and for \(\varphi\)-numerators.
+2. **Refine the finite head geometrically.**  Shrink the finitely many
+   owned cells until the continuity moduli of \(D F\), `normalGram`, the
+   inverse-chart determinant, and the A3 tangential Jacobian make the error
+   in (A4.3) at most \(\delta\).  No new summable cell weight is introduced.
+3. **Take the small-noise limit at fixed finite refinement.**  Substitute
+   \(r-r_i=\varepsilon w\) in (A4.1).  The checked bound
+   `abs_rescaledResidualEnergy_sub_linearEnergy_le_linear_on_normalBall`
+   gives uniform convergence on every normal ball; the checked normal
+   Gaussian envelope controls the compact head.
+4. **Remove the normal truncation and then the geometric refinement.**  The
+   normal tails and physical-cell tails are dominated by the same promoted
+   `closedGridDerivedIntrinsicGqIntegrand`; only after that may
+   \(\delta\downarrow0\) and \(\eta\downarrow0\).
+
+This order is essential.  Taking a countable sum before the finite-head
+normalisation, or replacing step 2 by a pointwise identity, would introduce
+exactly the hidden atlas weight forbidden by NSR-S.
+
+## Lean and analytic division of labour
+
+Already checked in Lean:
+
+- Euclidean `WithLp 2` rank-selected coordinates and the normal/tangent
+  Pythagorean block (`P2NSRSEuclideanProductCoordinate`);
+- actual compact owned product/slice cells, their Borel structure and local
+  C\(^1\) inverse field;
+- fixed-slice tangential metric-Jacobian windows and the A3 area premises;
+- the base reciprocal normal volume and the local rescaled Gaussian kernel
+  comparison, including a uniform bounded-normal-ball threshold;
+- the full variable-positive-product COV/Fubini calibration.
+
+Still required for the general theorem:
+
+1. formal or fully written analytic proof of (A4.2) for the actual Euclidean
+   inverse chart, using its normal/tangent derivative blocks;
+2. an F-derived finite-head continuity refinement proving (A4.3), with no
+   rank or determinant equality silently extrapolated from the centre;
+3. a single-budget domination theorem that turns these finite-head identities
+   into common evidence and bounded-Lipschitz numerator limits.
+
+The first two are local differential geometry; the third belongs to N2.  No
+generic coarea axiom or per-cell posterior bound is permitted to bridge them.
+
+## Source route
+
+Use the ordinary C\(^1\) change-of-variables theorem only on the compact
+inverse-chart cell in (A4.1), and Simon's injective area formula only on its
+fixed tangent slice.  Nicolaescu's coordinate proof of coarea provides the
+orientation check: the fibre density uses the reciprocal normal Jacobian,
+not the ambient square determinant.  This is a proof pattern, not a claim
+that an a.e.-level coarea statement may be evaluated at the selected target.
+
+The work protocol follows the public blueprint practice described by Tao:
+first make the frozen-versus-intrinsic Jacobian failure mode explicit, then
+close independently checkable local nodes, and only then promote the summed
+posterior theorem.
