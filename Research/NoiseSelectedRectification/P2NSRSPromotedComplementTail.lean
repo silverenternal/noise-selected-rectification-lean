@@ -1,6 +1,7 @@
 import Research.NoiseSelectedRectification.P2NSRSCanonicalComplementSuppression
 import Research.NoiseSelectedRectification.P1EnergyGapPosteriorTail
 import Research.NoiseSelectedRectification.P1ActualPosteriorAssembly
+import Research.NoiseSelectedRectification.P1ActualEnergyAtlasReassembly
 
 /-!
 # Integrated Gaussian tail for the promoted NSR-S allocation
@@ -26,6 +27,7 @@ open VPSP.P2NSRSNearLevelPhysicalAllocation
 open VPSP.P2NSRSCanonicalComplementSuppression
 open VPSP.P1EnergyGapComplement
 open VPSP.P1EnergyGapPosteriorTail
+open VPSP.P1ActualEnergyAtlasReassembly
 
 noncomputable section
 
@@ -65,6 +67,67 @@ theorem residualGaussianLikelihood_eq_energyGapLikelihood
     (data : NSRSFibreSkeleton d m ι) (epsilon : ℝ) :
     residualGaussianLikelihood data epsilon = energyGapLikelihood (residualEnergy data) epsilon := by
   rfl
+
+/-- Exact finite-noise evidence reassembly on the one promoted physical
+allocation.  The equality uses the actual residual likelihood under the
+given probability prior: the countable cell sum and the complement integral
+share exactly the same source family, so no numerator-only or
+denominator-only allocation can be introduced later.  This is a literal
+measure-theoretic identity; local normal limits and the `G_q` cell bound are
+separate N1/N2 obligations. -/
+theorem residualEvidence_eq_tsum_promotedAllocatedCells_add_complement
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    energyGapEvidence mu (residualEnergy data) epsilon =
+      (∑' n, ∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+        residualGaussianLikelihood data epsilon x ∂mu) +
+      ∫ x in (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ,
+        residualGaussianLikelihood data epsilon x ∂mu := by
+  have hforward : Measurable data.forward := hclean.1.continuous.measurable
+  have hsource : ∀ n, MeasurableSet
+      (nearLevelCanonicalAllocationSource data hclean howner hnonescape hne n) := by
+    intro n
+    exact (isOpen_nearLevelCanonicalSource data hclean howner hnonescape
+      (nearLevelCanonicalAllocationCenters data hclean howner hnonescape hne n)).measurableSet
+  have hregion : nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne =
+      ⋃ n, nearLevelCanonicalAllocationSource data hclean howner hnonescape hne n := by
+    unfold nearLevelCanonicalAllocatedRegion nearLevelCanonicalAllocatedCell
+    exact P2NSRSCountableOwnershipCover.iUnion_disjointifyCover_eq _
+  have hcell :
+      (fun n => P1ActualEnergyAtlasReassembly.allocatedAtlasCell
+        (nearLevelCanonicalAllocationSource data hclean howner hnonescape hne) n) =
+      fun n => nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n := by
+    funext n
+    ext z
+    simp only [P1ActualEnergyAtlasReassembly.allocatedAtlasCell,
+      nearLevelCanonicalAllocatedCell, P2NSRSCountableOwnershipCover.disjointifyCover]
+    simp
+  rw [hregion]
+  have hraw := energyGapEvidence_eq_tsum_allocated_add_atlasOutside
+    mu data.forward data.target
+    (nearLevelCanonicalAllocationSource data hclean howner hnonescape hne)
+    hforward hsource hepsilon
+  have hcell_point : ∀ n,
+      P1ActualEnergyAtlasReassembly.allocatedAtlasCell
+        (nearLevelCanonicalAllocationSource data hclean howner hnonescape hne) n =
+        nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n :=
+    fun n => congrFun hcell n
+  have henergy : P1ActualEnergyAtlasReassembly.residualEnergy data.forward data.target =
+      residualEnergy data := by
+    funext z
+    rfl
+  rw [henergy] at hraw
+  simp_rw [hcell_point] at hraw
+  simpa only [residualEnergy, residualGaussianLikelihood,
+    NSRSFibreSkeleton.residual, P1ActualEnergyAtlasReassembly.residualEnergy,
+    energyGapLikelihood, P1ActualEnergyAtlasReassembly.atlasOutside,
+    P1ActualEnergyAtlasReassembly.atlasUnion] using hraw
 
 /-- The promoted allocation gives a true unnormalised posterior-tail bound
 under every probability prior.  The integration region is exactly the
@@ -231,6 +294,7 @@ end
 end VPSP.P2NSRSPromotedComplementTail
 
 #print axioms VPSP.P2NSRSPromotedComplementTail.continuous_residualEnergy
+#print axioms VPSP.P2NSRSPromotedComplementTail.residualEvidence_eq_tsum_promotedAllocatedCells_add_complement
 #print axioms VPSP.P2NSRSPromotedComplementTail.setIntegral_residualGaussianLikelihood_le_promoted_gap_exponential
 #print axioms VPSP.P2NSRSPromotedComplementTail.norm_setIntegral_test_mul_residualGaussianLikelihood_le_promoted_gap
 #print axioms VPSP.P2NSRSPromotedComplementTail.promotedComplement_posteriorWeight_tendsto_zero_of_evidence_floor
