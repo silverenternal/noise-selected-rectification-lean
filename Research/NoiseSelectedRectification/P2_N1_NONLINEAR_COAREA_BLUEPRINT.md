@@ -67,7 +67,16 @@ only cells that the global step may consume.
    Hausdorff multiplier exactly `normalGram⁻¹`.  This removes a possible
    orientation ambiguity at a base point, but is not nonlinear rescaling and
    cannot be promoted to a tube formula without the remaining hypotheses.
-4. Use continuity of the derivative plus the selected radius to turn the
+4. Before comparing any physical likelihood integral with (G_q), identify
+   the actual ambient prior.  The exact allocation reassembly is valid for
+   every probability prior, but the displayed intrinsic field contains
+   \(\exp(-\lVert x\rVert^2/2)\).  Therefore the local posterior theorem
+   must instantiate a positive normalized Gaussian density (or prove an
+   explicit density domination).  `P2NSRSGaussianPriorCompatibility` proves
+   the required `withDensity` identity for the same literal evidence cell and
+   bounded-observable numerator; it is not permissible to infer this from
+   probability alone.
+5. Use continuity of the derivative plus the selected radius to turn the
    base identity into a cellwise distortion bound.  The bound must be stated
    in terms of the one promoted `closedGridDerivedIntrinsicGqIntegrand`; a fresh cell-weight or summable
    envelope is forbidden.  The ambient COV half of this step is now
@@ -75,7 +84,7 @@ only cells that the global step may consume.
    `||det Dchart|⁻¹ - 1| < delta / (1-delta)` on every selected sharp cell.
    The remaining work is to transfer this error to the intrinsic
    Hausdorff/coarea density and dominate it by the promoted `G_q`.
-5. Only after steps 1--4 may the disjoint cells be assembled.  `N2` alone
+6. Only after steps 1--5 may the disjoint cells be assembled.  `N2` alone
    proves that the resulting countable distortion is integrable and controls
    physical tails.
 
@@ -169,10 +178,13 @@ embedding with an ambient change-of-variables formula, while the inverse side
 has a compact range--kernel product subcell.  A valid proof may therefore:
 
 1. pull the genuine ambient likelihood back through this one square chart;
-2. use the frozen derivative-range coordinate as the normal variable;
-3. control the difference between the literal residual and its linear normal
+2. first use `P2NSRSGaussianPriorCompatibility` to express the actual prior
+   as the Gaussian-weighted volume integral required by the declared
+   intrinsic budget;
+3. use the frozen derivative-range coordinate as the normal variable;
+4. control the difference between the literal residual and its linear normal
    coordinate by the already-derived closed-grid Taylor remainder; and
-4. apply product Fubini and dominated convergence with the **same** promoted
+5. apply product Fubini and dominated convergence with the **same** promoted
    `G_q` majorant on the countable allocation.
 
 This route is permitted to construct ambient evidence and bounded-Lipschitz
@@ -219,3 +231,6 @@ silently discharge more than its stated node.
 - If the distortion needs a per-cell summable coefficient not bounded by
   `closedGridDerivedIntrinsicGqIntegrand`, the NSR-S claim retires rather than silently adding
   an envelope.
+- If the actual prior cannot be normalized from the declared Gaussian density,
+  or cannot be proved dominated by it, the (G_q)-to-posterior claim retires
+  for that model; arbitrary probability-prior reassembly is not a substitute.
