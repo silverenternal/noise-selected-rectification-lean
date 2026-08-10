@@ -76,6 +76,27 @@ theorem euclideanRankSelectedProductChart_source
       (rankSelectedOrthogonalProductChart f hf x).source := rfl
 
 omit [FiniteDimensional ℝ F] in
+/-- Target membership is transported by the literal `WithLp.ofLp` map back to
+the original IFT target.  Thus all existing target-validity and ownership
+facts can be reused with an explicit metric transport. -/
+theorem mem_euclideanRankSelectedProductChart_target_iff
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (q : WithLp 2 ((fderiv ℝ f x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)) :
+    q ∈ (euclideanRankSelectedProductChart f hf x).target ↔
+      WithLp.ofLp q ∈ (rankSelectedOrthogonalProductChart f hf x).target := Iff.rfl
+
+omit [FiniteDimensional ℝ F] in
+/-- The physical inverse is unchanged after converting Euclidean coordinates
+back to the IFT's raw product representation. -/
+theorem euclideanRankSelectedProductChart_symm_apply
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (q : WithLp 2 ((fderiv ℝ f x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)) :
+    (euclideanRankSelectedProductChart f hf x).symm q =
+      (rankSelectedOrthogonalProductChart f hf x).symm (WithLp.ofLp q) := rfl
+
+omit [FiniteDimensional ℝ F] in
 /-- The Euclidean chart is pointwise the explicit transported coordinate. -/
 theorem euclideanRankSelectedProductChart_apply
     (f : E → F) (hf : ContDiff ℝ 1 f) (x z : E) :
@@ -137,6 +158,8 @@ end VPSP.P2NSRSEuclideanProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_source
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.mem_euclideanRankSelectedProductChart_target_iff
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_symm_apply
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_apply
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.sq_norm_euclideanRankSelectedProductDerivative_normal_add_tangent
