@@ -348,6 +348,115 @@ theorem range_fderiv_localInverse_tangentBlock_eq_frozenResidual_ker
       _ = D p := by rw [hp]
       _ = y := by simpa [D, C, p, ContinuousLinearMap.comp_apply] using happly
 
+/-- The Euclidean inverse-chart tangent block is the true forward tangent
+space whenever the live frozen-residual and forward kernels agree at the
+same physical point.  This is the C1 bridge used by the normal-rescaling
+calculation: it promotes the already checked inverse-chart range identity,
+but neither freezes the forward derivative nor introduces a normal frame. -/
+theorem range_fderiv_localInverse_tangentBlock_eq_forward_ker_of_kernel_eq
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q)
+    (hkernel :
+      (fderiv ℝ (derivativeRangeResidual data.forward x)
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x q)).toLinearMap.ker =
+        (fderiv ℝ data.forward
+          (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+            (hclean.1.of_le (by norm_num)) x q)).toLinearMap.ker) :
+    let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x q
+    let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x) q
+    let T := D.comp
+      (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    T.toLinearMap.range = (fderiv ℝ data.forward z).toLinearMap.ker := by
+  let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+    (hclean.1.of_le (by norm_num)) x q
+  let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+    (hclean.1.of_le (by norm_num)) x) q
+  let T := D.comp
+    (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+  change T.toLinearMap.range = (fderiv ℝ data.forward z).toLinearMap.ker
+  calc
+    T.toLinearMap.range =
+        (fderiv ℝ (derivativeRangeResidual data.forward x) z).toLinearMap.ker := by
+          simpa [z, D, T] using
+            (range_fderiv_localInverse_tangentBlock_eq_frozenResidual_ker
+              data hclean x q hq hlocal hc1)
+    _ = (fderiv ℝ data.forward z).toLinearMap.ker := by
+      simpa [z] using hkernel
+
+/-- The C1 range bridge has the expected differential consequence: the true
+forward derivative kills the whole Euclidean inverse-chart tangent block.
+The kernel equality is kept explicit, so later owned-cell code must supply it
+at the same physical point instead of silently substituting a base-point
+kernel. -/
+theorem fderiv_forward_comp_fderiv_localInverse_tangentBlock_eq_zero_of_kernel_eq
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q)
+    (hkernel :
+      (fderiv ℝ (derivativeRangeResidual data.forward x)
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x q)).toLinearMap.ker =
+        (fderiv ℝ data.forward
+          (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+            (hclean.1.of_le (by norm_num)) x q)).toLinearMap.ker) :
+    let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x q
+    let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x) q
+    let T := D.comp
+      (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (fderiv ℝ data.forward z).comp T = 0 := by
+  let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward
+    (hclean.1.of_le (by norm_num)) x q
+  let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+    (hclean.1.of_le (by norm_num)) x) q
+  let T := D.comp
+    (euclideanProductInr ((fderiv ℝ data.forward x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+  have hrange : T.toLinearMap.range = (fderiv ℝ data.forward z).toLinearMap.ker := by
+    simpa [z, D, T] using
+      (range_fderiv_localInverse_tangentBlock_eq_forward_ker_of_kernel_eq
+        data hclean x q hq hlocal hc1 hkernel)
+  apply ContinuousLinearMap.ext
+  intro k
+  have hmem : T k ∈ (fderiv ℝ data.forward z).toLinearMap.ker := by
+    rw [← hrange]
+    exact LinearMap.mem_range_self T.toLinearMap k
+  simpa [z, T, ContinuousLinearMap.comp_apply] using hmem
+
 /-- The complete tangent block promoted to a continuous linear equivalence
 onto the live frozen residual kernel.  Both injectivity and surjectivity are
 proved from the two actual inverse-differential identities and the preceding
@@ -880,6 +989,8 @@ end VPSP.P2NSRSEuclideanInverseDifferential
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inr_eq_zero
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.range_fderiv_localInverse_tangentBlock_eq_frozenResidual_ker
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.range_fderiv_localInverse_tangentBlock_eq_forward_ker_of_kernel_eq
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_forward_comp_fderiv_localInverse_tangentBlock_eq_zero_of_kernel_eq
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderivLocalInverseTangentEquiv
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderivLocalInverseTangentEquiv_apply_coe
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_projected_normalInverse_eq_id
