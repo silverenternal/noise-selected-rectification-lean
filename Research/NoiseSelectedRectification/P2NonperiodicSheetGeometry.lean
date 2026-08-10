@@ -220,6 +220,29 @@ theorem integralOn_nonperiodicSheet_directCoordinate_image_eq_integralOn_normalG
       (fun s => (differentiable_nonperiodicSheet_scale s).hasDerivAt)
       (fun s : ℝ => by positivity) u hu g)
 
+/-- The nonperiodic calibration also realizes the full reciprocal normal
+rescaling on physical preimages of coordinate product cells.  This is a
+nonconstant, noncompact instance of the A4 product template, not merely its
+abstract positive-scale statement. -/
+theorem integralOn_nonperiodicSheet_inverseCoordinate_productCell_eq_iterated_reciprocalNormalGram
+    [hvolume : Measure.IsAddHaarMeasure (volume : Measure (ℝ × ℝ))]
+    (s t : Set ℝ) (hs : MeasurableSet s) (ht : MeasurableSet t)
+    (phi : ℝ × ℝ → ℝ)
+    (hintegrable : IntegrableOn
+      (fun q : ℝ × ℝ =>
+        (1 / normalGramFactor (nonperiodicSheetNormalDerivative q.1)) *
+          phi (positiveProductInverseCoordinate (fun s : ℝ => 1 + s ^ 2) q))
+      (s ×ˢ t) ((volume : Measure ℝ).prod volume)) :
+    ∫ p in positiveProductInverseCoordinate (fun s : ℝ => 1 + s ^ 2) '' (s ×ˢ t), phi p =
+      ∫ a in s, ∫ w in t,
+        (1 / normalGramFactor (nonperiodicSheetNormalDerivative a)) *
+          phi (positiveProductInverseCoordinate (fun s : ℝ => 1 + s ^ 2) (a, w)) := by
+  simpa [nonperiodicSheetNormalDerivative, positiveProductNormalDerivative] using
+    (integralOn_positiveProductInverseCoordinate_productCell_eq_iterated_reciprocalNormalGram
+      (fun s : ℝ => 1 + s ^ 2) (fun s : ℝ => deriv (fun t : ℝ => 1 + t ^ 2) s)
+      (fun s => (differentiable_nonperiodicSheet_scale s).hasDerivAt)
+      (fun s : ℝ => by positivity) s t hs ht phi hintegrable)
+
 end
 
 end VPSP.P2NonperiodicSheetGeometry
@@ -232,3 +255,4 @@ end VPSP.P2NonperiodicSheetGeometry
 #print axioms VPSP.P2NonperiodicSheetGeometry.integralOn_nonperiodicSheet_inverseNormalChart
 #print axioms VPSP.P2NonperiodicSheetGeometry.nonperiodicSheet_normal_lower
 #print axioms VPSP.P2NonperiodicSheetGeometry.integralOn_nonperiodicSheet_directCoordinate_image_eq_integralOn_normalGram
+#print axioms VPSP.P2NonperiodicSheetGeometry.integralOn_nonperiodicSheet_inverseCoordinate_productCell_eq_iterated_reciprocalNormalGram

@@ -102,6 +102,13 @@ nonlinear product calibration has the exact reciprocal coefficient and the
 correct physical-to-normal orientation needed by A4. It does not establish
 the corresponding identity for an arbitrary NSR-S inverse chart.
 
+`P2NonperiodicSheetGeometry` now instantiates this inverse formula on the
+literal noncompact residual `(1+s²)v`. Its theorem
+`integralOn_nonperiodicSheet_inverseCoordinate_productCell_eq_iterated_reciprocalNormalGram`
+therefore checks the entire physical-to-normal, reciprocal-Gram, Fubini chain
+on a genuinely variable normal scale rather than leaving that direction only
+at an abstract product class.
+
 The direct-chart part of item (1) is now a proved Lean object, not an
 informal compactness assertion: `P2NSRSLocalCOVCell`
 `exists_compact_lipschitz_subcell_of_source_subset` takes any selected
