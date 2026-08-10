@@ -161,6 +161,26 @@ theorem continuousAt_frozenResidualKernelProjector_at_base
       fderiv ℝ residual z) x
   exact hfull_outer.clm_apply hderiv
 
+/-- Quantitative local form of the projector continuity: any prescribed
+operator-norm error is reached on a genuine positive ambient ball.  A finite
+head can later take the minimum of these derived radii; no radius is stored
+as a geometry-field input. -/
+theorem exists_pos_radius_frozenResidualKernelProjector_sub_norm_lt
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) (delta : ℝ) (hdelta : 0 < delta) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      ‖frozenResidualKernelProjector
+          (fderiv ℝ (derivativeRangeResidual f x) z) -
+        frozenResidualKernelProjector
+          (fderiv ℝ (derivativeRangeResidual f x) x)‖ < delta := by
+  obtain ⟨r, hr, hball⟩ := Metric.continuousAt_iff.mp
+    (continuousAt_frozenResidualKernelProjector_at_base f hf x) delta hdelta
+  refine ⟨r, hr, ?_⟩
+  intro z hz
+  simpa [dist_eq_norm] using hball hz
+
 /-- The explicit Gram formula is exactly the orthogonal projection onto the
 canonical normal space of a surjective residual derivative.  This is the
 finite-dimensional proof of the familiar pseudoinverse identity, obtained
@@ -303,6 +323,7 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.continuous_frozenResidualGram
 #print axioms VPSP.P2NSRSFrozenGramProjection.continuousAt_inverse_frozenResidualGram_at_base
 #print axioms VPSP.P2NSRSFrozenGramProjection.continuousAt_frozenResidualKernelProjector_at_base
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_frozenResidualKernelProjector_sub_norm_lt
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_normal_starProjection_of_submersion
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_at_base_eq_original_normalProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kernel
