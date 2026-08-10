@@ -24,6 +24,7 @@ open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSEuclideanProductCoordinate
+open VPSP.P2NSRSEuclideanInverseRegularity
 
 noncomputable section
 
@@ -107,8 +108,73 @@ theorem integralOn_euclideanLocalInverse_image_eq_integralOn_actualDerivative
   exact integralOn_image_eq_integralOn_abs_det_fderiv_mul phi
     (fun w => fderiv ℝ phi w) S hS hphi_derivative hphi_inj g
 
+/-- Under the canonical Borel structures on the finite-dimensional range and
+kernel subspaces, every literal stratum point supplies a compact owned cell
+on which the preceding ambient COV hypotheses hold simultaneously.  The
+explicit canonical-structure boundary matters: an arbitrary user-provided
+measurable structure is not silently identified with the Euclidean volume
+structure used by COV. -/
+theorem exists_compact_owned_euclideanLocalInverseCOVCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : VPSP.P2NSRSStratumOwnership.HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ K : NNReal, ∃ r : ℝ, 0 < r ∧
+      let q0 := euclideanRankSelectedProductCoordinate data.forward
+        (hclean.1.of_le (by norm_num)) x x
+      let C := Metric.closedBall q0 r
+      IsCompact C ∧ MeasurableSet C ∧
+      LipschitzOnWith K
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x) C ∧
+      C ⊆ (euclideanRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x).target ∧
+      (∀ q ∈ C,
+        euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x q =
+          (euclideanRankSelectedProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x).symm q ∧
+        ContDiffAt ℝ 1
+          (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+            (hclean.1.of_le (by norm_num)) x) q ∧
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x q ∈ data.stratum alpha ↔
+          q.fst = derivativeRangeProjection (fderiv ℝ data.forward x)
+            (data.forward x))) ∧
+      ∀ g : NSRSAmbient d → ℝ,
+        ∫ z in (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x) '' C, g z =
+          ∫ w in (euclideanRankSelectedProductDerivativeEquiv data.forward
+            (hclean.1.of_le (by norm_num)) x) ⁻¹' C,
+            |(fderiv ℝ
+              (fun v => euclideanRankSelectedProductCoordinateLocalInverse data.forward
+                (hclean.1.of_le (by norm_num)) x
+                (euclideanRankSelectedProductDerivativeEquiv data.forward
+                  (hclean.1.of_le (by norm_num)) x v)) w).det| *
+              g (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+                (hclean.1.of_le (by norm_num)) x
+                (euclideanRankSelectedProductDerivativeEquiv data.forward
+                  (hclean.1.of_le (by norm_num)) x w)) := by
+  rcases exists_compact_borel_lipschitz_c1_owned_euclideanLocalInverseCell
+      data hclean howner alpha hx target_to_ambient with
+    ⟨K, r, hr, hcompact, hmeas, hlip, htarget, hcell⟩
+  refine ⟨K, r, hr, hcompact, hmeas, hlip, htarget, hcell, ?_⟩
+  intro g
+  exact integralOn_euclideanLocalInverse_image_eq_integralOn_actualDerivative
+    data hclean x (Metric.closedBall
+      (euclideanRankSelectedProductCoordinate data.forward
+        (hclean.1.of_le (by norm_num)) x x) r) hmeas htarget
+    (fun q hq => (hcell q hq).1)
+    (fun q hq => (hcell q hq).2.1) g
+
 end
 
 end VPSP.P2NSRSEuclideanInverseCOV
 
 #print axioms VPSP.P2NSRSEuclideanInverseCOV.integralOn_euclideanLocalInverse_image_eq_integralOn_actualDerivative
+#print axioms VPSP.P2NSRSEuclideanInverseCOV.exists_compact_owned_euclideanLocalInverseCOVCell

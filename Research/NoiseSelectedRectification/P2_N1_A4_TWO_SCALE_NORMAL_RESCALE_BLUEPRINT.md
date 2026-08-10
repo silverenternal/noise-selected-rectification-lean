@@ -421,7 +421,10 @@ through the actual base Euclidean rank-selected derivative equivalence and
 changes variables through `Xi ∘ DΦ_x`.  This gives a literal ambient-volume
 identity with the full Jacobian `|det D(Xi ∘ DΦ_x)|`; no arbitrary ambient
 equivalence, raw-product determinant, or invisible normal-volume factor is
-used.  The formula is a completed COV node, but it is intentionally **not**
+used.  Its exported compact-cell theorem fixes the canonical Borel structures
+of the finite-dimensional range/kernel subspaces, so a caller cannot silently
+swap in an unrelated measurable structure while invoking Euclidean volume.
+The formula is a completed COV node, but it is intentionally **not**
 called the selected-fibre formula.  The remaining A3/A4 task is to pass from
 this ambient formula to the fixed normal slice and identify the resulting
 pointwise coefficient with `dH / J_F`.
