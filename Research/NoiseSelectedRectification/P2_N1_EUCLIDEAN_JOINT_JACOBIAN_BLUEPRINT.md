@@ -1,0 +1,59 @@
+# N1 Euclidean joint-Jacobian bridge
+
+## Why this node exists
+
+The original implicit-function target is Lean's ordinary product, whose norm is
+the max norm.  It is adequate for topology, but it is not the Euclidean
+product used by the Gaussian exponent or a metric Jacobian.  The live route is
+therefore the transported coordinate
+
+\[
+  \Psi_x:E\longrightarrow L^2\bigl(\operatorname{ran} DF_x\times
+  \ker D R_x\bigr),
+\]
+
+not the raw `Prod` chart.  `P2NSRSEuclideanProductCoordinate.lean` has already
+proved its strict derivative and the normal--tangent Pythagorean identity;
+`P2NSRSEuclideanProductOwnership.lean` has transported one compact, Borel,
+Lipschitz, literally stratum-owned physical cell into that target.
+
+## Atomic graph
+
+* **J0 (closed):** establish the `WithLp 2` coordinate and transport chart
+  ownership without identifying max-norm and Euclidean balls.
+* **J1 (next Lean node):** factor `D\Psi_x` through the orthogonal
+  decomposition
+  \(E=N_x\oplus^{\perp}\ker DR_x\), the normal equivalence
+  \(DF_x|_{N_x}\), and the identity tangent block.  Every non-normal map in
+  this factorisation is a linear isometry.
+* **J2 (next Lean node):** derive the corresponding finite-dimensional
+  `normDet` identity.  The only non-unit factor must be the already-defined
+  `normalGram`; this is an orientation/calibration statement, not coarea.
+* **A3 (external analytic node):** on an injective compact fixed tangent
+  slice, apply the injective area formula with the pointwise coefficient
+  `normalGram (tau u)⁻¹`.  The coefficient must not be frozen at the base
+  point on a positive-size cell.
+
+## Exact external boundary
+
+For A3 the human proof may use the injective Lipschitz area formula in
+Leon Simon, *Lectures on Geometric Measure Theory*, Theorem 3.3, on the
+verified compact slice.  This is deliberately not a use of a.e.-level coarea:
+the posterior selects a distinguished fixed level.  Mathlib presently supplies
+the needed square change-of-variables and linear Hausdorff scaling, but not the
+general nonlinear fixed-level disintegration.  No axiom or placeholder may be
+inserted to bridge that gap.
+
+## Falsification gates
+
+1. If J1 uses a raw product norm, stop: the claimed Euclidean determinant has
+   the wrong metric.
+2. If J2 obtains a determinant only after an arbitrary ambient equivalence,
+   stop: the normal-Gram coefficient is then coordinate-dependent.
+3. If A3 evaluates a coarea formula at a fixed level without an injective area
+   formula or an independently proved level regularity theorem, stop.
+4. If any proof replaces `normalGram (tau u)⁻¹` by its base value before a
+   shrinking-cell limit, stop.
+
+This is a blueprint node, not a declaration that the general nonlinear
+Hausdorff/coarea theorem has been formalized.
