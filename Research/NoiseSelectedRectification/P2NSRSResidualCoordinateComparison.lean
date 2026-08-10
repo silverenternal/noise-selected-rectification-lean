@@ -15,6 +15,8 @@ closed-grid certificate; they may not introduce a second remainder.
 
 namespace VPSP.P2NSRSResidualCoordinateComparison
 
+open Filter
+open scoped Topology
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSDerivedLocalGeometry
@@ -513,6 +515,83 @@ theorem exists_uniform_rescaledResidualGaussianKernel_le_normalScaleEnvelope_on_
   rw [hcancel] at hthird
   exact hfirst.trans_lt (hsecond.trans_lt hthird)
 
+/-- For one literal stratum base and one fixed normal coordinate, the true
+rescaled residual energy converges to the derivative-normal energy.  This is
+the pointwise half of the local dominated-convergence argument: the Taylor
+certificate supplies the rate, while the preceding normal-scale envelope
+supplies domination.  The statement deliberately remains fixed-base and
+fixed-normal-coordinate; neither a nonlinear area formula nor a noncompact
+stratum summation is hidden here. -/
+theorem tendsto_rescaledResidualEnergy_to_linearEnergy_of_mem_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (u : submersionNormalSpace data.forward x) :
+    Filter.Tendsto (fun epsilon : ℝ =>
+      (‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+        NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 (‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ^ 2 / 2)) := by
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  let C : ℝ := (K * ‖u‖ ^ 2) *
+    (‖fderiv ℝ data.forward x‖ * ‖u‖ + K * ‖u‖ ^ 2 / 2)
+  have hrate : Filter.Tendsto (fun epsilon : ℝ => epsilon * C)
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 0) := by
+    have hid : Filter.Tendsto (fun epsilon : ℝ => epsilon)
+        (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 0) := by
+      change Filter.Tendsto id (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 0)
+      exact tendsto_id.mono_left (show nhdsWithin (0 : ℝ) (Set.Ioi 0) ≤ 𝓝 0 from inf_le_left)
+    have hconst : Filter.Tendsto (fun _epsilon : ℝ => C)
+        (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 C) := tendsto_const_nhds
+    simpa using hid.mul hconst
+  refine squeeze_zero' ?_ ?_ hrate
+  · exact Filter.Eventually.of_forall fun _ => norm_nonneg _
+  · have hsmall_one : ∀ᶠ epsilon : ℝ in nhdsWithin (0 : ℝ) (Set.Ioi 0), epsilon ∈ Set.Ioc 0 1 :=
+      Ioc_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)
+    have hden : 0 < ‖u‖ + 1 := by positivity
+    have hsmall_window : ∀ᶠ epsilon : ℝ in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+        epsilon ∈ Set.Ioc 0 (r / (‖u‖ + 1)) :=
+      Ioc_mem_nhdsGT (div_pos hTaylor.1 hden)
+    filter_upwards [hsmall_one, hsmall_window] with epsilon hepsilon_one hepsilon_window
+    have hepsilon : 0 < epsilon := hepsilon_one.1
+    have hu_lt : epsilon * ‖u‖ < r := by
+      have hfirst : epsilon * ‖u‖ < epsilon * (‖u‖ + 1) := by
+        apply mul_lt_mul_of_pos_left _ hepsilon
+        linarith [norm_nonneg u]
+      have hsecond : epsilon * (‖u‖ + 1) ≤
+          (r / (‖u‖ + 1)) * (‖u‖ + 1) :=
+        by exact mul_le_mul_of_nonneg_right hepsilon_window.2 hden.le
+      have hcancel : (r / (‖u‖ + 1)) * (‖u‖ + 1) = r := by
+        field_simp [ne_of_gt hden]
+      rw [hcancel] at hsecond
+      exact hfirst.trans_le hsecond
+    rw [Real.norm_eq_abs]
+    simpa only [C] using
+      abs_rescaledResidualEnergy_sub_linearEnergy_le_linear_on_normalBall
+        data alpha hx hTaylor hepsilon hepsilon_one.2 (norm_nonneg _) u le_rfl hu_lt
+
+/-- Exponentiating the preceding fixed-coordinate energy limit gives the
+true nonlinear likelihood limit.  Together with
+`rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum`, this
+is precisely the pointwise-plus-local-majorant pair required by the standard
+DCT step on a compact normal truncation. -/
+theorem tendsto_rescaledResidualGaussianKernel_to_linearGaussian_of_mem_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (u : submersionNormalSpace data.forward x) :
+    Filter.Tendsto (fun epsilon : ℝ =>
+      Real.exp (-((‖data.residual
+        (x + ((epsilon • u : submersionNormalSpace data.forward x) : NSRSAmbient d))‖ ^ 2) /
+          (2 * epsilon ^ 2))))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 (Real.exp (-(‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ^ 2 / 2))) ) := by
+  have henergy := tendsto_rescaledResidualEnergy_to_linearEnergy_of_mem_stratum
+    data alpha hx hTaylor u
+  exact Real.continuous_exp.continuousAt.tendsto.comp henergy.neg
+
 end
 
 end VPSP.P2NSRSResidualCoordinateComparison
@@ -529,3 +608,5 @@ end VPSP.P2NSRSResidualCoordinateComparison
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.exists_eventually_rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.exists_uniform_rescaledResidualGaussianKernel_le_normalScaleEnvelope_on_normalBall
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.tendsto_rescaledResidualEnergy_to_linearEnergy_of_mem_stratum
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.tendsto_rescaledResidualGaussianKernel_to_linearGaussian_of_mem_stratum

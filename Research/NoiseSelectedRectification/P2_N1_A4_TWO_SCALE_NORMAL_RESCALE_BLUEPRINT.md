@@ -324,8 +324,15 @@ the following order.
 3. **Take the small-noise limit at fixed finite refinement.**  Substitute
    \(r-r_i=\varepsilon w\) in (A4.1).  The checked bound
    `abs_rescaledResidualEnergy_sub_linearEnergy_le_linear_on_normalBall`
-   gives uniform convergence on every normal ball; the checked normal
-   Gaussian envelope controls the compact head.
+   gives a uniform \(O(\varepsilon)\) energy error on every normal ball.
+   Its fixed-coordinate consequences
+   `tendsto_rescaledResidualEnergy_to_linearEnergy_of_mem_stratum` and
+   `tendsto_rescaledResidualGaussianKernel_to_linearGaussian_of_mem_stratum`
+   now prove convergence of the *actual* nonlinear energy and likelihood to
+   their derivative-normal counterparts.  The checked normal Gaussian
+   envelope controls the compact head.  This is the permitted DCT input; it
+   still does not replace the physical area formula or control a noncompact
+   normal tail.
 4. **Remove the normal truncation and then the geometric refinement.**  The
    normal tails and physical-cell tails are dominated by the same promoted
    `closedGridDerivedIntrinsicGqIntegrand`; only after that may
