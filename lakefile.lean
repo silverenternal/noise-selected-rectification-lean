@@ -429,6 +429,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSPeriodicNormalGram,
     `Research.NoiseSelectedRectification.P2NSRSPeriodicRootEnvelope,
     `Research.NoiseSelectedRectification.P2NSRSPeriodicSheetDerivative,
+    `Research.NoiseSelectedRectification.P2NSRSPeriodicSheetTaylor,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelSlice,
     `Research.NoiseSelectedRectification.P2NSRSFixedLevelHausdorffBounds,
     `Research.NoiseSelectedRectification.P2StrictDerivativeMetricCell,

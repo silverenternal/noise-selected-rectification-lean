@@ -294,11 +294,21 @@ following fixed dependency order.
    orthonormal basis of the derivative-defined subtype; this keeps the next
    `normDet` calculation on the actual normal restriction rather than an
    ambient surrogate.
-2. Prove uniform bounds for the **actual Borel** rank-one Cramer selector and
-   for the canonical Taylor selector on the sheet.  Periodicity of the raw
-   residual is not by itself periodicity of those selectors; any transport
-   statement must be proved for the selected objects.
-3. Instantiate the project-normalized one-dimensional Hausdorff integral on
+2. **Canonical Taylor selector closed.**
+   `P2NSRSPeriodicSheetTaylor` derives the exact raw error
+   \[
+     \bigl(v[\sin(\pi(s+u))-\sin(\pi s)],\ v^2\bigr),
+   \]
+   uses the global sine Lipschitz inequality and \(\pi\le4\), and transports
+   the result through the explicit Plane norm comparison.  It then certifies
+   the same canonical closed-grid selector at index `16` for every real
+   sheet coordinate: \(K_{\rm sheet}\le17\) and
+   \(r_{\rm sheet}\ge1/17\).  This is a bound for the live least selector;
+   it does not assume that a Borel selector is periodic.
+3. Prove uniform bounds for the **actual Borel** rank-one Cramer selector.
+   Periodicity of the raw residual is not by itself periodicity of that
+   selector; any transport statement must be proved for the selected object.
+4. Instantiate the project-normalized one-dimensional Hausdorff integral on
    the sheet from a named parametrisation, and dominate it by the ambient
    Gaussian after the preceding live factors have been bounded.  This is the
    point at which the N1 nonlinear area/coarea bridge must be used or an
