@@ -12,16 +12,17 @@ pointwise identities which make that relationship substantive: after the
 explicit coordinate transport, the forward residual, its squared energy, the
 Gaussian factor, and the finite-noise likelihood are exactly the P1 objects.
 
-This is deliberately *not* a measure-transport theorem.  In particular it
-does not claim that product `volume` has already been pushed forward to the
-Euclidean ambient, nor does it use P1's concrete posterior law as a shortcut
-around the still-open generic nonlinear coarea step.  It is the precise
-positive-instance calibration needed to state that both developments study
-the same physical likelihood before their respective measure arguments begin.
+The coordinate transport is additionally proved Lebesgue-volume preserving.
+What remains deliberately outside this module is the normalized
+`withDensity` posterior pushforward (including its normalising constant) and
+any generic nonlinear coarea conclusion.  Thus the periodic calibration is
+strong enough to support a later exact posterior transport, but does not use
+P1's concrete law as a shortcut around the still-open generic NSR-S step.
 -/
 
 namespace VPSP.P2NSRSPeriodicP1Calibration
 
+open MeasureTheory
 open VPSP.P1PeriodicMixedCodimensionWitness
 open VPSP.P1PeriodicMixedCodimensionGaussianTail
 open VPSP.P2NSRSFibreSkeleton
@@ -32,6 +33,41 @@ open VPSP.P2NSRSPeriodicTaylorCertificate
 open VPSP.P2NSRSPeriodicSheetDerivative
 
 noncomputable section
+
+/-- The measurable coordinate equivalence underlying `pairToPlane`: first
+turn a pair into a two-coordinate function, then equip it with its Euclidean
+`L²` norm.  Unlike the raw product norm, this is volume preserving. -/
+noncomputable def periodicPairToPlaneMeasurableEquiv :
+  (ℝ × ℝ) ≃ᵐ Plane :=
+  (MeasurableEquiv.piFinTwo (fun _ : Fin 2 => ℝ)).symm.trans
+    (MeasurableEquiv.toLp 2 (Fin 2 → ℝ))
+
+/-- The measure equivalence is definitionally the coordinate transport used
+by the NSR-S periodic witness. -/
+theorem periodicPairToPlaneMeasurableEquiv_apply (z : ℝ × ℝ) :
+    periodicPairToPlaneMeasurableEquiv z = pairToPlane z := by
+  apply (EuclideanSpace.equiv (Fin 2) ℝ).injective
+  ext i
+  fin_cases i <;> simp [periodicPairToPlaneMeasurableEquiv, pairToPlane]
+
+/-- The literal product-to-Euclidean coordinate transport preserves Lebesgue
+volume.  This is an exact finite-dimensional statement, not an appeal to a
+generic coarea theorem. -/
+theorem measurePreserving_pairToPlane :
+    MeasurePreserving pairToPlane volume volume := by
+  have hpair : MeasurePreserving
+      (MeasurableEquiv.piFinTwo (fun _ : Fin 2 => ℝ)).symm volume volume :=
+    (volume_preserving_piFinTwo (fun _ : Fin 2 => ℝ)).symm
+  have heuclidean : MeasurePreserving
+      (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)) volume volume :=
+    PiLp.volume_preserving_toLp (Fin 2)
+  have htransport : MeasurePreserving periodicPairToPlaneMeasurableEquiv volume volume :=
+    hpair.trans heuclidean
+  have htransport_eq : pairToPlane = periodicPairToPlaneMeasurableEquiv := by
+    funext z
+    exact (periodicPairToPlaneMeasurableEquiv_apply z).symm
+  rw [htransport_eq]
+  exact htransport
 
 /-- The NSR-S Euclidean forward map is exactly the explicit transport of the
 P1 periodic residual. -/
@@ -65,7 +101,7 @@ theorem periodicNSRS_residualEnergy_pairToPlane (z : ℝ × ℝ) :
 
 /-- The ambient NSR-S Gaussian factor is the P1 Gaussian factor after
 transport.  P1 leaves the common normalising constant out; it cancels only
-after a separately proved measure-transport statement. -/
+after the later normalized `withDensity` transport is written explicitly. -/
 theorem periodicNSRS_gaussianWeight_pairToPlane (z : ℝ × ℝ) :
     periodicNSRSSkeleton.gaussianWeight (pairToPlane z) = periodicGaussianPrior z := by
   unfold NSRSFibreSkeleton.gaussianWeight periodicGaussianPrior
@@ -96,3 +132,4 @@ end VPSP.P2NSRSPeriodicP1Calibration
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_residual_pairToPlane
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_residualEnergy_pairToPlane
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_volumeKernel_pairToPlane
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.measurePreserving_pairToPlane
