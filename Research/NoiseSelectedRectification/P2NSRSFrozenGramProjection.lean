@@ -336,6 +336,43 @@ theorem frozenResidualKernelProjector_eq_normal_starProjection_of_submersion
   symm
   exact Submodule.eq_starProjection_of_mem_orthogonal hw horthogonal
 
+/-- A residual right inverse becomes a normal right inverse after the
+explicit Gram projector.  This is the algebraic C7 step: no moving frame or
+pseudoinverse axiom is used, and the normal component is computed by the
+project's already-verified `B† (B B†)⁻¹ B` formula. -/
+theorem frozenResidualKernelProjector_comp_rightInverse_eq_canonical
+    {E G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hright : B.comp L = ContinuousLinearMap.id ℝ G) :
+    (frozenResidualKernelProjector B).comp L =
+      B.adjoint.comp (Ring.inverse (frozenResidualGram B)) := by
+  apply ContinuousLinearMap.ext
+  intro g
+  have hg : B (L g) = g := by
+    have happly := congrArg (fun T : G →L[ℝ] G => T g) hright
+    simpa [ContinuousLinearMap.comp_apply] using happly
+  simp only [frozenResidualKernelProjector, ContinuousLinearMap.comp_apply]
+  rw [hg]
+
+/-- The Gram-projected right inverse is still a right inverse of a
+submersive residual derivative.  Combined with the preceding theorem this
+is the exact projection statement needed in C7 before comparing its volume
+to the live normal Gram. -/
+theorem comp_frozenResidualKernelProjector_comp_rightInverse_eq_id_of_submersion
+    {E G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (B : E →L[ℝ] G) (L : G →L[ℝ] E)
+    (hsubmersion : B.toLinearMap.range = ⊤)
+    (hright : B.comp L = ContinuousLinearMap.id ℝ G) :
+    B.comp ((frozenResidualKernelProjector B).comp L) =
+      ContinuousLinearMap.id ℝ G := by
+  rw [frozenResidualKernelProjector_comp_rightInverse_eq_canonical B L hright]
+  rw [← ContinuousLinearMap.comp_assoc]
+  exact frozenResidualGram_mul_inverse_eq_id_of_submersion B hsubmersion
+
 /-- At the selected point, the explicit frozen-residual projector is the
 orthogonal projector onto the original map's intrinsic normal space.  The
 identification uses the proved kernel equality of the rank-selected residual

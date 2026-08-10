@@ -195,6 +195,14 @@ This is precisely \(DR\,B_u=I\) and \(DR\,A_u=0\) in the notation above.
 Only the subsequent exterior-volume calculation, not the differential block
 identity, remains open.
 
+The algebraic half of C7 is now also formalized.  The existing Gram operator
+\(B^*(BB^*)^{-1}B\) is proved to be the live normal orthogonal projection at
+a same-point submersion.  Applying it to the C6 normal right inverse produces
+another right inverse of \(DR\), with no frame choice.  What remains is the
+nontrivial metric statement: identify the rectangular volume of this
+projected right inverse with the reciprocal normal Gram factor and combine it
+with the tangential exterior volume.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;
