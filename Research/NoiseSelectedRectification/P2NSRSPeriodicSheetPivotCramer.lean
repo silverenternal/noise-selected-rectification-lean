@@ -159,6 +159,19 @@ theorem one_third_le_periodicSheet_gluedCramerScale (s : ℝ)
   rw [show (3 : ℝ) = 1 + 2 by norm_num]
   exact (inv_le_inv₀ (by norm_num) (by linarith)).2 (by linarith)
 
+/-- The rank-one Cramer lower scale is a global sheet statement: the Borel
+partition supplies some live cell, while the preceding theorem is uniform in
+its label.  No measurable choice of that label is exported. -/
+theorem one_third_le_periodicSheet_gluedCramerScale_global (s : ℝ) :
+    (3 : ℝ)⁻¹ ≤ gluedPivotDerivativeCramerScale periodicPlaneForward
+      (pairToPlane (periodicSheetPoint s)) := by
+  have hcover : pairToPlane (periodicSheetPoint s) ∈
+      ⋃ I : Finset (Fin 2), normalPivotCell periodicPlaneForward I := by
+    rw [iUnion_normalPivotCell_eq_univ]
+    trivial
+  rcases Set.mem_iUnion.mp hcover with ⟨I, hI⟩
+  exact one_third_le_periodicSheet_gluedCramerScale s I hI
+
 end
 
 end VPSP.P2NSRSPeriodicSheetPivotCramer
@@ -169,3 +182,4 @@ end VPSP.P2NSRSPeriodicSheetPivotCramer
 #print axioms VPSP.P2NSRSPeriodicSheetPivotCramer.abs_periodicSheet_leftInverseEntry_le_one
 #print axioms VPSP.P2NSRSPeriodicSheetPivotCramer.periodicSheet_leftInverseEntryMass_le_two
 #print axioms VPSP.P2NSRSPeriodicSheetPivotCramer.one_third_le_periodicSheet_gluedCramerScale
+#print axioms VPSP.P2NSRSPeriodicSheetPivotCramer.one_third_le_periodicSheet_gluedCramerScale_global

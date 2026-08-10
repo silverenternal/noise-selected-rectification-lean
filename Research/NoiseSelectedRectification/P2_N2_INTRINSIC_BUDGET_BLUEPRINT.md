@@ -317,9 +317,19 @@ following fixed dependency order.
    it does not infer selector periodicity from residual periodicity.
 4. Instantiate the project-normalized one-dimensional Hausdorff integral on
    the sheet from a named parametrisation, and dominate it by the ambient
-   Gaussian after the preceding live factors have been bounded.  This is the
-   point at which the N1 nonlinear area/coarea bridge must be used or an
-   explicit periodic-sheet parametrisation must prove the exact convention.
+   Gaussian after the preceding live factors have been bounded.  The
+   pointwise portion is now closed in `P2NSRSPeriodicSheetEnvelope`:
+
+   \[
+     G_q(s,0)\le
+       \bigl(1+108^q+54^q+162^q\bigr)e^{-s^2/2}.
+   \]
+
+   This is the literal closed-grid/Cramer field, rather than a profile proxy.
+   The remaining task is exclusively the project-normalized (H^1)
+   pushforward/parameterization step.  It must either instantiate the N1
+   nonlinear area/coarea bridge or prove the exact convention for the
+   explicit periodic-sheet parametrization.
 
 This order follows the blueprint discipline: it isolates the genuinely new
 rank-one/noncompact issue, preserves the literal fields, and prevents the
