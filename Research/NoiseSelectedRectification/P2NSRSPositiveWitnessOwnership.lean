@@ -277,6 +277,35 @@ theorem periodicIsolated_mem_normalPivotCell_univ (n : ℤ) :
   have hfull : I = Finset.univ := (I.card_eq_iff_eq_univ).mp (by simpa using hcard')
   simpa only [hfull] using hI
 
+/-- At an isolated root the derivative-defined normal space is literally the
+whole Euclidean source plane.  This exposes the full-rank case to the live
+pivot construction without inserting a separate normal-space assumption. -/
+theorem periodicPlaneForward_normalSpace_eq_top_at_isolatedPoint (n : ℤ) :
+    submersionNormalSpace periodicPlaneForward (pairToPlane (periodicIsolatedPoint n)) = ⊤ := by
+  unfold submersionNormalSpace VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalSpace
+  have hker : (fderiv ℝ periodicPlaneForward
+      (pairToPlane (periodicIsolatedPoint n))).toLinearMap.ker = ⊥ :=
+    LinearMap.ker_eq_bot.mpr (fderiv_periodicPlaneForward_injective_at_isolatedPoint n)
+  rw [hker, Submodule.bot_orthogonal_eq_top]
+
+/-- The selected full pivot is an orthonormal basis of the actual plane at
+every isolated root.  This is the precise frame fact needed for the upcoming
+operator-to-entry Cramer estimate. -/
+theorem periodicIsolated_fullPivotFrame_orthonormal (n : ℤ) :
+    Orthonormal ℝ
+      (pivotNormalFrame periodicPlaneForward Finset.univ
+        (pairToPlane (periodicIsolatedPoint n))) :=
+  pivotNormalFrame_orthonormal_on_cell periodicPlaneForward Finset.univ
+    (pairToPlane (periodicIsolatedPoint n)) (periodicIsolated_mem_normalPivotCell_univ n)
+
+theorem span_periodicIsolated_fullPivotFrame_eq_top (n : ℤ) :
+    Submodule.span ℝ
+      (Set.range (pivotNormalFrame periodicPlaneForward Finset.univ
+        (pairToPlane (periodicIsolatedPoint n)))) = ⊤ := by
+  rw [span_pivotNormalFrame_eq_submersionNormalSpace_on_cell periodicPlaneForward Finset.univ
+    (pairToPlane (periodicIsolatedPoint n)) (periodicIsolated_mem_normalPivotCell_univ n)]
+  exact periodicPlaneForward_normalSpace_eq_top_at_isolatedPoint n
+
 def periodicPlaneTarget : Plane := pairToPlane (0, 0)
 
 /-- The transported periodic mixed-codimension forward map is `C²`.
@@ -518,3 +547,6 @@ end VPSP.P2NSRSPositiveWitnessOwnership
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.finrank_periodicPlaneForward_normalSpace_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.periodicIsolated_mem_normalPivotCell_univ
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.periodicPlaneForward_normalSpace_eq_top_at_isolatedPoint
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.periodicIsolated_fullPivotFrame_orthonormal
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.span_periodicIsolated_fullPivotFrame_eq_top

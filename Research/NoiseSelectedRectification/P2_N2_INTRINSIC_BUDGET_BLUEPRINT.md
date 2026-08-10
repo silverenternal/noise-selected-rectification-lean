@@ -139,6 +139,14 @@ proved to lie in the `normalPivotCell` labelled by `Finset.univ`.  Thus the
 future Cramer estimate has a single, actual full-pivot target at every root;
 it need not split into a hidden family of coordinate-minor cases.
 
+Finally, that pivot frame has been certified orthonormal and spanning on the
+entire Euclidean plane at every isolated root.  The next finite-dimensional
+lemma can therefore use the standard route from a uniform lower singular
+bound to a bound on inverse coordinates, without any residual measurable or
+variable-codimension issue.  It must still prove that coordinate bound for the
+literal `pivotDerivativeLeftInverseEntryMass`, rather than introduce a new
+surrogate inverse norm.
+
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
 \[
