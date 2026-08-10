@@ -1,5 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSActualTubeAllocation
-import Research.NoiseSelectedRectification.P2NSRSGaussianPriorCompatibility
+import Research.NoiseSelectedRectification.P2NSRSGaussianDensityPrior
 
 /-!
 # Gaussian-compatible prior on the one promoted physical allocation
@@ -24,6 +24,7 @@ open VPSP.P2NSRSCanonicalComplementSuppression
 open VPSP.P2NSRSPromotedComplementTail
 open VPSP.P2NSRSActualTubeAllocation
 open VPSP.P2NSRSGaussianPriorCompatibility
+open VPSP.P2NSRSGaussianDensityPrior
 
 noncomputable section
 
@@ -79,6 +80,26 @@ theorem gaussianBridge_cell_eq_promotedAllocatedCell
       nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n :=
   promotedPhysicalTubeAllocation_cell data hclean howner hnonescape hne epsilon n
 
+/-- The concrete finite-dimensional standard Gaussian now instantiates the
+same-cell conversion and is a genuine probability measure.  This is the N2
+prior actually available to the future local normal-coordinate estimate. -/
+theorem standardGaussian_promotedAllocatedCell_residualGaussianLikelihood_eq_gaussianWeighted_volume
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (epsilon : ℝ) (n : ℕ) :
+    (∫ x in (promotedPhysicalTubeAllocation data hclean howner hnonescape hne).cell epsilon n,
+      residualGaussianLikelihood data epsilon x ∂
+        gaussianDensityPrior data (standardGaussianNormalizingConstant d)) =
+      ∫ x in (promotedPhysicalTubeAllocation data hclean howner hnonescape hne).cell epsilon n,
+        (standardGaussianNormalizingConstant d * data.gaussianWeight x) *
+          residualGaussianLikelihood data epsilon x ∂volume := by
+  exact promotedAllocatedCell_residualGaussianLikelihood_eq_gaussianWeighted_volume
+    hclean howner hnonescape hne (standardGaussianDensityPriorCompatibility data) epsilon n
+
 end
 
 end VPSP.P2NSRSActualAllocationGaussianBridge
@@ -86,3 +107,4 @@ end VPSP.P2NSRSActualAllocationGaussianBridge
 #print axioms VPSP.P2NSRSActualAllocationGaussianBridge.promotedAllocatedCell_residualGaussianLikelihood_eq_gaussianWeighted_volume
 #print axioms VPSP.P2NSRSActualAllocationGaussianBridge.promotedAllocatedCell_test_mul_residualGaussianLikelihood_eq_gaussianWeighted_volume
 #print axioms VPSP.P2NSRSActualAllocationGaussianBridge.gaussianBridge_cell_eq_promotedAllocatedCell
+#print axioms VPSP.P2NSRSActualAllocationGaussianBridge.standardGaussian_promotedAllocatedCell_residualGaussianLikelihood_eq_gaussianWeighted_volume
