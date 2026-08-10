@@ -46,8 +46,16 @@ Lipschitz, literally stratum-owned physical cell into that target.
   orthogonal sum and ambient coordinates.  What remains inside J1 is the
   **non-isometric product block** `((DF|_N)^{-1}, id)` and its `normDet`
   reduction to the already-proved inverse normal determinant; that finite
-  product-determinant lemma is required before calling the base joint volume
-  identity formalized.
+  The finite product-determinant lemma is now also closed.  The proof first
+  closes the range codomain by an explicitly constructed same-dimension
+  linear isometry, then identifies the resulting `WithLp` endomorphism as a
+  conjugate of `((DF|_N) \times id)`.  Mathlib's `det_prodMap` and the
+  isometry's unit `normDet` give
+  \[
+    \operatorname{normDet}(D\Phi_x)=J_x.
+  \]
+  This is a true Euclidean `WithLp 2` calculation, not a raw-product
+  determinant substitution.
   The same module now proves the full *linear factorisation* of the actual
   Euclidean rank-selected derivative as
 
@@ -64,9 +72,9 @@ Lipschitz, literally stratum-owned physical cell into that target.
     =\operatorname{normDet}
       \bigl(DF_x|_{N_x}\times\mathrm{id}\bigr).
   \]
-  Hence the product-block determinant is now an isolated finite-dimensional
-  library lemma; no chart, orthogonal-sum, or tangent-typing issue remains
-  mixed into it.
+  Thus the base linear joint-volume node is closed; no chart,
+  orthogonal-sum, tangent-typing, or product-determinant issue remains mixed
+  into the next nonlinear J3 calculation.
   This prevents a raw-product coordinate from re-entering the subsequent
   determinant calculation.
 * **J2 (closed local comparison):** the frozen-to-intrinsic normal factor is
