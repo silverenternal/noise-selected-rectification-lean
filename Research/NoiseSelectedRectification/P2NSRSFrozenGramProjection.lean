@@ -19,6 +19,14 @@ topological atoms without adding a pseudoinverse axiom.
 namespace VPSP.P2NSRSFrozenGramProjection
 
 open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1OrthogonalSubmersionProductChart
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1RankSelectedProductCoV
+open VPSP.P2NSRSFibreSkeleton
+open VPSP.P2NSRSCleanStratumCompatibility
+open VPSP.P2NSRSStratumOwnership
+open VPSP.P2NSRSInverseProductOwnership
+open VPSP.P2NSRSFrozenSliceKernel
 
 noncomputable section
 
@@ -315,6 +323,64 @@ theorem frozenResidualKernelProjector_eq_live_normalProjection_of_apply_iff
   frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kernel f z B hsubmersion
     (ker_eq_of_apply_eq_zero_iff B (fderiv ℝ f z) hzero)
 
+/-- The explicit Gram projector is a genuine live-normal projector on one
+actual NSR-S owned slice ball.  All three inputs are derived on the *same*
+shrunk ball: literal owned-cell kernel equivalence, rank-selected-chart
+surjectivity of the frozen residual, and target/determinant regularity.  This
+is the promised application of the non-frame formula to the project geometry.
+-/
+theorem exists_owned_frozenResidualKernelProjector_eq_liveNormalProjection_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        let chart := rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x
+        let z := chart.symm ((chart x).1, u)
+        frozenResidualKernelProjector
+          (fderiv ℝ (derivativeRangeResidual data.forward x) z) =
+            (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace
+              data.forward z).starProjection := by
+  rcases exists_owned_frozenResidualKernel_iff_forwardKernel_ball
+    data hclean howner alpha hx target_to_ambient with ⟨r₁, hr₁, hkernel⟩
+  rcases exists_owned_c1_inverseProductBall
+    data hclean howner alpha hx target_to_ambient with ⟨r₂, hr₂, htarget, _howned, hregular⟩
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let a := (chart x).1
+  refine ⟨min r₁ r₂, lt_min hr₁ hr₂, ?_⟩
+  intro u hu
+  have hu₁ : u ∈ Metric.ball (chart x).2 r₁ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (min_le_left _ _))
+  have hu₂ : u ∈ Metric.ball (chart x).2 r₂ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (min_le_right _ _))
+  have hq : (a, u) ∈ Metric.ball (chart x).1 r₂ ×ˢ Metric.ball (chart x).2 r₂ := by
+    exact ⟨Metric.mem_ball.mpr (by simpa [a] using hr₂), hu₂⟩
+  have hqtarget : (a, u) ∈ chart.target := htarget hq
+  have hdet : (fderiv ℝ
+      (ambientizedRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x target_to_ambient)
+      (chart.symm (a, u))).det ≠ 0 :=
+    (hregular (a, u) hq).1
+  have hsubmersion :
+      (fderiv ℝ (derivativeRangeResidual data.forward x)
+        (chart.symm (a, u))).toLinearMap.range = ⊤ :=
+    range_fderiv_frozenDerivativeRangeResidual_eq_top_of_rankSelectedChart
+      data.forward (hclean.1.of_le (by norm_num)) x target_to_ambient a u hqtarget hdet
+  exact frozenResidualKernelProjector_eq_live_normalProjection_of_apply_iff
+    data.forward (chart.symm (a, u))
+    (fderiv ℝ (derivativeRangeResidual data.forward x) (chart.symm (a, u)))
+    hsubmersion (hkernel u (by simpa [chart] using hu₁))
+
 end
 
 end VPSP.P2NSRSFrozenGramProjection
@@ -329,3 +395,4 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kernel
 #print axioms VPSP.P2NSRSFrozenGramProjection.ker_eq_of_apply_eq_zero_iff
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_apply_iff
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_owned_frozenResidualKernelProjector_eq_liveNormalProjection_ball
