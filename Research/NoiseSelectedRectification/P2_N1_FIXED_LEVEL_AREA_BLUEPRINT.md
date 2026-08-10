@@ -123,6 +123,21 @@ The lower scale and the Taylor radius/remainder here are all derived from
 dominator needed by A4, but not yet the cellwise change-of-variables or the
 summable common envelope required for N2/N3.
 
+The companion theorem
+`rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum` makes
+the normal substitution explicit.  For `u ↦ εu` inside that same strict
+window it obtains the noise-free exponent
+
+\[
+ \exp\!\left[-\frac{\|F(x+\varepsilon u)-y\|^2}
+                      {2\varepsilon^2}\right]
+ \le \exp\!\left[-\frac{(\sigma_x\|u\|/2)^2}{2}\right].
+\]
+
+This is exactly the local rescaled DCT shape.  It still does not erase the
+radius indicator, integrate over an unconstructed nonlinear tube, or claim a
+uniform global envelope; those are the remaining A4/N2 work.
+
 ## A2b: the required metric-cell split
 
 The checked area-formula proof pattern separates two facts which are often

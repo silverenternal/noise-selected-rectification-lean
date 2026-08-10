@@ -249,6 +249,38 @@ theorem residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
       hTaylor.2.2.2 (x + (u : NSRSAmbient d)) hz
   · exact hu_scale
 
+/-- After the physical normal rescaling `u ↦ epsilon • u`, the preceding
+literal likelihood envelope has a noise-independent Gaussian exponent.  The
+radius condition is deliberately retained: this is a local DCT atom, not an
+unjustified global normal-coordinate bound. -/
+theorem rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K epsilon : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (hepsilon : 0 < epsilon)
+    (u : submersionNormalSpace data.forward x)
+    (hu : epsilon * ‖u‖ < NSRSFibreSkeleton.usableRadiusFrom r
+      (derivedNormalLowerScale data x) K) :
+    Real.exp (-(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+        NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2)) ≤
+      Real.exp (-(((derivedNormalLowerScale data x / 2) * ‖u‖) ^ 2) / 2) := by
+  have hlocal := residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+    data alpha hx hTaylor hepsilon (epsilon • u) (by
+      have hscaled_norm : ‖epsilon • u‖ = epsilon * ‖u‖ := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hepsilon]
+      simpa only [hscaled_norm] using hu)
+  have hscaled_norm : ‖epsilon • u‖ = epsilon * ‖u‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hepsilon]
+  have hepsilon_ne : epsilon ≠ 0 := ne_of_gt hepsilon
+  have hexponent :
+      -(((derivedNormalLowerScale data x / 2) * (epsilon * ‖u‖)) ^ 2) /
+          (2 * epsilon ^ 2) =
+        -(((derivedNormalLowerScale data x / 2) * ‖u‖) ^ 2) / 2 := by
+    field_simp [hepsilon_ne]
+  rw [hscaled_norm, hexponent] at hlocal
+  exact hlocal
+
 end
 
 end VPSP.P2NSRSResidualCoordinateComparison
@@ -260,3 +292,4 @@ end VPSP.P2NSRSResidualCoordinateComparison
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.gaussianKernel_squeeze_of_abs_sub_le
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
