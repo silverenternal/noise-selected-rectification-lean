@@ -114,13 +114,17 @@ continuous injective slice), rather than assumed as a measure-theoretic
 premise.  Its A2 entry now also has a strict derivative, providing an explicit
 two-point secant-error certificate on shrinking tangent cells rather than only
 a one-point derivative; the isometric base block correspondingly yields a
-derived `(1+δ)` Lipschitz germ for every positive `δ`.  The remaining tangent
-Gram calculation remains separate; its base differential block is now also
-kernel-checked: the derivative is the inverse product derivative composed
-with the tangent inclusion and hence is the literal isometric tangent
-inclusion at the base.  Its companion block theorem separates the true inverse
-normal block from that inclusion.  A1/A2 intentionally do not call this map a Hausdorff
-parametrisation before its cellwise area formula is established.
+derived `(1+δ)` Lipschitz germ for every positive `δ`.  The tangential Gram
+calculation is now separately closed: the actual rectangular field
+`sqrt(det((D tau)^* D tau))` is calibrated to one at the base, proved
+continuous on a literally owned ball, and intersected with the
+strict-remainder cell.  For `0 < δ < 1`, one compact Borel cell therefore
+carries the true area-density window and both secant bounds.  Its base
+differential block is kernel-checked as the inverse product derivative
+composed with tangent inclusion, while the companion block theorem separates
+the true inverse normal block from that inclusion.  A1/A2 intentionally do
+not call this map a Hausdorff parametrisation before its cellwise area formula
+is established.
 
 The analytic input is Federer's Euclidean coarea formula (GMT, Theorem 3.2.22) for a
 Lipschitz map, whose fibre side uses Hausdorff measure and the appropriate
