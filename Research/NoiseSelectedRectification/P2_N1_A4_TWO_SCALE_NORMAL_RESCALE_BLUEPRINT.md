@@ -389,7 +389,17 @@ not definitionally the same Fréchet structure. Therefore one may not derive
 the Euclidean inverse derivative merely by rewriting the topological chart
 inverse. The germ comparison is now closed; the remaining first A4 step is to
 select a compatible compact owned physical domain/image for that germ. That
-bridge must be proved, not erased with a typeclass simplification.
+selection is now also closed: `exists_owned_euclideanLocalInverseBall` uses
+the `WithLp` coordinate distance bounds to keep a Euclidean ball inside the
+literal raw owner region, and
+`exists_compact_borel_owned_euclideanLocalInverseCell` takes a strict
+half-radius closure. The stronger
+`exists_compact_borel_lipschitz_owned_euclideanLocalInverseCell` intersects
+this cell with the existing inverse-Lipschitz product subcell, so COV now has
+one compact Borel physical domain in the correct L2 metric, with literal
+ownership and a genuine inverse-Lipschitz bound. The next step is the actual
+nonlinear COV/area equality on that domain. That analytic bridge must be
+proved, not erased with a typeclass simplification.
 
 Still required for the general theorem:
 
