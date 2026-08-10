@@ -211,7 +211,7 @@
         ,"P2NSRSGaussianPriorCompatibility now closes the previously implicit prior bridge at measure level. It keeps arbitrary-probability-prior promoted-complement reassembly unchanged, but makes the separate condition needed for the intrinsic Gaussian G_q budget explicit: an actual posterior prior must be a normalized positive Gaussian-weighted Lebesgue density (or a future theorem must prove a stated domination). For every literal allocation cell it proves the exact withDensity conversion for both likelihood evidence and observable likelihood numerators. Thus no later N1/N2 argument may infer a G_q posterior-cell bound for an arbitrary probability prior."
       ],
       "remaining": "The literal periodic positive-instance budget is fully closed: its sheet and root contributions are live closed-grid-Cramer quantities, not proxies. The general route now has an explicit posterior premise: instantiate the compatible normalized Gaussian prior (or prove a density-domination variant) before using the intrinsic Gaussian G_q weight. Then, after N1 closes the nonlinear fixed-slice area/normal-Hausdorff bridge, transfer that one-budget condition to the promoted near-level Borel allocation and derive one common physical-cell envelope for scalar evidence and bounded-Lipschitz numerators. Raw geometry, the auxiliary zero-fibre allocation, the promoted near-level Borel allocation, exact pointwise complement suppression, and the measure-level Gaussian-prior conversion are closed; nonlinear normal/Hausdorff transfer and the common physical-cell envelope remain open.",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": ["N0", "N1"]
     },
     {
