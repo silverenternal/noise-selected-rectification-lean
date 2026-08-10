@@ -560,8 +560,8 @@ theorem tendsto_rescaledResidualEnergy_to_linearEnergy_of_mem_stratum
         apply mul_lt_mul_of_pos_left _ hepsilon
         linarith [norm_nonneg u]
       have hsecond : epsilon * (‖u‖ + 1) ≤
-          (r / (‖u‖ + 1)) * (‖u‖ + 1) :=
-        by exact mul_le_mul_of_nonneg_right hepsilon_window.2 hden.le
+          (r / (‖u‖ + 1)) * (‖u‖ + 1) := by
+        exact mul_le_mul_of_nonneg_right hepsilon_window.2 hden.le
       have hcancel : (r / (‖u‖ + 1)) * (‖u‖ + 1) = r := by
         field_simp [ne_of_gt hden]
       rw [hcancel] at hsecond
