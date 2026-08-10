@@ -388,12 +388,21 @@ def closedGridDerivedIntrinsicGqIntegrand
 /-- The literal Gaussian prior factor is Borel.  Keeping this elementary fact
 named prevents the N2 integrable-envelope step from silently treating the
 prior density as an external measurable weight. -/
+theorem continuous_gaussianWeight
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) :
+    Continuous data.gaussianWeight := by
+  unfold NSRSFibreSkeleton.gaussianWeight
+  fun_prop
+
+/-- The literal Gaussian prior factor is Borel.  Keeping this elementary fact
+named prevents the N2 integrable-envelope step from silently treating the
+prior density as an external measurable weight. -/
 theorem measurable_gaussianWeight
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι) :
     Measurable data.gaussianWeight := by
-  unfold NSRSFibreSkeleton.gaussianWeight
-  fun_prop
+  exact (continuous_gaussianWeight data).measurable
 
 /-- The promoted closed-grid Cramer integrand is a genuine Borel scalar
 field.  In particular, its `normalGram` denominator is no longer merely a
@@ -435,5 +444,6 @@ end VPSP.P2NSRSClosedGridTaylor
 #print axioms VPSP.P2NSRSClosedGridTaylor.canonicalClosedTaylorCertificateIndex_le_of_certificate
 #print axioms VPSP.P2NSRSClosedGridTaylor.canonicalClosedTaylorRemainder_le_of_certificate
 #print axioms VPSP.P2NSRSClosedGridTaylor.canonicalClosedTaylorWindow_least_lower_bound_of_certificate
+#print axioms VPSP.P2NSRSClosedGridTaylor.continuous_gaussianWeight
 #print axioms VPSP.P2NSRSClosedGridTaylor.measurable_gaussianWeight
 #print axioms VPSP.P2NSRSClosedGridTaylor.measurable_closedGridDerivedIntrinsicGqIntegrand

@@ -58,6 +58,28 @@ theorem density_measurable (prior : GaussianPriorCompatibility data mu) :
   exact ((measurable_const.mul
     (measurable_gaussianWeight data)).ennreal_ofReal)
 
+/-- The real density representing a compatible Gaussian prior is continuous.
+This is the fixed-cell regularity input used before an area/Fubini argument;
+it is distinct from the global probability normalisation, which a bare
+compatibility witness deliberately does not assume. -/
+theorem continuous_gaussianDensity (prior : GaussianPriorCompatibility data mu) :
+    Continuous (fun x => prior.normalizingConstant * data.gaussianWeight x) := by
+  exact continuous_const.mul (continuous_gaussianWeight data)
+
+/-- On a compact physical cell, the genuine Gaussian-weighted residual
+integrand is integrable with respect to ambient volume.  This establishes
+finite fixed-cell evidence before any rescaled normal-tail argument; it does
+not assert the one global `G_q` envelope required for the countable limit. -/
+theorem integrableOn_gaussianDensity_mul_residualGaussianLikelihood_of_isCompact
+    (prior : GaussianPriorCompatibility data mu)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (epsilon : ℝ) (C : Set (NSRSAmbient d)) (hC : IsCompact C) :
+    IntegrableOn (fun x =>
+      (prior.normalizingConstant * data.gaussianWeight x) *
+        residualGaussianLikelihood data epsilon x) C volume := by
+  exact ((continuous_gaussianDensity prior).mul
+    (continuous_residualGaussianLikelihood data hclean epsilon)).continuousOn.integrableOn_compact hC
+
 /-- Exact finite-noise likelihood conversion for a literal measurable region.
 This is the missing prior bridge: it puts the same Gaussian weight which
 appears in `G_q` into the *actual* set integral.  It does not claim any local
@@ -350,6 +372,8 @@ end
 end VPSP.P2NSRSGaussianPriorCompatibility
 
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.setIntegral_residualGaussianLikelihood_eq_gaussianWeighted_volume
+#print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.continuous_gaussianDensity
+#print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.integrableOn_gaussianDensity_mul_residualGaussianLikelihood_of_isCompact
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.setIntegral_test_mul_residualGaussianLikelihood_eq_gaussianWeighted_volume
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.residualEvidence_pos
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.residualPosteriorMeasure_isProbability

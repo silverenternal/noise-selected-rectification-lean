@@ -29,6 +29,52 @@ def residualGaussianLikelihood
     (data : NSRSFibreSkeleton d m ι) (epsilon : ℝ) (x : NSRSAmbient d) : ℝ :=
   Real.exp (-(‖data.residual x‖ ^ 2) / (2 * epsilon ^ 2))
 
+/-- At every fixed noise value, the literal likelihood is continuous whenever
+the declared residual is continuous.  This is deliberately stronger than the
+measurability used by the global posterior: it is the compact-cell input for
+the fixed-slice area and Fubini route, so local integrability is never inferred
+from a totalised set integral.  Positivity of `epsilon` is not needed here:
+division by a fixed real scalar is continuous in Lean's total field, while
+small-noise asymptotics impose positivity separately. -/
+theorem continuous_residualGaussianLikelihood
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (epsilon : ℝ) :
+    Continuous (residualGaussianLikelihood data epsilon) := by
+  unfold residualGaussianLikelihood NSRSFibreSkeleton.residual
+  exact (((hclean.1.continuous.sub continuous_const).norm.pow 2).neg.div_const _).rexp
+
+/-- The likelihood is Borel on the literal ambient space.  The local
+change-of-variables modules use this named statement rather than rebuilding a
+measurability proof from an untracked residual expression. -/
+theorem measurable_residualGaussianLikelihood
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (epsilon : ℝ) :
+    Measurable (residualGaussianLikelihood data epsilon) :=
+  (continuous_residualGaussianLikelihood data hclean epsilon).measurable
+
+/-- At positive noise the literal likelihood is bounded by one.  This bound
+is only a fixed-noise local-integrability fact; it is not the uniform normal
+envelope needed for N2's rescaled, countable-cell limit. -/
+theorem residualGaussianLikelihood_nonneg_le_one
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) (x : NSRSAmbient d) :
+    0 ≤ residualGaussianLikelihood data epsilon x ∧
+      residualGaussianLikelihood data epsilon x ≤ 1 := by
+  constructor
+  · exact Real.exp_nonneg _
+  · have hdenom : 0 < 2 * epsilon ^ 2 := by positivity
+    have hquotient : 0 ≤ ‖data.residual x‖ ^ 2 / (2 * epsilon ^ 2) :=
+      div_nonneg (sq_nonneg _) hdenom.le
+    unfold residualGaussianLikelihood
+    rw [neg_div]
+    rw [show (1 : ℝ) = Real.exp 0 by simp]
+    exact Real.exp_le_exp.mpr (neg_nonpos.mpr hquotient)
+
 /-- The one derived nonescape level exponentially suppresses the genuine
 residual likelihood everywhere outside the same canonical physical region.
 This is pointwise, so it applies unchanged to the numerator integrand of any
@@ -109,3 +155,6 @@ end VPSP.P2NSRSCanonicalComplementSuppression
 #print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_le_outside_canonicalPhysicalRegion
 #print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_le_outside_globalCanonicalAllocatedRegion
 #print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_le_outside_nearLevelCanonicalAllocatedRegion
+#print axioms VPSP.P2NSRSCanonicalComplementSuppression.continuous_residualGaussianLikelihood
+#print axioms VPSP.P2NSRSCanonicalComplementSuppression.measurable_residualGaussianLikelihood
+#print axioms VPSP.P2NSRSCanonicalComplementSuppression.residualGaussianLikelihood_nonneg_le_one
