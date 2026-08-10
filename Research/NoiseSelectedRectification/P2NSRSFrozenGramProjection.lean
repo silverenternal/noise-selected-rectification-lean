@@ -583,6 +583,57 @@ theorem exists_pos_radius_baseToLiveNormalGramFactor_two_sided_of_liveProjector
   have h := abs_lt.mp (hbound z hz hprojection hrange)
   refine ⟨sub_pos.mpr hdelta_lt_one, ?_, ?_⟩ <;> linarith
 
+/-- Algebraic conversion from the angular window to the intrinsic/fixed Gram
+window.  This is deliberately separate from its geometric instantiation: the
+only inputs are the previously proved exact factorization, positivity of the
+fixed reference factor, and the two-sided normal-projection volume bound. -/
+theorem liveNormalGramFactor_between_fixedNormalGramFactor_of_projection_window
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) (delta : ℝ)
+    (hdelta : 0 < delta) (hdelta_lt_one : delta < 1)
+    (hrange : Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range =
+      Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range)
+    (hfixed_pos : 0 < fixedNormalGramFactor f x z)
+    (hwindow : 1 - delta < VPSP.P1RectangularNormalGram.normalGramFactor
+        (baseToLiveNormalProjection f x z) ∧
+      VPSP.P1RectangularNormalGram.normalGramFactor
+        (baseToLiveNormalProjection f x z) < 1 + delta) :
+    fixedNormalGramFactor f x z / (1 + delta) <
+        VPSP.P1RectangularNormalGram.normalGramFactor
+          (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction f z) ∧
+      VPSP.P1RectangularNormalGram.normalGramFactor
+          (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction f z) <
+        fixedNormalGramFactor f x z / (1 - delta) := by
+  let Jfixed := fixedNormalGramFactor f x z
+  let Jlive := VPSP.P1RectangularNormalGram.normalGramFactor
+    (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction f z)
+  let Jangle := VPSP.P1RectangularNormalGram.normalGramFactor
+    (baseToLiveNormalProjection f x z)
+  have hfactor : Jfixed = Jlive * Jangle := by
+    simpa [Jfixed, Jlive, Jangle] using
+      fixedNormalGramFactor_eq_liveNormalGram_mul_baseToLiveNormalProjection f x z hrange
+  have hangle_pos : 0 < Jangle := by
+    dsimp [Jangle]
+    exact lt_trans (sub_pos.mpr hdelta_lt_one) hwindow.1
+  have hlive_pos : 0 < Jlive := by
+    by_contra hnot
+    have hnonpos : Jlive ≤ 0 := le_of_not_gt hnot
+    have hproduct : Jlive * Jangle ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg hnonpos hangle_pos.le
+    rw [← hfactor] at hproduct
+    exact (not_le_of_gt hfixed_pos) hproduct
+  constructor
+  · apply (div_lt_iff₀ (by linarith : 0 < 1 + delta)).mpr
+    change Jfixed < Jlive * (1 + delta)
+    rw [hfactor]
+    exact mul_lt_mul_of_pos_left hwindow.2 hlive_pos
+  · apply (lt_div_iff₀ (sub_pos.mpr hdelta_lt_one)).mpr
+    change Jlive * (1 - delta) < Jfixed
+    rw [hfactor]
+    exact mul_lt_mul_of_pos_left hwindow.1 hlive_pos
+
 /-- The inverse rank-selected chart transports every derived ambient control
 ball back to a genuine target-coordinate ball.  This is the metric bridge
 needed to apply the frozen-projector estimate on an owned fixed slice. -/
@@ -609,6 +660,28 @@ theorem exists_pos_radius_rankSelectedChart_symm_mapsTo_ambient_ball
     dist (chart.symm q) x = dist (chart.symm q) (chart.symm (chart x)) :=
       (congrArg (fun v : E => dist (chart.symm q) v) hbase).symm
     _ < r := hball (by simpa [chart] using hq)
+
+/-- Fixed-first-coordinate form of the inverse-chart metric transport.  This
+is the exact normal/tangent slice used by the owned-cell kernel theorems; the
+product's max metric is handled explicitly, rather than silently treated as
+the Euclidean `WithLp 2` coordinate used later for integration. -/
+theorem exists_pos_radius_rankSelectedChart_symm_fixedFirst_mapsTo_ambient_ball
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) (r : ℝ) (hr : 0 < r) :
+    ∃ s : ℝ, 0 < s ∧ ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart f hf x x).2 s,
+      (rankSelectedOrthogonalProductChart f hf x).symm
+        ((rankSelectedOrthogonalProductChart f hf x x).1, u) ∈ Metric.ball x r := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  obtain ⟨s, hs, hchart⟩ :=
+    exists_pos_radius_rankSelectedChart_symm_mapsTo_ambient_ball f hf x r hr
+  refine ⟨s, hs, ?_⟩
+  intro u hu
+  apply hchart ((chart x).1, u)
+  rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
+  exact ⟨by simpa [chart] using hs, by simpa [chart] using hu⟩
 
 /-- Whenever a frozen residual derivative is a submersion and its kernel has
 been proved equal to the true derivative kernel at the *same* point, the
@@ -745,6 +818,134 @@ theorem exists_owned_frozenResidualKernelProjector_eq_liveNormalProjection_ball
     (fderiv ℝ (derivativeRangeResidual data.forward x) (chart.symm (a, u)))
     hsubmersion (hkernel u (by simpa [chart] using hu₁))
 
+/-- On one literal NSR-S owned fixed-slice cell, all three ingredients of the
+angular comparison hold at once: the inverse-chart image stays in the
+ambient Gram-control ball, the frozen projector is the same-point live
+projector, and the true derivative rank is stable.  Consequently the live
+base-to-normal volume has the explicit two-sided window around one. -/
+theorem exists_owned_baseToLiveNormalGramFactor_two_sided_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (delta : ℝ) (hdelta : 0 < delta) (hdelta_lt_one : delta < 1) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        let chart := rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x
+        let z := chart.symm ((chart x).1, u)
+        0 < 1 - delta ∧
+        1 - delta < VPSP.P1RectangularNormalGram.normalGramFactor
+          (baseToLiveNormalProjection data.forward x z) ∧
+        VPSP.P1RectangularNormalGram.normalGramFactor
+          (baseToLiveNormalProjection data.forward x z) < 1 + delta := by
+  have hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  obtain ⟨r₀, hr₀, hangular⟩ :=
+    exists_pos_radius_baseToLiveNormalGramFactor_two_sided_of_liveProjector
+      data.forward hf x delta hdelta hdelta_lt_one
+  obtain ⟨s₀, hs₀, htransport⟩ :=
+    exists_pos_radius_rankSelectedChart_symm_fixedFirst_mapsTo_ambient_ball
+      data.forward hf x r₀ hr₀
+  obtain ⟨r₁, hr₁, hprojector⟩ :=
+    exists_owned_frozenResidualKernelProjector_eq_liveNormalProjection_ball
+      data hclean howner alpha hx target_to_ambient
+  obtain ⟨r₂, hr₂, hrank⟩ :=
+    exists_owned_forward_finrank_range_eq_base_ball
+      data hclean howner alpha hx target_to_ambient
+  let chart := rankSelectedOrthogonalProductChart data.forward hf x
+  let r : ℝ := min s₀ (min r₁ r₂)
+  refine ⟨r, lt_min hs₀ (lt_min hr₁ hr₂), ?_⟩
+  intro u hu
+  have hu₀ : u ∈ Metric.ball (chart x).2 s₀ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (min_le_left _ _))
+  have hu₁ : u ∈ Metric.ball (chart x).2 r₁ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (le_trans (min_le_right _ _) (min_le_left _ _)))
+  have hu₂ : u ∈ Metric.ball (chart x).2 r₂ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (le_trans (min_le_right _ _) (min_le_right _ _)))
+  have hambient : chart.symm ((chart x).1, u) ∈ Metric.ball x r₀ :=
+    htransport u (by simpa [chart] using hu₀)
+  have hprojection : frozenResidualKernelProjector
+      (fderiv ℝ (derivativeRangeResidual data.forward x)
+        (chart.symm ((chart x).1, u))) =
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace
+        data.forward (chart.symm ((chart x).1, u))).starProjection :=
+    hprojector u (by simpa [chart] using hu₁)
+  have hrange : Module.finrank ℝ (fderiv ℝ data.forward x).toLinearMap.range =
+      Module.finrank ℝ (fderiv ℝ data.forward
+        (chart.symm ((chart x).1, u))).toLinearMap.range := by
+    symm
+    exact hrank u (by simpa [chart] using hu₂)
+  exact hangular (chart.symm ((chart x).1, u)) hambient hprojection hrange
+
+/-- The exact fixed/live Gram factorisation therefore gives a certified local
+relative window for the *intrinsic* live normal volume itself.  This is the
+N1 output used by the two-scale rescaling argument: it is derived on one
+owned slice cell, and not inferred from constant rank or a moving frame. -/
+theorem exists_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (delta : ℝ) (hdelta : 0 < delta) (hdelta_lt_one : delta < 1) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        let chart := rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x
+        let z := chart.symm ((chart x).1, u)
+        fixedNormalGramFactor data.forward x z / (1 + delta) <
+          VPSP.P1RectangularNormalGram.normalGramFactor
+            (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction data.forward z) ∧
+        VPSP.P1RectangularNormalGram.normalGramFactor
+            (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction data.forward z) <
+          fixedNormalGramFactor data.forward x z / (1 - delta) := by
+  have hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  obtain ⟨r₁, hr₁, hwindow⟩ :=
+    exists_owned_baseToLiveNormalGramFactor_two_sided_ball
+      data hclean howner alpha hx target_to_ambient delta hdelta hdelta_lt_one
+  obtain ⟨s₂, hs₂, hfixed_pos⟩ :=
+    exists_pos_radius_fixedNormalGramFactor_pos_on_ball data.forward hf x
+  obtain ⟨r₂, hr₂, htransport⟩ :=
+    exists_pos_radius_rankSelectedChart_symm_fixedFirst_mapsTo_ambient_ball
+      data.forward hf x s₂ hs₂
+  obtain ⟨r₃, hr₃, hrank⟩ :=
+    exists_owned_forward_finrank_range_eq_base_ball
+      data hclean howner alpha hx target_to_ambient
+  let chart := rankSelectedOrthogonalProductChart data.forward hf x
+  let r : ℝ := min r₁ (min r₂ r₃)
+  refine ⟨r, lt_min hr₁ (lt_min hr₂ hr₃), ?_⟩
+  intro u hu
+  have hu₁ : u ∈ Metric.ball (chart x).2 r₁ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (min_le_left _ _))
+  have hu₂ : u ∈ Metric.ball (chart x).2 r₂ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (le_trans (min_le_right _ _) (min_le_left _ _)))
+  have hu₃ : u ∈ Metric.ball (chart x).2 r₃ := by
+    exact Metric.mem_ball.mpr (lt_of_lt_of_le hu (le_trans (min_le_right _ _) (min_le_right _ _)))
+  have hpos : 0 < fixedNormalGramFactor data.forward x (chart.symm ((chart x).1, u)) :=
+    hfixed_pos _ (htransport u (by simpa [chart] using hu₂))
+  have hrange : Module.finrank ℝ (fderiv ℝ data.forward x).toLinearMap.range =
+      Module.finrank ℝ (fderiv ℝ data.forward
+        (chart.symm ((chart x).1, u))).toLinearMap.range := by
+    symm
+    exact hrank u (by simpa [chart] using hu₃)
+  have hlocal := hwindow u (by simpa [chart] using hu₁)
+  exact liveNormalGramFactor_between_fixedNormalGramFactor_of_projection_window
+    data.forward x (chart.symm ((chart x).1, u)) delta hdelta hdelta_lt_one hrange hpos
+      ⟨hlocal.2.1, hlocal.2.2⟩
+
 end
 
 end VPSP.P2NSRSFrozenGramProjection
@@ -769,7 +970,11 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_baseToLiveNormalGramFactor_sub_one_lt_of_liveProjector
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_baseToLiveNormalGramFactor_two_sided_of_liveProjector
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_rankSelectedChart_symm_mapsTo_ambient_ball
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_rankSelectedChart_symm_fixedFirst_mapsTo_ambient_ball
+#print axioms VPSP.P2NSRSFrozenGramProjection.liveNormalGramFactor_between_fixedNormalGramFactor_of_projection_window
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kernel
 #print axioms VPSP.P2NSRSFrozenGramProjection.ker_eq_of_apply_eq_zero_iff
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_apply_iff
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_owned_frozenResidualKernelProjector_eq_liveNormalProjection_ball
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_owned_baseToLiveNormalGramFactor_two_sided_ball
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball
