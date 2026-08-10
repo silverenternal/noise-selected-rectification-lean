@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P2NSRSPromotedComplementTail
 import Research.NoiseSelectedRectification.P2NSRSClosedGridTaylor
+import Research.NoiseSelectedRectification.P1StratifiedActualPosteriorLaw
 
 /-!
 # Gaussian-prior compatibility for NSR-S posterior selection
@@ -216,6 +217,99 @@ theorem residualPosteriorMeasure_isProbability
     {epsilon : ℝ} (hepsilon : 0 < epsilon) :
     IsProbabilityMeasure (residualPosteriorMeasure data mu epsilon) :=
   ⟨residualPosteriorMeasure_univ data hclean mu hepsilon⟩
+
+/-- A total parameterisation used solely to meet the reusable posterior
+assembly interface. On the research domain `epsilon > 0` it is definitionally
+the genuine residual likelihood; the harmless constant branch is used only
+outside that punctured neighbourhood. -/
+def totalResidualLikelihood
+    (data : NSRSFibreSkeleton d m ι) (epsilon : ℝ) (x : NSRSAmbient d) : ℝ :=
+  if 0 < epsilon then residualGaussianLikelihood data epsilon x else 1
+
+def totalResidualEvidence
+    (data : NSRSFibreSkeleton d m ι) (mu : Measure (NSRSAmbient d))
+    (epsilon : ℝ) : ℝ :=
+  ∫ x, totalResidualLikelihood data epsilon x ∂mu
+
+theorem totalResidualEvidence_pos
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (epsilon : ℝ) : 0 < totalResidualEvidence data mu epsilon := by
+  by_cases hepsilon : 0 < epsilon
+  · simp only [totalResidualEvidence, totalResidualLikelihood, if_pos hepsilon]
+    simpa [VPSP.P1EnergyGapPosteriorTail.energyGapEvidence,
+      residualGaussianLikelihood_eq_energyGapLikelihood] using
+      residualEvidence_pos data hclean mu hepsilon
+  · simp only [totalResidualEvidence, totalResidualLikelihood, if_neg hepsilon, integral_const]
+    norm_num
+
+def totalResidualPosteriorKernel
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu] :
+    VPSP.P1StratifiedActualPosteriorLaw.NormalizedPosteriorKernel mu where
+  density := totalResidualLikelihood data
+  density_measurable := by
+    intro epsilon
+    by_cases hepsilon : 0 < epsilon
+    · have heq : totalResidualLikelihood data epsilon =
+          residualGaussianLikelihood data epsilon := by
+        funext x
+        simp [totalResidualLikelihood, hepsilon]
+      rw [heq]
+      rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+      exact VPSP.P1EnergyGapPosteriorTail.measurable_energyGapLikelihood
+        (measurable_residualEnergy data hclean) epsilon
+    · have heq : totalResidualLikelihood data epsilon =
+          fun _ : NSRSAmbient d => (1 : ℝ) := by
+        funext x
+        simp [totalResidualLikelihood, hepsilon]
+      rw [heq]
+      exact measurable_const
+  density_nonneg := by
+    intro epsilon x
+    by_cases hepsilon : 0 < epsilon
+    · rw [show totalResidualLikelihood data epsilon x =
+          residualGaussianLikelihood data epsilon x by
+          simp [totalResidualLikelihood, hepsilon]]
+      exact Real.exp_nonneg _
+    · rw [show totalResidualLikelihood data epsilon x = (1 : ℝ) by
+          simp [totalResidualLikelihood, hepsilon]]
+      norm_num
+  density_integrable := by
+    intro epsilon
+    by_cases hepsilon : 0 < epsilon
+    · have heq : totalResidualLikelihood data epsilon =
+          residualGaussianLikelihood data epsilon := by
+        funext x
+        simp [totalResidualLikelihood, hepsilon]
+      rw [heq]
+      rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+      exact VPSP.P1EnergyGapPosteriorTail.integrable_energyGapLikelihood mu
+        (measurable_residualEnergy data hclean) (residualEnergy_nonneg data) hepsilon
+    · have heq : totalResidualLikelihood data epsilon =
+          fun _ : NSRSAmbient d => (1 : ℝ) := by
+        funext x
+        simp [totalResidualLikelihood, hepsilon]
+      rw [heq]
+      exact integrable_const _
+  evidence := totalResidualEvidence data mu
+  evidence_eq_integral := by intro epsilon; rfl
+  evidence_pos := totalResidualEvidence_pos data hclean mu
+
+theorem totalResidualPosteriorKernel_agrees_positive
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    (totalResidualPosteriorKernel data hclean mu).posteriorMeasure epsilon =
+      residualPosteriorMeasure data mu epsilon := by
+  unfold VPSP.P1StratifiedActualPosteriorLaw.NormalizedPosteriorKernel.posteriorMeasure
+    totalResidualPosteriorKernel totalResidualEvidence totalResidualLikelihood
+    residualPosteriorMeasure residualPosteriorWeight
+  simp only [if_pos hepsilon]
+  congr 2
 
 /-- A measurable observable of the finite-noise posterior is exactly its true
 ambient likelihood numerator divided by full evidence. This is derived from
