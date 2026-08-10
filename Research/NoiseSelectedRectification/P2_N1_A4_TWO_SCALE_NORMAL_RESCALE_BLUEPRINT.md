@@ -401,11 +401,25 @@ ownership and a genuine inverse-Lipschitz bound. The next step is the actual
 nonlinear COV/area equality on that domain. That analytic bridge must be
 proved, not erased with a typeclass simplification.
 
+`P2NSRSEuclideanInverseRegularity` now closes the remaining same-cell
+regularity alignment.  It transports the original inverse chart's pointwise
+`C¹` statement through the actual linear `WithLp.ofLp` equivalence, then
+intersects its owned C¹ ball with the existing compact inverse-Lipschitz cell.
+The theorem
+`exists_compact_borel_lipschitz_c1_owned_euclideanLocalInverseCell` therefore
+provides one compact Borel Euclidean cell on which the strict Euclidean local
+inverse is simultaneously Lipschitz, pointwise C¹, equal to the literal IFT
+inverse, target-valid, and exactly stratum-owned on the frozen normal slice.
+This removes the final local-domain mismatch before the nonlinear joint
+change-of-variables/area calculation.  It does not assert that calculation:
+the remaining obstruction is normal/Hausdorff disintegration, not an implicit
+max-norm-to-L² substitution.
+
 Still required for the general theorem:
 
-1. give the metric-coherent Euclidean inverse germ a compatible compact,
-   literally owned physical domain/image, then apply COV there; this is a
-   real geometry/metric compatibility statement, not a cosmetic transport;
+1. apply the nonlinear joint change-of-variables/area calculation on the
+   now-compatible compact, literally owned Euclidean inverse cell; this is a
+   genuine analytic statement, not a cosmetic coordinate transport;
 2. connect the checked finite selected-head theorem to the *actual* finite
    physical/`G_q` head chosen by the one-budget truncation; this is an
    interface and measure-bookkeeping step, not a second local Jacobian proof;
