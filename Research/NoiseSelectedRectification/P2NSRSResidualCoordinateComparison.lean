@@ -141,6 +141,59 @@ theorem abs_sq_norm_residual_sub_sq_norm_linear_le_certifiedTaylor_of_mem_stratu
       · linarith
       · exact hE
 
+/-- An additive energy error yields a two-sided Gaussian-kernel comparison at
+positive noise.  This elementary lemma is kept parameter-free so the later
+normal-coordinate route can apply it to the literal residual energy without
+changing the posterior definition. -/
+theorem gaussianKernel_squeeze_of_abs_sub_le
+    {a b e epsilon : ℝ} (hepsilon : 0 < epsilon)
+    (herror : |a - b| ≤ e) :
+    Real.exp (-(e / (2 * epsilon ^ 2))) * Real.exp (-(b / (2 * epsilon ^ 2))) ≤
+      Real.exp (-(a / (2 * epsilon ^ 2))) ∧
+    Real.exp (-(a / (2 * epsilon ^ 2))) ≤
+      Real.exp (e / (2 * epsilon ^ 2)) * Real.exp (-(b / (2 * epsilon ^ 2))) := by
+  have hden : 0 < 2 * epsilon ^ 2 := by positivity
+  have hupper_energy : a ≤ b + e := by
+    have h := (sub_le_iff_le_add).mp (le_trans (le_abs_self (a - b)) herror)
+    simpa [add_comm] using h
+  have hlower_energy : b - e ≤ a := by
+    have h := (neg_le_of_abs_le herror)
+    linarith
+  constructor
+  · rw [← Real.exp_add]
+    apply Real.exp_le_exp.mpr
+    have hquot : -(e + b) / (2 * epsilon ^ 2) ≤ -a / (2 * epsilon ^ 2) :=
+      (div_le_div_iff_of_pos_right hden).2 (by linarith)
+    convert hquot using 1 <;> ring
+  · rw [← Real.exp_add]
+    apply Real.exp_le_exp.mpr
+    have hquot : -a / (2 * epsilon ^ 2) ≤ (e - b) / (2 * epsilon ^ 2) :=
+      (div_le_div_iff_of_pos_right hden).2 (by linarith)
+    convert hquot using 1 <;> ring
+
+/-- The literal certified Taylor error consequently controls the ratio between
+the true residual Gaussian kernel and its derivative-linearised counterpart.
+This is an exact pointwise A4 input; uniform integrability after normal
+rescaling is still a separate `G_q`-domination obligation. -/
+theorem residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K epsilon : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (hepsilon : 0 < epsilon) {z : NSRSAmbient d} (hz : z ∈ Metric.ball x r) :
+    let E := (K * ‖z - x‖ ^ 2) *
+      (2 * ‖fderiv ℝ data.forward x (z - x)‖ + K * ‖z - x‖ ^ 2)
+    Real.exp (-(E / (2 * epsilon ^ 2))) *
+        Real.exp (-(‖fderiv ℝ data.forward x (z - x)‖ ^ 2 / (2 * epsilon ^ 2))) ≤
+      Real.exp (-(‖data.residual z‖ ^ 2 / (2 * epsilon ^ 2))) ∧
+    Real.exp (-(‖data.residual z‖ ^ 2 / (2 * epsilon ^ 2))) ≤
+      Real.exp (E / (2 * epsilon ^ 2)) *
+        Real.exp (-(‖fderiv ℝ data.forward x (z - x)‖ ^ 2 / (2 * epsilon ^ 2))) := by
+  dsimp
+  exact gaussianKernel_squeeze_of_abs_sub_le hepsilon
+    (abs_sq_norm_residual_sub_sq_norm_linear_le_certifiedTaylor_of_mem_stratum
+      data alpha hx hTaylor hz)
+
 end
 
 end VPSP.P2NSRSResidualCoordinateComparison
@@ -149,3 +202,5 @@ end VPSP.P2NSRSResidualCoordinateComparison
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.abs_norm_residual_sub_norm_linear_le_certifiedTaylor_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.abs_sq_norm_residual_sub_sq_norm_linear_le_taylorError_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.abs_sq_norm_residual_sub_sq_norm_linear_le_certifiedTaylor_of_mem_stratum
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.gaussianKernel_squeeze_of_abs_sub_le
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum

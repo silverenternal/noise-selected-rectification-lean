@@ -88,11 +88,22 @@ stratum base,
 \]
 
 where (E_x(z)) is exactly the certified Taylor remainder
-(K\|z-x\|^2).  Thus the later exponential comparison has one declared
-error term from the F-side certificate; it cannot introduce a fresh
-likelihood proxy.  What remains is to put this estimate into the actual
-normal coordinates, prove a small-noise integrable likelihood-ratio bound,
-and dominate that bound by the existing live (G_q) field.
+(K\|z-x\|^2).  The same file now turns this literal energy bound into the
+two-sided pointwise kernel sandwich
+
+\[
+ e^{-E_x(z)/(2\varepsilon^2)}e^{-\|DF(x)(z-x)\|^2/(2\varepsilon^2)}
+ \le e^{-\|F(z)-y\|^2/(2\varepsilon^2)}
+ \le e^{E_x(z)/(2\varepsilon^2)}e^{-\|DF(x)(z-x)\|^2/(2\varepsilon^2)}.
+\]
+
+Thus the exponential step has one declared error term from the F-side
+certificate; it cannot introduce a fresh likelihood proxy.  What remains is
+to put this estimate into the actual normal coordinates, prove a small-noise
+integrable likelihood-ratio bound, and dominate that bound by the existing
+live (G_q) field.  In particular, this pointwise sandwich alone does not
+justify dominated convergence: after the normal substitution its exponent
+must be controlled uniformly on the same physical allocation.
 
 ## A2b: the required metric-cell split
 
