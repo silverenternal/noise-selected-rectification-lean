@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P1CleanStratumLocalRecognition
 import Research.NoiseSelectedRectification.P1RankSelectedInverseTubeDifferential
+import Research.NoiseSelectedRectification.P1RankSelectedProductChartRegularity
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
@@ -24,6 +25,7 @@ open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1OrthogonalSubmersionProductChart
 open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P1RankSelectedInverseTubeDifferential
+open VPSP.P1RankSelectedProductChartRegularity
 
 noncomputable section
 
@@ -154,6 +156,29 @@ theorem hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
   exact transport.hasStrictFDerivAt.comp x
     (hasStrictFDerivAt_rankSelectedOrthogonalProductCoordinate f hf x)
 
+omit [FiniteDimensional ℝ F] in
+/-- The transported Euclidean rank-selected coordinate is genuinely `C¹` on
+the ambient space.  This is the derivative source needed to differentiate the
+local identity `Psi ∘ Xi = id` away from the selected base point; it is not
+inferred from a base strict derivative. -/
+theorem contDiff_euclideanRankSelectedProductCoordinate
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ContDiff ℝ 1 (euclideanRankSelectedProductCoordinate f hf x) := by
+  let transport :
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) →L[ℝ]
+      WithLp 2
+        ((fderiv ℝ f x).toLinearMap.range ×
+          (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :=
+    (WithLp.prodContinuousLinearEquiv 2 ℝ
+      ((fderiv ℝ f x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm.toContinuousLinearMap
+  change ContDiff ℝ 1
+    (transport ∘ fun z => (derivativeRangeResidual f x z,
+      orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (z - x)))
+  exact transport.contDiff.comp
+    (contDiff_rankSelectedProductCoordinate f hf x)
+
 /-- The differentiable local inverse of the actual Euclidean rank-selected
 coordinate.  This is constructed directly from the strict inverse theorem in
 the same `WithLp 2` normed structure as the Gaussian/determinant calculation.
@@ -273,6 +298,7 @@ end VPSP.P2NSRSEuclideanProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_symm_apply
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_apply
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.contDiff_euclideanRankSelectedProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinateLocalInverse
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.hasStrictFDerivAt_euclideanRankSelectedProductCoordinateLocalInverse
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.eventuallyEq_euclideanLocalInverse_euclideanChart_symm

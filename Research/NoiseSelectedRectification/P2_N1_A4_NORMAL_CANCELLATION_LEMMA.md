@@ -151,6 +151,24 @@ metric Jacobian, normal Gram fields, normal/tangent base block, and owned-ball
 tangent equality (C1). The remaining generic Lean rendering of (C3)--(C5) is
 a pointwise `WithLp` exterior-volume lemma, not a probabilistic assumption.
 
+`P2NSRSEuclideanInverseDifferential` now closes the prerequisite that was
+previously only implicit in this paragraph.  On one literal-owned Euclidean
+ball it proves, at every coordinate point (q),
+
+
+\[
+ D\Psi_x(\Xi_x(q))\,D\Xi_x(q)=I.
+\]
+
+The proof differentiates the actual local identity
+`euclideanRankSelectedProductCoordinate ∘ localInverse = id`, after proving
+that the strict Euclidean inverse agrees as a germ with the literal IFT
+inverse and remains in the chart target.  Thus (C6)'s derivative identities
+may now be derived from an actual pointwise inverse relation; they are not a
+base-point IFT extrapolation.  The still-open step is the finite-dimensional
+exterior-volume decomposition that converts these block identities into
+(C3)--(C5).
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;
