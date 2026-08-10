@@ -11,24 +11,21 @@ any Lean interface is added. It is a proof plan, not a theorem declaration.
 **Source correction for the fixed target.**  The final NSR-S target is one
 distinguished, locally regular slice, so its direct analytic dependency is
 the *injective Euclidean area formula*, not an evaluation of the coarea
-formula at a special level.  In Leon Simon's *Introduction to Geometric
-Measure Theory*, Theorem 3.3 states that for a locally Lipschitz map
-`f : U ⊆ R^n → R^m`, `n ≤ m`, the integral of the metric Jacobian equals the
-Hausdorff measure of the image when `f` is injective on the measurable set.
-This is exactly the fixed-slice conversion for the inverse tangent map.  The
-coarea theorem (Simon, Theorem 7.3) remains relevant to the surrounding
-ambient normal decomposition, but it is an integral over target values and
-must not be evaluated pointwise at the selected target.
+formula at a special level.  In Leon Simon's *Lectures on Geometric Measure
+Theory*, §8, formulas (8.2)--(8.3) give the injective area formula and (8.5)
+its weighted form.  This is exactly the fixed-slice conversion for the inverse
+tangent map.  The coarea discussion in Simon §10 remains relevant to the
+surrounding ambient normal decomposition, but it is an integral over target
+values and must not be evaluated pointwise at the selected target.
 
 ### 2026-08-10 primary-source check: the fixed-slice theorem
 
 The bottleneck was checked against Simon's original lecture text, rather than
-a secondary coarea summary: [*Lectures on Geometric Measure Theory*,
-Chapter 2, §3, Theorem 3.3](https://lwmath.github.io/files/Simon_GMT.pdf).
-It assumes an
-open Euclidean domain \(U\subset\mathbb R^n\), a locally Lipschitz map
-\(f:U\to\mathbb R^m\) with \(n\le m\), and a Lebesgue-measurable subset
-\(A\subset U\).  Its injective special case identifies
+a secondary coarea summary: [*Lectures on Geometric Measure Theory*, §8,
+formulas (8.2)--(8.3), (8.5)](https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf).
+After identifying the finite-dimensional tangent coordinate space with
+\(\mathbb R^n\), it applies to a locally Lipschitz parametrisation on a
+measurable subset of its domain.  Its injective special case identifies
 
 \[
   \int_A J_f\,d\mathcal L^n=\mathcal H^n(f(A)).
@@ -232,8 +229,8 @@ a project-local axiom named `coarea`.
 
 The analytic source is H. Federer, *Geometric Measure Theory* (1969),
 Theorem 3.2.22 for coarea, together with the injective area formula used on
-the fixed slice.  An accessible primary text is [Simon, Theorem 3.3 and
-Theorem 7.3](https://lwmath.github.io/files/Simon_GMT.pdf).
+the fixed slice.  An accessible primary text is [Simon, §8 formulas
+(8.2)--(8.3), (8.5), and §10](https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf).
 
 The source gate is exact: the fixed-slice map must be Lipschitz and injective
 on the compact cell, with its metric Jacobian and the project Hausdorff

@@ -358,10 +358,10 @@ as an imported Lean theorem or an excuse to add an axiom.
 
 ## Sources and formalization protocol
 
-The source gate was rechecked against Leon Simon's accessible GMT notes:
-[Theorem 3.3 (Area Formula)](https://lwmath.github.io/files/Simon_GMT.pdf)
-states the needed equality for an injective locally Lipschitz
-`tau : R^k → R^d`, while [Theorem 7.3 (Coarea Formula)](https://lwmath.github.io/files/Simon_GMT.pdf)
+The source gate was rechecked against Leon Simon's original GMT lectures:
+[§8, formulas (8.2)--(8.3), (8.5) (area formula)](https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf)
+state the needed equality for an injective locally Lipschitz
+`tau : R^k → R^d`, while [§10 (coarea formula)](https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf)
 integrates slices over target values.  Thus A3 must cite/formalize the former
 for the selected zero slice; it must not specialize the latter at a single
 target value.  Federer's coarea/area framework remains the wider analytic
