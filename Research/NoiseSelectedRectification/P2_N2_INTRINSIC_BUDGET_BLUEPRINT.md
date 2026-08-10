@@ -266,11 +266,15 @@ Gram varies with the sheet coordinate, and the required measure is literal
 one-dimensional Hausdorff measure.  The next nodes therefore have the
 following fixed dependency order.
 
-1. Calculate the transported Fréchet derivative on the literal sheet and
-   prove its derivative-defined normal line/range and selected normal Gram
-   agree with the actual vector \((\sin(\pi s),-1)\).  Only then may the
-   familiar bound \(1\le J(s)\le\sqrt2\) be used.
-2. Prove uniform bounds for the **actual Borel** rank-one Cramer selector and
+1. **Closed source-normal subnode.**  The transported Fréchet derivative is
+   now computed as \(\begin{psmallmatrix}0&\sin(\pi s)\\0&-1\end{psmallmatrix}\),
+   its kernel is proved to be the horizontal tangent line, and its
+   derivative-defined normal space is proved to be the vertical line.  This
+   does *not* yet identify the selected codomain range or its normal Gram;
+   those must be obtained from the literal restriction, not inferred from
+   the matrix display.
+2. Prove the remaining rank-one codomain-range/normal-Gram bridge and then
+   uniform bounds for the **actual Borel** rank-one Cramer selector and
    for the canonical Taylor selector on the sheet.  Periodicity of the raw
    residual is not by itself periodicity of those selectors; any transport
    statement must be proved for the selected objects.

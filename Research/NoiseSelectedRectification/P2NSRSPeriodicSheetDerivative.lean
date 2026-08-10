@@ -11,10 +11,61 @@ rank-one normal-space, selector, or Hausdorff integral statement.
 namespace VPSP.P2NSRSPeriodicSheetDerivative
 
 open VPSP.P1PeriodicMixedCodimensionWitness
+open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P2NSRSPositiveWitnessOwnership
 open VPSP.P2NSRSPeriodicNormalGram
 
 noncomputable section
+
+/-- Full coordinate-free action of the literal sheet derivative.  The only
+surviving source coefficient is the vertical coordinate after the explicit
+Euclidean transport. -/
+theorem fderiv_periodicPlaneForward_apply_on_sheet (s : ℝ) (u : Plane) :
+    fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s)) u =
+      pairToPlane ((planeToPair u).2 • (Real.sin (Real.pi * s), -1)) := by
+  rw [fderiv_periodicPlaneForward]
+  simp only [ContinuousLinearMap.comp_apply, planeToPairLinear_apply, pairToPlaneLinear_apply]
+  rw [planeToPair_pairToPlane]
+  exact congrArg pairToPlane (periodicMixedForwardDerivative_on_sheet s (planeToPair u))
+
+/-- Exact kernel test for the transported sheet derivative.  This identifies
+the geometric tangential direction at the level of the true `fderiv`; no
+rank-one proxy is inserted. -/
+theorem fderiv_periodicPlaneForward_apply_eq_zero_iff_vertical_eq_zero
+    (s : ℝ) (u : Plane) :
+    fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s)) u = 0 ↔
+      (planeToPair u).2 = 0 := by
+  rw [fderiv_periodicPlaneForward_apply_on_sheet]
+  constructor
+  · intro h
+    have hpair : (planeToPair u).2 • (Real.sin (Real.pi * s), (-1 : ℝ)) = 0 := by
+      apply pairToPlane_injective
+      simpa only [← pairToPlaneLinear_apply, map_zero] using h
+    rcases smul_eq_zero.mp hpair with hvertical | hnormal
+    · exact hvertical
+    · have hminus : (-1 : ℝ) = 0 := by
+        simpa using congrArg Prod.snd hnormal
+      norm_num at hminus
+  · intro h
+    simp [h]
+    rw [← pairToPlaneLinear_apply, map_zero]
+
+/-- In transported Euclidean coordinates, a vector with zero vertical
+component is literally a multiple of the horizontal basis vector.  Keeping
+this elementary transport lemma separate makes the later kernel computation
+about the actual `fderiv`, rather than about an informal product model. -/
+theorem plane_eq_horizontal_smul_of_vertical_eq_zero (u : Plane)
+    (hvertical : (planeToPair u).2 = 0) :
+    u = (planeToPair u).1 • (EuclideanSpace.basisFun (Fin 2) ℝ 0) := by
+  calc
+    u = pairToPlane (planeToPair u) := (pairToPlane_planeToPair u).symm
+    _ = pairToPlane ((planeToPair u).1, 0) := by
+      congr 1
+      ext <;> simp [hvertical]
+    _ = (planeToPair u).1 • (EuclideanSpace.basisFun (Fin 2) ℝ 0) := by
+      rw [periodicPlane_basis_zero_eq_pairToPlane]
+      convert pairToPlane_smul (planeToPair u).1 ((1 : ℝ), (0 : ℝ)) using 1
+      all_goals simp [smul_eq_mul]
 
 /-- Tangential coordinate vectors are killed on the literal selected sheet. -/
 theorem fderiv_periodicPlaneForward_apply_basis_zero_on_sheet (s : ℝ) :
@@ -26,6 +77,81 @@ theorem fderiv_periodicPlaneForward_apply_basis_zero_on_sheet (s : ℝ) :
   rw [periodicMixedForwardDerivative_on_sheet]
   norm_num
   rw [← pairToPlaneLinear_apply, map_zero]
+
+/-- The literal sheet derivative has exactly the horizontal tangent line as
+its kernel.  This is the required geometric input before taking an
+orthogonal complement to define the rank-one normal space. -/
+theorem fderiv_periodicPlaneForward_ker_on_sheet (s : ℝ) :
+    (fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s))).toLinearMap.ker =
+      Submodule.span ℝ ({EuclideanSpace.basisFun (Fin 2) ℝ 0} : Set Plane) := by
+  apply le_antisymm
+  · intro u hu
+    change fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s)) u = 0 at hu
+    rw [plane_eq_horizontal_smul_of_vertical_eq_zero u
+      ((fderiv_periodicPlaneForward_apply_eq_zero_iff_vertical_eq_zero s u).mp hu)]
+    exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_singleton _))
+  · apply Submodule.span_le.2
+    intro u hu
+    rcases Set.mem_singleton_iff.mp hu with rfl
+    change fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s))
+      (EuclideanSpace.basisFun (Fin 2) ℝ 0) = 0
+    exact fderiv_periodicPlaneForward_apply_basis_zero_on_sheet s
+
+/-- The derivative-defined normal space of the noncompact sheet is the
+orthogonal complement of its literal horizontal tangent line.  The statement
+is intentionally expressed as a submodule equality: a future Gram or
+Hausdorff calculation must still instantiate the rank-one restriction rather
+than replacing it by a coordinate proxy. -/
+theorem periodicPlaneForward_normalSpace_on_sheet (s : ℝ) :
+    submersionNormalSpace periodicPlaneForward (pairToPlane (periodicSheetPoint s)) =
+      (Submodule.span ℝ ({EuclideanSpace.basisFun (Fin 2) ℝ 0} : Set Plane))ᗮ := by
+  unfold submersionNormalSpace VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalSpace
+  rw [fderiv_periodicPlaneForward_ker_on_sheet]
+
+/-- The vertical standard Euclidean coordinate lies in the true
+derivative-defined sheet normal space. -/
+theorem periodicPlane_basis_one_mem_normalSpace_on_sheet (s : ℝ) :
+    EuclideanSpace.basisFun (Fin 2) ℝ 1 ∈
+      submersionNormalSpace periodicPlaneForward (pairToPlane (periodicSheetPoint s)) := by
+  rw [periodicPlaneForward_normalSpace_on_sheet, Submodule.mem_orthogonal]
+  intro u hu
+  rcases Submodule.mem_span_singleton.mp hu with ⟨a, ha⟩
+  rw [← ha, inner_smul_left]
+  have horth : inner ℝ (EuclideanSpace.basisFun (Fin 2) ℝ 0)
+      (EuclideanSpace.basisFun (Fin 2) ℝ 1) = 0 :=
+    (EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.inner_eq_zero (by decide)
+  rw [horth, mul_zero]
+
+/-- In the two-dimensional Euclidean ambient, the orthogonal complement of
+the sheet tangent is exactly the vertical line.  This closes the rank-one
+source normal geometry for the literal derivative, while leaving the
+separate codomain-range and Hausdorff-disintegration bridges explicit. -/
+theorem periodicPlaneForward_normalSpace_eq_vertical_on_sheet (s : ℝ) :
+    submersionNormalSpace periodicPlaneForward (pairToPlane (periodicSheetPoint s)) =
+      ℝ ∙ (EuclideanSpace.basisFun (Fin 2) ℝ 1) := by
+  rw [periodicPlaneForward_normalSpace_on_sheet]
+  apply le_antisymm
+  · intro u hu
+    have huv : inner ℝ (EuclideanSpace.basisFun (Fin 2) ℝ 0) u = 0 :=
+      (Submodule.mem_orthogonal _ _).mp hu _ (Submodule.subset_span (Set.mem_singleton _))
+    have horth : inner ℝ (EuclideanSpace.basisFun (Fin 2) ℝ 0)
+        (EuclideanSpace.basisFun (Fin 2) ℝ 1) = 0 :=
+      (EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.inner_eq_zero (by decide)
+    letI : Fact (Module.finrank ℝ Plane = 2) := ⟨finrank_euclideanSpace_fin⟩
+    exact Submodule.mem_span_singleton_of_inner_eq_zero_of_inner_eq_zero
+      ((EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.ne_zero 0)
+      ((EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.ne_zero 1) huv horth
+  · apply Submodule.span_le.2
+    intro u hu
+    rcases Set.mem_singleton_iff.mp hu with rfl
+    apply (Submodule.mem_orthogonal _ _).mpr
+    intro v hv
+    rcases Submodule.mem_span_singleton.mp hv with ⟨a, ha⟩
+    rw [← ha, inner_smul_left]
+    have horth : inner ℝ (EuclideanSpace.basisFun (Fin 2) ℝ 0)
+        (EuclideanSpace.basisFun (Fin 2) ℝ 1) = 0 :=
+      (EuclideanSpace.basisFun (Fin 2) ℝ).orthonormal.inner_eq_zero (by decide)
+    rw [horth, mul_zero]
 
 /-- The actual Euclidean image of the vertical coordinate is the literal
 sheet normal vector.  No product norm is used in this equality. -/
@@ -39,9 +165,10 @@ theorem fderiv_periodicPlaneForward_apply_basis_one_on_sheet (s : ℝ) :
   rw [periodicMixedForwardDerivative_on_sheet]
   norm_num
 
-/-- Coordinate matrix of the actual derivative at a sheet point.  This is the
-finite-dimensional datum from which the rank-one normal restriction will be
-derived in the next node. -/
+/-- Coordinate matrix of the actual derivative at a sheet point.  Together
+with the preceding literal kernel/normal-line theorems, this is the complete
+rank-one source-side datum.  A separate node must still identify the selected
+codomain range, its normal Gram, and the Hausdorff measure convention. -/
 theorem periodicPlaneForward_fderiv_toMatrix_on_sheet (s : ℝ) :
     (fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s))).toLinearMap.toMatrix
       (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
@@ -73,4 +200,7 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.fderiv_periodicPlaneForward_apply_basis_zero_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.fderiv_periodicPlaneForward_apply_basis_one_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.fderiv_periodicPlaneForward_ker_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_normalSpace_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_normalSpace_eq_vertical_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_fderiv_toMatrix_on_sheet
