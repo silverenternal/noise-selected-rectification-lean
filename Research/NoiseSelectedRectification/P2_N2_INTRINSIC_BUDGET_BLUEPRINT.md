@@ -282,6 +282,8 @@ following fixed dependency order.
    direct \(\ell^2\) transport calculation now gives the squared length
    \(1+\sin^2(\pi s)\) of the unit normal image; this is the numerator for
    the future restricted normal-Gram identity, not yet that identity itself.
+   In particular this literal image norm is uniformly between \(1\) and
+   \(\sqrt2\), with each inequality proved after the Euclidean transport.
 2. Prove the remaining rank-one codomain-range/normal-Gram bridge and then
    uniform bounds for the **actual Borel** rank-one Cramer selector and
    for the canonical Taylor selector on the sheet.  Periodicity of the raw

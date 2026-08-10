@@ -244,6 +244,34 @@ theorem norm_sq_fderiv_periodicPlaneForward_basis_one_on_sheet (s : ℝ) :
   rw [norm_sq_pairToPlane]
   ring
 
+/-- The literal unit normal image has the sharp elementary interval needed
+for later Cramer and Gram estimates.  The lower bound comes from the true
+normal-line inequality; the upper bound is a separately certified transport
+bound and does not identify product and Euclidean norms. -/
+theorem one_le_norm_fderiv_periodicPlaneForward_basis_one_on_sheet (s : ℝ) :
+    1 ≤ ‖fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s))
+      (EuclideanSpace.basisFun (Fin 2) ℝ 1)‖ := by
+  have h := norm_le_fderiv_periodicPlaneForward_on_normal_sheet s
+    (EuclideanSpace.basisFun (Fin 2) ℝ 1)
+    (periodicPlane_basis_one_mem_normalSpace_on_sheet s)
+  simpa using h
+
+theorem norm_fderiv_periodicPlaneForward_basis_one_on_sheet_le_sqrt_two (s : ℝ) :
+    ‖fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s))
+      (EuclideanSpace.basisFun (Fin 2) ℝ 1)‖ ≤ Real.sqrt 2 := by
+  rw [fderiv_periodicPlaneForward_apply_on_sheet,
+    periodicPlane_basis_one_eq_pairToPlane, planeToPair_pairToPlane]
+  norm_num
+  calc
+    ‖pairToPlane (Real.sin (Real.pi * s), -1)‖ ≤
+        Real.sqrt 2 * ‖(Real.sin (Real.pi * s), (-1 : ℝ))‖ :=
+      norm_pairToPlane_le_sqrt_two_prod_norm _
+    _ = Real.sqrt 2 := by
+      rw [Prod.norm_def]
+      have hsin : |Real.sin (Real.pi * s)| ≤ 1 := Real.abs_sin_le_one _
+      rw [max_eq_right (by simpa using hsin)]
+      norm_num
+
 /-- The actual Euclidean image of the vertical coordinate is the literal
 sheet normal vector.  No product norm is used in this equality. -/
 theorem fderiv_periodicPlaneForward_apply_basis_one_on_sheet (s : ℝ) :
@@ -299,4 +327,6 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.fderiv_periodicPlaneForward_range_eq_normal_image_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_sq_pairToPlane
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_sq_fderiv_periodicPlaneForward_basis_one_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.one_le_norm_fderiv_periodicPlaneForward_basis_one_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_fderiv_periodicPlaneForward_basis_one_on_sheet_le_sqrt_two
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_fderiv_toMatrix_on_sheet
