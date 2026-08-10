@@ -185,6 +185,37 @@ recognition.  The Gram modulus is the only remaining quantitative refinement;
 it must be derived on a finite head rather than supplied as a rank-stability
 field.
 
+### Fixed-rank minor route for the remaining Gram modulus
+
+The live Borel pivot frame must **not** be promoted to a continuous frame:
+its construction is deliberately measurable and no such conclusion follows.
+Instead, let (r) be the now-certified local rank.  In fixed Euclidean
+coordinates define
+
+\[
+  \mathcal J_r(A)^2 =
+    \sum_{|I|=|J|=r} \det(A_{I,J})^2.
+\]
+
+For a rank-(r) linear map this is the square of the intrinsic normal Gram
+factor, by the finite-dimensional Cauchy--Binet/exterior-power identity.  It
+is a finite polynomial in the entries of (A), so both
+\(\mathcal J_r(DF(z))\) and
+\(\mathcal J_r(P_x DF(z))\) have a genuine compact-cell modulus directly
+from continuity of (DF).  At the cell centre the two maps agree on the
+selected range.  Thus a sufficiently fine finite head gives the required
+relative comparison after the positive centre Gram is bounded away from zero.
+
+This is preferable to a Moore--Penrose argument: continuity of the
+pseudoinverse itself needs constant rank and would reintroduce a
+moving-subspace interface.  The Lean target is therefore a fixed-index
+`P2NSRSFixedRankMinorGram` package: (i) finite (r)-minor square-sum,
+(ii) continuity from `ContDiff.continuous_fderiv`, (iii) its equality with
+`normalGramFactor²` at certified rank (r), and (iv) a compact uniform
+relative-error lemma.  The only nontrivial algebraic import is the
+Cauchy--Binet identity; it must be proved or linked to a verified Mathlib
+lemma, never assumed as a new NSR-S field.
+
 ## Required two-scale order
 
 For a bounded Lipschitz observable \(\varphi\), the proof must take limits in
