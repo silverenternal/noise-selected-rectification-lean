@@ -140,12 +140,24 @@ future Cramer estimate has a single, actual full-pivot target at every root;
 it need not split into a hidden family of coordinate-minor cases.
 
 Finally, that pivot frame has been certified orthonormal and spanning on the
-entire Euclidean plane at every isolated root.  The next finite-dimensional
-lemma can therefore use the standard route from a uniform lower singular
-bound to a bound on inverse coordinates, without any residual measurable or
-variable-codimension issue.  It must still prove that coordinate bound for the
-literal `pivotDerivativeLeftInverseEntryMass`, rather than introduce a new
-surrogate inverse norm.
+entire Euclidean plane at every isolated root.  `P2NSRSPeriodicPivotCramer`
+now carries out the required finite-dimensional step for the **actual**
+left-inverse expression.  For each output coordinate it selects a genuine
+preimage under the literal `fderiv`, expands it in the selected Borel pivot
+frame, and invokes the uniform lower derivative bound.  This gives, without
+changing frames,
+
+\[
+ \bigl|L_{ik}(z_n)\bigr|\leq\sqrt2,
+ \qquad
+ \operatorname{entryMass}(L(z_n))\leq4\sqrt2,
+ \qquad
+ \sigma(z_n)\geq(1+4\sqrt2)^{-1}.
+\]
+
+Thus the Cramer factor in the live `G_q` has now been closed.  The remaining
+root-side work is only the canonical closed-grid Taylor selector and the
+normal-Gram factor; the sheet integral remains a separate literal task.
 
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
