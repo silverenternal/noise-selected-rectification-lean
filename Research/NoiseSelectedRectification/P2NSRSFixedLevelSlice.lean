@@ -1,6 +1,7 @@
 import Research.NoiseSelectedRectification.P2NSRSInverseProductOwnership
 import Research.NoiseSelectedRectification.P2StrictDerivativeMetricCell
 import Research.NoiseSelectedRectification.P2NSRSEuclideanProductCoordinate
+import Research.NoiseSelectedRectification.P2NSRSEuclideanProductOwnership
 
 /-!
 # Fixed-level tangent slices of owned NSR-S inverse product cells
