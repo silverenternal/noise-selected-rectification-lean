@@ -1,0 +1,114 @@
+import Research.NoiseSelectedRectification.P2NSRSPromotedComplementTail
+import Research.NoiseSelectedRectification.P2NSRSClosedGridTaylor
+
+/-!
+# Gaussian-prior compatibility for NSR-S posterior selection
+
+The exact promoted-allocation reassembly is valid for every probability
+prior.  The one intrinsic `G_q` field, however, contains the ambient Gaussian
+weight.  Consequently its Hausdorff/coarea estimate can control the *actual*
+cell likelihood only after the ambient prior has been identified with a
+Gaussian-weighted Lebesgue density (or after a proved domination by one).
+
+This file records that interface at the measure level.  It deliberately does
+not put a prior into `NSRSFibreSkeleton`: the skeleton remains F-side
+geometry.  Nor does it assert that the unnormalised Gaussian weight is a
+probability measure in every dimension.  A concrete model must provide its
+normalising constant and prove `IsProbabilityMeasure`; the theorem below then
+gives the exact change-of-measure identity used by N1/N2.
+-/
+
+namespace VPSP.P2NSRSGaussianPriorCompatibility
+
+open Filter MeasureTheory Set
+open VPSP.P2NSRSFibreSkeleton
+open VPSP.P2NSRSPromotedComplementTail
+open VPSP.P2NSRSCanonicalComplementSuppression
+open VPSP.P2NSRSClosedGridTaylor
+
+noncomputable section
+
+/-- A posterior-side hypothesis connecting the actual ambient prior to the
+Gaussian factor already present in the intrinsic NSR-S complexity.  This is a
+theorem-layer interface, not an F-side field and not a replacement for the
+normal Hausdorff calculation. -/
+structure GaussianPriorCompatibility
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (mu : Measure (NSRSAmbient d)) where
+  normalizingConstant : ℝ
+  normalizingConstant_pos : 0 < normalizingConstant
+  prior_eq_gaussianDensity :
+    mu = volume.withDensity (fun x => ENNReal.ofReal
+      (normalizingConstant * data.gaussianWeight x))
+
+namespace GaussianPriorCompatibility
+
+variable {d m : ℕ} {ι : Type*} [Countable ι]
+  {data : NSRSFibreSkeleton d m ι} {mu : Measure (NSRSAmbient d)}
+
+theorem density_nonneg (prior : GaussianPriorCompatibility data mu)
+    (x : NSRSAmbient d) :
+    0 ≤ prior.normalizingConstant * data.gaussianWeight x := by
+  exact mul_nonneg prior.normalizingConstant_pos.le (Real.exp_nonneg _)
+
+theorem density_measurable (prior : GaussianPriorCompatibility data mu) :
+    Measurable (fun x => ENNReal.ofReal
+      (prior.normalizingConstant * data.gaussianWeight x)) := by
+  exact ((measurable_const.mul
+    (measurable_gaussianWeight data)).ennreal_ofReal)
+
+/-- Exact finite-noise likelihood conversion for a literal measurable region.
+This is the missing prior bridge: it puts the same Gaussian weight which
+appears in `G_q` into the *actual* set integral.  It does not claim any local
+coarea bound; N1 must still supply that bound from the nonlinear chart. -/
+theorem setIntegral_residualGaussianLikelihood_eq_gaussianWeighted_volume
+  (prior : GaussianPriorCompatibility data mu)
+    (region : Set (NSRSAmbient d)) (hregion : MeasurableSet region)
+    (epsilon : ℝ) :
+    (∫ x in region, residualGaussianLikelihood data epsilon x ∂mu) =
+      ∫ x in region,
+        (prior.normalizingConstant * data.gaussianWeight x) *
+          residualGaussianLikelihood data epsilon x ∂volume := by
+  rcases prior with ⟨normalizingConstant, hconstant, hprior⟩
+  subst mu
+  rw [setIntegral_withDensity_eq_setIntegral_toReal_smul
+    (GaussianPriorCompatibility.density_measurable ⟨normalizingConstant, hconstant, rfl⟩)
+    (Filter.Eventually.of_forall fun x => ENNReal.ofReal_lt_top)
+    (residualGaussianLikelihood data epsilon) hregion]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards with x
+  rw [ENNReal.toReal_ofReal
+    (GaussianPriorCompatibility.density_nonneg ⟨normalizingConstant, hconstant, rfl⟩ x)]
+  simp only [smul_eq_mul]
+
+/-- The same bridge holds for a bounded observable numerator.  Keeping the
+observable in the identity is what forces later evidence and
+bounded-Lipschitz estimates to use one allocation and one `G_q` budget. -/
+theorem setIntegral_test_mul_residualGaussianLikelihood_eq_gaussianWeighted_volume
+    (prior : GaussianPriorCompatibility data mu)
+    (region : Set (NSRSAmbient d)) (hregion : MeasurableSet region)
+    (test : NSRSAmbient d → ℝ) (epsilon : ℝ) :
+    (∫ x in region, test x * residualGaussianLikelihood data epsilon x ∂mu) =
+      ∫ x in region,
+        (prior.normalizingConstant * data.gaussianWeight x) *
+          (test x * residualGaussianLikelihood data epsilon x) ∂volume := by
+  rcases prior with ⟨normalizingConstant, hconstant, hprior⟩
+  subst mu
+  rw [setIntegral_withDensity_eq_setIntegral_toReal_smul
+    (GaussianPriorCompatibility.density_measurable ⟨normalizingConstant, hconstant, rfl⟩)
+    (Filter.Eventually.of_forall fun x => ENNReal.ofReal_lt_top)
+    (fun x => test x * residualGaussianLikelihood data epsilon x) hregion]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards with x
+  rw [ENNReal.toReal_ofReal
+    (GaussianPriorCompatibility.density_nonneg ⟨normalizingConstant, hconstant, rfl⟩ x)]
+  simp only [smul_eq_mul]
+
+end GaussianPriorCompatibility
+
+end
+
+end VPSP.P2NSRSGaussianPriorCompatibility
+
+#print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.setIntegral_residualGaussianLikelihood_eq_gaussianWeighted_volume
+#print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.setIntegral_test_mul_residualGaussianLikelihood_eq_gaussianWeighted_volume
