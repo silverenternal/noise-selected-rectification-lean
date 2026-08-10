@@ -132,6 +132,80 @@ theorem residualEvidence_pos
   simpa [VPSP.P1EnergyGapPosteriorTail.energyGapEvidence,
     VPSP.P1EnergyGapComplement.energyGapLikelihood] using hpositive
 
+/-- The actual normalized finite-noise residual weight. It is defined from
+the full ambient evidence, never from a selected cell. -/
+def residualPosteriorWeight
+    (data : NSRSFibreSkeleton d m ι) (mu : Measure (NSRSAmbient d))
+    (epsilon : ℝ) (x : NSRSAmbient d) : ℝ :=
+  residualGaussianLikelihood data epsilon x /
+    VPSP.P1EnergyGapPosteriorTail.energyGapEvidence mu (residualEnergy data) epsilon
+
+theorem residualPosteriorWeight_nonneg
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) (x : NSRSAmbient d) :
+    0 ≤ residualPosteriorWeight data mu epsilon x := by
+  unfold residualPosteriorWeight
+  exact div_nonneg (Real.exp_nonneg _)
+    (residualEvidence_pos data hclean mu hepsilon).le
+
+theorem integrable_residualPosteriorWeight
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    Integrable (residualPosteriorWeight data mu epsilon) mu := by
+  unfold residualPosteriorWeight
+  have hintegrable : Integrable (residualGaussianLikelihood data epsilon) mu := by
+    rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+    exact VPSP.P1EnergyGapPosteriorTail.integrable_energyGapLikelihood mu
+      (measurable_residualEnergy data hclean) (residualEnergy_nonneg data) hepsilon
+  exact hintegrable.div_const _
+
+theorem integral_residualPosteriorWeight_eq_one
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    (∫ x, residualPosteriorWeight data mu epsilon x ∂mu) = 1 := by
+  unfold residualPosteriorWeight
+  rw [MeasureTheory.integral_div]
+  unfold VPSP.P1EnergyGapPosteriorTail.energyGapEvidence
+  rw [← residualGaussianLikelihood_eq_energyGapLikelihood]
+  exact div_self (residualEvidence_pos data hclean mu hepsilon).ne'
+
+/-- The true finite-noise NSR-S posterior law. It is a normalized
+withDensity measure over the actual prior; it does not assume a limiting law
+or a selected-core proxy. -/
+def residualPosteriorMeasure
+    (data : NSRSFibreSkeleton d m ι) (mu : Measure (NSRSAmbient d))
+    (epsilon : ℝ) : Measure (NSRSAmbient d) :=
+  mu.withDensity (fun x => ENNReal.ofReal (residualPosteriorWeight data mu epsilon x))
+
+theorem residualPosteriorMeasure_univ
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    residualPosteriorMeasure data mu epsilon Set.univ = 1 := by
+  unfold residualPosteriorMeasure
+  rw [MeasureTheory.withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+    ← MeasureTheory.ofReal_integral_eq_lintegral_ofReal
+      (integrable_residualPosteriorWeight data hclean mu hepsilon)
+      (Filter.Eventually.of_forall
+        (residualPosteriorWeight_nonneg data hclean mu hepsilon)),
+    integral_residualPosteriorWeight_eq_one data hclean mu hepsilon]
+  norm_num
+
+theorem residualPosteriorMeasure_isProbability
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    IsProbabilityMeasure (residualPosteriorMeasure data mu epsilon) :=
+  ⟨residualPosteriorMeasure_univ data hclean mu hepsilon⟩
+
 end GaussianPriorCompatibility
 
 end
@@ -141,3 +215,4 @@ end VPSP.P2NSRSGaussianPriorCompatibility
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.setIntegral_residualGaussianLikelihood_eq_gaussianWeighted_volume
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.setIntegral_test_mul_residualGaussianLikelihood_eq_gaussianWeighted_volume
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.residualEvidence_pos
+#print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.residualPosteriorMeasure_isProbability

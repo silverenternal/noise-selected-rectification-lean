@@ -48,6 +48,12 @@ strictly positive exponential and hence its integrable full-space integral is
 positive.  This is finite-noise well-definedness, not the small-noise evidence
 order needed for selection.
 
+The same module now packages this normalized weight as the actual finite-noise
+withDensity posterior measure and proves that it has total mass one for every
+positive noise level. This does not assert a limit or choose a selected
+component; it simply closes the finite-noise object that N3 will later show
+converges.
+
 ## N1/N2 proof route (atomic, not a black-box coarea claim)
 
 1. On one compact owned inverse-product cell, use the already formalized
