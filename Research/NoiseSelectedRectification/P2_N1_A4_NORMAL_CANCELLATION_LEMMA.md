@@ -44,6 +44,18 @@ with the checked frozen/true kernel equality. Let
  \quad J_F(u)=\operatorname{normDet}(DF(\tau(u))|_{N_u}). \tag{C2}
 \]
 
+For the metric-coherent `WithLp 2` inverse used by the square-COV node, the
+same C1 transition is now a separately checked interface rather than an
+implicit transport from the raw product chart.  The theorem
+`range_fderiv_localInverse_tangentBlock_eq_forward_ker_of_kernel_eq` takes
+the literal same-point equality \(\ker DR(z)=\ker DF(z)\) and returns
+equality of the Euclidean inverse tangent block with \(\ker DF(z)\); its
+companion
+`fderiv_forward_comp_fderiv_localInverse_tangentBlock_eq_zero_of_kernel_eq`
+proves the corresponding \(DF\,D_u\Xi=0\).  Thus the C4 calculation below
+may use true forward tangency, but it still must establish the normal metric
+factor and its analytic integral on the **same** cell.
+
 All factors are positive after the existing local shrinking. Then
 
 \[
