@@ -30,14 +30,9 @@ noncomputable def normalTangentBlockEquiv
     (B : E →L[ℝ] G) (hsubmersion : B.toLinearMap.range = ⊤)
     (tangentEquiv : K ≃L[ℝ] B.toLinearMap.ker) :
     WithLp 2 (G × K) ≃L[ℝ]
-      WithLp 2 (canonicalNormalSpace B × B.toLinearMap.ker) := by
-  let normalEquiv : G ≃L[ℝ] canonicalNormalSpace B :=
-    (canonicalNormalRestrictionEquiv B hsubmersion).symm.toContinuousLinearEquiv
-  let rawBlock : (G × K) ≃L[ℝ] (canonicalNormalSpace B × B.toLinearMap.ker) :=
-    normalEquiv.prodCongr tangentEquiv
-  exact ((WithLp.prodContinuousLinearEquiv 2 ℝ G K).trans rawBlock).trans
-    (WithLp.prodContinuousLinearEquiv 2 ℝ (canonicalNormalSpace B)
-      B.toLinearMap.ker).symm
+      WithLp 2 (canonicalNormalSpace B × B.toLinearMap.ker) :=
+  ((((canonicalNormalRestrictionEquiv B hsubmersion).symm).prodCongr
+    tangentEquiv.toLinearEquiv).withLpCongr 2).toContinuousLinearEquiv
 
 /-- Ambient action of the normal/tangent block equivalence. -/
 theorem canonicalResidualNormalKernelAssembly_normalTangentBlockEquiv_apply
@@ -52,7 +47,7 @@ theorem canonicalResidualNormalKernelAssembly_normalTangentBlockEquiv_apply
         ((canonicalNormalRestrictionEquiv B hsubmersion).symm g : E) +
           (tangentEquiv k : E) := by
   rw [canonicalResidualNormalKernelAssembly_apply]
-  simp [normalTangentBlockEquiv, ContinuousLinearEquiv.prodCongr_apply]
+  simp [normalTangentBlockEquiv]
 
 /-- Exact C3 factorisation.  The hypotheses are precisely the live C6 normal
 and tangent block identities for a local inverse derivative. -/

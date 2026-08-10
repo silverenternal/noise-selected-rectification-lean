@@ -1,6 +1,7 @@
 import Research.NoiseSelectedRectification.P2NSRSEuclideanInverseRegularity
 import Research.NoiseSelectedRectification.P2NSRSFrozenGramProjection
 import Research.NoiseSelectedRectification.P2NSRSInverseVolumeFactorisation
+import Research.NoiseSelectedRectification.P2NSRSInverseBlockVolume
 
 /-!
 # Pointwise inverse differential for Euclidean NSR-S coordinates
@@ -23,6 +24,7 @@ open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSEuclideanProductCoordinate
 open VPSP.P2NSRSFrozenGramProjection
 open VPSP.P2NSRSInverseVolumeFactorisation
+open VPSP.P2NSRSInverseBlockVolume
 
 noncomputable section
 
@@ -647,6 +649,149 @@ theorem fderiv_localInverse_eq_normalTangentShear
     intro k
     exact (fderivLocalInverseTangentEquiv_apply_coe data hclean x q hq hlocal hc1 k).symm
 
+/-- Metric-Jacobian form of the actual C3 factorisation.  This is a local
+linear statement only: the remaining analytic work is to identify the
+tangent factor by the fixed-slice area formula and dominate its noncompact
+assembly by the one intrinsic budget. -/
+theorem normDet_fderiv_localInverse_eq_normalInverse_mul_tangent
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) :
+    let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+    let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x q
+    let B := fderiv ℝ (derivativeRangeResidual data.forward x) z
+    let L := (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q).comp
+      (euclideanProductInl ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    let hsubmersion : B.toLinearMap.range = ⊤ :=
+      LinearMap.range_eq_top.mpr (fun a => ⟨L a, by
+        have hright := fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
+          data hclean x q hq hlocal hc1
+        have happly := congrArg (fun T : (fderiv ℝ data.forward x).toLinearMap.range →L[ℝ]
+            (fderiv ℝ data.forward x).toLinearMap.range => T a) hright
+        simpa [B, L, ContinuousLinearMap.comp_apply] using happly⟩)
+    let tangentEquiv := fderivLocalInverseTangentEquiv data hclean x q hq hlocal hc1
+    let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q
+    D.toLinearMap.normDet =
+      (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+        B hsubmersion).symm.toLinearMap.normDet *
+        tangentEquiv.toContinuousLinearMap.toLinearMap.normDet := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x q
+  let B := fderiv ℝ (derivativeRangeResidual data.forward x) z
+  let L := (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q).comp
+    (euclideanProductInl ((fderiv ℝ data.forward x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+  have hright : B.comp L = ContinuousLinearMap.id ℝ _ := by
+    dsimp [B, L, z]
+    rw [← ContinuousLinearMap.comp_assoc]
+    exact fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
+      data hclean x q hq hlocal hc1
+  have hsubmersion : B.toLinearMap.range = ⊤ := by
+    apply LinearMap.range_eq_top.mpr
+    intro a
+    exact ⟨L a, by
+      have happly := congrArg (fun T : (fderiv ℝ data.forward x).toLinearMap.range →L[ℝ]
+          (fderiv ℝ data.forward x).toLinearMap.range => T a) hright
+      simpa [ContinuousLinearMap.comp_apply] using happly⟩
+  let tangentEquiv := fderivLocalInverseTangentEquiv data hclean x q hq hlocal hc1
+  let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q
+  apply normDet_inverseDerivative_eq_normalInverse_mul_tangent B L hsubmersion hright tangentEquiv D
+  · rfl
+  · apply ContinuousLinearMap.ext
+    intro k
+    exact (fderivLocalInverseTangentEquiv_apply_coe data hclean x q hq hlocal hc1 k).symm
+
+/-- The reciprocal normal-Gram version of the local C3 Jacobian identity.
+Together with the fixed-slice metric Jacobian, this is the exact local
+`J_tangent / J_residual` coefficient; no normal coefficient is frozen. -/
+theorem normDet_fderiv_localInverse_eq_inv_normalGram_mul_tangent
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) :
+    let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+    let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x q
+    let B := fderiv ℝ (derivativeRangeResidual data.forward x) z
+    let L := (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q).comp
+      (euclideanProductInl ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    let hsubmersion : B.toLinearMap.range = ⊤ :=
+      LinearMap.range_eq_top.mpr (fun a => ⟨L a, by
+        have hright := fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
+          data hclean x q hq hlocal hc1
+        have happly := congrArg (fun T : (fderiv ℝ data.forward x).toLinearMap.range →L[ℝ]
+            (fderiv ℝ data.forward x).toLinearMap.range => T a) hright
+        simpa [B, L, ContinuousLinearMap.comp_apply] using happly⟩)
+    let tangentEquiv := fderivLocalInverseTangentEquiv data hclean x q hq hlocal hc1
+    let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q
+    D.toLinearMap.normDet =
+      (VPSP.P1RectangularNormalGram.normalGramFactor
+        (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction B))⁻¹ *
+        tangentEquiv.toContinuousLinearMap.toLinearMap.normDet := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let z := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x q
+  let B := fderiv ℝ (derivativeRangeResidual data.forward x) z
+  let L := (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q).comp
+    (euclideanProductInl ((fderiv ℝ data.forward x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+  have hright : B.comp L = ContinuousLinearMap.id ℝ _ := by
+    dsimp [B, L, z]
+    rw [← ContinuousLinearMap.comp_assoc]
+    exact fderiv_derivativeRangeResidual_comp_fderiv_localInverse_comp_inl_eq_id
+      data hclean x q hq hlocal hc1
+  have hsubmersion : B.toLinearMap.range = ⊤ := by
+    apply LinearMap.range_eq_top.mpr
+    intro a
+    exact ⟨L a, by
+      have happly := congrArg (fun T : (fderiv ℝ data.forward x).toLinearMap.range →L[ℝ]
+          (fderiv ℝ data.forward x).toLinearMap.range => T a) hright
+      simpa [ContinuousLinearMap.comp_apply] using happly⟩
+  let tangentEquiv := fderivLocalInverseTangentEquiv data hclean x q hq hlocal hc1
+  let D := fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x) q
+  change D.toLinearMap.normDet =
+    (VPSP.P1RectangularNormalGram.normalGramFactor
+      (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestriction B))⁻¹ *
+      tangentEquiv.toContinuousLinearMap.toLinearMap.normDet
+  calc
+    D.toLinearMap.normDet =
+        (VPSP.P1FiniteDimensionalSubmersionNormal.canonicalNormalRestrictionEquiv
+          B hsubmersion).symm.toLinearMap.normDet *
+          tangentEquiv.toContinuousLinearMap.toLinearMap.normDet := by
+      apply normDet_inverseDerivative_eq_normalInverse_mul_tangent
+        B L hsubmersion hright tangentEquiv D
+      · rfl
+      · apply ContinuousLinearMap.ext
+        intro k
+        exact (fderivLocalInverseTangentEquiv_apply_coe data hclean x q hq hlocal hc1 k).symm
+    _ = _ := by
+      rw [normDet_intrinsicNormalInverse_eq_inv_normalGram B L hsubmersion hright]
+
 /-- Both inverse differential identities hold throughout one literal-owned
 Euclidean ball, not only at its centre.  The radius is selected by intersecting
 the independently derived owned C¹ ball with the genuine inverse/chart germ
@@ -740,4 +885,6 @@ end VPSP.P2NSRSEuclideanInverseDifferential
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_derivativeRangeResidual_comp_projected_normalInverse_eq_id
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_projected_normalInverse_eq_intrinsic_normalInverse
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_localInverse_eq_normalTangentShear
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.normDet_fderiv_localInverse_eq_normalInverse_mul_tangent
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.normDet_fderiv_localInverse_eq_inv_normalGram_mul_tangent
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.exists_owned_euclideanLocalInverseDifferentialBall

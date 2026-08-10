@@ -313,9 +313,21 @@ assembly.  Both \(\mathcal A_B\) and \(\operatorname{Shear}_{S}\) already
 have checked unit metric Jacobian.  No selection of a complement, frame, or
 auxiliary atlas remains in this step.
 
-The only remaining C3 factor is the metric Jacobian of the normal/tangent
-block equivalence \(N_B^{-1}\times T\), followed separately by the
-fixed-slice area and noncompact-domination arguments.
+The metric-volume calculation is now closed as well.  The source and target
+of \(N_B^{-1}\times T\) are first closed by explicit standard-orthonormal-
+basis isometries, each with checked unit metric Jacobian.  The resulting
+`WithLp 2` endomorphism is conjugate to a raw block product, so its determinant
+is the product of the two closed block determinants.  Lean then obtains
+
+\[
+ \operatorname{normDet}D\Xi(q)
+ =J_R(q)^{-1}\,\operatorname{normDet}T_q.
+\]
+
+This is `normDet_fderiv_localInverse_eq_inv_normalGram_mul_tangent`.  The
+remaining work is therefore analytic rather than linear-algebraic: the
+injective fixed-slice area formula identifies the tangential factor with
+Hausdorff density, and the N2 budget must dominate the noncompact assembly.
 
 The following remain explicit external analytic applications:
 
