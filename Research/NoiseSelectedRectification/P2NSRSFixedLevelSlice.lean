@@ -29,6 +29,7 @@ open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSStratumOwnership
 open VPSP.P2NSRSInverseProductOwnership
+open VPSP.P2NSRSEuclideanProductCoordinate
 
 noncomputable section
 
@@ -625,6 +626,27 @@ theorem rankSelectedOrthogonalProductChart_symm_derivative_apply_block
     _ = (rankSelectedNormalRestrictionEquiv f x).symm q + k := by
       rfl
 
+/-- The same base inverse block identity in the explicit Euclidean product
+coordinate used by normal-volume calculations.  This is not a raw-product
+norm rewrite: the `WithLp 2` transport is applied explicitly before the
+existing normal/tangent block formula is used. -/
+theorem euclideanRankSelectedProductDerivativeEquiv_symm_apply_block
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (q : (fderiv ℝ f x).toLinearMap.range)
+    (k : (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :
+    (euclideanRankSelectedProductDerivativeEquiv f hf x).symm
+      (WithLp.toLp 2 (q, k)) =
+        (rankSelectedNormalRestrictionEquiv f x).symm q + k := by
+  change (rankSelectedOrthogonalProductDerivativeEquiv f hf x).symm
+      ((WithLp.prodContinuousLinearEquiv 2 ℝ
+        ((fderiv ℝ f x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker))
+        (WithLp.toLp 2 (q, k))) = _
+  simpa using rankSelectedOrthogonalProductChart_symm_derivative_apply_block f hf x q k
+
 /-- Every owned regular stratum point has a derived compact tangent cell on
 which the fixed-target inverse slice is Borel-domain, Lipschitz, injective,
 and takes values in the literal stratum.  The chart validity and radius are
@@ -1027,3 +1049,4 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_neighborhood_lipschitzOnWith_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_block
+#print axioms VPSP.P2NSRSFixedLevelSlice.euclideanRankSelectedProductDerivativeEquiv_symm_apply_block

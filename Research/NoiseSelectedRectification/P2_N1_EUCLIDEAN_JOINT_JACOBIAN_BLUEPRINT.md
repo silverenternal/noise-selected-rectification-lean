@@ -26,7 +26,13 @@ Lipschitz, literally stratum-owned physical cell into that target.
   and the normal inverse-volume factor is the reciprocal normal Gram.  The
   remaining statement is to factor the **full nonlinear joint chart**
   derivative in the transported Euclidean coordinate, rather than merely its
-  base derivative.
+  base derivative.  `euclideanRankSelectedProductDerivativeEquiv_symm_apply_block`
+  now records the entire base inverse block directly in `WithLp 2`:
+  \[
+    D\Xi_x(0)(q,k)=(DF_x|_{N_x})^{-1}q+k.
+  \]
+  This prevents a raw-product coordinate from re-entering the subsequent
+  determinant calculation.
 * **J2 (closed local comparison):** the frozen-to-intrinsic normal factor is
   now handled without a moving frame.  `P2NSRSFrozenGramProjection` proves
   its same-point projector identity, its positive-cell reciprocal Gram
