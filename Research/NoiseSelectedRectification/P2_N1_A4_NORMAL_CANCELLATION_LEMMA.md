@@ -282,6 +282,28 @@ actual Gram-projected C6 right inverse, this remainder is killed by the live
 residual derivative.  It therefore has a canonical codomain in the checked
 tangent kernel; no off-diagonal component is being assumed away.
 
+This is now carried through to the exact shear parameter.  The checked map
+`rightInverseTangentRemainder` has codomain `ker B`, and, for the actual
+tangent equivalence (T:K\simeq\ker B),
+`rightInverseShearParameter` is precisely
+
+\[
+  S=T^{-1}\bigl(L-P_NL\bigr):R\longrightarrow K.
+\]
+
+The theorem `rightInverse_eq_normalInverse_add_tangentShear` proves the
+literal identity
+
+\[
+  Lr=N_R^{-1}r+T(Sr).
+\]
+
+Thus the off-diagonal entry is now a concrete, live-derived map.  The next
+atom is only the composition equality putting this (S) into the already
+proved unit-volume shear ((r,k)\mapsto(r,Sr+k)), then the independent
+block-determinant calculation.  No selection of a complement, frame, or
+auxiliary atlas remains in this step.
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;
