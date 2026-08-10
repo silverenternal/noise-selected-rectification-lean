@@ -22,7 +22,9 @@ introduces the explicit `WithLp 2` transport.  It kernel-checks the
 normal--tangent Pythagorean identity in that transported target.  Every
 Jacobian, normal Gaussian integral and Fubini statement below refers to this
 Euclidean transport; treating the raw max-norm chart as if it already had
-that metric is invalid.
+that metric is invalid.  The transported nonlinear coordinate has the
+strict derivative of the existing IFT coordinate, so this correction does not
+add a caller-supplied regularity assumption.
 
 ## The one-cell calculation
 

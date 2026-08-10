@@ -1,5 +1,6 @@
 import Research.NoiseSelectedRectification.P1CleanStratumLocalRecognition
 import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
 /-!
 # Euclidean rank-selected product coordinates
@@ -38,6 +39,42 @@ noncomputable def euclideanRankSelectedProductDerivative
     ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm.toContinuousLinearMap.comp
       (rankSelectedOrthogonalProductDerivative f hf x)
 
+/-- The actual rank-selected residual/tangent coordinate, transported to the
+Euclidean product used by normal Gaussian integration.  The underlying fibre
+recognition is unchanged from the IFT coordinate; `WithLp.toLp` only changes
+the normed target structure. -/
+noncomputable def euclideanRankSelectedProductCoordinate
+    (f : E → F) (_hf : ContDiff ℝ 1 f) (x z : E) :
+    WithLp 2
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :=
+  WithLp.toLp 2
+    (derivativeRangeResidual f x z,
+      orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (z - x))
+
+omit [FiniteDimensional ℝ F] in
+/-- The Euclideanised coordinate has the transported actual strict derivative
+at its selected base point; no new differentiability field is supplied. -/
+theorem hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    HasStrictFDerivAt (euclideanRankSelectedProductCoordinate f hf x)
+      (euclideanRankSelectedProductDerivative f hf x) x := by
+  let transport :
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) →L[ℝ]
+      WithLp 2
+        ((fderiv ℝ f x).toLinearMap.range ×
+          (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :=
+    (WithLp.prodContinuousLinearEquiv 2 ℝ
+      ((fderiv ℝ f x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm.toContinuousLinearMap
+  change HasStrictFDerivAt
+    (transport ∘ fun z => (derivativeRangeResidual f x z,
+      orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (z - x)))
+    (transport.comp (rankSelectedOrthogonalProductDerivative f hf x)) x
+  exact transport.hasStrictFDerivAt.comp x
+    (hasStrictFDerivAt_rankSelectedOrthogonalProductCoordinate f hf x)
+
 omit [FiniteDimensional ℝ F] in
 /-- In the explicit Euclidean target, the actual derivative separates normal
 and tangent directions with the Pythagorean metric identity.  This is false
@@ -66,4 +103,6 @@ end
 end VPSP.P2NSRSEuclideanProductCoordinate
 
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivative
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinate
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.sq_norm_euclideanRankSelectedProductDerivative_normal_add_tangent
