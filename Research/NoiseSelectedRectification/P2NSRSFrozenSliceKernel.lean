@@ -25,6 +25,7 @@ open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSFixedLevelSlice
 open VPSP.P2NSRSStratumOwnership
+open VPSP.P2NSRSInverseProductOwnership
 
 noncomputable section
 
@@ -311,6 +312,191 @@ theorem fderiv_forward_apply_eq_zero_of_rankSelectedChart_first_zero
   exact forward_apply_eq_zero_of_frozen_first_derivative_zero
     f chart chart.symm a u c hforward hH hleft hvalue w hw
 
+/-- The first differential block of the literal rank-selected chart is
+exactly the differential of the frozen derivative-range residual.  This is
+an equality of derivatives at the *live* point, rather than an identification
+of the frozen residual with the original nonlinear residual. -/
+theorem fst_fderiv_rankSelectedOrthogonalProductChart_apply
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x z w : E) :
+    (fderiv ℝ (rankSelectedOrthogonalProductChart f hf x) z w).1 =
+      fderiv ℝ (derivativeRangeResidual f x) z w := by
+  rw [← rankSelectedProductCoordinate_eq_chart f hf x]
+  rw [fderiv_rankSelectedProductCoordinate f hf x z]
+  rfl
+
+/-- At every live point, differentiating the frozen projected residual means
+composing the live forward derivative with the projection fixed at the cell
+base.  Unlike the same statement at the base point, this keeps the
+nonlinearity of `fderiv f z` visible. -/
+theorem fderiv_frozenDerivativeRangeResidual_at
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x z : E) :
+    fderiv ℝ (derivativeRangeResidual f x) z =
+      (derivativeRangeProjection (fderiv ℝ f x)).comp (fderiv ℝ f z) := by
+  change fderiv ℝ (fun y => derivativeRangeProjection (fderiv ℝ f x) (f y)) z = _
+  have hforward : HasFDerivAt f (fderiv ℝ f z) z :=
+    ((hf.differentiable one_ne_zero) z).hasFDerivAt
+  have hprojection : HasFDerivAt (derivativeRangeProjection (fderiv ℝ f x))
+      (derivativeRangeProjection (fderiv ℝ f x)) (f z) :=
+    (derivativeRangeProjection (fderiv ℝ f x)).hasFDerivAt
+  exact (hprojection.comp z hforward).fderiv
+
+/-- The projection direction of the frozen/live kernel comparison is formal:
+every true derivative-kernel vector is also killed by the residual frozen at
+the cell base. -/
+theorem frozenDerivativeRangeResidual_apply_eq_zero_of_forward_apply_eq_zero
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x z w : E)
+    (hw : fderiv ℝ f z w = 0) :
+    fderiv ℝ (derivativeRangeResidual f x) z w = 0 := by
+  rw [fderiv_frozenDerivativeRangeResidual_at f hf x z]
+  simp [hw]
+
+/-- The abstract frozen-kernel bridge is realized on one actual NSR-S owned
+product ball.  On the distinguished fixed residual slice, every vector whose
+first frozen-chart derivative vanishes is killed by the true forward
+derivative.  The proof uses the same derived ball for target membership,
+literal ownership, nonzero ambient determinant, and inverse regularity. -/
+theorem exists_owned_rankSelectedChart_firstKernel_subset_forwardKernel_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        ∀ w : NSRSAmbient d,
+          (fderiv ℝ (rankSelectedOrthogonalProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x)
+            ((rankSelectedOrthogonalProductChart data.forward
+              (hclean.1.of_le (by norm_num)) x).symm
+                ((rankSelectedOrthogonalProductChart data.forward
+                  (hclean.1.of_le (by norm_num)) x x).1, u)) w).1 = 0 →
+          fderiv ℝ data.forward
+            ((rankSelectedOrthogonalProductChart data.forward
+              (hclean.1.of_le (by norm_num)) x).symm
+                ((rankSelectedOrthogonalProductChart data.forward
+                  (hclean.1.of_le (by norm_num)) x x).1, u)) w = 0 := by
+  rcases exists_owned_c1_inverseProductBall data hclean howner alpha hx target_to_ambient with
+    ⟨r, hr, htarget, howned, hregular⟩
+  let chart := rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x
+  let a := (chart x).1
+  refine ⟨r, hr, ?_⟩
+  intro u hu w hw
+  have hq : (a, u) ∈ Metric.ball (chart x).1 r ×ˢ Metric.ball (chart x).2 r := by
+    exact ⟨Metric.mem_ball.mpr (by simpa [a] using hr), hu⟩
+  have htarget_q : (a, u) ∈ chart.target := htarget hq
+  have hdet_q : (fderiv ℝ
+      (ambientizedRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x target_to_ambient)
+      (chart.symm (a, u))).det ≠ 0 := (hregular (a, u) hq).1
+  have hlocal_u : ∀ᶠ v in 𝓝 u, v ∈ Metric.ball (chart x).2 r :=
+    Metric.isOpen_ball.mem_nhds hu
+  have hvalue : (fun v => data.forward (chart.symm (a, v))) =ᶠ[𝓝 u]
+      fun _ => data.target := by
+    filter_upwards [hlocal_u] with v hv
+    have hqv : (a, v) ∈ Metric.ball (chart x).1 r ×ˢ Metric.ball (chart x).2 r := by
+      exact ⟨Metric.mem_ball.mpr (by simpa [a] using hr), hv⟩
+    have hstratum : chart.symm (a, v) ∈ data.stratum alpha := by
+      apply (howned (a, v) hqv).mpr
+      change (chart x).1 = derivativeRangeProjection (fderiv ℝ data.forward x)
+        (data.forward x)
+      rw [rankSelectedOrthogonalProductChart_fst]
+    exact forward_eq_target_of_mem_stratum data alpha hstratum
+  exact fderiv_forward_apply_eq_zero_of_rankSelectedChart_first_zero
+    data.forward (hclean.1.of_le (by norm_num)) x target_to_ambient a u data.target
+    htarget_q hdet_q hvalue w hw
+
+/-- On the same owned NSR-S ball, the actual kernel of the frozen
+derivative-range residual is contained in the kernel of the true derivative.
+Together with the immediate projection direction, this is the nontrivial
+local half of the frozen-versus-true kernel comparison. -/
+theorem exists_owned_frozenResidualKernel_subset_forwardKernel_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        ∀ w : NSRSAmbient d,
+          fderiv ℝ (derivativeRangeResidual data.forward x)
+            ((rankSelectedOrthogonalProductChart data.forward
+              (hclean.1.of_le (by norm_num)) x).symm
+                ((rankSelectedOrthogonalProductChart data.forward
+                  (hclean.1.of_le (by norm_num)) x x).1, u)) w = 0 →
+          fderiv ℝ data.forward
+            ((rankSelectedOrthogonalProductChart data.forward
+              (hclean.1.of_le (by norm_num)) x).symm
+                ((rankSelectedOrthogonalProductChart data.forward
+                  (hclean.1.of_le (by norm_num)) x x).1, u)) w = 0 := by
+  rcases exists_owned_rankSelectedChart_firstKernel_subset_forwardKernel_ball
+    data hclean howner alpha hx target_to_ambient with ⟨r, hr, hball⟩
+  refine ⟨r, hr, ?_⟩
+  intro u hu w hw
+  apply hball u hu w
+  rw [fst_fderiv_rankSelectedOrthogonalProductChart_apply]
+  exact hw
+
+/-- The fixed residual and the true forward map have the same differential
+kernel on one literally owned NSR-S fixed-slice ball.  The nontrivial
+direction uses the local original-fibre identity; the reverse direction is
+the frozen range projection.  This is a kernel statement only: it does not
+identify their positive-cell normal Gram factors. -/
+theorem exists_owned_frozenResidualKernel_iff_forwardKernel_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        ∀ w : NSRSAmbient d,
+          fderiv ℝ (derivativeRangeResidual data.forward x)
+            ((rankSelectedOrthogonalProductChart data.forward
+              (hclean.1.of_le (by norm_num)) x).symm
+                ((rankSelectedOrthogonalProductChart data.forward
+                  (hclean.1.of_le (by norm_num)) x x).1, u)) w = 0 ↔
+          fderiv ℝ data.forward
+            ((rankSelectedOrthogonalProductChart data.forward
+              (hclean.1.of_le (by norm_num)) x).symm
+                ((rankSelectedOrthogonalProductChart data.forward
+                  (hclean.1.of_le (by norm_num)) x x).1, u)) w = 0 := by
+  rcases exists_owned_frozenResidualKernel_subset_forwardKernel_ball
+    data hclean howner alpha hx target_to_ambient with ⟨r, hr, hball⟩
+  refine ⟨r, hr, ?_⟩
+  intro u hu w
+  constructor
+  · exact hball u hu w
+  · exact frozenDerivativeRangeResidual_apply_eq_zero_of_forward_apply_eq_zero
+      data.forward (hclean.1.of_le (by norm_num)) x _ w
+
 /-- At the selected slice base, an owned local stratum makes the true forward
 map locally constant along the slice.  Hence the base tangent block belongs
 to the true `DF` kernel.  This is an F-side statement; no nonlinear coarea
@@ -403,3 +589,5 @@ end VPSP.P2NSRSFrozenSliceKernel
 #print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_on_ball
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_rankSelectedOrthogonalProductChart_comp_fderiv_symm_eq_id
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_rankSelectedOrthogonalProductChart_symm_comp_fderiv_eq_id
+#print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_frozenDerivativeRangeResidual_at
+#print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_frozenResidualKernel_iff_forwardKernel_ball

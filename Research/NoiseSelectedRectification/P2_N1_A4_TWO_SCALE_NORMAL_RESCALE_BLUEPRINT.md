@@ -154,26 +154,36 @@ fixed-level slice, and (iii) vanishing first frozen-coordinate derivative to
 prove \(DF(z)w=0\).  Its concrete rank-selected-chart specialization keeps
 the determinant, target membership, literal-fibre equality, and first-block
 kernel condition all explicit.  The remaining task is therefore not a new
-chain-rule argument: NSR-S must return one owned finite-head cell carrying
-those four live facts simultaneously, then prove the Gram modulus on its
-refinements.
-It is deliberately only this inclusion: equality of the two kernels, rank
-stability of the frozen residual, and the resulting finite-head Gram modulus
-remain the next J2 theorem, rather than being inferred from a base-point
-calculation.
+chain-rule argument.  NSR-S now materialises one derived ball carrying those
+four facts simultaneously: `exists_owned_rankSelectedChart_firstKernel_subset_forwardKernel_ball` obtains target membership,
+literal ownership, nonzero ambient determinant, and inverse `C¹` regularity
+on the same ball.  The first derivative block of the chart is formally the
+live derivative of the frozen range residual.  Combining the resulting
+nontrivial inclusion with the fixed-projection direction proves, on that
+same ball,
+
+\[
+  DR_x(z)w=0 \quad\Longleftrightarrow\quad DF(z)w=0.
+\]
+
+This closes the local kernel-equality/rank-stability atom without claiming a
+positive-cell equality of Jacobian factors.  The remaining J2 theorem is the
+quantitative finite-head comparison of the frozen and intrinsic normal Gram
+factors under cell refinement; the kernel-level exterior-product form is a
+useful strengthening, not a substitute for that comparison.
 
 **Formal sublemma package.**  The next J2 Lean file must establish, on a
 named owned inverse product cell:
 
-1. `ker (D R_i z) = ker (D F z)` by differentiating the fixed-slice curve;
-2. equality of the corresponding normal subspaces and finite ranks;
-3. a compact-cell modulus for the two normal Gram factors from continuity of
+1. use the checked kernel equality to identify the corresponding normal
+   subspaces and finite ranks;
+2. derive a compact-cell modulus for the two normal Gram factors from continuity of
    `fderiv` and the fixed projection `P_{x_i}`.
 
-Items 1–2 are geometric consequences of existing F-side local recognition;
-item 3 is the only quantitative refinement.  If item 1 cannot be realised
-from the literal ownership equivalence, the general NSR-S class is too weak
-and must be narrowed rather than supplied a rank-stability axiom.
+The geometric kernel step is now a consequence of existing F-side local
+recognition.  The Gram modulus is the only remaining quantitative refinement;
+it must be derived on a finite head rather than supplied as a rank-stability
+field.
 
 ## Required two-scale order
 

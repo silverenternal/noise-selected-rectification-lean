@@ -133,7 +133,7 @@ theorem exists_owned_c1_inverseTangentSlice_ball
   constructor
   · exact hstratum.mpr (by
       rw [rankSelectedOrthogonalProductChart_fst])
-  · have hcomp := hinverse.comp u hinsert
+  · have hcomp := hinverse.2.comp u hinsert
     change ContDiffAt ℝ 1 (fun v => chart.symm ((chart x).1, v)) u
     rw [rankSelectedOrthogonalProductChart_fst]
     exact hcomp

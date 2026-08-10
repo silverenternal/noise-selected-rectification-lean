@@ -29,6 +29,30 @@ open VPSP.P2NSRSStratumOwnership
 
 noncomputable section
 
+/-- The two pointwise facts needed by downstream fixed-level and frozen-kernel
+arguments are kept together: the actual ambientized chart determinant is
+nonzero and the literal inverse chart is `C¹` at the same coordinate point.
+This is derived evidence, not a chart regularity field supplied to NSR-S. -/
+def HasOwnedInverseProductRegularity
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (q : ((fderiv ℝ data.forward x).toLinearMap.range ×
+      (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) : Prop :=
+  (fderiv ℝ
+    (ambientizedRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x target_to_ambient)
+    ((rankSelectedOrthogonalProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).symm q)).det ≠ 0 ∧
+    ContDiffAt ℝ 1
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x).symm q
+
 /-- The actual inverse rank-selected chart has a literal-stratum-owned local
 product ball.  The normal coordinate is the frozen derivative-range residual
 at the selected base point; no projection surrogate or arbitrary measurable
@@ -124,9 +148,7 @@ theorem exists_owned_c1_inverseProductBall
             (hclean.1.of_le (by norm_num)) x x).1 r ×ˢ
           Metric.ball (rankSelectedOrthogonalProductChart data.forward
             (hclean.1.of_le (by norm_num)) x x).2 r),
-        ContDiffAt ℝ 1
-          (rankSelectedOrthogonalProductChart data.forward
-            (hclean.1.of_le (by norm_num)) x).symm q := by
+        HasOwnedInverseProductRegularity data hclean x target_to_ambient q := by
   let chart := rankSelectedOrthogonalProductChart data.forward
     (hclean.1.of_le (by norm_num)) x
   rcases exists_local_stratum_recognition data hclean howner alpha hx with
@@ -179,8 +201,9 @@ theorem exists_owned_c1_inverseProductBall
   · intro q hq
     rw [ball_prod_same] at hq
     have hq_all := hball hq
-    exact contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
-      data.forward (hclean.1.of_le (by norm_num)) x target_to_ambient q hq_all.2 hq_all.1.2
+    exact ⟨hq_all.1.2,
+      contDiffAt_rankSelectedOrthogonalProductChart_symm_of_ambientDet_ne_zero
+        data.forward (hclean.1.of_le (by norm_num)) x target_to_ambient q hq_all.2 hq_all.1.2⟩
 
 /-- The local inverse product coordinates can be made simultaneously compact,
 Borel, Lipschitz, chart-valid, and literally stratum-owned.  This is the
