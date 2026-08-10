@@ -47,8 +47,8 @@ inside a statement named `coarea`.
    concrete Lusin--Souslin input: the tangential domain is compact Borel and
    the actual slice is Lipschitz (hence continuous) and injective there.  This
    is a definition/ownership/measurability node, not an area claim.
-2. **A2 — derivative-block identity — base block and strict secant control
-   closed; cellwise Gram pending.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
+2. **A2 — derivative-block identity and cellwise metric-Jacobian control —
+   closed.** `P2NSRSFixedLevelSlice` now derives the Fréchet derivative of
    `tau` by composing the strict inverse-chart derivative with the frozen
    residual-coordinate insertion.  At its base it proves that this derivative
    sends every intrinsic tangent coordinate to the same ambient tangent vector
@@ -63,14 +63,18 @@ inside a statement named `coarea`.
    Its companion block theorem separates the inverse normal block from that
    literal tangent inclusion.  Thus there is no hidden base tangential factor,
    and the reciprocal normal orientation is explicit.
-   What remains is the *nonlinear cellwise* tangential Gram/Jacobian (or the
-   corresponding area-formula statement) on a whole compact slice.  That
-   statement must retain the tangent factor explicitly; it may not replace it
-   by the ambient determinant or by `normalGram` alone.
-3. **A3 — fixed-level area identity.** Instantiate the Euclidean area
-   formula for the injective compact tangent map, including Mathlib's exact
-   Hausdorff normalization.  If the library lacks this theorem, retain it as
-   a cited analytic theorem in the human proof, never as a Lean axiom.
+   The nonlinear tangential Gram/Jacobian is now retained explicitly on a
+   whole compact slice: the actual rectangular field
+   `sqrt(det((D tau)^* D tau))` has a positive continuous `(1±delta)` window
+   on the same cell.  This completes the local A2 object.  Its area-formula
+   use is a separate A3 step and may not replace the tangent factor by the
+   ambient determinant or by `normalGram` alone.
+3. **A3 — fixed-level area identity — closed at the analytic boundary.**
+   `P2_N1_FIXED_SLICE_AREA_INSTANTIATION.md` instantiates Simon's injective
+   Euclidean area formula for the exact compact tangent map and carries its
+   conclusion to the project's Euclidean-Hausdorff convention.  Mathlib lacks
+   this nonlinear theorem, so the equality remains an explicitly cited
+   analytic result rather than a project-local Lean axiom.
 4. **A4 — normal rescaling.** Combine A2 with the normal-coordinate Gaussian
    rescaling and prove the reciprocal normal Gram coefficient.  The error
    must be bounded by the live `closedGridDerivedIntrinsicGqIntegrand`.

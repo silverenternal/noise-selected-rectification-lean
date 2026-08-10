@@ -153,6 +153,17 @@ that coefficient.
 
 ## Formalization split
 
+### A3 closure record
+
+The selected-level, injective area-formula node is now instantiated in
+`P2_N1_FIXED_SLICE_AREA_INSTANTIATION.md`.  That record names the literal
+inverse tangent slice, the compact Borel domain, its checked injectivity and
+Lipschitz bound, its positive continuous metric-Jacobian window, and the
+project Hausdorff convention before invoking Simon's Theorem 3.3.  It closes
+the analytic **fixed-slice tangential** identity only.  It must not be read as
+an A4 normal-tube substitution, a generic coarea formalisation, or a proof of
+the later countable `G_q` assembly.
+
 1. Formalize compact-cell Euclidean coarea with Mathlib's exact Hausdorff
    normalization.
 2. Instantiate it on each literal canonical cell, preserving the zero-slice
