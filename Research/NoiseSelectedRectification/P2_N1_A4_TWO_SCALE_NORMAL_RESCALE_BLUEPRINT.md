@@ -176,8 +176,8 @@ The rank statement is now literal as well:
 `exists_owned_forward_finrank_range_eq_base_ball` combines the kernel equality
 with chart-induced surjectivity of the frozen residual and finite-dimensional
 rank--nullity to certify
-\(operatorname{rank} DF(z)=operatorname{rank} DF(x)\) throughout a
-possibly smaller owned ball.  Thus the fixed (r) in the minor route below
+\(\operatorname{rank} DF(z)=\operatorname{rank} DF(x)\) throughout a
+possibly smaller owned ball.  Thus the fixed \(r\) in the minor route below
 is an output of the F-side geometry, not a hidden regularity hypothesis.
 
 **Formal sublemma package.**  The next J2 Lean file must establish, on a
@@ -197,7 +197,7 @@ field.
 
 The live Borel pivot frame must **not** be promoted to a continuous frame:
 its construction is deliberately measurable and no such conclusion follows.
-Instead, let (r) be the now-certified local rank.  In fixed Euclidean
+Instead, let \(r\) be the now-certified local rank.  In fixed Euclidean
 coordinates define
 
 \[
@@ -205,24 +205,39 @@ coordinates define
     \sum_{|I|=|J|=r} \det(A_{I,J})^2.
 \]
 
-For a rank-(r) linear map this is the square of the intrinsic normal Gram
+For a rank-\(r\) linear map this is the square of the intrinsic normal Gram
 factor, by the finite-dimensional Cauchy--Binet/exterior-power identity.  It
-is a finite polynomial in the entries of (A), so both
+is a finite polynomial in the entries of \(A\), so both
 \(\mathcal J_r(DF(z))\) and
 \(\mathcal J_r(P_x DF(z))\) have a genuine compact-cell modulus directly
-from continuity of (DF).  At the cell centre the two maps agree on the
+from continuity of \(DF\).  At the cell centre the two maps agree on the
 selected range.  Thus a sufficiently fine finite head gives the required
 relative comparison after the positive centre Gram is bounded away from zero.
 
 This is preferable to a Moore--Penrose argument: continuity of the
 pseudoinverse itself needs constant rank and would reintroduce a
 moving-subspace interface.  The Lean target is therefore a fixed-index
-`P2NSRSFixedRankMinorGram` package: (i) finite (r)-minor square-sum,
+`P2NSRSFixedRankMinorGram` package: (i) finite \(r\)-minor square-sum,
 (ii) continuity from `ContDiff.continuous_fderiv`, (iii) its equality with
-`normalGramFactor²` at certified rank (r), and (iv) a compact uniform
+`normalGramFactor²` at certified rank \(r\), and (iv) a compact uniform
 relative-error lemma.  The only nontrivial algebraic import is the
 Cauchy--Binet identity; it must be proved or linked to a verified Mathlib
 lemma, never assumed as a new NSR-S field.
+
+The frozen side of this programme is already stronger than a blueprint.
+`P2NSRSFrozenAdjointGram` defines on the fixed residual range
+
+\[
+  G_x(z)=\det\!\bigl(DR_x(z)DR_x(z)^*\bigr),
+\]
+
+and Lean proves both continuity of \(G_x\) and a positive-radius
+\(|G_x(z)-G_x(x)|<\delta\) modulus for every \(\delta>0\).  This is a
+fixed-codomain determinant, so it uses neither the Borel pivot frame nor a
+pseudoinverse.  The remaining algebraic bridge is precisely to identify
+\(G_x(z)\) with the square of the frozen normal Gram under the certified
+surjectivity, and then compare that frozen Gram to the intrinsic one through
+the fixed-\(r\)-minor identity above.
 
 ## Required two-scale order
 
