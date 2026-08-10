@@ -154,6 +154,24 @@ F-derived physical window at once.  This is the correct first half of a
 noncompact DCT proof; the second half still requires the one intrinsic
 \(G_q\)-controlled tail, not a new per-cell Gaussian series.
 
+Before this domination step, the nonlinear-to-linear comparison itself is
+now quantitative.  The checked theorem
+`abs_rescaledResidualEnergy_sub_linearEnergy_le_certifiedTaylor_of_mem_stratum`
+states that, at a literal stratum point,
+
+\[
+ \left|\frac{\|R(x+\varepsilon u)\|^2}{2\varepsilon^2}
+       -\frac{\|D F_xu\|^2}{2}\right|
+ \le K\|u\|^2\left(\varepsilon\|D F_xu\|
+       +\frac{K\varepsilon^2\|u\|^2}{2}\right).
+\]
+
+Thus the local energy error is genuinely \(O(\varepsilon)\) on every
+bounded normal ball, rather than merely pointwise small.  Combining this
+with the common compact-head threshold above gives the local DCT part of A4.
+It still does **not** create a noncompact majorant or a physical cell
+Jacobian; those remain the N1/N2 global obligations.
+
 ## A2b: the required metric-cell split
 
 The checked area-formula proof pattern separates two facts which are often

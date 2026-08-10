@@ -199,6 +199,96 @@ theorem residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum
     (abs_sq_norm_residual_sub_sq_norm_linear_le_certifiedTaylor_of_mem_stratum
       data alpha hx hTaylor hz)
 
+/-- Under the physical normal rescaling `u ↦ epsilon • u`, the true residual
+energy differs from its derivative-normal energy by an explicit `O(epsilon)`
+quantity on every fixed normal coordinate.  Unlike a formal Taylor slogan,
+the right-hand side is obtained from the same certified residual remainder
+that defines the promoted NSR-S geometry.  This is the local energy atom for
+the future fixed-cell DCT argument; it deliberately makes no assertion about
+one common noncompact normal tail. -/
+theorem abs_rescaledResidualEnergy_sub_linearEnergy_le_certifiedTaylor_of_mem_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K epsilon : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (hepsilon : 0 < epsilon)
+    (u : submersionNormalSpace data.forward x)
+    (hu : epsilon * ‖u‖ < r) :
+    |(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+        NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2) -
+        ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ^ 2 / 2| ≤
+      (K * ‖u‖ ^ 2) *
+        (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ +
+          K * epsilon ^ 2 * ‖u‖ ^ 2 / 2) := by
+  have hz : x + ((epsilon • u : submersionNormalSpace data.forward x) : NSRSAmbient d) ∈
+      Metric.ball x r := by
+    rw [Metric.mem_ball, dist_eq_norm]
+    have hdiff : x + ((epsilon • u : submersionNormalSpace data.forward x) :
+        NSRSAmbient d) - x = (epsilon • u : submersionNormalSpace data.forward x) := by
+      abel
+    rw [hdiff, Submodule.norm_coe, norm_smul, Real.norm_eq_abs, abs_of_pos hepsilon]
+    exact hu
+  have hsource := abs_sq_norm_residual_sub_sq_norm_linear_le_certifiedTaylor_of_mem_stratum
+    data alpha hx hTaylor hz
+  have hdiff : x + ((epsilon • u : submersionNormalSpace data.forward x) : NSRSAmbient d) - x =
+      (epsilon • u : submersionNormalSpace data.forward x) := by
+    abel
+  have hscaled_norm : ‖(epsilon • u : submersionNormalSpace data.forward x)‖ =
+      epsilon * ‖u‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hepsilon]
+  have hscaled_norm_ambient :
+      ‖((epsilon • u : submersionNormalSpace data.forward x) : NSRSAmbient d)‖ =
+        epsilon * ‖u‖ := by
+    simpa only [Submodule.norm_coe] using hscaled_norm
+  have hlinear_scaled :
+      ‖fderiv ℝ data.forward x ((epsilon • u : submersionNormalSpace data.forward x) :
+        NSRSAmbient d)‖ = epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ := by
+    rw [show ((epsilon • u : submersionNormalSpace data.forward x) : NSRSAmbient d) =
+        epsilon • (u : NSRSAmbient d) by rfl, map_smul, norm_smul,
+      Real.norm_eq_abs, abs_of_pos hepsilon]
+  rw [hdiff, hscaled_norm_ambient, hlinear_scaled] at hsource
+  have hden : 0 < 2 * epsilon ^ 2 := by positivity
+  have hdiv := (div_le_div_iff_of_pos_right hden).2 hsource
+  have hlhs :
+      |(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+          NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2) -
+          ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ^ 2 / 2| =
+        |‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+          NSRSAmbient d))‖ ^ 2 -
+          (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖) ^ 2| /
+          (2 * epsilon ^ 2) := by
+    calc
+      |(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+          NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2) -
+          ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ ^ 2 / 2| =
+        |(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+          NSRSAmbient d))‖ ^ 2 -
+          (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖) ^ 2) /
+          (2 * epsilon ^ 2)| := by
+          congr 1
+          field_simp [ne_of_gt hepsilon]
+      _ = |‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+          NSRSAmbient d))‖ ^ 2 -
+          (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖) ^ 2| /
+          |2 * epsilon ^ 2| := abs_div _ _
+      _ = |‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+          NSRSAmbient d))‖ ^ 2 -
+          (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖) ^ 2| /
+          (2 * epsilon ^ 2) := by rw [abs_of_pos hden]
+  rw [hlhs]
+  calc
+    |‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+        NSRSAmbient d))‖ ^ 2 -
+        (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖) ^ 2| /
+        (2 * epsilon ^ 2) ≤
+        ((K * (epsilon * ‖u‖) ^ 2) *
+          (2 * (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖) +
+            K * (epsilon * ‖u‖) ^ 2)) / (2 * epsilon ^ 2) := hdiv
+    _ = (K * ‖u‖ ^ 2) *
+        (epsilon * ‖fderiv ℝ data.forward x (u : NSRSAmbient d)‖ +
+          K * epsilon ^ 2 * ‖u‖ ^ 2 / 2) := by
+      field_simp [ne_of_gt hepsilon]
+
 /-- On the F-derived normal window, the actual nonlinear residual retains half
 of the derivative-derived normal scale.  This connects the literal NSR-S
 residual to the existing quadratic-normal envelope without giving the caller
@@ -370,6 +460,7 @@ end VPSP.P2NSRSResidualCoordinateComparison
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.abs_sq_norm_residual_sub_sq_norm_linear_le_certifiedTaylor_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.gaussianKernel_squeeze_of_abs_sub_le
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.abs_rescaledResidualEnergy_sub_linearEnergy_le_certifiedTaylor_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.exists_eventually_rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
