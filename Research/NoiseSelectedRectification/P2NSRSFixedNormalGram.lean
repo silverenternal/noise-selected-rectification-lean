@@ -172,6 +172,59 @@ theorem continuous_fixedNormalGramFactor
     Continuous (fixedNormalGramFactor f x) := by
   exact (continuous_fixedNormalGramDet f hf x).sqrt
 
+/-- The fixed normal factor remains positive on one actual ambient ball.
+This is a transversality statement, not an assertion that the live kernel is
+constant: it says that the base normal space stays complementary to the
+varying kernel. -/
+theorem exists_pos_radius_fixedNormalGramFactor_pos_on_ball
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      0 < fixedNormalGramFactor f x z := by
+  have hbase : 0 < fixedNormalGramFactor f x x := by
+    rw [fixedNormalGramFactor_at_base]
+    exact normalGramFactor_submersionNormalRestriction_pos f x
+  have hcontinuous : ContinuousAt (fun z => fixedNormalGramFactor f x z) x :=
+    (continuous_fixedNormalGramFactor f hf x).continuousAt
+  obtain ⟨r, hr, hball⟩ := Metric.continuousAt_iff.mp hcontinuous
+    (fixedNormalGramFactor f x x / 2) (half_pos hbase)
+  refine ⟨r, hr, ?_⟩
+  intro z hz
+  have hlt : |fixedNormalGramFactor f x z - fixedNormalGramFactor f x x| <
+      fixedNormalGramFactor f x x / 2 := by
+    simpa [Real.dist_eq] using hball hz
+  have hlower : -(fixedNormalGramFactor f x x / 2) <
+      fixedNormalGramFactor f x z - fixedNormalGramFactor f x x :=
+    (abs_lt.mp hlt).1
+  linarith
+
+/-- On the same type of derived neighbourhood, the live derivative restricted
+to the base normal space is injective. Thus the fixed normal space is
+transverse to the live kernel. -/
+theorem exists_pos_radius_fixedNormalRestriction_injective_on_ball
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      Function.Injective (fixedNormalRestriction f x z) := by
+  obtain ⟨r, hr, hpos⟩ :=
+    exists_pos_radius_fixedNormalGramFactor_pos_on_ball f hf x
+  refine ⟨r, hr, ?_⟩
+  intro z hz
+  have hfactor : normalGramFactor (fixedNormalRestriction f x z) ≠ 0 := by
+    rw [← fixedNormalGramFactor_eq_normalGramFactor]
+    exact ne_of_gt (hpos z hz)
+  have hker : (fixedNormalRestriction f x z).toLinearMap.ker = ⊥ := by
+    by_contra hne
+    have hzero : (fixedNormalRestriction f x z).toLinearMap.normDet = 0 :=
+      LinearMap.normDet_eq_zero_iff_ker_ne_bot.mpr hne
+    apply hfactor
+    simpa [normalGramFactor] using hzero
+  exact LinearMap.ker_eq_bot.mp hker
+
 end
 
 end VPSP.P2NSRSFixedNormalGram
@@ -182,3 +235,5 @@ end VPSP.P2NSRSFixedNormalGram
 #print axioms VPSP.P2NSRSFixedNormalGram.fixedNormalGramFactor_eq_liveNormalGram_of_fderiv_ker_eq
 #print axioms VPSP.P2NSRSFixedNormalGram.continuous_fixedNormalGramDet
 #print axioms VPSP.P2NSRSFixedNormalGram.continuous_fixedNormalGramFactor
+#print axioms VPSP.P2NSRSFixedNormalGram.exists_pos_radius_fixedNormalGramFactor_pos_on_ball
+#print axioms VPSP.P2NSRSFixedNormalGram.exists_pos_radius_fixedNormalRestriction_injective_on_ball
