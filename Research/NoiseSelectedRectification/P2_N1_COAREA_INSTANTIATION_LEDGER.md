@@ -8,6 +8,18 @@ any Lean interface is added. It is a proof plan, not a theorem declaration.
 
 ## External theorem and the form actually needed
 
+**Source correction for the fixed target.**  The final NSR-S target is one
+distinguished, locally regular slice, so its direct analytic dependency is
+the *injective Euclidean area formula*, not an evaluation of the coarea
+formula at a special level.  In Leon Simon's *Introduction to Geometric
+Measure Theory*, Theorem 3.3 states that for a locally Lipschitz map
+`f : U ⊆ R^n → R^m`, `n ≤ m`, the integral of the metric Jacobian equals the
+Hausdorff measure of the image when `f` is injective on the measurable set.
+This is exactly the fixed-slice conversion for the inverse tangent map.  The
+coarea theorem (Simon, Theorem 7.3) remains relevant to the surrounding
+ambient normal decomposition, but it is an integral over target values and
+must not be evaluated pointwise at the selected target.
+
 For a Lipschitz map `f : R^d -> R^r`, the Euclidean coarea formula is
 
 ```
@@ -179,13 +191,15 @@ a project-local axiom named `coarea`.
 ## Source boundary and failure tests
 
 The analytic source is H. Federer, *Geometric Measure Theory* (1969),
-Theorem 3.2.22; a public statement appears in the
-[Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Coarea_formula).
+Theorem 3.2.22 for coarea, together with the injective area formula used on
+the fixed slice.  An accessible primary text is [Simon, Theorem 3.3 and
+Theorem 7.3](https://lwmath.github.io/files/Simon_GMT.pdf).
 
-The source gate is exact: the input map must be Lipschitz on the compact
-cell, and the conclusion disintegrates against Hausdorff measure on level
-sets with the normal Jacobian `sqrt(det(Df * Df^*))`. The present square COV
-facts do not imply this theorem by themselves.
+The source gate is exact: the fixed-slice map must be Lipschitz and injective
+on the compact cell, with its metric Jacobian and the project Hausdorff
+normalization instantiated; the separate ambient coarea input requires the
+normal Jacobian `sqrt(det(Df * Df^*))`. The present square COV facts do not
+imply either nonlinear theorem by themselves.
 
 ### Fixed-level caveat
 

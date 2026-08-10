@@ -215,9 +215,14 @@ as an imported Lean theorem or an excuse to add an axiom.
 
 ## Sources and formalization protocol
 
-Federer's coarea/area framework is the analytic source boundary; a concise
-public statement is the [Encyclopedia of Mathematics area
-entry](https://encyclopediaofmath.org/wiki/Area_formula).  The A2b split is
+The source gate was rechecked against Leon Simon's accessible GMT notes:
+[Theorem 3.3 (Area Formula)](https://lwmath.github.io/files/Simon_GMT.pdf)
+states the needed equality for an injective locally Lipschitz
+`tau : R^k → R^d`, while [Theorem 7.3 (Coarea Formula)](https://lwmath.github.io/files/Simon_GMT.pdf)
+integrates slices over target values.  Thus A3 must cite/formalize the former
+for the selected zero slice; it must not specialize the latter at a single
+target value.  Federer's coarea/area framework remains the wider analytic
+source boundary.  The A2b split is
 cross-checked against a [local-linearisation proof of the Lipschitz area
 formula](https://web.math.ucsb.edu/~kcraig/math/260R_S26/The_Area_Formula_for_Lipschitz_Maps_Notes.pdf):
 its regular pieces separately require secant and Jacobian controls.  A modern
