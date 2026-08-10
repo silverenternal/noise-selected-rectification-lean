@@ -156,6 +156,23 @@ the project Hausdorff normalisation, and A4 must still combine its result with
 the separately derived normal-rescaling analysis.  In particular, the local
 window is not yet a posterior density theorem.
 
+### A3′: kernel-checked area squeeze
+
+The immediately usable replacement for an unformalized area equality is now
+`exists_compact_borel_inverseTangentSlice_areaSqueeze_cell`. For every
+`0 < delta < 1`, one and the same compact Borel owned cell carries
+
+\[
+  |J_\tau-1|<\delta,
+  \qquad (1-\delta)|u-v|\le|\tau(u)-\tau(v)|\le(1+\delta)|u-v|,
+\]
+
+together with the corresponding two-sided **project-normalized** Hausdorff
+mass sandwich. This is the correct atomic input for a `delta → 0` fixed-level
+argument. It is not called an area formula: the missing theorem is precisely
+the integration/exhaustion step that converts these local squeezes into the
+exact Jacobian-weighted Hausdorff identity.
+
 The first A3 subnode that does not require the missing nonlinear theorem is
 now closed in `P2NSRSFixedLevelHausdorffBounds`.  Its
 `euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz` theorem

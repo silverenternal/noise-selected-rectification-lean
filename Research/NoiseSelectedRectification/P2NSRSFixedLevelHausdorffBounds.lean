@@ -341,6 +341,74 @@ theorem exists_compact_borel_inverseTangentSlice_twoSidedEuclideanHausdorff_cell
     euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz
       data hclean x (Real.toNNReal (1 + delta)) cell hupper_lip⟩
 
+/-- A fixed-level **area-squeeze** package on one literal owned cell.  It
+does not invoke the nonlinear area formula.  Instead it keeps, on the same
+compact Borel cell, all three quantities needed for a later `delta → 0`
+argument: the genuine rectangular metric-Jacobian window, the two-sided
+secant comparison, and the project-normalized Hausdorff mass sandwich.  This
+is deliberately stronger than retaining these certificates in separate
+existential theorems, but deliberately weaker than asserting an unproved
+Hausdorff integral identity. -/
+theorem exists_compact_borel_inverseTangentSlice_areaSqueeze_cell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    [MeasurableSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [BorelSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [MeasurableSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    [BorelSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (delta : ℝ) (hdelta : 0 < delta) (hdelta_lt_one : delta < 1) :
+    ∃ cell : Set (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker,
+      IsCompact cell ∧ MeasurableSet cell ∧
+      Set.InjOn (inverseTangentSlice data hclean x) cell ∧
+      (∀ u ∈ cell, inverseTangentSlice data hclean x u ∈ data.stratum alpha) ∧
+      (∀ u ∈ cell, 0 < inverseTangentSliceMetricJacobian data hclean x u) ∧
+      (∀ u ∈ cell,
+        |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta) ∧
+      (∀ u ∈ cell, ∀ v ∈ cell,
+        (1 - delta) * ‖u - v‖ ≤
+          ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖) ∧
+      (∀ u ∈ cell, ∀ v ∈ cell,
+        ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖ ≤
+          (1 + delta) * ‖u - v‖) ∧
+      Measure.euclideanHausdorffMeasure
+          (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) cell ≤
+        (Real.toNNReal (1 - delta)⁻¹ : ℝ≥0∞) ^
+            (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ) *
+          Measure.euclideanHausdorffMeasure
+            (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+            ((inverseTangentSlice data hclean x) '' cell) ∧
+      Measure.euclideanHausdorffMeasure
+          (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+          ((inverseTangentSlice data hclean x) '' cell) ≤
+        (Real.toNNReal (1 + delta) : ℝ≥0∞) ^
+            (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker : ℝ) *
+          Measure.euclideanHausdorffMeasure
+            (finrank ℝ (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) cell := by
+  rcases exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
+      data hclean howner alpha hx target_to_ambient delta hdelta hdelta_lt_one with
+    ⟨_K, cell, hcompact, hmeas, _hlip, hinj, howned, hlower_pos, hjac_pos,
+      hsec_lower, hsec_upper, hjac_window⟩
+  have hupper_lip : LipschitzOnWith (Real.toNNReal (1 + delta))
+      (inverseTangentSlice data hclean x) cell := by
+    rw [lipschitzOnWith_iff_dist_le_mul]
+    intro u hu v hv
+    rw [dist_eq_norm, dist_eq_norm,
+      Real.coe_toNNReal (1 + delta) (by linarith : 0 ≤ 1 + delta)]
+    exact hsec_upper u hu v hv
+  refine ⟨cell, hcompact, hmeas, hinj, howned, hjac_pos, hjac_window,
+    hsec_lower, hsec_upper, ?_, ?_⟩
+  · exact euclideanHausdorffMeasure_inverseTangentSlice_domain_le_image_of_lower_secant
+      data hclean x cell (1 - delta) hlower_pos hinj hsec_lower
+  · exact euclideanHausdorffMeasure_inverseTangentSlice_image_le_of_lipschitz
+      data hclean x (Real.toNNReal (1 + delta)) cell hupper_lip
+
 end
 
 end VPSP.P2NSRSFixedLevelHausdorffBounds
@@ -351,3 +419,4 @@ end VPSP.P2NSRSFixedLevelHausdorffBounds
 #print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.euclideanHausdorffMeasure_domain_le_image_of_lower_secant
 #print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.euclideanHausdorffMeasure_inverseTangentSlice_domain_le_image_of_lower_secant
 #print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.exists_compact_borel_inverseTangentSlice_twoSidedEuclideanHausdorff_cell
+#print axioms VPSP.P2NSRSFixedLevelHausdorffBounds.exists_compact_borel_inverseTangentSlice_areaSqueeze_cell
