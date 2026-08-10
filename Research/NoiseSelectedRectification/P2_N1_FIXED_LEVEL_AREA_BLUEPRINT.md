@@ -144,6 +144,9 @@ two-point remainder, and the pointwise metric-Jacobian window simultaneously.
 For `0 < delta < 1`, the derived
 `exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell` further
 places both `(1-delta)` and `(1+delta)` secant bounds on that *same* cell.
+The window is also promoted to strict positivity and explicit
+`1-delta < J_tau < 1+delta` bounds, so the area density cannot silently
+vanish when the subsequent A3 theorem is instantiated.
 Neither the ambient square determinant nor the residual normal Gram is used
 as a substitute for this field.
 

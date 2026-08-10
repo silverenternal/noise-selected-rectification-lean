@@ -384,6 +384,35 @@ theorem inverseTangentSliceMetricJacobian_eq_sqrt_gram
       congr 1
       simpa using D.normDet_sq
 
+/-- An absolute Jacobian window yields the lower and upper density bounds in
+the exact form consumed by an injective area formula. -/
+theorem inverseTangentSliceMetricJacobian_bounds_of_window
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (u : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+    (delta : ℝ)
+    (hwindow : |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta) :
+    1 - delta < inverseTangentSliceMetricJacobian data hclean x u ∧
+      inverseTangentSliceMetricJacobian data hclean x u < 1 + delta := by
+  exact ⟨by linarith [(abs_lt.mp hwindow).1], by linarith [(abs_lt.mp hwindow).2]⟩
+
+/-- If the local window has radius below one, the actual rectangular area
+density is strictly positive throughout that window. -/
+theorem inverseTangentSliceMetricJacobian_pos_of_window
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (u : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+    (delta : ℝ) (hdelta_lt_one : delta < 1)
+    (hwindow : |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta) :
+    0 < inverseTangentSliceMetricJacobian data hclean x u := by
+  have hlower := (inverseTangentSliceMetricJacobian_bounds_of_window
+    data hclean x u delta hwindow).1
+  linarith
+
 /-- The just-derived same-chart `C¹` tangent ball makes the actual metric
 Jacobian continuous on that ball.  No compactness or uniform Jacobian window
 is claimed here; those require a subsequent explicit radius reduction. -/
@@ -822,6 +851,7 @@ theorem exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
       Set.InjOn (inverseTangentSlice data hclean x) cell ∧
       (∀ u ∈ cell, inverseTangentSlice data hclean x u ∈ data.stratum alpha) ∧
       0 < 1 - delta ∧
+      (∀ u ∈ cell, 0 < inverseTangentSliceMetricJacobian data hclean x u) ∧
       (∀ u ∈ cell, ∀ v ∈ cell,
         (1 - delta) * ‖u - v‖ ≤
           ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖) ∧
@@ -833,7 +863,10 @@ theorem exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
   rcases exists_compact_borel_inverseTangentSlice_area_cell
       data hclean howner alpha hx target_to_ambient delta hdelta with
     ⟨K, cell, hcompact, hmeas, hlip, hinj, howned, hrem, hjacobian⟩
-  refine ⟨K, cell, hcompact, hmeas, hlip, hinj, howned, by linarith, ?_, ?_, hjacobian⟩
+  refine ⟨K, cell, hcompact, hmeas, hlip, hinj, howned, by linarith, ?_, ?_, ?_, hjacobian⟩
+  · intro u hu
+    exact inverseTangentSliceMetricJacobian_pos_of_window data hclean x u delta hdelta_lt_one
+      (hjacobian u hu)
   · exact lower_secant_of_inverseTangentSlice_remainder data hclean x delta cell hrem
   · exact upper_secant_of_inverseTangentSlice_remainder data hclean x delta cell hrem
 
@@ -939,6 +972,8 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.norm_fderiv_inverseTangentSlice_apply
 #print axioms VPSP.P2NSRSFixedLevelSlice.inverseTangentSliceMetricJacobian_base_eq_one
 #print axioms VPSP.P2NSRSFixedLevelSlice.inverseTangentSliceMetricJacobian_eq_sqrt_gram
+#print axioms VPSP.P2NSRSFixedLevelSlice.inverseTangentSliceMetricJacobian_bounds_of_window
+#print axioms VPSP.P2NSRSFixedLevelSlice.inverseTangentSliceMetricJacobian_pos_of_window
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_continuousOn_fderiv_inverseTangentSlice_ball
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_continuousOn_inverseTangentSliceMetricJacobian_ball
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_closedBall_inverseTangentSliceMetricJacobian_window
