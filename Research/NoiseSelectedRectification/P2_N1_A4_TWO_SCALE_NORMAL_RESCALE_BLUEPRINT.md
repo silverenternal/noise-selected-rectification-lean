@@ -126,6 +126,10 @@ The first half of this argument is now kernel-checked in
 by differentiating the locally literal identity \(F\circ\tau\equiv
 \mathrm{target}\).  This establishes that the slice tangent block is inside
 the true kernel without treating the frozen residual as the true residual.
+Its pointwise companion records this as
+\(D\tau(u)v\in\ker DF(\tau(u))\), so the later rank-nullity step can use a
+direct kernel membership certificate rather than replaying a chain-rule
+argument.
 It is deliberately only this inclusion: equality of the two kernels, rank
 stability of the frozen residual, and the resulting finite-head Gram modulus
 remain the next J2 theorem, rather than being inferred from a base-point

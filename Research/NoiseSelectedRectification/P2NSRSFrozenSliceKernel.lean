@@ -79,6 +79,33 @@ theorem fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_of_eventually_mem
   exact fderiv_comp_eq_zero_of_eventuallyEq_const data.forward
     (inverseTangentSlice data hclean x) u data.target hforward htangent hvalue
 
+/-- Pointwise form of the preceding certificate: every derivative vector of
+an owned fixed-level slice lies in the true derivative kernel.  This is the
+exact inclusion which later combines with a persisting normal minor and
+finite-dimensional rank-nullity; it does not assert that a frozen kernel is
+already equal to the true one. -/
+theorem fderiv_inverseTangentSlice_apply_mem_forward_ker_of_eventually_mem_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (alpha : ι) (x : NSRSAmbient d)
+    (u : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)
+    (hlocal : ∀ᶠ v in 𝓝 u, inverseTangentSlice data hclean x v ∈ data.stratum alpha)
+    (hforward : HasFDerivAt data.forward
+      (fderiv ℝ data.forward (inverseTangentSlice data hclean x u))
+      (inverseTangentSlice data hclean x u))
+    (htangent : HasFDerivAt (inverseTangentSlice data hclean x)
+      (fderiv ℝ (inverseTangentSlice data hclean x) u) u)
+    (v : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :
+    fderiv ℝ (inverseTangentSlice data hclean x) u v ∈
+      (fderiv ℝ data.forward (inverseTangentSlice data hclean x u)).toLinearMap.ker := by
+  change fderiv ℝ data.forward (inverseTangentSlice data hclean x u)
+      (fderiv ℝ (inverseTangentSlice data hclean x) u v) = 0
+  have hcomp := fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_of_eventually_mem_stratum
+    data hclean alpha x u hlocal hforward htangent
+  have happly := congrArg (fun L => L v) hcomp
+  simpa using happly
+
 /-- An owned fixed-level ball carries a true F-side tangency certificate at
 every point of that ball.  The normal coordinate is still frozen at `x`; the
 statement only establishes the inclusion supplied by the literal fibre, and
@@ -115,4 +142,5 @@ end
 end VPSP.P2NSRSFrozenSliceKernel
 
 #print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_of_eventually_mem_stratum
+#print axioms VPSP.P2NSRSFrozenSliceKernel.fderiv_inverseTangentSlice_apply_mem_forward_ker_of_eventually_mem_stratum
 #print axioms VPSP.P2NSRSFrozenSliceKernel.exists_owned_fderiv_forward_comp_fderiv_inverseTangentSlice_eq_zero_on_ball
