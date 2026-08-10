@@ -146,6 +146,14 @@ constructs, for every fixed normal coordinate `u`, a positive threshold
 membership needed by DCT; it deliberately does not exchange that
 point-dependent threshold for a global one.
 
+There is also the required compact-head strengthening:
+`exists_uniform_rescaledResidualGaussianKernel_le_normalScaleEnvelope_on_normalBall`
+constructs one \(\varepsilon_0(M)>0\) for every fixed normal ball
+\(\|u\|\le M\).  Hence all of that compact normal head lies in the same
+F-derived physical window at once.  This is the correct first half of a
+noncompact DCT proof; the second half still requires the one intrinsic
+\(G_q\)-controlled tail, not a new per-cell Gaussian series.
+
 ## A2b: the required metric-cell split
 
 The checked area-formula proof pattern separates two facts which are often

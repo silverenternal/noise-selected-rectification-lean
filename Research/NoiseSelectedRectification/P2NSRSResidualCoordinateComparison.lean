@@ -319,6 +319,47 @@ theorem exists_eventually_rescaledResidualGaussianKernel_le_normalScaleEnvelope_
   rw [hcancel] at hsecond
   exact hfirst.trans_lt hsecond
 
+/-- On every bounded normal-coordinate truncation, one F-derived noise
+threshold works uniformly.  This is stronger than the preceding pointwise
+eventual statement, but still deliberately local in the normal variable; it
+is the compact-head input for a later truncation-plus-tail argument rather
+than a claimed global `G_q` majorant. -/
+theorem exists_uniform_rescaledResidualGaussianKernel_le_normalScaleEnvelope_on_normalBall
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K M : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (hM : 0 ≤ M) :
+    ∃ epsilon₀ : ℝ, 0 < epsilon₀ ∧ ∀ ⦃epsilon : ℝ⦄,
+      0 < epsilon → epsilon < epsilon₀ → ∀ u : submersionNormalSpace data.forward x,
+        ‖u‖ ≤ M →
+          Real.exp (-(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+            NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2)) ≤
+            Real.exp (-(((derivedNormalLowerScale data x / 2) * ‖u‖) ^ 2) / 2) := by
+  let R := NSRSFibreSkeleton.usableRadiusFrom r (derivedNormalLowerScale data x) K
+  have hR : 0 < R := by
+    exact NSRSFibreSkeleton.usableRadiusFrom_pos hTaylor.1
+      (derivedNormalLowerScale_pos data x) hTaylor.2.2.1
+  let epsilon₀ := R / (M + 1)
+  have hden : 0 < M + 1 := by linarith
+  have hepsilon₀ : 0 < epsilon₀ := div_pos hR hden
+  refine ⟨epsilon₀, hepsilon₀, ?_⟩
+  intro epsilon hepsilon hsmall u hu
+  apply rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+    data alpha hx hTaylor hepsilon u
+  have hfirst : epsilon * ‖u‖ ≤ epsilon * M :=
+    mul_le_mul_of_nonneg_left hu hepsilon.le
+  have hsecond : epsilon * M ≤ epsilon * (M + 1) := by
+    apply mul_le_mul_of_nonneg_left _ hepsilon.le
+    linarith
+  have hthird : epsilon * (M + 1) < epsilon₀ * (M + 1) :=
+    mul_lt_mul_of_pos_right hsmall hden
+  have hcancel : epsilon₀ * (M + 1) = R := by
+    dsimp [epsilon₀]
+    field_simp [ne_of_gt hden]
+  rw [hcancel] at hthird
+  exact hfirst.trans_lt (hsecond.trans_lt hthird)
+
 end
 
 end VPSP.P2NSRSResidualCoordinateComparison
@@ -332,3 +373,4 @@ end VPSP.P2NSRSResidualCoordinateComparison
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.exists_eventually_rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.exists_uniform_rescaledResidualGaussianKernel_le_normalScaleEnvelope_on_normalBall
