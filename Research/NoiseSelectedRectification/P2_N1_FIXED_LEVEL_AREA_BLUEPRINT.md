@@ -175,6 +175,19 @@ one literal compact Borel slice cell with a two-sided mass sandwich.  This is
 not an exact area formula: the local metric-Jacobian window has deliberately
 not been integrated or substituted for an equality.
 
+The lower estimate is now also exported directly in the project's
+Euclidean-normalized Hausdorff convention through
+`euclideanHausdorffMeasure_domain_le_image_of_lower_secant` and its NSR-S
+fixed-slice specialization.  The proof transports the normalization scalar
+explicitly through the same restricted inverse; it neither chooses a new
+measure nor upgrades the mass inequality to an area identity.  The historical
+upper interface has now been generalized to take the same explicit Borel
+instances, and
+`exists_compact_borel_inverseTangentSlice_twoSidedEuclideanHausdorff_cell`
+packages both sides on one literal compact cell.  This resolves the
+normalization/interface issue without locally overriding instances; exact
+metric-Jacobian integration is still the independent A3 gate.
+
 The linear base-point part of A4 is also closed, separately from A3.  In
 `P2NSRSNormalInverseVolume`, the inverse of the *actual rank-selected normal
 derivative* has `normDet = normalGram⁻¹`; its Euclidean Hausdorff image
