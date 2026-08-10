@@ -254,6 +254,19 @@ ambient representative \(D\Xi(q)\,\mathrm{inr}\), so subsequent product
 determinant calculations may use the equivalence without replacing the
 nonlinear chart derivative by an abstract isomorphism.
 
+The algebraic shear step has now been isolated and kernel-checked in
+`P2NSRSEuclideanProductShear`.  For every finite-dimensional map
+\(S:A\to K\), it defines the genuine `WithLp 2` shear
+\[
+ (a,k)\longmapsto(a,Sa+k)
+\]
+by explicit coordinate conjugacy and proves, via a lower block-matrix
+determinant calculation, that its determinant and metric Jacobian are one.
+This supplies the exact invariant-volume operation needed to remove the
+tangent component of the unprojected C6 normal block.  The remaining C3 work
+is now to construct the particular live shear from that component and prove
+the resulting factorisation of \(D\Xi(q)\).
+
 The following remain explicit external analytic applications:
 
 1. C\(^1\) ambient change of variables on the compact inverse product cell;
