@@ -38,6 +38,16 @@ Lipschitz, literally stratum-owned physical cell into that target.
   \]
   Thus the inverse normal block is the sole source of base metric distortion;
   the tangent coordinate is an actual orthogonal summand.
+  `P2NSRSEuclideanNormalTangentAssembly` now packages this geometry as a
+  surjective `WithLp 2` linear isometry from the derivative-defined
+  normal--kernel product onto the ambient space, with unit `normDet` and the
+  literal formula `(n,k) \mapsto n+k`.  This closes the ambient assembly
+  factor and rules out a hidden volume coefficient from changing between the
+  orthogonal sum and ambient coordinates.  What remains inside J1 is the
+  **non-isometric product block** `((DF|_N)^{-1}, id)` and its `normDet`
+  reduction to the already-proved inverse normal determinant; that finite
+  product-determinant lemma is required before calling the base joint volume
+  identity formalized.
   This prevents a raw-product coordinate from re-entering the subsequent
   determinant calculation.
 * **J2 (closed local comparison):** the frozen-to-intrinsic normal factor is
