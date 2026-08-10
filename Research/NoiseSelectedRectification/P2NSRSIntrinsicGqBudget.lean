@@ -161,6 +161,22 @@ theorem exists_finset_closedGridIntrinsicGqStratumMass_tail_lt
   change ‖∑ alpha ∈ tail, mass alpha‖ < eta
   exact htail tail hdisjoint
 
+/-- The stronger countable-complement form of the finite-head consequence.
+The tail here is the literal `tsum` over all stratum labels outside the head,
+not merely a bound on a test finite remainder.  It is the correct N2 input
+once a future coarea theorem has transferred physical cell masses into the
+same intrinsic stratum-mass sequence. -/
+theorem exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {q : ℕ} {data : NSRSFibreSkeleton d m ι} {hC2 : ContDiff ℝ 2 data.forward}
+    {stratumDim : ι → ℕ}
+    (hbudget : HasClosedGridIntrinsicGqBudget q data hC2 stratumDim)
+    (eta : ℝ≥0∞) (heta : 0 < eta) :
+    ∃ head : Finset ι,
+      (∑' alpha : {alpha // alpha ∉ head},
+        closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha) < eta := by
+  exact ((tendsto_order.1 (ENNReal.tendsto_tsum_compl_atTop_zero hbudget)).2 _ heta).exists
+
 /-- The promoted pointwise field used by the budget is Borel.  This named
 bridge prevents later integral arguments from replacing it by an unrelated
 measurable majorant. -/
@@ -178,5 +194,6 @@ end VPSP.P2NSRSIntrinsicGqBudget
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.closedGridIntrinsicGqStratumMass_ne_top
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.summable_closedGridIntrinsicGqStratumMass_toNNReal
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_finset_closedGridIntrinsicGqStratumMass_tail_lt
+#print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.measurable_closedGridIntrinsicGqBudgetIntegrand
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.hasClosedGridIntrinsicGqBudget_reindex_iff

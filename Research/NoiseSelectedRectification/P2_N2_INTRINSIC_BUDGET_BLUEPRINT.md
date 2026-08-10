@@ -51,7 +51,12 @@ the global hypothesis that the theorem needs.
    `exists_finset_closedGridIntrinsicGqStratumMass_tail_lt` chooses, for every
    positive real tolerance, a finite set of literal stratum labels whose
    disjoint finite remainder has smaller total mass.  This is derived solely
-   from the one budget and is invariant of any allocation enumeration.
+   from the one budget and is invariant of any allocation enumeration.  Its
+   countable-complement strengthening
+   `exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt` controls the
+   entire `tsum` outside the head.  Neither result yet bounds physical cells:
+   that transfer is exactly what the N1 fixed-level area/coarea bridge must
+   supply.
 2. **N1/A3 (open):** prove, or externally cite in the human theorem, the
    compact injective nonlinear area/coarea identity in the project
    Euclidean-Hausdorff normalization.  Current Lean has only square COV and
