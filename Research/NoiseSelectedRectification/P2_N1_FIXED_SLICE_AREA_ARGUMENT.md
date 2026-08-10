@@ -1,0 +1,122 @@
+# N1 A3: fixed-slice area argument and normal-coordinate coefficient
+
+## Status and purpose
+
+This is the **analytic proof node** that connects the already checked
+NSR-S local geometry to the usual injective Euclidean area theorem.  It is
+not a Lean declaration, a replacement for the area theorem, or a new atlas
+assumption.  Mathlib currently lacks the required nonlinear Hausdorff area /
+coarea theorem; the project-specific hypotheses below are nevertheless
+kernel-checked.  The external analytic input is Simon, *Lectures on Geometric
+Measure Theory*, Theorem 3.3 (injective area formula), used on a compact
+fixed-level cell.  This is deliberately not an a.e.-level application of
+coarea.
+
+## The one-cell calculation
+
+Fix a literal stratum point \(x\), its canonical inverse chart, and the
+compact tangential cell \(C\) produced by
+`exists_compact_borel_inverseTangentSlice_areaSqueeze_cell`.  Let
+
+\[
+ \tau(u)=\operatorname{inverseTangentSlice}(u),\qquad
+ J_\tau(u)=\sqrt{\det((D\tau(u))^*D\tau(u))}.
+\]
+
+The checked facts give: \(C\) is compact and Borel; \(\tau\) is Lipschitz
+and injective on \(C\); \(\tau(C)\) is exactly the literal owned stratum
+portion; and \(J_\tau\) is continuous and positive on \(C\).  Therefore
+the injective area formula applies for every nonnegative Borel \(a\):
+
+\[
+ \int_{\tau(C)}a(z)\,d\mathcal H^k(z)
+ =\int_C a(\tau(u))J_\tau(u)\,du. \tag{A3.1}
+\]
+
+Here the project convention for `euclideanHausdorffMeasure` is carried
+explicitly through the conversion; it cannot be silently replaced by the raw
+Hausdorff normalisation.  The Lean mass squeezes are an independent check
+that this convention has not been reversed, but they are not substituted for
+(A3.1).
+
+Let \(A_x=DF_x|_{N_x}:N_x\to\operatorname{range}DF_x\).  In orthonormal
+normal coordinates its determinant is
+
+\[
+ J_x=\sqrt{\det(A_x^*A_x)}=\operatorname{normalGram}(x)>0.
+\]
+
+The verified linear inverse-volume identity in
+`P2NSRSNormalInverseVolume` fixes the direction: \(dw\) pulls back with
+factor \(J_x^{-1}\), not \(J_x\).  At the **base point** of the joint inverse
+chart, the tangent and derivative-normal images are orthogonal.  Hence the
+base block calculation is
+
+\[
+ \left|\det D\Psi_x(0,0)\right|
+   =\frac{J_\tau(0)}{J_x}. \tag{A3.2}
+\]
+
+For a nontrivial tangential cell the required identity is the **pointwise**
+version
+
+\[
+ \left|\det D\Psi_x(u,0)\right|
+   =\frac{J_\tau(u)}{J(\tau(u))}. \tag{A3.2'}
+\]
+
+Equation (A3.2) is the kernel-checked calibration of (A3.2'); proving the
+extension is the remaining joint-chart determinant task.  It may not be
+replaced by freezing \(J_x\) across a positive-size cell: the correct limit
+law has the varying field \(J(\tau(u))^{-1}\).  A reciprocal, an ambient
+square determinant, or a secant constant would give the wrong posterior
+density.
+
+## Physical tube consequence
+
+For a compact normal ball \(B_R\) and a bounded measurable test \(\varphi\),
+**once the joint inverse-chart determinant comparison in the next section is
+established**, ordinary square COV and Fubini give locally
+
+\[
+ \int_{\Psi_x(C\times\varepsilon B_R)}
+ \varphi(z)e^{-\|F(z)-y\|^2/(2\varepsilon^2)}\,dz
+ =\varepsilon^q\!\int_C\!\int_{B_R}
+ \varphi(\Psi_x(u,\varepsilon w))
+ e^{-\|w\|^2/2+o(1)}
+ \frac{J_\tau(u)}{J(\tau(u))}\,dw\,du+o(\varepsilon^q).
+ \tag{A3.3}
+\]
+
+The `o(1)` is uniform on each fixed \(C\times B_R\): the normal Gaussian
+envelope and its uniform compact-head threshold are proved in
+`P2NSRSResidualCoordinateComparison`; the rescaled energy defect is
+explicitly \(O(\varepsilon)\) there.  Substitute (A3.1) into (A3.3) to obtain
+the cell limit
+
+\[
+ \varepsilon^{-q}N_{\varepsilon,C}(\varphi)
+ \longrightarrow (2\pi)^{q/2}
+ \int_{\tau(C)}\varphi(z)\frac{1}{J_z}\,d\mathcal H^k(z), \tag{A3.4}
+\]
+
+with the local normal Gram field (rather than an unproved constant-base
+replacement) on the right.  The factor \((2\pi)^{q/2}\) assumes the present
+unnormalised likelihood convention; it must be omitted if the Gaussian
+normalisation is included in the finite-noise posterior.
+
+## What remains after this node
+
+1. Prove the joint inverse-chart determinant comparison used in (A3.2) on
+   every canonical physical product cell, with the same project Hausdorff
+   normalisation.  The product witnesses already verify this calibration but
+   do not prove it for arbitrary NSR-S charts.
+2. Use the single intrinsic \(G_q\) integral to dominate the normal tails and
+   the countable cell tails.  The compact-head result above is intentionally
+   insufficient for this step.
+3. Feed the resulting positive cell limit into
+   `eventually_residualEvidence_ge_selectedCell_floor_of_rescaled_limit`, then
+   reuse the existing exact numerator/denominator allocation identities.
+
+The three points are genuine mathematical dependencies.  No additional atlas,
+summable sequence, posterior floor, or project-local coarea axiom is allowed.
