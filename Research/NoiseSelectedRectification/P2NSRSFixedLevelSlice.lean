@@ -136,6 +136,45 @@ theorem exists_owned_c1_inverseTangentSlice_ball
     rw [rankSelectedOrthogonalProductChart_fst]
     exact hcomp
 
+/-- On the derived owned tangent ball, the actual slice derivative is a
+continuous field.  This turns the prior base-only Jacobian calibration into
+the correct analytic setting for a compact-cell metric-Jacobian window; the
+window itself is intentionally a later finite-dimensional determinant step.
+-/
+theorem exists_owned_continuousOn_fderiv_inverseTangentSlice_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      (∀ u ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r,
+        inverseTangentSlice data hclean x u ∈ data.stratum alpha) ∧
+      ContDiffOn ℝ 1 (inverseTangentSlice data hclean x)
+        (Metric.ball (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r) ∧
+      ContinuousOn (fderiv ℝ (inverseTangentSlice data hclean x))
+        (Metric.ball (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r) := by
+  rcases exists_owned_c1_inverseTangentSlice_ball data hclean howner alpha hx target_to_ambient with
+    ⟨r, hr, hball⟩
+  let base := (rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x x).2
+  let U := Metric.ball base r
+  have hcontdiff : ContDiffOn ℝ 1 (inverseTangentSlice data hclean x) U := by
+    intro u hu
+    exact (hball u hu).2.contDiffWithinAt
+  refine ⟨r, hr, ?_, hcontdiff, ?_⟩
+  · intro u hu
+    exact (hball u hu).1
+  · exact hcontdiff.continuousOn_fderiv_of_isOpen Metric.isOpen_ball (by norm_num)
+
 /-- The fixed-target slice inherits a strict derivative, not merely a
 pointwise derivative.  Consequently its two-point secant error is little-o of
 the tangent-coordinate displacement near the selected base.  This is the
@@ -276,6 +315,177 @@ theorem norm_fderiv_inverseTangentSlice_apply
         (hclean.1.of_le (by norm_num)) x x).2 k‖ = ‖k‖ := by
   rw [fderiv_inverseTangentSlice_apply_eq_tangent]
   rfl
+
+/-- The intrinsic metric Jacobian of the actual fixed-level tangent slice.
+It is the rectangular `sqrt(det((D tau)^* D tau))` volume factor required by
+the Euclidean area formula, not an ambient square-chart determinant and not
+the normal Gram factor of the residual. -/
+def inverseTangentSliceMetricJacobian
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (u : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) : ℝ :=
+  (fderiv ℝ (inverseTangentSlice data hclean x) u).toLinearMap.normDet
+
+/-- The fixed-level metric Jacobian is exactly one at its selected base:
+the base tangential derivative is a literal linear isometry.  This pins down
+the correct base area density before the separate nonlinear continuity and
+compact-cell comparison are proved. -/
+theorem inverseTangentSliceMetricJacobian_base_eq_one
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d) :
+    inverseTangentSliceMetricJacobian data hclean x
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 = 1 := by
+  let base := (rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x x).2
+  let J := ((rankSelectedOrthogonalProductDerivativeEquiv data.forward
+    (hclean.1.of_le (by norm_num)) x).symm).toContinuousLinearMap.comp
+      (ContinuousLinearMap.inr ℝ
+        ((fderiv ℝ data.forward x).toLinearMap.range)
+        ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+  have hJderiv : fderiv ℝ (inverseTangentSlice data hclean x) base = J := by
+    simpa [base, J] using
+      (hasStrictFDerivAt_inverseTangentSlice data hclean x).hasFDerivAt.fderiv
+  let i : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker →ₗᵢ[ℝ]
+      NSRSAmbient d :=
+    { toLinearMap := J.toLinearMap
+      norm_map' := fun k => by
+        rw [← hJderiv]
+        exact norm_fderiv_inverseTangentSlice_apply data hclean x k }
+  change (fderiv ℝ (inverseTangentSlice data hclean x) base).toLinearMap.normDet = 1
+  rw [hJderiv]
+  exact i.normDet_eq_one
+
+/-- The rectangular slice Jacobian is the nonnegative square root of the
+determinant of its pointwise Gram operator.  This explicit form is what makes
+continuity of the field a finite-dimensional analytic question rather than a
+new geometric assumption. -/
+theorem inverseTangentSliceMetricJacobian_eq_sqrt_gram
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (u : (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) :
+    inverseTangentSliceMetricJacobian data hclean x u =
+      √(((fderiv ℝ (inverseTangentSlice data hclean x) u).adjoint ∘L
+        fderiv ℝ (inverseTangentSlice data hclean x) u).det) := by
+  let D := fderiv ℝ (inverseTangentSlice data hclean x) u
+  have hnonneg : 0 ≤ D.toLinearMap.normDet :=
+    LinearMap.normDet_nonneg D.toLinearMap
+  calc
+    inverseTangentSliceMetricJacobian data hclean x u = D.toLinearMap.normDet := rfl
+    _ = √(D.toLinearMap.normDet ^ 2) := by
+      rw [Real.sqrt_sq_eq_abs, abs_of_nonneg hnonneg]
+    _ = √((D.adjoint ∘L D).det) := by
+      congr 1
+      simpa using D.normDet_sq
+
+/-- The just-derived same-chart `C¹` tangent ball makes the actual metric
+Jacobian continuous on that ball.  No compactness or uniform Jacobian window
+is claimed here; those require a subsequent explicit radius reduction. -/
+theorem exists_owned_continuousOn_inverseTangentSliceMetricJacobian_ball
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d) :
+    ∃ r : ℝ, 0 < r ∧
+      (∀ u ∈ Metric.ball (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 r,
+        inverseTangentSlice data hclean x u ∈ data.stratum alpha) ∧
+      ContinuousOn (inverseTangentSliceMetricJacobian data hclean x)
+        (Metric.ball (rankSelectedOrthogonalProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x x).2 r) := by
+  rcases exists_owned_continuousOn_fderiv_inverseTangentSlice_ball
+      data hclean howner alpha hx target_to_ambient with
+    ⟨r, hr, _hstratum, _hc1, hderiv⟩
+  let U := Metric.ball (rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x x).2 r
+  have hadjoint : ContinuousOn
+      (fun u => (fderiv ℝ (inverseTangentSlice data hclean x) u).adjoint) U :=
+    by
+      simpa [Function.comp_def] using
+        (ContinuousLinearMap.adjoint.continuous.continuousOn.comp hderiv (Set.mapsTo_univ _ _))
+  have hgram : ContinuousOn
+      (fun u => (fderiv ℝ (inverseTangentSlice data hclean x) u).adjoint ∘L
+        fderiv ℝ (inverseTangentSlice data hclean x) u) U :=
+    hadjoint.clm_comp hderiv
+  have hdet : ContinuousOn
+      (fun u => ((fderiv ℝ (inverseTangentSlice data hclean x) u).adjoint ∘L
+        fderiv ℝ (inverseTangentSlice data hclean x) u).det) U :=
+    ContinuousLinearMap.continuous_det.continuousOn.comp hgram (Set.mapsTo_univ _ _)
+  have hsqrt : ContinuousOn
+      (fun u => √(((fderiv ℝ (inverseTangentSlice data hclean x) u).adjoint ∘L
+        fderiv ℝ (inverseTangentSlice data hclean x) u).det)) U :=
+    Real.continuous_sqrt.continuousOn.comp hdet (Set.mapsTo_univ _ _)
+  refine ⟨r, hr, _hstratum, ?_⟩
+  apply ContinuousOn.congr hsqrt ?_
+  intro u hu
+  exact inverseTangentSliceMetricJacobian_eq_sqrt_gram data hclean x u
+
+/-- Every positive Jacobian tolerance admits one compact tangent ball on
+which the actual fixed-level metric Jacobian is uniformly close to its exact
+base value one.  The ball remains literally stratum-owned.  This is the
+volumetric half of A2b; it is obtained from the real `C¹` field, not inferred
+from the secant bounds. -/
+theorem exists_owned_closedBall_inverseTangentSliceMetricJacobian_window
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (delta : ℝ) (hdelta : 0 < delta) :
+    ∃ r : ℝ, 0 < r ∧
+      ∀ u ∈ Metric.closedBall (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x x).2 r,
+        inverseTangentSlice data hclean x u ∈ data.stratum alpha ∧
+        |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta := by
+  rcases exists_owned_continuousOn_inverseTangentSliceMetricJacobian_ball
+      data hclean howner alpha hx target_to_ambient with
+    ⟨r0, hr0, hstratum, hcontinuous⟩
+  let base := (rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x x).2
+  let U := Metric.ball base r0
+  have hbaseU : base ∈ U := Metric.mem_ball_self hr0
+  have hcontAt : ContinuousAt (inverseTangentSliceMetricJacobian data hclean x) base :=
+    (hcontinuous base hbaseU).continuousAt (Metric.ball_mem_nhds _ hr0)
+  have hbaseJacobian : inverseTangentSliceMetricJacobian data hclean x base = 1 := by
+    simpa [base] using inverseTangentSliceMetricJacobian_base_eq_one data hclean x
+  have hnear : (inverseTangentSliceMetricJacobian data hclean x) ⁻¹' Metric.ball 1 delta ∈
+      𝓝 base :=
+    by simpa [hbaseJacobian] using
+      hcontAt.preimage_mem_nhds (Metric.ball_mem_nhds
+        (inverseTangentSliceMetricJacobian data hclean x base) hdelta)
+  rcases Metric.mem_nhds_iff.mp
+      (Filter.inter_mem hnear (Metric.ball_mem_nhds base hr0)) with
+    ⟨R, hR, hball⟩
+  let r := R / 2
+  have hr : 0 < r := by
+    dsimp [r]
+    linarith
+  have hrR : r < R := by
+    dsimp [r]
+    linarith
+  refine ⟨r, hr, ?_⟩
+  intro u hu
+  have huR : u ∈ Metric.ball base R :=
+    Metric.closedBall_subset_ball hrR hu
+  have hu_all := hball huR
+  constructor
+  · exact hstratum u hu_all.2
+  · simpa [Real.dist_eq] using hu_all.1
 
 /-- On a sufficiently small neighbourhood of the tangent base, the actual
 fixed-level slice is `(1 + δ)`-Lipschitz for every positive tolerance `δ`.
@@ -446,6 +656,59 @@ theorem exists_compact_borel_inverseTangentSlice_metric_cell
   · intro u hu v hv
     exact hrem u hu.2 v hv.2
 
+/-- The fixed-level area cell packages the two genuinely different ingredients
+needed before invoking a Euclidean area formula on the same Borel set:
+the strict two-point remainder (hence the eventual bi-Lipschitz estimates) and
+the pointwise rectangular metric-Jacobian window.  The latter is proved from
+the actual `C¹` differential field, rather than guessed from secant bounds.
+
+The ambientization is used only to transport the literal source-chart
+regularity to the inverse slice.  It does not change the intrinsic tangent
+metric Jacobian appearing in the conclusion. -/
+theorem exists_compact_borel_inverseTangentSlice_area_cell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    [MeasurableSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [BorelSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [MeasurableSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    [BorelSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (delta : ℝ) (hdelta : 0 < delta) :
+    ∃ K : ℝ≥0, ∃ cell : Set
+      (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker,
+      IsCompact cell ∧ MeasurableSet cell ∧
+      LipschitzOnWith K (inverseTangentSlice data hclean x) cell ∧
+      Set.InjOn (inverseTangentSlice data hclean x) cell ∧
+      (∀ u ∈ cell, inverseTangentSlice data hclean x u ∈ data.stratum alpha) ∧
+      inverseTangentSliceRemainderBound data hclean x delta cell ∧
+      (∀ u ∈ cell,
+        |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta) := by
+  rcases exists_compact_borel_inverseTangentSlice_metric_cell
+      data hclean howner alpha hx delta hdelta with
+    ⟨K, remainderCell, hcompact, hmeas, hlip, hinj, howned, hrem⟩
+  rcases exists_owned_closedBall_inverseTangentSliceMetricJacobian_window
+      data hclean howner alpha hx target_to_ambient delta hdelta with
+    ⟨r, hr, hjacobian⟩
+  let base := (rankSelectedOrthogonalProductChart data.forward
+    (hclean.1.of_le (by norm_num)) x x).2
+  let jacobianCell := Metric.closedBall base r
+  let cell := remainderCell ∩ jacobianCell
+  refine ⟨K, cell, hcompact.inter (isCompact_closedBall _ _),
+    hmeas.inter Metric.isClosed_closedBall.measurableSet,
+    hlip.mono Set.inter_subset_left, hinj.mono Set.inter_subset_left, ?_, ?_, ?_⟩
+  · intro u hu
+    exact howned u hu.1
+  · intro u hu v hv
+    exact hrem u hu.1 v hv.1
+  · intro u hu
+    exact (hjacobian u hu.2).2
+
 /-- A uniform strict-derivative remainder together with the isometric base
 tangent block gives the missing lower secant estimate.  This is a purely
 metric conclusion; it still does not provide a pointwise tangential
@@ -531,6 +794,48 @@ theorem upper_secant_of_inverseTangentSlice_remainder
       _ ≤ _ := norm_add_le _ _
   rw [hJnorm] at htri
   nlinarith
+
+/-- A single compact Borel cell carrying every local hypothesis for the
+injective fixed-level area step.  Unlike a bare Lipschitz cell, this package
+records both two-sided metric control and the independently controlled
+rectangular metric Jacobian.  The nonlinear area identity itself remains an
+explicit A3 obligation. -/
+theorem exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    [MeasurableSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [BorelSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [MeasurableSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    [BorelSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    (delta : ℝ) (hdelta : 0 < delta) (hdelta_lt_one : delta < 1) :
+    ∃ K : ℝ≥0, ∃ cell : Set
+      (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker,
+      IsCompact cell ∧ MeasurableSet cell ∧
+      LipschitzOnWith K (inverseTangentSlice data hclean x) cell ∧
+      Set.InjOn (inverseTangentSlice data hclean x) cell ∧
+      (∀ u ∈ cell, inverseTangentSlice data hclean x u ∈ data.stratum alpha) ∧
+      0 < 1 - delta ∧
+      (∀ u ∈ cell, ∀ v ∈ cell,
+        (1 - delta) * ‖u - v‖ ≤
+          ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖) ∧
+      (∀ u ∈ cell, ∀ v ∈ cell,
+        ‖inverseTangentSlice data hclean x u - inverseTangentSlice data hclean x v‖ ≤
+          (1 + delta) * ‖u - v‖) ∧
+      (∀ u ∈ cell,
+        |inverseTangentSliceMetricJacobian data hclean x u - 1| < delta) := by
+  rcases exists_compact_borel_inverseTangentSlice_area_cell
+      data hclean howner alpha hx target_to_ambient delta hdelta with
+    ⟨K, cell, hcompact, hmeas, hlip, hinj, howned, hrem, hjacobian⟩
+  refine ⟨K, cell, hcompact, hmeas, hlip, hinj, howned, by linarith, ?_, ?_, hjacobian⟩
+  · exact lower_secant_of_inverseTangentSlice_remainder data hclean x delta cell hrem
+  · exact upper_secant_of_inverseTangentSlice_remainder data hclean x delta cell hrem
 
 /-- On the same certified product cell, the fixed-level slice has exactly the
 literal owned stratum portion as its image.  Unlike the preceding one-sided
@@ -632,5 +937,12 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_tangent
 #print axioms VPSP.P2NSRSFixedLevelSlice.fderiv_inverseTangentSlice_apply_eq_tangent
 #print axioms VPSP.P2NSRSFixedLevelSlice.norm_fderiv_inverseTangentSlice_apply
+#print axioms VPSP.P2NSRSFixedLevelSlice.inverseTangentSliceMetricJacobian_base_eq_one
+#print axioms VPSP.P2NSRSFixedLevelSlice.inverseTangentSliceMetricJacobian_eq_sqrt_gram
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_continuousOn_fderiv_inverseTangentSlice_ball
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_continuousOn_inverseTangentSliceMetricJacobian_ball
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_owned_closedBall_inverseTangentSliceMetricJacobian_window
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_borel_inverseTangentSlice_area_cell
+#print axioms VPSP.P2NSRSFixedLevelSlice.exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_neighborhood_lipschitzOnWith_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_block

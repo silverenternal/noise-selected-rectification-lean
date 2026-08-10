@@ -129,6 +129,30 @@ slice.  Hence the remaining Jacobian node is genuinely about controlling the
 pointwise **tangential** derivative/Gram field on a compact cell, rather than
 about extending a base-point derivative away from its base.
 
+The exact field is now named
+`inverseTangentSliceMetricJacobian(u) = sqrt(det((D tau(u))^* D tau(u)))` via
+Mathlib's rectangular `LinearMap.normDet`.  The formal base calibration is
+`inverseTangentSliceMetricJacobian_base_eq_one`; it follows from the literal
+linear isometry of the base tangent block.  The checked chain derives
+continuity of the actual derivative and Gram fields on one literally owned
+ball, then `exists_owned_closedBall_inverseTangentSliceMetricJacobian_window`
+shrinks it to an arbitrary positive Jacobian tolerance.  Finally,
+`exists_compact_borel_inverseTangentSlice_area_cell` intersects that window
+with the independently obtained strict-remainder cell.  One compact Borel
+cell therefore carries ownership, Lipschitz continuity, injectivity, the
+two-point remainder, and the pointwise metric-Jacobian window simultaneously.
+For `0 < delta < 1`, the derived
+`exists_compact_borel_inverseTangentSlice_biLipschitz_area_cell` further
+places both `(1-delta)` and `(1+delta)` secant bounds on that *same* cell.
+Neither the ambient square determinant nor the residual normal Gram is used
+as a substitute for this field.
+
+This closes A2b's *local geometric package*.  It does **not** invoke an area
+formula: A3 must still instantiate the Euclidean injective area theorem with
+the project Hausdorff normalisation, and A4 must still combine its result with
+the separately derived normal-rescaling analysis.  In particular, the local
+window is not yet a posterior density theorem.
+
 This split follows the local-linearisation route for Lipschitz area formulas:
 its good pieces require both bi-Lipschitz/secant control and volumetric
 Jacobian control.  The source is used here as a proof-design reference, not
