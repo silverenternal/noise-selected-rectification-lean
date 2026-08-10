@@ -29,6 +29,7 @@ open VPSP.P2NSRSStratumOwnership
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P1FiniteDimensionalSubmersionNormal
 open VPSP.P1CleanStratumBorelPivotAtlas
+open VPSP.P1ProjectedFibreCompatibility
 
 noncomputable section
 
@@ -245,6 +246,17 @@ theorem fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint (n : ℤ) :
   apply LinearMap.range_eq_top.mpr
   exact LinearMap.surjective_of_injective
     (fderiv_periodicPlaneForward_injective_at_isolatedPoint n)
+
+/-- An isolated periodic branch has full output rank, hence its frozen
+derivative-range fibre loses no information even before a local chart is
+chosen.  The non-full-rank sheet is intentionally not folded into this
+special case. -/
+theorem hasLocalProjectedFibreCompatibility_periodicPlaneForward_at_isolatedPoint
+    (n : ℤ) :
+    HasLocalProjectedFibreCompatibility periodicPlaneForward
+      (pairToPlane (periodicIsolatedPoint n)) := by
+  apply hasLocalProjectedFibreCompatibility_of_fderiv_range_eq_top
+  exact fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint n
 
 /-- The full-rank isolated branches have intrinsic normal dimension two,
 derived from the literal derivative range rather than attached as a stratum
@@ -545,6 +557,7 @@ end VPSP.P2NSRSPositiveWitnessOwnership
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.inv_sqrt_two_norm_le_periodicPlaneDerivative_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.fderiv_periodicPlaneForward_injective_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.fderiv_periodicPlaneForward_range_eq_top_at_isolatedPoint
+#print axioms VPSP.P2NSRSPositiveWitnessOwnership.hasLocalProjectedFibreCompatibility_periodicPlaneForward_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.finrank_periodicPlaneForward_normalSpace_at_isolatedPoint
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.periodicIsolated_mem_normalPivotCell_univ
 #print axioms VPSP.P2NSRSPositiveWitnessOwnership.periodicPlaneForward_normalSpace_eq_top_at_isolatedPoint

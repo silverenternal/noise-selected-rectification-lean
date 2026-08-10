@@ -53,6 +53,40 @@ def HasLocalProjectedFibreCompatibility (f : E → F) (x : E) : Prop :=
   ∃ u : Set E, u ∈ 𝓝 x ∧ ProjectedFibreCompatibilityOn f x u
 
 omit [FiniteDimensional ℝ F] in
+/-- If the frozen derivative has full output range, its orthogonal projection
+is injective.  This is the exact equal-rank special case of the projected
+fibre issue: no local inverse-function theorem is needed, because the
+projection loses no output information at all. -/
+theorem derivativeRangeProjection_injective_of_range_eq_top
+    (A : E →L[ℝ] F) (hrange : A.toLinearMap.range = ⊤) :
+    Function.Injective (derivativeRangeProjection A) := by
+  intro u v huv
+  have hu : u ∈ A.toLinearMap.range := by
+    rw [hrange]
+    exact Set.mem_univ u
+  have hv : v ∈ A.toLinearMap.range := by
+    rw [hrange]
+    exact Set.mem_univ v
+  rw [derivativeRangeProjection_apply_eq_rangeElement_of_mem A u hu,
+    derivativeRangeProjection_apply_eq_rangeElement_of_mem A v hv] at huv
+  exact congrArg Subtype.val huv
+
+omit [FiniteDimensional ℝ F] in
+/-- At a full-output-rank point, the derivative-range projected fibre is the
+literal original fibre on all of space.  This is a derived compatibility
+fact, not a replacement of a singular clean-fibre argument. -/
+theorem hasLocalProjectedFibreCompatibility_of_fderiv_range_eq_top
+    (f : E → F) (x : E)
+    (hrange : (fderiv ℝ f x).toLinearMap.range = ⊤) :
+    HasLocalProjectedFibreCompatibility f x := by
+  refine ⟨Set.univ, Filter.univ_mem, ?_⟩
+  intro y _ hy
+  change f y = f x
+  change derivativeRangeProjection (fderiv ℝ f x) (f y) =
+    derivativeRangeProjection (fderiv ℝ f x) (f x) at hy
+  exact derivativeRangeProjection_injective_of_range_eq_top (fderiv ℝ f x) hrange hy
+
+omit [FiniteDimensional ℝ F] in
 /-- Every original fibre point is a projected-fibre point, without a rank,
 regularity, or clean-fibre assumption. -/
 theorem originalFibre_subset_projectedFibre (f : E → F) (x : E) :
@@ -155,6 +189,8 @@ end
 end VPSP.P1ProjectedFibreCompatibility
 
 #print axioms VPSP.P1ProjectedFibreCompatibility.originalFibre_subset_projectedFibre
+#print axioms VPSP.P1ProjectedFibreCompatibility.derivativeRangeProjection_injective_of_range_eq_top
+#print axioms VPSP.P1ProjectedFibreCompatibility.hasLocalProjectedFibreCompatibility_of_fderiv_range_eq_top
 #print axioms VPSP.P1ProjectedFibreCompatibility.inter_originalFibre_eq_inter_projectedFibre_of_compatibility
 #print axioms VPSP.P1ProjectedFibreCompatibility.projectedFibreCompatibilityOn_of_factorization
 #print axioms VPSP.P1ProjectedFibreCompatibility.inter_originalFibre_eq_inter_projectedFibre_of_factorization
