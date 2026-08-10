@@ -12,6 +12,7 @@ namespace VPSP.P2NSRSPeriodicSheetDerivative
 
 open VPSP.P1PeriodicMixedCodimensionWitness
 open VPSP.P1FiniteDimensionalSubmersionNormal
+open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P2NSRSPositiveWitnessOwnership
 open VPSP.P2NSRSPeriodicNormalGram
 
@@ -364,6 +365,97 @@ theorem periodicPlaneForward_fderiv_toMatrix_on_sheet (s : ℝ) :
     rw [fderiv_periodicPlaneForward_apply_basis_one_on_sheet]
     simp [pairToPlane]
 
+/-- The squared intrinsic normal Gram of the literal sheet is the squared
+Euclidean length of the derivative of its certified unit normal.  This is a
+restriction-level calculation: the domain basis lives in the actual
+derivative-defined normal subtype, so it cannot silently use the ambient
+two-dimensional determinant. -/
+theorem periodicPlaneForward_submersionNormalGram_sq_on_sheet (s : ℝ) :
+    (P1RectangularNormalGram.normalGramFactor
+      (submersionNormalRestriction periodicPlaneForward
+        (pairToPlane (periodicSheetPoint s)))) ^ 2 =
+      1 + Real.sin (Real.pi * s) ^ 2 := by
+  let x := pairToPlane (periodicSheetPoint s)
+  let A := (submersionNormalRestriction periodicPlaneForward x).toLinearMap
+  let b := periodicSheetNormalBasis s
+  have h := LinearMap.normDet_sq_eq_det_gram A b
+  change A.normDet ^ 2 = _
+  have hreal : A.normDet ^ 2 =
+      (Matrix.gram ℝ (fun i => A (b i))).det := by
+    exact_mod_cast h
+  rw [hreal, Matrix.det_fin_one]
+  rw [Matrix.gram_apply, periodicSheetNormalBasis_apply, real_inner_self_eq_norm_sq]
+  change ‖fderiv ℝ periodicPlaneForward x
+    (EuclideanSpace.basisFun (Fin 2) ℝ 1)‖ ^ 2 = _
+  simpa [x] using norm_sq_fderiv_periodicPlaneForward_basis_one_on_sheet s
+
+/-- The live sheet normal Gram is the positive square root of the actual
+one-dimensional derivative Gram.  Positivity comes from the genuine normal
+restriction, rather than from a displayed coordinate matrix. -/
+theorem periodicPlaneForward_submersionNormalGram_on_sheet (s : ℝ) :
+    P1RectangularNormalGram.normalGramFactor
+      (submersionNormalRestriction periodicPlaneForward
+        (pairToPlane (periodicSheetPoint s))) =
+      Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2) := by
+  have hsq := periodicPlaneForward_submersionNormalGram_sq_on_sheet s
+  have hpos := normalGramFactor_submersionNormalRestriction_pos periodicPlaneForward
+    (pairToPlane (periodicSheetPoint s))
+  have harg : 0 ≤ 1 + Real.sin (Real.pi * s) ^ 2 := by positivity
+  have hsqrt : (Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2)) ^ 2 =
+      1 + Real.sin (Real.pi * s) ^ 2 := Real.sq_sqrt harg
+  have hsqrtnonneg : 0 ≤ Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2) :=
+    Real.sqrt_nonneg _
+  nlinarith
+
+/-- Codomain rank selection is isometric, so the selected normal block has
+the same literal rank-one Gram as the derivative-defined normal restriction. -/
+theorem periodicPlaneForward_rankSelectedNormalGram_on_sheet (s : ℝ) :
+    P1RectangularNormalGram.normalGramFactor
+      (rankSelectedNormalRestriction periodicPlaneForward
+        (pairToPlane (periodicSheetPoint s))) =
+      Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2) := by
+  rw [normalGramFactor_rankSelectedNormalRestriction_eq]
+  exact periodicPlaneForward_submersionNormalGram_on_sheet s
+
+/-- The N2 skeleton denominator on the literal noncompact sheet is now
+identified with its true rank-one Gram, with no proxy normal frame. -/
+theorem periodicNSRSSkeleton_normalGram_on_sheet (s : ℝ) :
+    periodicNSRSSkeleton.normalGram (pairToPlane (periodicSheetPoint s)) =
+      Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2) := by
+  change P1RectangularNormalGram.normalGramFactor
+    (rankSelectedNormalRestriction periodicPlaneForward
+      (pairToPlane (periodicSheetPoint s))) = _
+  exact periodicPlaneForward_rankSelectedNormalGram_on_sheet s
+
+/-- The literal sheet denominator cannot degenerate.  This is the lower
+normal-Gram bound used by a future sheet-side selector envelope. -/
+theorem one_le_periodicNSRSSkeleton_normalGram_on_sheet (s : ℝ) :
+    1 ≤ periodicNSRSSkeleton.normalGram (pairToPlane (periodicSheetPoint s)) := by
+  rw [periodicNSRSSkeleton_normalGram_on_sheet]
+  have harg : 0 ≤ 1 + Real.sin (Real.pi * s) ^ 2 := by positivity
+  have hsqrt : (Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2)) ^ 2 =
+      1 + Real.sin (Real.pi * s) ^ 2 := Real.sq_sqrt harg
+  have hsin : 0 ≤ Real.sin (Real.pi * s) ^ 2 := sq_nonneg _
+  have hnonneg : 0 ≤ Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2) := Real.sqrt_nonneg _
+  nlinarith
+
+/-- The literal sheet normal Gram also has a uniform upper bound.  The
+bound is derived from the exact Gram and `|sin|≤1`, not by collapsing the
+Euclidean transport to the raw product norm. -/
+theorem periodicNSRSSkeleton_normalGram_on_sheet_le_sqrt_two (s : ℝ) :
+    periodicNSRSSkeleton.normalGram (pairToPlane (periodicSheetPoint s)) ≤ Real.sqrt 2 := by
+  rw [periodicNSRSSkeleton_normalGram_on_sheet]
+  have harg : 0 ≤ 1 + Real.sin (Real.pi * s) ^ 2 := by positivity
+  have hsqrt : (Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2)) ^ 2 =
+      1 + Real.sin (Real.pi * s) ^ 2 := Real.sq_sqrt harg
+  have htwo : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hsin : Real.sin (Real.pi * s) ^ 2 ≤ 1 := by
+    nlinarith [sq_nonneg (Real.sin (Real.pi * s)), Real.neg_one_le_sin (Real.pi * s),
+      Real.sin_le_one (Real.pi * s)]
+  have hleft : 0 ≤ Real.sqrt (1 + Real.sin (Real.pi * s) ^ 2) := Real.sqrt_nonneg _
+  have hright : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg _
+  nlinarith
+
 end
 
 end VPSP.P2NSRSPeriodicSheetDerivative
@@ -383,3 +475,9 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_periodicSheetNormalUnit
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.top_le_span_periodicSheetNormalUnit
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_fderiv_toMatrix_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_submersionNormalGram_sq_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_submersionNormalGram_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_rankSelectedNormalGram_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicNSRSSkeleton_normalGram_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.one_le_periodicNSRSSkeleton_normalGram_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicNSRSSkeleton_normalGram_on_sheet_le_sqrt_two

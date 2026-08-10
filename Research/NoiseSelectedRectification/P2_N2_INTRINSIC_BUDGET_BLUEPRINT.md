@@ -274,22 +274,27 @@ following fixed dependency order.
    The literal derivative is also proved uniformly lower bounded by one on
    that true normal line, using the transported second Euclidean coordinate
    rather than a raw-product norm identification.
-   This does *not* yet identify the selected codomain range or its normal
-   Gram; those must be obtained from the literal restriction, not inferred
-   from the matrix display.  The frozen selected range is additionally
+   The frozen selected range is additionally
    certified as the literal line spanned by \((\sin(\pi s),-1)\), providing
-   the exact domain/codomain pair for the next rank-one Gram calculation.  A
-   direct \(\ell^2\) transport calculation now gives the squared length
-   \(1+\sin^2(\pi s)\) of the unit normal image; this is the numerator for
-   the future restricted normal-Gram identity, not yet that identity itself.
+   the exact domain/codomain pair.  A direct \(\ell^2\) transport calculation
+   gives the squared length \(1+\sin^2(\pi s)\) of the unit normal image.
+   Crucially, `P2NSRSPeriodicSheetDerivative` now feeds the materialised
+   one-element orthonormal basis of the **actual normal subtype** into
+   Mathlib's `normDet_sq_eq_det_gram`; combined with positivity of the
+   genuine normal restriction and the rank-selected isometric codomain
+   transport, this proves
+   \[
+     J_{\mathrm{sheet}}(s)=\sqrt{1+\sin^2(\pi s)}\in[1,\sqrt2].
+   \]
+   Thus the denominator is a live restricted normal Gram, not a displayed
+   ambient matrix surrogate.
    In particular this literal image norm is uniformly between \(1\) and
    \(\sqrt2\), with each inequality proved after the Euclidean transport.
    The source normal coordinate is now materialised as a named one-element
    orthonormal basis of the derivative-defined subtype; this keeps the next
    `normDet` calculation on the actual normal restriction rather than an
    ambient surrogate.
-2. Prove the remaining rank-one codomain-range/normal-Gram bridge and then
-   uniform bounds for the **actual Borel** rank-one Cramer selector and
+2. Prove uniform bounds for the **actual Borel** rank-one Cramer selector and
    for the canonical Taylor selector on the sheet.  Periodicity of the raw
    residual is not by itself periodicity of those selectors; any transport
    statement must be proved for the selected objects.
