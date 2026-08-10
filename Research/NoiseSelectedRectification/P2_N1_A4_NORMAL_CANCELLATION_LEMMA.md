@@ -178,6 +178,16 @@ theorem is
 standard Lean foundations and no local frame, auxiliary atlas, or frozen
 coefficient.
 
+The forward-after-normal-inverse half of C4 is now checked separately in
+`P2NSRSForwardResidualNormalCancellation`.  Its theorem
+`normDet_forward_comp_frozenResidualNormalRightInverse_eq_forward_over_residual`
+starts from the literal same-point identity \(\ker DR(z)=\ker DF(z)\), uses
+the Gram-projected normal block that the inverse chart actually supplies, and
+proves the exact factor \(J_F(z)/J_R(z)\).  Thus neither C3 nor C4 is left as
+a paper-only determinant slogan.  What remains external/analytic is the
+nonlinear normal integration and the fixed-slice Hausdorff change of
+variables below.
+
 The remaining applications are analytic, not missing linear algebra:
 
 1. apply the injective fixed-slice area formula on the already checked compact
