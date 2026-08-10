@@ -221,6 +221,29 @@ theorem fderiv_periodicPlaneForward_range_eq_normal_image_on_sheet (s : ℝ) :
       periodicPlane_basis_one_eq_pairToPlane, planeToPair_pairToPlane]
     norm_num
 
+/-- Exact Euclidean norm square of the explicit coordinate transport.  The
+source pair retains its product norm elsewhere in the development, so this
+lemma states the `ℓ²` identity only after transport into `Plane`. -/
+theorem norm_sq_pairToPlane (a b : ℝ) :
+    ‖pairToPlane (a, b)‖ ^ 2 = a ^ 2 + b ^ 2 := by
+  change ‖(PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => ℝ)).symm ![a, b]‖ ^ 2 =
+    a ^ 2 + b ^ 2
+  rw [PiLp.coe_symm_continuousLinearEquiv]
+  rw [PiLp.norm_sq_eq_of_L2]
+  norm_num
+
+/-- The squared Euclidean length of the true unit normal image is exactly
+`1 + sin(πs)^2`.  This is the concrete rank-one normal-Gram square that the
+next restriction-level lemma must transfer to the live selected normal block. -/
+theorem norm_sq_fderiv_periodicPlaneForward_basis_one_on_sheet (s : ℝ) :
+    ‖fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s))
+      (EuclideanSpace.basisFun (Fin 2) ℝ 1)‖ ^ 2 = 1 + Real.sin (Real.pi * s) ^ 2 := by
+  rw [fderiv_periodicPlaneForward_apply_on_sheet,
+    periodicPlane_basis_one_eq_pairToPlane, planeToPair_pairToPlane]
+  norm_num
+  rw [norm_sq_pairToPlane]
+  ring
+
 /-- The actual Euclidean image of the vertical coordinate is the literal
 sheet normal vector.  No product norm is used in this equality. -/
 theorem fderiv_periodicPlaneForward_apply_basis_one_on_sheet (s : ℝ) :
@@ -274,4 +297,6 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.finrank_periodicPlaneForward_fderiv_range_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_le_fderiv_periodicPlaneForward_on_normal_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.fderiv_periodicPlaneForward_range_eq_normal_image_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_sq_pairToPlane
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_sq_fderiv_periodicPlaneForward_basis_one_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_fderiv_toMatrix_on_sheet

@@ -278,7 +278,10 @@ following fixed dependency order.
    Gram; those must be obtained from the literal restriction, not inferred
    from the matrix display.  The frozen selected range is additionally
    certified as the literal line spanned by \((\sin(\pi s),-1)\), providing
-   the exact domain/codomain pair for the next rank-one Gram calculation.
+   the exact domain/codomain pair for the next rank-one Gram calculation.  A
+   direct \(\ell^2\) transport calculation now gives the squared length
+   \(1+\sin^2(\pi s)\) of the unit normal image; this is the numerator for
+   the future restricted normal-Gram identity, not yet that identity itself.
 2. Prove the remaining rank-one codomain-range/normal-Gram bridge and then
    uniform bounds for the **actual Borel** rank-one Cramer selector and
    for the canonical Taylor selector on the sheet.  Periodicity of the raw
