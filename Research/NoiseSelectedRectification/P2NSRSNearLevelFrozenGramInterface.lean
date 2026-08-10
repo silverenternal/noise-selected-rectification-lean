@@ -1,0 +1,155 @@
+import Research.NoiseSelectedRectification.P2NSRSNearLevelPhysicalAllocation
+import Research.NoiseSelectedRectification.P2NSRSFrozenGramProjection
+
+/-!
+# Finite normal-Gram control on the actual near-level physical allocation
+
+The N2 physical allocation is already a countable, Borel, disjoint family of
+canonical sources.  Its source definition deliberately hides the particular
+canonical stratum point selected for each near-level point.  That is harmless
+for coverage, but it would prevent the N1 finite-head normal-Gram theorem from
+being applied to the *same* allocation.
+
+This interface exposes only that already-selected canonical index, its literal
+stratum label, base point, and derivative-derived ambientization.  No chart,
+radius, envelope, or finite head is chosen here.  A caller supplies a finite
+set of existing allocation indices; the common radius is then exactly the
+`Finset.inf'` radius derived by `P2NSRSFrozenGramProjection`.
+-/
+
+namespace VPSP.P2NSRSNearLevelFrozenGramInterface
+
+open Set
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P1OrthogonalSubmersionProductChart
+open VPSP.P1RankSelectedProductCoV
+open VPSP.P2NSRSCanonicalPhysicalRegion
+open VPSP.P2NSRSCleanStratumCompatibility
+open VPSP.P2NSRSFibreSkeleton
+open VPSP.P2NSRSFixedNormalGram
+open VPSP.P2NSRSFrozenGramProjection
+open VPSP.P2NSRSNearLevelPhysicalAllocation
+open VPSP.P2NSRSOwnedLocalCOVCell
+open VPSP.P2NSRSStratumOwnership
+
+noncomputable section
+
+/-- The canonical source index already used by allocation source `n`.  The
+proof passed to `chosenCanonicalSourceIndex` is exactly the near-level
+nonescape implication used in the allocation construction. -/
+noncomputable def nearLevelCanonicalAllocationIndex
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) :
+    CanonicalSourceIndex data :=
+  chosenCanonicalSourceIndex data hclean howner
+    (nearLevelCanonicalAllocationCenters data hclean howner hnonescape hne n)
+    ((Classical.choose_spec hnonescape).2 _
+      (nearLevelCanonicalAllocationCenters data hclean howner hnonescape hne n).property)
+
+/-- The literal stratum label of the pre-existing canonical source used by an
+allocation index. -/
+noncomputable def nearLevelCanonicalAllocationLabel
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) : ι :=
+  (nearLevelCanonicalAllocationIndex data hclean howner hnonescape hne n).1
+
+/-- The literal stratum base point of the pre-existing canonical source used
+by an allocation index. -/
+noncomputable def nearLevelCanonicalAllocationBase
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) :
+    data.stratum (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n) :=
+  (nearLevelCanonicalAllocationIndex data hclean howner hnonescape hne n).2
+
+/-- The derivative-derived ambient coordinate of that exact allocation base.
+It is the existing canonical coordinate, not an auxiliary finite-head choice.
+-/
+noncomputable def nearLevelCanonicalAllocationTargetToAmbient
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) :
+    ((fderiv ℝ data.forward
+      (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n : NSRSAmbient d)).toLinearMap.range ×
+      (fderiv ℝ
+        (derivativeRangeResidual data.forward
+          (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n : NSRSAmbient d))
+        (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n : NSRSAmbient d)).toLinearMap.ker) ≃L[ℝ]
+        NSRSAmbient d :=
+  canonicalTargetToAmbient data hclean
+    (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n : NSRSAmbient d)
+
+/-- The allocation source is definitionally the source attached to the
+exported canonical index.  This certifies that the bridge does not silently
+replace the N2 physical allocation by a new cover. -/
+theorem nearLevelCanonicalAllocationSource_eq_canonicalSourceOfIndex
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) :
+    nearLevelCanonicalAllocationSource data hclean howner hnonescape hne n =
+      canonicalSourceOfIndex data hclean howner
+        (nearLevelCanonicalAllocationIndex data hclean howner hnonescape hne n) := by
+  rfl
+
+/-- A finite head of the actual near-level allocation has the same derived
+common reciprocal-Gram control as any finite selected family.  The theorem
+does not claim that the allocation cells themselves are tangent slices; it
+controls the true zero-normal slice based at the canonical source that already
+generated each physical cell. -/
+theorem exists_common_pos_radius_nearLevelAllocation_head_liveNormalGramFactor
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (head : Finset ℕ) (hhead : head.Nonempty)
+    (delta : ℝ) (hdelta : 0 < delta) (hdelta_lt_one : delta < 1) :
+    ∃ r : ℝ, 0 < r ∧ ∀ n ∈ head, ∀ u ∈ Metric.ball
+      (rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num))
+        (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n : NSRSAmbient d)
+        (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n : NSRSAmbient d)).2 r,
+      let x := (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n : NSRSAmbient d)
+      let chart := rankSelectedOrthogonalProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x
+      let z := chart.symm ((chart x).1, u)
+      fixedNormalGramFactor data.forward x z / (1 + delta) <
+        VPSP.P1RectangularNormalGram.normalGramFactor
+          (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction data.forward z) ∧
+      VPSP.P1RectangularNormalGram.normalGramFactor
+          (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalRestriction data.forward z) <
+        fixedNormalGramFactor data.forward x z / (1 - delta) := by
+  simpa only using
+    (exists_common_pos_radius_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball
+      data hclean howner
+      (fun n => (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n : NSRSAmbient d))
+      (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne)
+      (fun n => (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n).property)
+      (nearLevelCanonicalAllocationTargetToAmbient data hclean howner hnonescape hne)
+      head hhead delta hdelta hdelta_lt_one)
+
+end
+
+end VPSP.P2NSRSNearLevelFrozenGramInterface
+
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocationSource_eq_canonicalSourceOfIndex
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.exists_common_pos_radius_nearLevelAllocation_head_liveNormalGramFactor

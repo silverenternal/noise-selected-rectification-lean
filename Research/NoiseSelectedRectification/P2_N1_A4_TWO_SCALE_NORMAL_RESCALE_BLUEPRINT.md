@@ -167,10 +167,21 @@ same ball,
 \]
 
 This closes the local kernel-equality/rank-stability atom without claiming a
-positive-cell equality of Jacobian factors.  The remaining J2 theorem is the
-quantitative finite-head comparison of the frozen and intrinsic normal Gram
-factors under cell refinement; the kernel-level exterior-product form is a
-useful strengthening, not a substitute for that comparison.
+positive-cell equality of Jacobian factors.  The former J2 Gram-comparison
+gap is now closed in `P2NSRSFrozenGramProjection`: it uses the explicit
+fixed-codomain projector \(B^*(BB^*)^{-1}B\), not a moving normal frame.
+On an actually owned slice cell Lean derives
+\[
+  0 < 1-\delta < J(P_{N_z}|_{N_x}) < 1+\delta,
+  \qquad
+  \frac{J_{\rm fixed}}{1+\delta}<J_{\rm live}
+    <\frac{J_{\rm fixed}}{1-\delta}.
+\]
+The proof intersects the ambient projector-modulus ball, inverse-chart
+transport ball, same-point projector ball, rank-stability ball, and positive
+fixed-Gram ball.  It never identifies kernels at two distinct points.  A
+finite selected head is then handled by the derived `Finset.inf'` of these
+cell radii; tail control is not part of this step.
 
 The rank statement is now literal as well:
 `exists_owned_forward_finrank_range_eq_base_ball` combines the kernel equality
@@ -180,20 +191,37 @@ rank--nullity to certify
 possibly smaller owned ball.  Thus the fixed \(r\) in the minor route below
 is an output of the F-side geometry, not a hidden regularity hypothesis.
 
-**Formal sublemma package.**  The next J2 Lean file must establish, on a
-named owned inverse product cell:
+**Checked J2 package.**  `P2NSRSFrozenGramProjection` now provides the
+quantitative refinement on the named owned inverse-product cell:
 
-1. use the checked kernel equality to identify the corresponding normal
-   subspaces and finite ranks;
-2. derive a compact-cell modulus for the two normal Gram factors from continuity of
-   `fderiv` and the fixed projection `P_{x_i}`.
+1. `exists_owned_baseToLiveNormalGramFactor_two_sided_ball` derives the
+   (1\pm\delta) window for the actual normal-space projection;
+2. `exists_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball`
+   converts that window, through the exact fixed/live factorisation, into the
+   reciprocal normal-Gram comparison displayed above;
+3. `exists_common_pos_radius_owned_liveNormalGramFactor_between_fixedNormalGramFactor_ball`
+   takes the positive `Finset.inf'` of the *derived* radii for an actual finite
+   selected family, retaining each cell's own stratum witness and coordinate
+   equivalence.
 
-The geometric kernel step is now a consequence of existing F-side local
-recognition.  The Gram modulus is the only remaining quantitative refinement;
-it must be derived on a finite head rather than supplied as a rank-stability
-field.
+Thus no rank-stability field, continuous normal frame, or supplementary atlas
+radius has been introduced.  What is still needed for A4 is the bookkeeping
+link from this finite selected family to the finite physical/`G_q` head used
+by the posterior proof, followed by the analytic change-of-variables and
+normal-tail assembly.
 
-### Fixed-rank minor route for the remaining Gram modulus
+That bookkeeping interface is now checked as well.
+`P2NSRSNearLevelFrozenGramInterface` exposes the canonical source index that
+the existing near-level physical allocation already selected, together with
+its literal stratum base and derivative-derived canonical ambientization.
+For every supplied finite set of allocation indices,
+`exists_common_pos_radius_nearLevelAllocation_head_liveNormalGramFactor`
+specializes the preceding theorem to those very cells.  It does **not** choose
+a finite head or infer a tail bound: the one-budget truncation that supplies
+the head remains the N2 task.  This separation prevents a local radius proof
+from being mistaken for a countable allocation or domination theorem.
+
+### Fixed-rank minor route (historical alternative)
 
 The live Borel pivot frame must **not** be promoted to a continuous frame:
 its construction is deliberately measurable and no such conclusion follows.
@@ -214,15 +242,14 @@ from continuity of \(DF\).  At the cell centre the two maps agree on the
 selected range.  Thus a sufficiently fine finite head gives the required
 relative comparison after the positive centre Gram is bounded away from zero.
 
-This is preferable to a Moore--Penrose argument: continuity of the
-pseudoinverse itself needs constant rank and would reintroduce a
-moving-subspace interface.  The Lean target is therefore a fixed-index
-`P2NSRSFixedRankMinorGram` package: (i) finite \(r\)-minor square-sum,
-(ii) continuity from `ContDiff.continuous_fderiv`, (iii) its equality with
-`normalGramFactor²` at certified rank \(r\), and (iv) a compact uniform
-relative-error lemma.  The only nontrivial algebraic import is the
-Cauchy--Binet identity; it must be proved or linked to a verified Mathlib
-lemma, never assumed as a new NSR-S field.
+This would be preferable to a Moore--Penrose argument if a future extension
+needs a coordinate-minor presentation: continuity of the pseudoinverse itself
+needs constant rank and would reintroduce a moving-subspace interface.  It is
+**not** a remaining J2 obligation: the fixed-codomain projector route above
+already provides the required owned-cell and finite-head comparison.  Any
+future `P2NSRSFixedRankMinorGram` package must therefore earn its place by
+supporting an additional global coarea/Hausdorff statement, rather than
+duplicating the closed local estimate.
 
 The frozen side of this programme is already stronger than a blueprint.
 `P2NSRSFrozenAdjointGram` defines on the fixed residual range
@@ -232,12 +259,10 @@ The frozen side of this programme is already stronger than a blueprint.
 \]
 
 and Lean proves both continuity of \(G_x\) and a positive-radius
-\(|G_x(z)-G_x(x)|<\delta\) modulus for every \(\delta>0\).  This is a
-fixed-codomain determinant, so it uses neither the Borel pivot frame nor a
-pseudoinverse.  The remaining algebraic bridge is precisely to identify
-\(G_x(z)\) with the square of the frozen normal Gram under the certified
-surjectivity, and then compare that frozen Gram to the intrinsic one through
-the fixed-\(r\)-minor identity above.
+\(|G_x(z)-G_x(x)|<\delta\) modulus for every \(\delta>0\).  This fixed-codomain
+calculation is retained as an independently useful calibration, but the live
+comparison now uses the checked projector factorisation rather than an
+unproved determinant-to-normal-Gram bridge.
 
 ## Required two-scale order
 
@@ -280,15 +305,18 @@ Already checked in Lean:
 
 Still required for the general theorem:
 
-1. a kernel-level pointwise version of the displayed local block calculation
-   (optional for the paper proof, but the next J2 formalisation target);
-2. an F-derived finite-head rank-stability and continuity refinement proving (A4.3), with no
-   rank or determinant equality silently extrapolated from the centre;
-3. a single-budget domination theorem that turns these finite-head identities
-   into common evidence and bounded-Lipschitz numerator limits.
+1. connect the checked finite selected-head theorem to the *actual* finite
+   physical/`G_q` head chosen by the one-budget truncation; this is an
+   interface and measure-bookkeeping step, not a second local Jacobian proof;
+2. formalise the pointwise exterior-product calculation in (A4.2) if it is
+   needed to replace the analytic change-of-variables citation; this is a
+   strengthening, not a prerequisite for the closed J2 comparison;
+3. prove the single-budget domination theorem that turns finite-head
+   identities into common evidence and bounded-Lipschitz numerator limits.
 
-The first two are local differential geometry; the third belongs to N2.  No
-generic coarea axiom or per-cell posterior bound is permitted to bridge them.
+The first is A4/N1 bookkeeping, the second is an optional local differential
+geometry strengthening, and the third belongs to N2.  No generic coarea axiom
+or per-cell posterior bound is permitted to bridge them.
 
 ## Source route
 
