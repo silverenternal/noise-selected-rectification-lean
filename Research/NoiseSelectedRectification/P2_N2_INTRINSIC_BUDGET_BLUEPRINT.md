@@ -103,6 +103,26 @@ not a single-output-minor selector: it builds an orthonormal source normal
 frame and its left inverse from the full output Gram matrix, so an apparent
 `sin(πs)` coordinate zero is not by itself a scale singularity.
 
+`P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
+
+\[
+ \sum_{n\in\mathbb Z} e^{-n^2/2}<\infty.
+\]
+
+It specializes Mathlib's theta-series Gaussian packing bound at temperature
+`1/(2π)`.  More importantly, it supplies a kernel-checked domination bridge
+whose premise is exactly
+
+\[
+G_q^{\mathrm{closed}}((n,1))\leq C e^{-n^2/2}.
+\]
+
+The bridge concludes the actual extended-nonnegative live root series is
+finite.  It therefore does not conceal a profile coefficient, a root
+enumeration weight, or a summable atlas.  The remaining positive-instance
+obligation is now sharply reduced to deriving this one uniform **live**
+prefactor bound, plus the analogous sheet integral bound.
+
 ## External theorem boundary
 
 The human proof may cite Federer's coarea formula only with its rectifiability,
