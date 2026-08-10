@@ -245,6 +245,54 @@ theorem canonicalClosedTaylorCertificate_spec
   classical
   exact Nat.find_spec (hgrid x)
 
+/-- Any explicit closed-grid Taylor certificate bounds the canonical least
+certificate from above.  This is the bridge from a concrete witness estimate
+to the promoted measurable selector: later positive instances need not alter
+the selector or introduce a parallel radius. -/
+theorem canonicalClosedTaylorCertificateIndex_le_of_certificate
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasClosedIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) (n : ℕ) (hn : IsClosedIntegerTaylorCertificate data x n) :
+    canonicalClosedTaylorCertificateIndex data hgrid x ≤ n := by
+  classical
+  exact Nat.find_min' (hgrid x) hn
+
+/-- A concrete closed-grid certificate gives an upper bound for the live
+Taylor remainder.  Its proof uses the least-certificate theorem above, so it
+does not replace the canonical selector by a hand-picked local constant. -/
+theorem canonicalClosedTaylorRemainder_le_of_certificate
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasClosedIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) (n : ℕ) (hn : IsClosedIntegerTaylorCertificate data x n) :
+    canonicalClosedTaylorRemainder data hgrid x ≤ n + 1 := by
+  unfold canonicalClosedTaylorRemainder
+  have hle := canonicalClosedTaylorCertificateIndex_le_of_certificate data hgrid x n hn
+  have hcast : (canonicalClosedTaylorCertificateIndex data hgrid x : ℝ) ≤ (n : ℝ) := by
+    exact_mod_cast hle
+  norm_num
+  linarith
+
+/-- The same explicit certificate gives a lower bound for the live canonical
+window.  This is the direction needed for negative powers in the promoted
+`G_q`: a witness controls the actual least selector rather than merely proving
+that some untracked window exists. -/
+theorem canonicalClosedTaylorWindow_least_lower_bound_of_certificate
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hgrid : HasClosedIntegerTaylorCertificates data)
+    (x : NSRSAmbient d) (n : ℕ) (hn : IsClosedIntegerTaylorCertificate data x n) :
+    ((n + 1 : ℕ) : ℝ)⁻¹ ≤ canonicalClosedTaylorWindow data hgrid x := by
+  unfold canonicalClosedTaylorWindow
+  have hle := canonicalClosedTaylorCertificateIndex_le_of_certificate data hgrid x n hn
+  rw [show ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 by norm_num,
+    show ((canonicalClosedTaylorCertificateIndex data hgrid x + 1 : ℕ) : ℝ) =
+      (canonicalClosedTaylorCertificateIndex data hgrid x : ℝ) + 1 by norm_num,
+    inv_eq_one_div, inv_eq_one_div]
+  apply one_div_le_one_div_of_le
+  · positivity
+  · have hcast : (canonicalClosedTaylorCertificateIndex data hgrid x : ℝ) ≤ (n : ℝ) := by
+      exact_mod_cast hle
+    linarith
+
 theorem canonicalClosedTaylorCertificate_isInteger
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι) (hgrid : HasClosedIntegerTaylorCertificates data)
@@ -384,5 +432,8 @@ end
 end VPSP.P2NSRSClosedGridTaylor
 
 #print axioms VPSP.P2NSRSClosedGridTaylor.isIntegerTaylorCertificate_of_closed
+#print axioms VPSP.P2NSRSClosedGridTaylor.canonicalClosedTaylorCertificateIndex_le_of_certificate
+#print axioms VPSP.P2NSRSClosedGridTaylor.canonicalClosedTaylorRemainder_le_of_certificate
+#print axioms VPSP.P2NSRSClosedGridTaylor.canonicalClosedTaylorWindow_least_lower_bound_of_certificate
 #print axioms VPSP.P2NSRSClosedGridTaylor.measurable_gaussianWeight
 #print axioms VPSP.P2NSRSClosedGridTaylor.measurable_closedGridDerivedIntrinsicGqIntegrand

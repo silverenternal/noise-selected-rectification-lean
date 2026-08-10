@@ -60,6 +60,15 @@ the global hypothesis that the theorem needs.
    budget from its literal bounded geometry and Gaussian packing.  Do not
    promote the generic theorem before this gate closes.
 
+### First positive-instance reduction now closed
+
+`P2NSRSClosedGridTaylor` now proves that any explicit closed-grid certificate
+at a point bounds the **canonical least** certificate from above, hence bounds
+the live remainder from above and the live radius from below.  The periodic
+calculation may therefore prove a single concrete local Taylor inequality on
+each literal sheet/root geometry and feed it directly into the promoted
+integrand; it may not replace the canonical selector by a fresh radius.
+
 ## External theorem boundary
 
 The human proof may cite Federer's coarea formula only with its rectifiability,
