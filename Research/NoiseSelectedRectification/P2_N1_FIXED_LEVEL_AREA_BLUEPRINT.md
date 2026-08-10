@@ -138,6 +138,14 @@ This is exactly the local rescaled DCT shape.  It still does not erase the
 radius indicator, integrate over an unconstructed nonlinear tube, or claim a
 uniform global envelope; those are the remaining A4/N2 work.
 
+Finally, the quantifier order is checked rather than left implicit:
+`exists_eventually_rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum`
+constructs, for every fixed normal coordinate `u`, a positive threshold
+\(\varepsilon_0(u)\) such that the preceding rescaled bound holds for every
+\(0<\varepsilon<\varepsilon_0(u)\).  This proves the pointwise eventual
+membership needed by DCT; it deliberately does not exchange that
+point-dependent threshold for a global one.
+
 ## A2b: the required metric-cell split
 
 The checked area-formula proof pattern separates two facts which are often

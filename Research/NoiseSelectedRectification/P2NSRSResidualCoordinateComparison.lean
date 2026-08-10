@@ -281,6 +281,44 @@ theorem rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
   rw [hscaled_norm, hexponent] at hlocal
   exact hlocal
 
+/-- Every fixed rescaled normal coordinate eventually lies inside the literal
+F-derived physical window.  This is the quantifier order needed for a later
+pointwise dominated-convergence argument: the threshold may depend on the
+normal coordinate, while the Gaussian majorant supplied by the preceding
+theorem does not. -/
+theorem exists_eventually_rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (alpha : ι)
+    {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K)
+    (u : submersionNormalSpace data.forward x) :
+    ∃ epsilon₀ : ℝ, 0 < epsilon₀ ∧ ∀ ⦃epsilon : ℝ⦄,
+      0 < epsilon → epsilon < epsilon₀ →
+        Real.exp (-(‖data.residual (x + ((epsilon • u : submersionNormalSpace data.forward x) :
+          NSRSAmbient d))‖ ^ 2) / (2 * epsilon ^ 2)) ≤
+          Real.exp (-(((derivedNormalLowerScale data x / 2) * ‖u‖) ^ 2) / 2) := by
+  let R := NSRSFibreSkeleton.usableRadiusFrom r (derivedNormalLowerScale data x) K
+  have hR : 0 < R := by
+    exact NSRSFibreSkeleton.usableRadiusFrom_pos hTaylor.1
+      (derivedNormalLowerScale_pos data x) hTaylor.2.2.1
+  let epsilon₀ := R / (‖u‖ + 1)
+  have hden : 0 < ‖u‖ + 1 := by positivity
+  have hepsilon₀ : 0 < epsilon₀ := div_pos hR hden
+  refine ⟨epsilon₀, hepsilon₀, ?_⟩
+  intro epsilon hepsilon hsmall
+  apply rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+    data alpha hx hTaylor hepsilon u
+  have hfirst : epsilon * ‖u‖ ≤ epsilon * (‖u‖ + 1) := by
+    apply mul_le_mul_of_nonneg_left _ hepsilon.le
+    linarith [norm_nonneg u]
+  have hsecond : epsilon * (‖u‖ + 1) < epsilon₀ * (‖u‖ + 1) :=
+    mul_lt_mul_of_pos_right hsmall hden
+  have hcancel : epsilon₀ * (‖u‖ + 1) = R := by
+    dsimp [epsilon₀]
+    field_simp [ne_of_gt hden]
+  rw [hcancel] at hsecond
+  exact hfirst.trans_lt hsecond
+
 end
 
 end VPSP.P2NSRSResidualCoordinateComparison
@@ -293,3 +331,4 @@ end VPSP.P2NSRSResidualCoordinateComparison
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_squeeze_of_certifiedTaylor_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.residualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
 #print axioms VPSP.P2NSRSResidualCoordinateComparison.rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
+#print axioms VPSP.P2NSRSResidualCoordinateComparison.exists_eventually_rescaledResidualGaussianKernel_le_normalScaleEnvelope_of_mem_stratum
