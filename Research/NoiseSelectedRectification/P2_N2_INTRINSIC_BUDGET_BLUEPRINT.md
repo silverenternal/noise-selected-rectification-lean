@@ -305,9 +305,15 @@ following fixed dependency order.
    sheet coordinate: \(K_{\rm sheet}\le17\) and
    \(r_{\rm sheet}\ge1/17\).  This is a bound for the live least selector;
    it does not assume that a Borel selector is periodic.
-3. Prove uniform bounds for the **actual Borel** rank-one Cramer selector.
-   Periodicity of the raw residual is not by itself periodicity of that
-   selector; any transport statement must be proved for the selected object.
+3. Complete the explicit entry-mass calculation for the **actual Borel**
+   rank-one Cramer selector.  Its geometric nondegeneracy is already live:
+   every selected pivot has one index, its Borel frame vector lies in the
+   true sheet normal line, and its derivative image has norm at least one.
+   What remains is to turn this into an adjugate-over-determinant bound for
+   the project’s literal left-inverse entries.  Periodicity of the raw
+   residual is not by itself periodicity of that selector; the calculation
+   must quantify over the selected object rather than name a preferred
+   coordinate.
 4. Instantiate the project-normalized one-dimensional Hausdorff integral on
    the sheet from a named parametrisation, and dominate it by the ambient
    Gaussian after the preceding live factors have been bounded.  This is the
