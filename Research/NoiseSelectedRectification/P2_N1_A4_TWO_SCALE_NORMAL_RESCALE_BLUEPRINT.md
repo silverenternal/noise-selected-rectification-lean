@@ -335,6 +335,11 @@ the following order.
    isometry and proves intrinsic Euclidean-Hausdorff integrability.  Before
    calling DCT on a physical cell, the remaining task is to transport that
    normal measure through the actual inverse chart with its joint Jacobian.
+   The companion compact-head lemma
+   `integrableOn_realGaussian_norm_mul_continuous` already preserves this
+   integrability under any continuous local prior/Jacobian multiplier; the
+   missing input is the actual chart-level multiplier and COV equality, not
+   a second normal-tail estimate.
    This does not replace the physical area formula or control a noncompact
    normal tail.
 4. **Remove the normal truncation and then the geometric refinement.**  The

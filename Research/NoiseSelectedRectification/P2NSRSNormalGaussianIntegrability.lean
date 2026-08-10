@@ -55,6 +55,21 @@ theorem integrable_realGaussian_norm
     Finset.mul_sum, Finset.sum_neg_distrib]
   simp [neg_mul]
 
+/-- On a compact normal-coordinate head, a continuous chart or prior factor
+does not destroy Gaussian integrability.  This is the exact analytic
+multiplier needed after the physical inverse chart has supplied its own
+continuous Jacobian; it deliberately does not pretend that such a Jacobian
+or its change-of-variables identity has already been derived. -/
+theorem integrableOn_realGaussian_norm_mul_continuous
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {b : ℝ} (hb : 0 < b) (K : Set V) (hK : IsCompact K)
+    (w : V → ℝ) (hw : ContinuousOn w K) :
+    IntegrableOn (fun v : V => Real.exp (-b * ‖v‖ ^ 2) * w v) K volume := by
+  have henvelope : IntegrableOn (fun v : V => Real.exp (-b * ‖v‖ ^ 2)) K volume :=
+    (integrable_realGaussian_norm hb).integrableOn
+  simpa [mul_comm] using IntegrableOn.continuousOn_mul hw henvelope hK
+
 /-- The normal-coordinate envelope produced by the residual comparison is
 integrable with respect to the intrinsic Lebesgue measure of the normal
 space.  This is an actual integrability statement, rather than merely a
@@ -96,5 +111,6 @@ end
 end VPSP.P2NSRSNormalGaussianIntegrability
 
 #print axioms VPSP.P2NSRSNormalGaussianIntegrability.integrable_realGaussian_norm
+#print axioms VPSP.P2NSRSNormalGaussianIntegrability.integrableOn_realGaussian_norm_mul_continuous
 #print axioms VPSP.P2NSRSNormalGaussianIntegrability.integrable_normalScaleEnvelope_volume_of_mem_stratum
 #print axioms VPSP.P2NSRSNormalGaussianIntegrability.integrable_normalScaleEnvelope_euclideanHausdorff_of_mem_stratum
