@@ -208,9 +208,8 @@ block.  Hence the literal skeleton denominator satisfies
 
 The periodic root side of the promoted `G_q` therefore has all three live
 non-Gaussian factors controlled: Cramer scale, canonical Taylor selector, and
-normal Gram.  What remains is the short algebraic combination into the exact
-root-series domination constant and the separate literal sheet integral;
-neither is replaced by an atlas proxy.
+normal Gram.  The next node combines them with the Gaussian tail directly;
+the separate literal sheet integral remains untouched.
 
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
@@ -228,9 +227,37 @@ G_q^{\mathrm{closed}}((n,1))\leq C e^{-n^2/2}.
 
 The bridge concludes the actual extended-nonnegative live root series is
 finite.  It therefore does not conceal a profile coefficient, a root
-enumeration weight, or a summable atlas.  The remaining positive-instance
-obligation is now sharply reduced to deriving this one uniform **live**
-prefactor bound, plus the analogous sheet integral bound.
+enumeration weight, or a summable atlas.
+
+### Root series now closed
+
+`P2NSRSPeriodicRootEnvelope` performs the previously open product estimate
+using only the live fields.  The Cramer lower bound is relaxed to
+\(\sigma\ge 1/7\); the canonical remainder satisfies \(K+1\le66\); and
+the literal radius definition has the necessary factor two.  Consequently it
+proves
+
+\[
+r^{-1}\le924,
+\qquad
+\frac{K+1}{\sigma}\le462,
+\qquad
+\frac{K+1}{\sigma^2}\le3234.
+\]
+
+Together with \(J(z_n)=\pi\), the exact real integrand is bounded by
+
+\[
+G_q^{\mathrm{closed}}(z_n)
+\le
+\frac{1+924^q+462^q+3234^q}{\pi}
+e^{-n^2/2}.
+\]
+
+The imported live-series bridge then proves
+\(\sum_{n\in\mathbb Z}G_q^{\mathrm{closed}}(z_n)<\infty\) in Lean.  Thus
+the entire periodic **root** gate is complete.  The only positive-instance
+budget gate still open is the one-dimensional literal sheet integral.
 
 ## External theorem boundary
 
