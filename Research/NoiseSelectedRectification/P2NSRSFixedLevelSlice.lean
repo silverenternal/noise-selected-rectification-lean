@@ -647,6 +647,31 @@ theorem euclideanRankSelectedProductDerivativeEquiv_symm_apply_block
         (WithLp.toLp 2 (q, k))) = _
   simpa using rankSelectedOrthogonalProductChart_symm_derivative_apply_block f hf x q k
 
+/-- The Euclidean inverse block has the genuine orthogonal normal/tangent
+Pythagorean decomposition.  In particular, the inverse normal distortion is
+the only non-isometric component at the base; no max-product norm enters this
+statement. -/
+theorem sq_norm_euclideanRankSelectedProductDerivativeEquiv_symm_apply_block
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (q : (fderiv ℝ f x).toLinearMap.range)
+    (k : (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :
+    ‖(euclideanRankSelectedProductDerivativeEquiv f hf x).symm
+      (WithLp.toLp 2 (q, k))‖ ^ 2 =
+        ‖(rankSelectedNormalRestrictionEquiv f x).symm q‖ ^ 2 + ‖k‖ ^ 2 := by
+  rw [euclideanRankSelectedProductDerivativeEquiv_symm_apply_block f hf x q k]
+  have hk : (k : E) ∈ (fderiv ℝ f x).toLinearMap.ker := by
+    rw [← ker_fderiv_derivativeRangeResidual_eq f hf x]
+    exact k.property
+  have hinner : inner ℝ ((rankSelectedNormalRestrictionEquiv f x).symm q : E) (k : E) = 0 := by
+    exact Submodule.inner_left_of_mem_orthogonal hk
+      ((rankSelectedNormalRestrictionEquiv f x).symm q).property
+  simpa [pow_two] using
+    (norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
+      ((rankSelectedNormalRestrictionEquiv f x).symm q : E) (k : E) hinner)
+
 /-- Every owned regular stratum point has a derived compact tangent cell on
 which the fixed-target inverse slice is Borel-domain, Lipschitz, injective,
 and takes values in the literal stratum.  The chart validity and radius are
@@ -1050,3 +1075,4 @@ end VPSP.P2NSRSFixedLevelSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.exists_neighborhood_lipschitzOnWith_inverseTangentSlice
 #print axioms VPSP.P2NSRSFixedLevelSlice.rankSelectedOrthogonalProductChart_symm_derivative_apply_block
 #print axioms VPSP.P2NSRSFixedLevelSlice.euclideanRankSelectedProductDerivativeEquiv_symm_apply_block
+#print axioms VPSP.P2NSRSFixedLevelSlice.sq_norm_euclideanRankSelectedProductDerivativeEquiv_symm_apply_block

@@ -31,6 +31,13 @@ Lipschitz, literally stratum-owned physical cell into that target.
   \[
     D\Xi_x(0)(q,k)=(DF_x|_{N_x})^{-1}q+k.
   \]
+  Its kernel-checked Pythagorean refinement is
+  \[
+    \lVert D\Xi_x(0)(q,k)\rVert^2
+      =\lVert(DF_x|_{N_x})^{-1}q\rVert^2+\lVert k\rVert^2.
+  \]
+  Thus the inverse normal block is the sole source of base metric distortion;
+  the tangent coordinate is an actual orthogonal summand.
   This prevents a raw-product coordinate from re-entering the subsequent
   determinant calculation.
 * **J2 (closed local comparison):** the frozen-to-intrinsic normal factor is
