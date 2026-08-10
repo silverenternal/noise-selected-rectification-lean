@@ -284,6 +284,10 @@ following fixed dependency order.
    the future restricted normal-Gram identity, not yet that identity itself.
    In particular this literal image norm is uniformly between \(1\) and
    \(\sqrt2\), with each inequality proved after the Euclidean transport.
+   The source normal coordinate is now materialised as a named one-element
+   orthonormal basis of the derivative-defined subtype; this keeps the next
+   `normDet` calculation on the actual normal restriction rather than an
+   ambient surrogate.
 2. Prove the remaining rank-one codomain-range/normal-Gram bridge and then
    uniform bounds for the **actual Borel** rank-one Cramer selector and
    for the canonical Taylor selector on the sheet.  Periodicity of the raw

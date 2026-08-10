@@ -284,6 +284,57 @@ theorem fderiv_periodicPlaneForward_apply_basis_one_on_sheet (s : ℝ) :
   rw [periodicMixedForwardDerivative_on_sheet]
   norm_num
 
+/-- The canonical unit vector of the verified one-dimensional sheet normal
+space.  It is a subtype only after its membership in the true
+derivative-defined normal space has been proved. -/
+noncomputable def periodicSheetNormalUnit (s : ℝ) :
+    submersionNormalSpace periodicPlaneForward (pairToPlane (periodicSheetPoint s)) :=
+  ⟨EuclideanSpace.basisFun (Fin 2) ℝ 1,
+    periodicPlane_basis_one_mem_normalSpace_on_sheet s⟩
+
+theorem norm_periodicSheetNormalUnit (s : ℝ) : ‖periodicSheetNormalUnit s‖ = 1 := by
+  change ‖(EuclideanSpace.basisFun (Fin 2) ℝ 1 : Plane)‖ = 1
+  simpa only [EuclideanSpace.basisFun_apply, norm_one] using
+    (PiLp.norm_single (p := 2) (β := fun _ : Fin 2 => ℝ) (1 : Fin 2) (1 : ℝ))
+
+/-- The one-element family formed by the canonical normal unit is
+orthonormal. -/
+theorem periodicSheetNormalUnit_orthonormal (s : ℝ) :
+    Orthonormal ℝ (fun _ : Fin 1 => periodicSheetNormalUnit s) := by
+  rw [orthonormal_subsingleton_iff]
+  intro _
+  exact norm_periodicSheetNormalUnit s
+
+/-- The canonical normal unit spans the entire derivative-defined normal
+space.  This makes the one-dimensional normal coordinate a formal object,
+not merely a picture attached to the sheet. -/
+theorem top_le_span_periodicSheetNormalUnit (s : ℝ) :
+    ⊤ ≤ Submodule.span ℝ (Set.range (fun _ : Fin 1 => periodicSheetNormalUnit s)) := by
+  intro u _
+  have huvertical : (u : Plane) ∈ ℝ ∙ (EuclideanSpace.basisFun (Fin 2) ℝ 1) := by
+    rw [← periodicPlaneForward_normalSpace_eq_vertical_on_sheet s]
+    exact u.property
+  rcases Submodule.mem_span_singleton.mp huvertical with ⟨a, ha⟩
+  have hsubtype : u = a • periodicSheetNormalUnit s := by
+    apply Subtype.ext
+    simpa [periodicSheetNormalUnit] using ha.symm
+  rw [hsubtype]
+  exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩)
+
+/-- A named orthonormal basis for the actual one-dimensional normal space.
+The later normal-Gram computation will use this basis and a separately
+constructed range basis, so no hidden coordinate identification enters the
+determinant. -/
+noncomputable def periodicSheetNormalBasis (s : ℝ) :
+    OrthonormalBasis (Fin 1) ℝ
+      (submersionNormalSpace periodicPlaneForward (pairToPlane (periodicSheetPoint s))) :=
+  OrthonormalBasis.mk (periodicSheetNormalUnit_orthonormal s)
+    (top_le_span_periodicSheetNormalUnit s)
+
+theorem periodicSheetNormalBasis_apply (s : ℝ) (i : Fin 1) :
+    periodicSheetNormalBasis s i = periodicSheetNormalUnit s := by
+  rw [periodicSheetNormalBasis, OrthonormalBasis.coe_mk]
+
 /-- Coordinate matrix of the actual derivative at a sheet point.  Together
 with the preceding literal kernel/normal-line theorems, this is the complete
 rank-one source-side datum.  A separate node must still identify the selected
@@ -329,4 +380,6 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_sq_fderiv_periodicPlaneForward_basis_one_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.one_le_norm_fderiv_periodicPlaneForward_basis_one_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_fderiv_periodicPlaneForward_basis_one_on_sheet_le_sqrt_two
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_periodicSheetNormalUnit
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.top_le_span_periodicSheetNormalUnit
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_fderiv_toMatrix_on_sheet
