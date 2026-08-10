@@ -156,7 +156,7 @@ changing frames,
 \]
 
 Thus the Cramer factor in the live `G_q` has now been closed.  The remaining
-root-side work is only the canonical closed-grid Taylor selector and the
+root-side work was the canonical closed-grid Taylor selector and the
 normal-Gram factor; the sheet integral remains a separate literal task.
 
 ### Taylor source certificate now explicit
@@ -181,8 +181,36 @@ Euclidean `Plane` estimate with its explicit `sqrt(2)` transport factor,
 certifies the literal closed-grid index `64` at every root, and invokes the
 existing least-selector theorems.  Consequently the actual canonical
 remainder is at most `65` and its canonical window is at least `1/65`,
-uniformly in the root index.  The only remaining root-side factor in the
-promoted `G_q` is the derived normal-Gram denominator.
+uniformly in the root index.
+
+### Normal-Gram denominator now literal
+
+`P2NSRSPeriodicNormalGram` closes the remaining root denominator without
+identifying product and Euclidean norms.  It first computes the matrix of the
+literal Fréchet derivative in the standard Euclidean orthonormal basis:
+
+\[
+ D F(z_n)=\operatorname{diag}\bigl(\pi(-1)^n,1\bigr).
+\]
+
+Mathlib's `LinearMap.normDet_eq_norm_det_toMatrix` then gives the **ambient**
+normal-Gram factor exactly as \(\pi\).  A separate, reusable lemma proves
+that whenever the derivative-defined normal space is `top`, its normal
+restriction has the same `normDet`: it transports through the explicit
+isometric equivalence from a top submodule rather than treating a subtype as
+definitionally equal to the ambient plane.  The existing rank-selected
+codomain-restriction lemma then transports this equality to the actual live
+block.  Hence the literal skeleton denominator satisfies
+
+\[
+ J(z_n)=\pi \qquad (n\in\mathbb Z).
+\]
+
+The periodic root side of the promoted `G_q` therefore has all three live
+non-Gaussian factors controlled: Cramer scale, canonical Taylor selector, and
+normal Gram.  What remains is the short algebraic combination into the exact
+root-series domination constant and the separate literal sheet integral;
+neither is replaced by an atlas proxy.
 
 `P2NSRSPeriodicGaussianPacking` now closes the next, purely analytic leaf:
 
