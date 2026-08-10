@@ -305,15 +305,16 @@ following fixed dependency order.
    sheet coordinate: \(K_{\rm sheet}\le17\) and
    \(r_{\rm sheet}\ge1/17\).  This is a bound for the live least selector;
    it does not assume that a Borel selector is periodic.
-3. Complete the explicit entry-mass calculation for the **actual Borel**
-   rank-one Cramer selector.  Its geometric nondegeneracy is already live:
-   every selected pivot has one index, its Borel frame vector lies in the
-   true sheet normal line, and its derivative image has norm at least one.
-   What remains is to turn this into an adjugate-over-determinant bound for
-   the project’s literal left-inverse entries.  Periodicity of the raw
-   residual is not by itself periodicity of that selector; the calculation
-   must quantify over the selected object rather than name a preferred
-   coordinate.
+3. **Actual Borel rank-one Cramer selector closed.**
+   `P2NSRSPeriodicSheetPivotCramer` uses singleton reindexing only inside a
+   live cell, so it never names the selected ambient coordinate.  It reduces
+   the literal Gram determinant to (|w|^2), the project-defined
+   adjugate-over-determinant row to (w_k/|w|^2), proves every row entry is
+   bounded by one, and hence proves the complete Cramer entry mass is at
+   most two.  Therefore the globally glued live scale obeys
+   (sigma_{m sheet}ge 1/3).  The argument consumes the Borel frame,
+   the true normal-space membership, and the literal derivative lower bound;
+   it does not infer selector periodicity from residual periodicity.
 4. Instantiate the project-normalized one-dimensional Hausdorff integral on
    the sheet from a named parametrisation, and dominate it by the ambient
    Gaussian after the preceding live factors have been bounded.  This is the
