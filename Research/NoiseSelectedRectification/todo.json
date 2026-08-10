@@ -251,7 +251,7 @@
         "Constant-one and bounded-Lipschitz observables use the same evidence/partition proof.",
         "No coarea, Tannery, or disintegration theorem is invoked without its hypotheses instantiated in the proof blueprint."
       ],
-      "remaining": "Instantiate a genuine normalized Gaussian-compatible prior, then derive the evidence floor, fixed-cell normal-coordinate limits, common G_q tail domination, and minimum-codimension comparison from the N1/N2 F-side geometry. The already-closed normalized complement module must be reused unchanged for both constant-one and bounded-Lipschitz tests; it is not evidence that the main cellwise law or limiting Hausdorff mixture is complete.",
+      "remaining": "The genuine normalized finite-dimensional Gaussian-compatible prior is closed in `P2NSRSGaussianDensityPrior.lean`, together with its conversion on the promoted allocation. Next derive the evidence floor, fixed-cell normal-coordinate limits, common G_q tail domination, and minimum-codimension comparison from the N1/N2 F-side geometry. The already-closed normalized complement module must be reused unchanged for both constant-one and bounded-Lipschitz tests; it is not evidence that the main cellwise law or limiting Hausdorff mixture is complete.",
       "status": "pending",
       "depends_on": ["N1", "N2"]
     },

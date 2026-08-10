@@ -38,8 +38,11 @@ It then proves, for every literal measurable allocation cell $A$,
 
 and the identical formula with a bounded observable multiplying
 $L_\varepsilon$.  These are measure-level withDensity identities, not
-assumed “posterior weights”.  A concrete model additionally proves that its
-chosen $c$ normalizes the measure to a probability law.
+assumed “posterior weights”.  The concrete finite-dimensional model is now
+closed in `P2NSRSGaussianDensityPrior.lean`: it takes
+\(c=(2\pi)^{-d/2}\), proves the exact Gaussian integral in the ambient
+Euclidean space, and supplies a genuine probability law.  Thus no
+normalization constant remains an N2 hypothesis.
 
 Independently of this Gaussian compatibility, the same Lean module proves
 that the genuine evidence is strictly positive at every
