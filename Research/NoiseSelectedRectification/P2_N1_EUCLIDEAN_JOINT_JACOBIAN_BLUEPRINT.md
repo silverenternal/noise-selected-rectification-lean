@@ -48,6 +48,25 @@ Lipschitz, literally stratum-owned physical cell into that target.
   reduction to the already-proved inverse normal determinant; that finite
   product-determinant lemma is required before calling the base joint volume
   identity formalized.
+  The same module now proves the full *linear factorisation* of the actual
+  Euclidean rank-selected derivative as
+
+  \[
+    D\Phi_x=
+    \bigl(DF_x|_{N_x}\times \mathrm{id}_{\ker DF_x}\bigr)
+      \circ \mathcal A_x^{-1},
+  \]
+  where `\mathcal A_x` is that unit-volume assembly (with the derivative
+  kernel transported explicitly to the rank-selected residual kernel).  It
+  further proves
+  \[
+    \operatorname{normDet}(D\Phi_x)
+    =\operatorname{normDet}
+      \bigl(DF_x|_{N_x}\times\mathrm{id}\bigr).
+  \]
+  Hence the product-block determinant is now an isolated finite-dimensional
+  library lemma; no chart, orthogonal-sum, or tangent-typing issue remains
+  mixed into it.
   This prevents a raw-product coordinate from re-entering the subsequent
   determinant calculation.
 * **J2 (closed local comparison):** the frozen-to-intrinsic normal factor is

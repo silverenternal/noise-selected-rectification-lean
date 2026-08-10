@@ -17,6 +17,10 @@ that calculation itself: the normal derivative is generally not an isometry.
 namespace VPSP.P2NSRSEuclideanNormalTangentAssembly
 
 open VPSP.P1FiniteDimensionalSubmersionNormal
+open VPSP.P1CleanStratumLocalGeometry
+open VPSP.P1CleanStratumLocalRecognition
+open VPSP.P1ProjectedDerivativeRankChart
+open VPSP.P2NSRSEuclideanProductCoordinate
 
 noncomputable section
 
@@ -62,6 +66,107 @@ theorem normDet_euclideanNormalTangentAssembly_eq_one
   change (euclideanNormalTangentAssembly f x).toLinearIsometry.toLinearMap.normDet = 1
   exact (euclideanNormalTangentAssembly f x).toLinearIsometry.normDet_eq_one
 
+/-- The true derivative kernel and the tangent factor used by the
+rank-selected residual chart are equal by construction.  We retain the
+equality as a named linear isometry instead of silently changing the subtype
+in a block determinant calculation. -/
+noncomputable def trueKernelToRankSelectedTangent
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    (fderiv ℝ f x).toLinearMap.ker ≃ₗᵢ[ℝ]
+      (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker :=
+  LinearIsometryEquiv.ofEq _ _ (ker_fderiv_derivativeRangeResidual_eq f hf x).symm
+
+/-- The normal derivative block together with the explicitly transported
+tangent identity.  This is a genuine Euclidean product equivalence, not a
+max-norm product abbreviation.  Its normal factor is the only block that can
+contribute a non-unit metric determinant. -/
+noncomputable def euclideanNormalTangentProductBlockEquiv
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    WithLp 2 (submersionNormalSpace f x × (fderiv ℝ f x).toLinearMap.ker) ≃L[ℝ]
+      WithLp 2 ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker) :=
+  (((rankSelectedNormalRestrictionEquiv f x).toLinearEquiv.prodCongr
+    (trueKernelToRankSelectedTangent f hf x).toLinearEquiv).withLpCongr 2).toContinuousLinearEquiv
+
+/-- Exact block action of the Euclidean product factor. -/
+theorem euclideanNormalTangentProductBlockEquiv_apply
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (n : submersionNormalSpace f x)
+    (k : (fderiv ℝ f x).toLinearMap.ker) :
+    euclideanNormalTangentProductBlockEquiv f hf x (WithLp.toLp 2 (n, k)) =
+      WithLp.toLp 2 (rankSelectedNormalRestrictionEquiv f x n,
+        trueKernelToRankSelectedTangent f hf x k) := by
+  rfl
+
+/-- On every genuine normal--tangent input, the rank-selected Euclidean
+derivative is exactly the product normal block after the unit-volume ambient
+assembly.  This is the compositional J1 statement needed before proving the
+remaining product `normDet` lemma. -/
+theorem euclideanRankSelectedProductDerivative_apply_assembly_block
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E)
+    (n : submersionNormalSpace f x)
+    (k : (fderiv ℝ f x).toLinearMap.ker) :
+    euclideanRankSelectedProductDerivative f hf x
+      (euclideanNormalTangentAssembly f x (WithLp.toLp 2 (n, k))) =
+      euclideanNormalTangentProductBlockEquiv f hf x (WithLp.toLp 2 (n, k)) := by
+  rw [euclideanNormalTangentAssembly_apply]
+  let k' : (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker :=
+    trueKernelToRankSelectedTangent f hf x k
+  have hk' : (k' : E) = k := rfl
+  rw [← hk']
+  calc
+    euclideanRankSelectedProductDerivative f hf x ((n : E) + (k' : E)) =
+        WithLp.toLp 2 (rankSelectedNormalRestriction f x n, k') :=
+      euclideanRankSelectedProductDerivative_normal_add_tangent_apply f hf x n k'
+    _ = euclideanNormalTangentProductBlockEquiv f hf x (WithLp.toLp 2 (n, k)) := by
+      exact (euclideanNormalTangentProductBlockEquiv_apply f hf x n k).symm
+
+/-- Full linear factorisation of the rank-selected Euclidean derivative.
+The first factor is the unit-volume orthogonal assembly inverse and the
+second is the normal derivative product block.  This is the exact J1
+factorisation from which a product `normDet` calculation may be made; no
+nonlinear or positive-cell determinant statement is hidden in it. -/
+theorem euclideanRankSelectedProductDerivative_factorisation
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    euclideanRankSelectedProductDerivative f hf x =
+      (euclideanNormalTangentProductBlockEquiv f hf x).toContinuousLinearMap.comp
+        (euclideanNormalTangentAssembly f x).symm.toContinuousLinearEquiv.toContinuousLinearMap := by
+  apply ContinuousLinearMap.ext
+  intro z
+  let q := (euclideanNormalTangentAssembly f x).symm z
+  let n : submersionNormalSpace f x := (WithLp.ofLp q).1
+  let k : (fderiv ℝ f x).toLinearMap.ker := (WithLp.ofLp q).2
+  have hq : q = WithLp.toLp 2 (n, k) := by
+    exact (WithLp.toLp_ofLp 2 q).symm
+  have hz : z = euclideanNormalTangentAssembly f x (WithLp.toLp 2 (n, k)) := by
+    rw [← hq]
+    exact ((euclideanNormalTangentAssembly f x).apply_symm_apply z).symm
+  rw [hz, euclideanRankSelectedProductDerivative_apply_assembly_block]
+  simp
+
+/-- The unit-volume normal--tangent assembly removes itself from the base
+metric determinant.  The entire Euclidean rank-selected determinant is
+therefore reduced to the named normal product block.  This is an exact
+finite-dimensional equality, not a frozen-cell approximation. -/
+theorem normDet_euclideanRankSelectedProductDerivative_eq_productBlock
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    (euclideanRankSelectedProductDerivative f hf x).toLinearMap.normDet =
+      (euclideanNormalTangentProductBlockEquiv f hf x).toContinuousLinearMap.toLinearMap.normDet := by
+  rw [euclideanRankSelectedProductDerivative_factorisation]
+  change ((euclideanNormalTangentProductBlockEquiv f hf x).toContinuousLinearMap.toLinearMap ∘ₗ
+    (euclideanNormalTangentAssembly f x).symm.toContinuousLinearEquiv.toContinuousLinearMap.toLinearMap).normDet = _
+  have hdim : Module.finrank ℝ E =
+      Module.finrank ℝ (WithLp 2
+        (submersionNormalSpace f x × (fderiv ℝ f x).toLinearMap.ker)) := by
+    exact (euclideanNormalTangentAssembly f x).toLinearEquiv.finrank_eq.symm
+  rw [LinearMap.normDet_comp_of_finrank_eq _ _ hdim]
+  have hassembly :
+      (euclideanNormalTangentAssembly f x).symm.toLinearIsometry.toLinearMap.normDet = 1 := by
+    exact (euclideanNormalTangentAssembly f x).symm.toLinearIsometry.normDet_eq_one
+  change _ *
+      (euclideanNormalTangentAssembly f x).symm.toLinearIsometry.toLinearMap.normDet = _
+  rw [hassembly, mul_one]
+
 end
 
 end VPSP.P2NSRSEuclideanNormalTangentAssembly
@@ -69,3 +174,9 @@ end VPSP.P2NSRSEuclideanNormalTangentAssembly
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanNormalTangentAssembly
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanNormalTangentAssembly_apply
 #print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.normDet_euclideanNormalTangentAssembly_eq_one
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.trueKernelToRankSelectedTangent
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanNormalTangentProductBlockEquiv
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanNormalTangentProductBlockEquiv_apply
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanRankSelectedProductDerivative_apply_assembly_block
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.euclideanRankSelectedProductDerivative_factorisation
+#print axioms VPSP.P2NSRSEuclideanNormalTangentAssembly.normDet_euclideanRankSelectedProductDerivative_eq_productBlock
