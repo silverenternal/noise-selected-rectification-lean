@@ -93,6 +93,11 @@ law has the varying field \(J(\tau(u))^{-1}\).  A reciprocal, an ambient
 square determinant, or a secant constant would give the wrong posterior
 density.
 
+`P2_N1_A4_TWO_SCALE_NORMAL_RESCALE_BLUEPRINT.md` fixes the necessary repair:
+first obtain the frozen-coordinate identity, then compare it with the
+intrinsic Gram factor only after finite-head tangential cell refinement.  It
+must not be compressed into a pointwise equality at positive cell diameter.
+
 ## Physical tube consequence
 
 For a compact normal ball \(B_R\) and a bounded measurable test \(\varphi\),

@@ -111,6 +111,11 @@ product-slice area route with five atomic gates.  This is the only permitted
 route to a literal fixed-level Hausdorff statement unless a source-verified
 fixed-level theorem is independently instantiated.
 
+The normal-rescaling continuation is separately frozen in
+`P2_N1_A4_TWO_SCALE_NORMAL_RESCALE_BLUEPRINT.md`.  It makes the
+frozen-versus-intrinsic normal-Jacobian comparison a named two-scale node;
+no positive-size cell may identify those two quantities pointwise.
+
 Its A1 entry is now kernel-checked in `P2NSRSFixedLevelSlice`: the real
 inverse rank-selected IFT chart, with the range residual frozen at its base
 value, restricts on a derived compact Borel tangent ball to a Lipschitz map
