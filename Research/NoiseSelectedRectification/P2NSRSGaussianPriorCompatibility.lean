@@ -104,6 +104,34 @@ theorem setIntegral_test_mul_residualGaussianLikelihood_eq_gaussianWeighted_volu
     (GaussianPriorCompatibility.density_nonneg ⟨normalizingConstant, hconstant, rfl⟩ x)]
   simp only [smul_eq_mul]
 
+/-- At every strictly positive noise level, the genuine full residual evidence
+is strictly positive under any probability prior.  This is independent of the
+Gaussian-compatibility hypothesis: the likelihood itself is a positive
+exponential and a probability prior is nonzero.  It is the finite-noise
+positivity input needed before the N3 limiting evidence order is available. -/
+theorem residualEvidence_pos
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    0 < VPSP.P1EnergyGapPosteriorTail.energyGapEvidence mu (residualEnergy data) epsilon := by
+  letI : NeZero mu := ⟨by
+    intro hzero
+    have huniv : mu Set.univ = 1 := measure_univ
+    rw [hzero] at huniv
+    norm_num at huniv⟩
+  have hintegrable : Integrable
+      (VPSP.P1EnergyGapComplement.energyGapLikelihood (residualEnergy data) epsilon) mu :=
+    VPSP.P1EnergyGapPosteriorTail.integrable_energyGapLikelihood mu
+      (measurable_residualEnergy data hclean) (residualEnergy_nonneg data) hepsilon
+  change Integrable (fun x : NSRSAmbient d =>
+    Real.exp (-(residualEnergy data x) / (2 * epsilon ^ 2))) mu at hintegrable
+  have hpositive := integral_exp_pos
+    (μ := mu) (f := fun x : NSRSAmbient d =>
+      -(residualEnergy data x) / (2 * epsilon ^ 2)) hintegrable
+  simpa [VPSP.P1EnergyGapPosteriorTail.energyGapEvidence,
+    VPSP.P1EnergyGapComplement.energyGapLikelihood] using hpositive
+
 end GaussianPriorCompatibility
 
 end
@@ -112,3 +140,4 @@ end VPSP.P2NSRSGaussianPriorCompatibility
 
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.setIntegral_residualGaussianLikelihood_eq_gaussianWeighted_volume
 #print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.setIntegral_test_mul_residualGaussianLikelihood_eq_gaussianWeighted_volume
+#print axioms VPSP.P2NSRSGaussianPriorCompatibility.GaussianPriorCompatibility.residualEvidence_pos

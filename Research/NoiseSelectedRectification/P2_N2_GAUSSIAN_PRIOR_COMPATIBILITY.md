@@ -1,4 +1,4 @@
-# N2 prior compatibility: the missing link from intrinsic (G_q) to true posterior mass
+# N2 prior compatibility: the missing link from intrinsic $G_q$ to true posterior mass
 
 ## Why this is a real theorem hypothesis
 
@@ -16,7 +16,7 @@ cell integral only when the actual ambient prior is Gaussian weighted (or is
 proved to be dominated by such a density).  For an arbitrary probability
 measure this implication is false: the measure may concentrate on a thin set
 where a Hausdorff-to-Lebesgue calculation has no control.  Therefore N2 must
-not claim that a finite (G_q) budget alone bounds posterior cells for every
+not claim that a finite $G_q$ budget alone bounds posterior cells for every
 probability prior.
 
 ## Exact compatible-prior interface
@@ -29,7 +29,7 @@ probability prior.
   \mu(dx)=c\,w(x)\,dx.
 \]
 
-It then proves, for every literal measurable allocation cell (A),
+It then proves, for every literal measurable allocation cell $A$,
 
 \[
  \int_A L_\varepsilon(x)\,d\mu(x)
@@ -37,9 +37,16 @@ It then proves, for every literal measurable allocation cell (A),
 \]
 
 and the identical formula with a bounded observable multiplying
-(L_\varepsilon).  These are measure-level `withDensity` identities, not
+$L_\varepsilon$.  These are measure-level withDensity identities, not
 assumed “posterior weights”.  A concrete model additionally proves that its
-chosen (c) normalizes the measure to a probability law.
+chosen $c$ normalizes the measure to a probability law.
+
+Independently of this Gaussian compatibility, the same Lean module proves
+that the genuine evidence is strictly positive at every
+$\varepsilon>0$ under **any** probability prior: the likelihood is a
+strictly positive exponential and hence its integrable full-space integral is
+positive.  This is finite-noise well-definedness, not the small-noise evidence
+order needed for selection.
 
 ## N1/N2 proof route (atomic, not a black-box coarea claim)
 
@@ -49,7 +56,7 @@ chosen (c) normalizes the measure to a probability law.
    This is the appropriate theorem: it is a fixed-level statement, unlike
    coarea which integrates over almost every target value.
 3. Combine the prior identity above with the residual Taylor comparison and
-   obtain one local bound by the literal closed-grid (G_q) integrand.
+   obtain one local bound by the literal closed-grid $G_q$ integrand.
 4. Sum only after the existing canonical disjointification; its finite-head
    and compact-core lemmas supply the (N\)-then-\(\varepsilon\) order.
 5. Reuse the same local inequality with `test = 1` and with every unit
@@ -68,4 +75,3 @@ The next N2 lemma must consume `GaussianPriorCompatibility` (or prove the
 strictly more general density-domination version) and must output an actual
 allocated-cell integral bound.  It may not add a `Summable` sequence, a
 posterior-tail field, or an unproved “Gaussian prior” slogan.
-
