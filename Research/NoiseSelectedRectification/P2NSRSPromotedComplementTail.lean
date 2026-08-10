@@ -176,6 +176,67 @@ theorem integral_test_mul_residualGaussianLikelihood_eq_tsum_promotedAllocatedCe
   change (∫ x, f x ∂mu) = _
   rw [hsplit, hiUnion]
 
+/-- A positive rescaled limit on one literal promoted cell forces a genuine
+full-evidence floor.  This is the correct N3 interface from local normal
+analysis: the cell is part of the fixed shared allocation, its contribution
+is a real set integral, and the lower bound is transferred to the full
+evidence only by nonnegativity of the actual likelihood.  No separately
+postulated evidence floor, selected-core posterior, or extra tail mass is
+accepted. -/
+theorem eventually_residualEvidence_ge_selectedCell_floor_of_rescaled_limit
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (n q : ℕ) (L : ℝ) (hL : 0 < L)
+    (hlimit : Tendsto (fun epsilon : ℝ =>
+      (∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+        residualGaussianLikelihood data epsilon x ∂mu) / epsilon ^ q)
+      (𝓝[>] (0 : ℝ)) (𝓝 L)) :
+    ∀ᶠ epsilon : ℝ in 𝓝[>] (0 : ℝ),
+      (L / 2) * epsilon ^ q ≤ energyGapEvidence mu (residualEnergy data) epsilon := by
+  have hnear := (Metric.tendsto_nhds.mp hlimit) (L / 2) (by linarith : 0 < L / 2)
+  filter_upwards [hnear, self_mem_nhdsWithin] with epsilon hdistance hepsilon
+  have hepsilon_pow : 0 < epsilon ^ q := pow_pos hepsilon _
+  have hscaled : L / 2 ≤
+      (∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+        residualGaussianLikelihood data epsilon x ∂mu) / epsilon ^ q := by
+    rw [Real.dist_eq] at hdistance
+    have hlower := (abs_sub_lt_iff.mp hdistance).2
+    linarith
+  have hcell : (L / 2) * epsilon ^ q ≤
+      ∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+        residualGaussianLikelihood data epsilon x ∂mu := by
+    calc
+      (L / 2) * epsilon ^ q ≤
+          ((∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+            residualGaussianLikelihood data epsilon x ∂mu) / epsilon ^ q) * epsilon ^ q :=
+        mul_le_mul_of_nonneg_right hscaled hepsilon_pow.le
+      _ = ∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+          residualGaussianLikelihood data epsilon x ∂mu := by
+            field_simp [ne_of_gt hepsilon_pow]
+  have hlike_integrable : Integrable (residualGaussianLikelihood data epsilon) mu := by
+    rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+    exact integrable_energyGapLikelihood mu (measurable_residualEnergy data hclean)
+      (residualEnergy_nonneg data) hepsilon
+  have hcell_full :
+      (∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+        residualGaussianLikelihood data epsilon x ∂mu) ≤
+      ∫ x, residualGaussianLikelihood data epsilon x ∂mu :=
+    setIntegral_le_integral hlike_integrable
+      (Filter.Eventually.of_forall fun x => Real.exp_nonneg _)
+  calc
+    (L / 2) * epsilon ^ q ≤
+        ∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+          residualGaussianLikelihood data epsilon x ∂mu := hcell
+    _ ≤ ∫ x, residualGaussianLikelihood data epsilon x ∂mu := hcell_full
+    _ = energyGapEvidence mu (residualEnergy data) epsilon := by
+      rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+      rfl
+
 /-- The promoted allocation gives a true unnormalised posterior-tail bound
 under every probability prior.  The integration region is exactly the
 complement of the Borel near-level allocation; no second radius, envelope, or
@@ -343,6 +404,7 @@ end VPSP.P2NSRSPromotedComplementTail
 #print axioms VPSP.P2NSRSPromotedComplementTail.continuous_residualEnergy
 #print axioms VPSP.P2NSRSPromotedComplementTail.residualEvidence_eq_tsum_promotedAllocatedCells_add_complement
 #print axioms VPSP.P2NSRSPromotedComplementTail.integral_test_mul_residualGaussianLikelihood_eq_tsum_promotedAllocatedCells_add_complement
+#print axioms VPSP.P2NSRSPromotedComplementTail.eventually_residualEvidence_ge_selectedCell_floor_of_rescaled_limit
 #print axioms VPSP.P2NSRSPromotedComplementTail.setIntegral_residualGaussianLikelihood_le_promoted_gap_exponential
 #print axioms VPSP.P2NSRSPromotedComplementTail.norm_setIntegral_test_mul_residualGaussianLikelihood_le_promoted_gap
 #print axioms VPSP.P2NSRSPromotedComplementTail.promotedComplement_posteriorWeight_tendsto_zero_of_evidence_floor
