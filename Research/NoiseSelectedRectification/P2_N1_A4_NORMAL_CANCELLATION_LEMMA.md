@@ -160,14 +160,19 @@ ball it proves, at every coordinate point (q),
  D\Psi_x(\Xi_x(q))\,D\Xi_x(q)=I.
 \]
 
-The proof differentiates the actual local identity
-`euclideanRankSelectedProductCoordinate ∘ localInverse = id`, after proving
-that the strict Euclidean inverse agrees as a germ with the literal IFT
-inverse and remains in the chart target.  Thus (C6)'s derivative identities
-may now be derived from an actual pointwise inverse relation; they are not a
-base-point IFT extrapolation.  The still-open step is the finite-dimensional
-exterior-volume decomposition that converts these block identities into
-(C3)--(C5).
+It now also proves the reverse ambient relation
+
+\[
+ D\Xi_x(q)\,D\Psi_x(\Xi_x(q))=I.
+\]
+
+The proof differentiates both actual local identities, after proving that the
+strict Euclidean inverse agrees as a germ with the literal IFT inverse and
+remains in the chart source/target pair.  Thus (C6)'s derivative identities
+may now be derived from an actual pointwise local diffeomorphism; they are not
+a base-point IFT extrapolation.  The still-open step is the
+finite-dimensional exterior-volume decomposition that converts these block
+identities into (C3)--(C5).
 
 The following remain explicit external analytic applications:
 

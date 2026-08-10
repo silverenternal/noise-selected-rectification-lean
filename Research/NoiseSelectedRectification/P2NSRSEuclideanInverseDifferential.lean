@@ -82,11 +82,82 @@ theorem fderiv_euclideanCoordinate_comp_fderiv_localInverse_eq_id
     exact (hasFDerivAt_id q).congr_of_eventuallyEq hidentity
   exact hcomposition.unique hid
 
-/-- The preceding differential identity holds throughout one literal-owned
+/-- The same literal local inverse also differentiates to a *left* inverse on
+the ambient side.  This is not inferred from an equal-dimension slogan: the
+proof pulls the inverse/chart germ agreement back through the continuous
+coordinate and differentiates `Xi ∘ Psi = id` on the genuine chart source.
+Together with `fderiv_euclideanCoordinate_comp_fderiv_localInverse_eq_id`, it
+is the two-sided differential input needed before any normal/tangent block or
+Jacobian cancellation can be asserted. -/
+theorem fderiv_localInverse_comp_fderiv_euclideanCoordinate_eq_id
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (q : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker))
+    (hq : q ∈ (euclideanRankSelectedProductChart data.forward
+      (hclean.1.of_le (by norm_num)) x).target)
+    (hlocal : euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x =ᶠ[𝓝 q]
+        (euclideanRankSelectedProductChart data.forward
+          (hclean.1.of_le (by norm_num)) x).symm)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x) q) :
+    (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+      (hclean.1.of_le (by norm_num)) x) q).comp
+      (fderiv ℝ (euclideanRankSelectedProductCoordinate data.forward
+        (hclean.1.of_le (by norm_num)) x)
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x q)) =
+        ContinuousLinearMap.id ℝ (NSRSAmbient d) := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let Psi := euclideanRankSelectedProductCoordinate data.forward hf x
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+  let chart := euclideanRankSelectedProductChart data.forward hf x
+  have hXi_q : Xi q = chart.symm q := hlocal.self_of_nhds
+  have hPsi_Xi_q : Psi (Xi q) = q := by
+    rw [hXi_q]
+    change chart (chart.symm q) = q
+    exact chart.right_inv hq
+  have hsource : Xi q ∈ chart.source := by
+    rw [hXi_q]
+    exact chart.map_target hq
+  have hPsi_at_Xi : HasFDerivAt Psi (fderiv ℝ Psi (Xi q)) (Xi q) := by
+    exact (contDiff_euclideanRankSelectedProductCoordinate data.forward hf x).differentiable
+      one_ne_zero (Xi q) |>.hasFDerivAt
+  have hXi_at_q : HasFDerivAt Xi (fderiv ℝ Xi q) q :=
+    hc1.differentiableAt_one.hasFDerivAt
+  have hcomposition : HasFDerivAt (Xi ∘ Psi)
+      ((fderiv ℝ Xi q).comp (fderiv ℝ Psi (Xi q))) (Xi q) := by
+    have hXi_at_Psi : HasFDerivAt Xi (fderiv ℝ Xi q) (Psi (Xi q)) := by
+      simpa [hPsi_Xi_q] using hXi_at_q
+    exact hXi_at_Psi.comp (Xi q) hPsi_at_Xi
+  have hPsi_cont : Continuous Psi :=
+    (contDiff_euclideanRankSelectedProductCoordinate data.forward hf x).continuous
+  have hPsi_cont_at : ContinuousAt Psi (Xi q) := hPsi_cont.continuousAt
+  have hlocal_mem : {t | Xi t = chart.symm t} ∈ 𝓝 q := by
+    exact hlocal
+  have hlocal_at_Psi : {t | Xi t = chart.symm t} ∈ 𝓝 (Psi (Xi q)) := by
+    simpa [hPsi_Xi_q] using hlocal_mem
+  have hpull : {p | Psi p ∈ {t | Xi t = chart.symm t}} ∈ 𝓝 (Xi q) := by
+    exact hPsi_cont_at.preimage_mem_nhds hlocal_at_Psi
+  have hidentity : Xi ∘ Psi =ᶠ[𝓝 (Xi q)] id := by
+    filter_upwards [hpull, chart.eventually_left_inverse hsource] with p hp hchart
+    change Xi (Psi p) = p
+    rw [hp]
+    exact hchart
+  have hid : HasFDerivAt (Xi ∘ Psi) (ContinuousLinearMap.id ℝ _) (Xi q) := by
+    exact (hasFDerivAt_id (Xi q)).congr_of_eventuallyEq hidentity
+  exact hcomposition.unique hid
+
+/-- Both inverse differential identities hold throughout one literal-owned
 Euclidean ball, not only at its centre.  The radius is selected by intersecting
 the independently derived owned C¹ ball with the genuine inverse/chart germ
-agreement neighbourhood.  Hence the pointwise inverse relation remains tied
-to the actual chart target and literal stratum ownership. -/
+agreement neighbourhood.  Hence the local diffeomorphism statement remains
+tied to the actual chart target and literal stratum ownership. -/
 theorem exists_owned_euclideanLocalInverseDifferentialBall
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι)
@@ -111,11 +182,18 @@ theorem exists_owned_euclideanLocalInverseDifferentialBall
           (hclean.1.of_le (by norm_num)) x)
           (euclideanRankSelectedProductCoordinateLocalInverse data.forward
             (hclean.1.of_le (by norm_num)) x q)).comp
-          (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
             (hclean.1.of_le (by norm_num)) x) q) =
             ContinuousLinearMap.id ℝ
               (WithLp 2 ((fderiv ℝ data.forward x).toLinearMap.range ×
                 (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) ∧
+        (fderiv ℝ (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x) q).comp
+          (fderiv ℝ (euclideanRankSelectedProductCoordinate data.forward
+            (hclean.1.of_le (by norm_num)) x)
+            (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+              (hclean.1.of_le (by norm_num)) x q)) =
+            ContinuousLinearMap.id ℝ (NSRSAmbient d) ∧
         (euclideanRankSelectedProductCoordinateLocalInverse data.forward
           (hclean.1.of_le (by norm_num)) x q ∈ data.stratum alpha ↔
           q.fst = derivativeRangeProjection (fderiv ℝ data.forward x)
@@ -147,13 +225,16 @@ theorem exists_owned_euclideanLocalInverseDifferentialBall
         (Metric.isOpen_ball.mem_nhds (Metric.mem_ball.mpr
           (lt_trans (Metric.mem_ball.mp hq) hr_lt_agree)))
       exact hagreeBall
-    refine ⟨hc1, ?_, (hcell1 q hq1).2.2⟩
-    exact fderiv_euclideanCoordinate_comp_fderiv_localInverse_eq_id
-      data hclean x q (htarget1 hq1) hlocal hc1
+    refine ⟨hc1, ?_, ?_, (hcell1 q hq1).2.2⟩
+    · exact fderiv_euclideanCoordinate_comp_fderiv_localInverse_eq_id
+        data hclean x q (htarget1 hq1) hlocal hc1
+    · exact fderiv_localInverse_comp_fderiv_euclideanCoordinate_eq_id
+        data hclean x q (htarget1 hq1) hlocal hc1
 
 end
 
 end VPSP.P2NSRSEuclideanInverseDifferential
 
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_euclideanCoordinate_comp_fderiv_localInverse_eq_id
+#print axioms VPSP.P2NSRSEuclideanInverseDifferential.fderiv_localInverse_comp_fderiv_euclideanCoordinate_eq_id
 #print axioms VPSP.P2NSRSEuclideanInverseDifferential.exists_owned_euclideanLocalInverseDifferentialBall
