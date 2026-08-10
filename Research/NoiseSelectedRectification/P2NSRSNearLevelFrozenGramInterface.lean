@@ -25,6 +25,7 @@ open VPSP.P1ProjectedDerivativeRankChart
 open VPSP.P1OrthogonalSubmersionProductChart
 open VPSP.P1RankSelectedProductCoV
 open VPSP.P2NSRSCanonicalPhysicalRegion
+open VPSP.P2NSRSCanonicalCellCover
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSFixedNormalGram
@@ -130,6 +131,30 @@ theorem nearLevelCanonicalAllocatedCell_subset_canonicalSourceOfIndex
     data hclean howner hnonescape hne n]
   exact hz.1
 
+/-- On its literal zero slice, an allocated near-level cell has exactly the
+stratum label carried by the canonical source that generated it.  This is the
+ownership statement needed before a future area/coarea argument may charge a
+physical cell to a stratum mass: it does not assign any mass or assert that
+off-fibre points belong to that stratum. -/
+theorem forward_eq_target_iff_mem_stratum_of_mem_nearLevelCanonicalAllocatedCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) {z : NSRSAmbient d}
+    (hz : z ∈ nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n) :
+    data.forward z = data.target ↔
+      z ∈ data.stratum (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n) := by
+  have hsource := nearLevelCanonicalAllocatedCell_subset_canonicalSourceOfIndex
+    data hclean howner hnonescape hne n hz
+  change z ∈ canonicalOwnedCellSource data hclean howner
+    (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n)
+    (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n) at hsource
+  exact canonicalOwnedCellSource_recognizes_stratum data hclean howner
+    (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n)
+    (nearLevelCanonicalAllocationBase data hclean howner hnonescape hne n) hsource
+
 /-- A finite head of the actual near-level allocation has the same derived
 common reciprocal-Gram control as any finite selected family.  The theorem
 does not claim that the allocation cells themselves are tangent slices; it
@@ -174,4 +199,5 @@ end VPSP.P2NSRSNearLevelFrozenGramInterface
 
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocationSource_eq_canonicalSourceOfIndex
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedCell_subset_canonicalSourceOfIndex
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.forward_eq_target_iff_mem_stratum_of_mem_nearLevelCanonicalAllocatedCell
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.exists_common_pos_radius_nearLevelAllocation_head_liveNormalGramFactor

@@ -227,6 +227,12 @@ disjointifying a near-level source removes only overlap.  Each resulting
 physical Borel cell remains in precisely the canonical source whose centre is
 used by the finite-head Gram comparison.  This establishes the required
 geometric provenance link; it is still not an area formula or a mass bound.
+Its zero-level ownership is now explicit too:
+`forward_eq_target_iff_mem_stratum_of_mem_nearLevelCanonicalAllocatedCell`
+identifies the zero slice of that physical cell with the source's literal
+stratum label.  Thus any later cell-to-stratum mass estimate has one fixed
+label to discharge, while no off-fibre point is incorrectly called a stratum
+point.
 
 ### Fixed-rank minor route (historical alternative)
 
