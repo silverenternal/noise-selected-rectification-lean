@@ -76,7 +76,23 @@ inside a statement named `coarea`.
    must be bounded by the live `closedGridDerivedIntrinsicGqIntegrand`.
 5. **A5 — disjoint assembly.** Only after A1–A4 are available, sum the
    already-disjoint canonical cells and derive the common scalar/BL envelope
-   from a single intrinsic integrability statement.
+from a single intrinsic integrability statement.
+
+The first non-formal A4 gap has now been reduced to an explicit analytic
+comparison.  `P2NSRSResidualCoordinateComparison` proves, on each literal
+stratum base,
+
+\[
+ \left|\|F(z)-y\|^2-\|DF(x)(z-x)\|^2\right|
+ \le E_x(z)\bigl(2\|DF(x)(z-x)\|+E_x(z)\bigr),
+\]
+
+where (E_x(z)) is exactly the certified Taylor remainder
+(K\|z-x\|^2).  Thus the later exponential comparison has one declared
+error term from the F-side certificate; it cannot introduce a fresh
+likelihood proxy.  What remains is to put this estimate into the actual
+normal coordinates, prove a small-noise integrable likelihood-ratio bound,
+and dominate that bound by the existing live (G_q) field.
 
 ## A2b: the required metric-cell split
 
