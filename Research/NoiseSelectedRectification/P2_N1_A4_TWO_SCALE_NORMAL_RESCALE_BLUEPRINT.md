@@ -52,6 +52,39 @@ Equation (A4.3), not an assertion that the two Jacobians are definitionally
 equal, is the correct bridge from a frozen IFT coordinate to the intrinsic
 normal-Gram density.
 
+### Derivation of the joint identity
+
+This part is a local C\(^1\) calculation, not a new coarea hypothesis.  At
+\(q=(r_i,u)\), put \(z=\Xi_i(q)\), let \(R_i\) be the first (frozen
+projected-residual) coordinate, and set
+\[
+ T_q=\ker DR_i(z),\qquad N_q=T_q^\perp.
+\]
+Differentiating \(R_i\circ\Xi_i(r,u)=r\) gives
+\[
+ DR_i(z)D_u\Xi_i=0,qquad DR_i(z)D_r\Xi_i=I.
+\]
+Hence \(D_u\Xi_i\) is the derivative of the fixed slice and has metric
+Jacobian \(J_{\tau_i}(u)\).  Orthogonally projecting the second equation
+onto \(N_q\) shows that the normal component of \(D_r\Xi_i\) is the inverse
+of \(DR_i(z)|_{N_q}\).  The exterior-product volume of the two column blocks
+therefore factors as
+\[
+ |\det D\Xi_i(q)|
+   = J_{\tau_i}(u)\,
+     \bigl[\sqrt{\det((DR_i|_{N_q})^*DR_i|_{N_q})}\bigr]^{-1},
+\]
+which is (A4.2).  The tangential and normal factors are not assumed
+orthogonal as coordinate columns; the orthogonal projection is taken only in
+the target ambient tangent decomposition.  This is exactly why the formula
+uses the metric Jacobian rather than a naive block determinant.
+
+For the formal track, `euclideanRankSelectedProductDerivative_normal_add_tangent_apply`
+already checks the corresponding base normal/tangent block in the genuine
+`WithLp 2` metric.  Formalising this pointwise exterior-product calculation
+would strengthen J2, but is not a license to alter the analytic formula above
+or to use Lean's raw max-norm product.
+
 ## Required two-scale order
 
 For a bounded Lipschitz observable \(\varphi\), the proof must take limits in
@@ -93,9 +126,9 @@ Already checked in Lean:
 
 Still required for the general theorem:
 
-1. formal or fully written analytic proof of (A4.2) for the actual Euclidean
-   inverse chart, using its normal/tangent derivative blocks;
-2. an F-derived finite-head continuity refinement proving (A4.3), with no
+1. a kernel-level pointwise version of the displayed local block calculation
+   (optional for the paper proof, but the next J2 formalisation target);
+2. an F-derived finite-head rank-stability and continuity refinement proving (A4.3), with no
    rank or determinant equality silently extrapolated from the centre;
 3. a single-budget domination theorem that turns these finite-head identities
    into common evidence and bounded-Lipschitz numerator limits.
