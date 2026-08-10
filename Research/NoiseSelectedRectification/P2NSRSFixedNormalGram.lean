@@ -27,6 +27,52 @@ def fixedNormalRestriction
     submersionNormalSpace f x →L[ℝ] F :=
   (fderiv ℝ f z).comp (submersionNormalSpace f x).subtypeL
 
+/-- Orthogonally project the fixed base normal space onto the live normal
+space. Its volume factor is the sole geometric correction between the fixed
+and live normal Gram factors. -/
+def baseToLiveNormalProjection
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    submersionNormalSpace f x →L[ℝ] submersionNormalSpace f z :=
+  (submersionNormalSpace f z).orthogonalProjectionOnto.comp
+    (submersionNormalSpace f x).subtypeL
+
+/-- The live derivative on the fixed base normal space factors exactly through
+the live normal restriction and the base-to-live orthogonal projection. -/
+theorem fixedNormalRestriction_eq_liveNormalRestriction_comp_baseToLiveProjection
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    fixedNormalRestriction f x z =
+      (submersionNormalRestriction f z).comp (baseToLiveNormalProjection f x z) := by
+  apply ContinuousLinearMap.ext
+  intro n
+  have horthogonal :
+      (n : E) -
+        ((submersionNormalSpace f z).orthogonalProjectionOnto (n : E) : E) ∈
+        (submersionNormalSpace f z)ᗮ :=
+    Submodule.sub_starProjection_mem_orthogonal
+      (K := submersionNormalSpace f z) (n : E)
+  have hkernel :
+      (n : E) -
+        ((submersionNormalSpace f z).orthogonalProjectionOnto (n : E) : E) ∈
+        (fderiv ℝ f z).toLinearMap.ker := by
+    simpa [submersionNormalSpace, canonicalNormalSpace,
+      Submodule.orthogonal_orthogonal] using horthogonal
+  change (fderiv ℝ f z) (n : E) =
+    (fderiv ℝ f z)
+      ((submersionNormalSpace f z).orthogonalProjectionOnto (n : E) : E)
+  have hzero :
+      (fderiv ℝ f z)
+        ((n : E) -
+          ((submersionNormalSpace f z).orthogonalProjectionOnto (n : E) : E)) = 0 :=
+    hkernel
+  rw [map_sub] at hzero
+  exact sub_eq_zero.mp hzero
+
 /-- The fixed-domain normal Gram determinant. -/
 def fixedNormalGramDet
     {E F : Type*}
@@ -90,6 +136,119 @@ theorem submersionNormalSpace_eq_of_fderiv_ker_eq
     submersionNormalSpace f x = submersionNormalSpace f z := by
   unfold submersionNormalSpace canonicalNormalSpace
   exact congrArg (fun K : Submodule ℝ E => Kᗮ) hker
+
+/-- Equality of derivative-range dimensions gives equality of intrinsic
+normal-space dimensions, through the adjoint-range characterization. -/
+theorem finrank_submersionNormalSpace_eq_of_fderiv_range_eq
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hrange : Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range =
+      Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range) :
+    Module.finrank ℝ (submersionNormalSpace f x) =
+      Module.finrank ℝ (submersionNormalSpace f z) := by
+  rw [submersionNormalSpace, canonicalNormalSpace_eq_adjoint_range,
+    submersionNormalSpace, canonicalNormalSpace_eq_adjoint_range]
+  calc
+    Module.finrank ℝ (LinearMap.adjoint (fderiv ℝ f x).toLinearMap).range =
+        Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range :=
+      LinearMap.finrank_range_adjoint (fderiv ℝ f x).toLinearMap
+    _ = Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range := hrange
+    _ = Module.finrank ℝ (LinearMap.adjoint (fderiv ℝ f z).toLinearMap).range :=
+      (LinearMap.finrank_range_adjoint (fderiv ℝ f z).toLinearMap).symm
+
+/-- Under local rank stability, the fixed and live normal Gram factors differ
+by exactly the volume factor of the base-to-live orthogonal projection. -/
+theorem fixedNormalGramFactor_eq_liveNormalGram_mul_baseToLiveNormalProjection
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hrange : Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range =
+      Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range) :
+    fixedNormalGramFactor f x z =
+      normalGramFactor (submersionNormalRestriction f z) *
+        normalGramFactor (baseToLiveNormalProjection f x z) := by
+  rw [fixedNormalGramFactor_eq_normalGramFactor,
+    fixedNormalRestriction_eq_liveNormalRestriction_comp_baseToLiveProjection]
+  change ((submersionNormalRestriction f z).toLinearMap.comp
+      (baseToLiveNormalProjection f x z).toLinearMap).normDet =
+    (submersionNormalRestriction f z).toLinearMap.normDet *
+      (baseToLiveNormalProjection f x z).toLinearMap.normDet
+  exact LinearMap.normDet_comp_of_finrank_eq
+    (baseToLiveNormalProjection f x z).toLinearMap
+    (submersionNormalRestriction f z).toLinearMap
+    (finrank_submersionNormalSpace_eq_of_fderiv_range_eq f x z hrange)
+
+/-- At the selected base the base-to-live normal projection is the identity. -/
+theorem baseToLiveNormalProjection_at_base
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x : E) :
+    baseToLiveNormalProjection f x x =
+      ContinuousLinearMap.id ℝ (submersionNormalSpace f x) := by
+  apply ContinuousLinearMap.ext
+  intro n
+  apply Subtype.ext
+  change ((submersionNormalSpace f x).orthogonalProjectionOnto (n : E) : E) = n
+  exact congrArg Subtype.val
+    (Submodule.orthogonalProjectionOnto_mem_subspace_eq_self n)
+
+/-- The angular correction has unit volume at the selected base. -/
+theorem normalGramFactor_baseToLiveNormalProjection_at_base
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x : E) :
+    normalGramFactor (baseToLiveNormalProjection f x x) = 1 := by
+  rw [baseToLiveNormalProjection_at_base]
+  simp [normalGramFactor]
+
+/-- The base-to-live projection is injective whenever the fixed base normal
+space meets the live kernel only at zero. -/
+theorem baseToLiveNormalProjection_injective_of_normalSpace_inf_fderivKer_eq_bot
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hinf : submersionNormalSpace f x ⊓ (fderiv ℝ f z).toLinearMap.ker = ⊥) :
+    Function.Injective (baseToLiveNormalProjection f x z) := by
+  intro u v huv
+  apply Subtype.ext
+  have hzero : baseToLiveNormalProjection f x z (u - v) = 0 := by
+    rw [map_sub, huv, sub_self]
+  have hkernel :
+      ((u : E) - (v : E)) ∈ (fderiv ℝ f z).toLinearMap.ker := by
+    have horthogonal :
+        ((u : E) - (v : E)) ∈ (submersionNormalSpace f z)ᗮ :=
+      (Submodule.orthogonalProjectionOnto_eq_zero_iff.mp hzero)
+    simpa [submersionNormalSpace, canonicalNormalSpace,
+      Submodule.orthogonal_orthogonal] using horthogonal
+  have hnormal : ((u : E) - (v : E)) ∈ submersionNormalSpace f x :=
+    sub_mem u.property v.property
+  have hboth : ((u : E) - (v : E)) ∈
+      submersionNormalSpace f x ⊓ (fderiv ℝ f z).toLinearMap.ker :=
+    ⟨hnormal, hkernel⟩
+  have hzero_difference : (u : E) - (v : E) = 0 := by
+    have : ((u : E) - (v : E)) ∈ (⊥ : Submodule ℝ E) := by
+      rw [← hinf]
+      exact hboth
+    simpa using this
+  exact sub_eq_zero.mp hzero_difference
+
+/-- On the derived transverse/rank-stable neighbourhood, the projection
+correction has strictly positive normal Gram factor. -/
+theorem normalGramFactor_baseToLiveNormalProjection_pos_of_transverse
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hinf : submersionNormalSpace f x ⊓ (fderiv ℝ f z).toLinearMap.ker = ⊥) :
+    0 < normalGramFactor (baseToLiveNormalProjection f x z) :=
+  normalGramFactor_pos_of_injective _ <|
+    baseToLiveNormalProjection_injective_of_normalSpace_inf_fderivKer_eq_bot f x z hinf
 
 /-- On a kernel-stable cell, the fixed-domain factor is the genuine live
 intrinsic normal factor. The transport is the canonical isometry between two
@@ -331,6 +490,12 @@ end VPSP.P2NSRSFixedNormalGram
 #print axioms VPSP.P2NSRSFixedNormalGram.fixedNormalGramFactor_eq_normalGramFactor
 #print axioms VPSP.P2NSRSFixedNormalGram.fixedNormalGramFactor_at_base
 #print axioms VPSP.P2NSRSFixedNormalGram.submersionNormalSpace_eq_of_fderiv_ker_eq
+#print axioms VPSP.P2NSRSFixedNormalGram.finrank_submersionNormalSpace_eq_of_fderiv_range_eq
+#print axioms VPSP.P2NSRSFixedNormalGram.fixedNormalGramFactor_eq_liveNormalGram_mul_baseToLiveNormalProjection
+#print axioms VPSP.P2NSRSFixedNormalGram.baseToLiveNormalProjection_at_base
+#print axioms VPSP.P2NSRSFixedNormalGram.normalGramFactor_baseToLiveNormalProjection_at_base
+#print axioms VPSP.P2NSRSFixedNormalGram.baseToLiveNormalProjection_injective_of_normalSpace_inf_fderivKer_eq_bot
+#print axioms VPSP.P2NSRSFixedNormalGram.normalGramFactor_baseToLiveNormalProjection_pos_of_transverse
 #print axioms VPSP.P2NSRSFixedNormalGram.fixedNormalGramFactor_eq_liveNormalGram_of_fderiv_ker_eq
 #print axioms VPSP.P2NSRSFixedNormalGram.continuous_fixedNormalGramDet
 #print axioms VPSP.P2NSRSFixedNormalGram.continuous_fixedNormalGramFactor
