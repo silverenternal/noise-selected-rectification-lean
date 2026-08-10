@@ -1,4 +1,5 @@
 import Research.NoiseSelectedRectification.P2NSRSFrozenAdjointGram
+import Research.NoiseSelectedRectification.P2NSRSFixedNormalGram
 
 /-!
 # Explicit Gram-inverse projection for frozen residuals
@@ -27,6 +28,7 @@ open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSStratumOwnership
 open VPSP.P2NSRSInverseProductOwnership
 open VPSP.P2NSRSFrozenSliceKernel
+open VPSP.P2NSRSFixedNormalGram
 
 noncomputable section
 
@@ -48,6 +50,90 @@ def frozenResidualKernelProjector
     [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
     (B : E →L[ℝ] G) : E →L[ℝ] E :=
   B.adjoint ∘L (Ring.inverse (frozenResidualGram B)) ∘L B
+
+/-- The base-to-live normal projection viewed in the common ambient space.
+This fixed-codomain representative is what permits an operator-norm modulus
+without pretending that the live normal subtypes themselves form a fixed
+bundle. -/
+def ambientBaseToLiveNormalProjection
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x →L[ℝ] E :=
+  (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).subtypeL.comp
+    (baseToLiveNormalProjection f x z)
+
+/-- The ambient representative is exactly the live star projection restricted
+to the fixed base normal space. -/
+theorem ambientBaseToLiveNormalProjection_eq_live_starProjection_comp
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    ambientBaseToLiveNormalProjection f x z =
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).starProjection.comp
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).subtypeL := by
+  rfl
+
+/-- Embedding the live-normal codomain back into the ambient Euclidean space
+does not change the projection volume.  The equality is dimension-aware and
+uses the rank-stability certificate explicitly. -/
+theorem normalGramFactor_ambientBaseToLiveNormalProjection_eq
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hrange : Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range =
+      Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range) :
+    VPSP.P1RectangularNormalGram.normalGramFactor
+      (ambientBaseToLiveNormalProjection f x z) =
+        VPSP.P1RectangularNormalGram.normalGramFactor
+          (baseToLiveNormalProjection f x z) := by
+  change (((VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).subtypeL.toLinearMap.comp
+      (baseToLiveNormalProjection f x z).toLinearMap).normDet) =
+        (baseToLiveNormalProjection f x z).toLinearMap.normDet
+  rw [LinearMap.normDet_comp_of_finrank_eq
+    (baseToLiveNormalProjection f x z).toLinearMap
+    (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).subtypeL.toLinearMap
+    (finrank_submersionNormalSpace_eq_of_fderiv_range_eq f x z hrange)]
+  have hsubtype :
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).subtypeL.toLinearMap.normDet = 1 := by
+    exact (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).subtypeₗᵢ.normDet_eq_one
+  rw [hsubtype, one_mul]
+
+/-- Restrict the explicit frozen projector to the fixed normal space at the
+selected base point.  Its codomain is the ambient Euclidean space, hence all
+nearby operators live in one fixed normed operator space. -/
+def frozenAmbientBaseNormalProjection
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x →L[ℝ] E :=
+  (frozenResidualKernelProjector
+    (fderiv ℝ (derivativeRangeResidual f x) z)).comp
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).subtypeL
+
+/-- Fixed-domain Gram determinant of the ambient frozen normal projection. -/
+def frozenAmbientBaseNormalGramDet
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) : ℝ :=
+  ((frozenAmbientBaseNormalProjection f x z).adjoint ∘L
+    frozenAmbientBaseNormalProjection f x z).det
+
+/-- Nonnegative volume factor of the frozen ambient projection.  Keeping this
+as a square-root Gram field gives a continuous, fixed-domain representative
+of the angular correction before it is identified with the live normal
+projection on an owned cell. -/
+def frozenAmbientBaseNormalGramFactor
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) : ℝ :=
+  √(frozenAmbientBaseNormalGramDet f x z)
 
 /-- Surjectivity of `B` makes the fixed-codomain Gram operator invertible.
 This is derived from the exact adjoint-range identity, not inserted as a
@@ -273,6 +359,257 @@ theorem frozenResidualKernelProjector_at_base_eq_original_normalProjection
     _ = (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).starProjection := by
       rw [submersionNormalSpace_derivativeRangeResidual_eq f hf x]
 
+/-- At the selected base, the frozen ambient representative is simply the
+subtype inclusion of the base normal space. -/
+theorem frozenAmbientBaseNormalProjection_at_base
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    frozenAmbientBaseNormalProjection f x x =
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).subtypeL := by
+  rw [frozenAmbientBaseNormalProjection,
+    frozenResidualKernelProjector_at_base_eq_original_normalProjection f hf x]
+  apply ContinuousLinearMap.ext
+  intro n
+  change ((VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).orthogonalProjectionOnto
+      (n : E) : E) = n
+  exact congrArg Subtype.val
+    (Submodule.orthogonalProjectionOnto_mem_subspace_eq_self n)
+
+/-- The frozen ambient normal projection has the unit volume factor at the
+selected base.  This is the normalization point for the local angular error. -/
+theorem normalGramFactor_frozenAmbientBaseNormalProjection_at_base
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    VPSP.P1RectangularNormalGram.normalGramFactor
+      (frozenAmbientBaseNormalProjection f x x) = 1 := by
+  rw [frozenAmbientBaseNormalProjection_at_base f hf x]
+  exact (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).subtypeₗᵢ.normDet_eq_one
+
+/-- The square-root frozen Gram factor agrees exactly with the rectangular
+normal volume of its ambient representative. -/
+theorem frozenAmbientBaseNormalGramFactor_eq_normalGramFactor
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E) :
+    frozenAmbientBaseNormalGramFactor f x z =
+      VPSP.P1RectangularNormalGram.normalGramFactor
+        (frozenAmbientBaseNormalProjection f x z) := by
+  rw [frozenAmbientBaseNormalGramFactor, frozenAmbientBaseNormalGramDet,
+    ← VPSP.P1RectangularNormalGram.normalGramFactor_sq_eq_det_adjoint_comp]
+  simpa [abs_of_nonneg (VPSP.P1RectangularNormalGram.normalGramFactor_nonneg _)] using
+    (Real.sqrt_sq_eq_abs (VPSP.P1RectangularNormalGram.normalGramFactor
+      (frozenAmbientBaseNormalProjection f x z)))
+
+/-- The frozen ambient projection is continuous at the selected base inside a
+single fixed operator space. -/
+theorem continuousAt_frozenAmbientBaseNormalProjection_at_base
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ContinuousAt (fun z => frozenAmbientBaseNormalProjection f x z) x := by
+  have hprojection : ContinuousAt (fun z => frozenResidualKernelProjector
+      (fderiv ℝ (derivativeRangeResidual f x) z)) x :=
+    continuousAt_frozenResidualKernelProjector_at_base f hf x
+  have houter : ContinuousAt (fun z =>
+      (ContinuousLinearMap.compL ℝ
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x) E E)
+        (frozenResidualKernelProjector
+          (fderiv ℝ (derivativeRangeResidual f x) z))) x :=
+    (ContinuousLinearMap.compL ℝ
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x) E E).continuous.continuousAt.comp
+        hprojection
+  change ContinuousAt (fun z =>
+    (frozenResidualKernelProjector
+      (fderiv ℝ (derivativeRangeResidual f x) z)).comp
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).subtypeL) x
+  exact houter.clm_apply continuousAt_const
+
+/-- The fixed-domain frozen Gram determinant is continuous at the selected
+base.  This is the determinant perturbation step, expressed without choosing
+coordinates or a moving normal frame. -/
+theorem continuousAt_frozenAmbientBaseNormalGramDet_at_base
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ContinuousAt (fun z => frozenAmbientBaseNormalGramDet f x z) x := by
+  have hprojection : ContinuousAt (fun z => frozenAmbientBaseNormalProjection f x z) x :=
+    continuousAt_frozenAmbientBaseNormalProjection_at_base f hf x
+  have hadjoint : ContinuousAt (fun z =>
+      (frozenAmbientBaseNormalProjection f x z).adjoint) x :=
+    ContinuousLinearMap.adjoint.continuousAt.comp hprojection
+  have houter : ContinuousAt (fun z =>
+      (ContinuousLinearMap.compL ℝ
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x) E
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x))
+        (frozenAmbientBaseNormalProjection f x z).adjoint) x :=
+    (ContinuousLinearMap.compL ℝ
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x) E
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x)).continuous.continuousAt.comp
+        hadjoint
+  have hgram : ContinuousAt (fun z =>
+      (frozenAmbientBaseNormalProjection f x z).adjoint ∘L
+        frozenAmbientBaseNormalProjection f x z) x :=
+    houter.clm_apply hprojection
+  change ContinuousAt (fun z =>
+    ((frozenAmbientBaseNormalProjection f x z).adjoint ∘L
+      frozenAmbientBaseNormalProjection f x z).det) x
+  exact ContinuousLinearMap.continuous_det.continuousAt.comp hgram
+
+/-- The frozen angular volume factor is continuous at the selected base. -/
+theorem continuousAt_frozenAmbientBaseNormalGramFactor_at_base
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    ContinuousAt (fun z => frozenAmbientBaseNormalGramFactor f x z) x := by
+  exact Real.continuous_sqrt.continuousAt.comp
+    (continuousAt_frozenAmbientBaseNormalGramDet_at_base f hf x)
+
+/-- Quantitative determinant perturbation: on a genuine ambient ball the
+frozen angular volume lies within any prescribed error of one. -/
+theorem exists_pos_radius_frozenAmbientBaseNormalGramFactor_sub_one_lt
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) (delta : ℝ) (hdelta : 0 < delta) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      |frozenAmbientBaseNormalGramFactor f x z - 1| < delta := by
+  obtain ⟨r, hr, hball⟩ := Metric.continuousAt_iff.mp
+    (continuousAt_frozenAmbientBaseNormalGramFactor_at_base f hf x) delta hdelta
+  refine ⟨r, hr, ?_⟩
+  intro z hz
+  have hbase := normalGramFactor_frozenAmbientBaseNormalProjection_at_base f hf x
+  rw [← frozenAmbientBaseNormalGramFactor_eq_normalGramFactor] at hbase
+  simpa [dist_eq_norm, Real.norm_eq_abs, hbase] using hball hz
+
+/-- A same-point live-projector identification transports the frozen ambient
+operator to the ambient representative of the actual base-to-live normal
+projection.  This is an equality of maps with a common domain and codomain;
+it does not identify normal subspaces at different points. -/
+theorem frozenAmbientBaseNormalProjection_eq_ambientBaseToLiveNormalProjection_of_liveProjector
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hprojection : frozenResidualKernelProjector
+      (fderiv ℝ (derivativeRangeResidual f x) z) =
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).starProjection) :
+    frozenAmbientBaseNormalProjection f x z = ambientBaseToLiveNormalProjection f x z := by
+  calc
+    frozenAmbientBaseNormalProjection f x z =
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).starProjection.comp
+          (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).subtypeL := by
+      simpa [frozenAmbientBaseNormalProjection] using
+        congrArg (fun A : E →L[ℝ] E => A.comp
+          (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f x).subtypeL) hprojection
+    _ = ambientBaseToLiveNormalProjection f x z :=
+      (ambientBaseToLiveNormalProjection_eq_live_starProjection_comp f x z).symm
+
+/-- On a rank-stable point where the derived frozen projector is the true live
+normal projector, the continuous frozen Gram factor is exactly the intrinsic
+angular volume correction. -/
+theorem frozenAmbientBaseNormalGramFactor_eq_baseToLiveNormalGramFactor_of_liveProjector
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (x z : E)
+    (hprojection : frozenResidualKernelProjector
+      (fderiv ℝ (derivativeRangeResidual f x) z) =
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).starProjection)
+    (hrange : Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range =
+      Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range) :
+    frozenAmbientBaseNormalGramFactor f x z =
+      VPSP.P1RectangularNormalGram.normalGramFactor
+        (baseToLiveNormalProjection f x z) := by
+  rw [frozenAmbientBaseNormalGramFactor_eq_normalGramFactor,
+    frozenAmbientBaseNormalProjection_eq_ambientBaseToLiveNormalProjection_of_liveProjector
+      f x z hprojection,
+    normalGramFactor_ambientBaseToLiveNormalProjection_eq f x z hrange]
+
+/-- Quantitative live angular control.  The radius is derived from the
+explicit fixed-Gram projector field; on any rank-stable same-point-owned
+location it supplies the desired volume bound for `P_{N_z}|_{N_x}`. -/
+theorem exists_pos_radius_baseToLiveNormalGramFactor_sub_one_lt_of_liveProjector
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) (delta : ℝ) (hdelta : 0 < delta) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      frozenResidualKernelProjector
+          (fderiv ℝ (derivativeRangeResidual f x) z) =
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).starProjection →
+      Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range =
+        Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range →
+      |VPSP.P1RectangularNormalGram.normalGramFactor
+        (baseToLiveNormalProjection f x z) - 1| < delta := by
+  obtain ⟨r, hr, hfactor⟩ :=
+    exists_pos_radius_frozenAmbientBaseNormalGramFactor_sub_one_lt f hf x delta hdelta
+  refine ⟨r, hr, ?_⟩
+  intro z hz hprojection hrange
+  rw [← frozenAmbientBaseNormalGramFactor_eq_baseToLiveNormalGramFactor_of_liveProjector
+    f x z hprojection hrange]
+  exact hfactor z hz
+
+/-- Two-sided form of the local angular estimate.  For any tolerance below
+one it is a positive multiplicative window around the exact base value one. -/
+theorem exists_pos_radius_baseToLiveNormalGramFactor_two_sided_of_liveProjector
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) (delta : ℝ)
+    (hdelta : 0 < delta) (hdelta_lt_one : delta < 1) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z ∈ Metric.ball x r,
+      frozenResidualKernelProjector
+          (fderiv ℝ (derivativeRangeResidual f x) z) =
+        (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).starProjection →
+      Module.finrank ℝ (fderiv ℝ f x).toLinearMap.range =
+        Module.finrank ℝ (fderiv ℝ f z).toLinearMap.range →
+      0 < 1 - delta ∧
+      1 - delta < VPSP.P1RectangularNormalGram.normalGramFactor
+        (baseToLiveNormalProjection f x z) ∧
+      VPSP.P1RectangularNormalGram.normalGramFactor
+        (baseToLiveNormalProjection f x z) < 1 + delta := by
+  obtain ⟨r, hr, hbound⟩ :=
+    exists_pos_radius_baseToLiveNormalGramFactor_sub_one_lt_of_liveProjector f hf x delta hdelta
+  refine ⟨r, hr, ?_⟩
+  intro z hz hprojection hrange
+  have h := abs_lt.mp (hbound z hz hprojection hrange)
+  refine ⟨sub_pos.mpr hdelta_lt_one, ?_, ?_⟩ <;> linarith
+
+/-- The inverse rank-selected chart transports every derived ambient control
+ball back to a genuine target-coordinate ball.  This is the metric bridge
+needed to apply the frozen-projector estimate on an owned fixed slice. -/
+theorem exists_pos_radius_rankSelectedChart_symm_mapsTo_ambient_ball
+    {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) (r : ℝ) (hr : 0 < r) :
+    ∃ s : ℝ, 0 < s ∧ ∀ q ∈ Metric.ball
+        (rankSelectedOrthogonalProductChart f hf x x) s,
+      (rankSelectedOrthogonalProductChart f hf x).symm q ∈ Metric.ball x r := by
+  let chart := rankSelectedOrthogonalProductChart f hf x
+  have hx_source : x ∈ chart.source :=
+    mem_rankSelectedOrthogonalProductChart_source f hf x
+  have hx_target : chart x ∈ chart.target := chart.map_source hx_source
+  have hcontinuous : ContinuousAt chart.symm (chart x) :=
+    chart.continuousAt_symm hx_target
+  have hbase : chart.symm (chart x) = x := chart.left_inv hx_source
+  obtain ⟨s, hs, hball⟩ := Metric.continuousAt_iff.mp hcontinuous r hr
+  refine ⟨s, hs, ?_⟩
+  intro q hq
+  change dist (chart.symm q) x < r
+  calc
+    dist (chart.symm q) x = dist (chart.symm q) (chart.symm (chart x)) :=
+      (congrArg (fun v : E => dist (chart.symm q) v) hbase).symm
+    _ < r := hball (by simpa [chart] using hq)
+
 /-- Whenever a frozen residual derivative is a submersion and its kernel has
 been proved equal to the true derivative kernel at the *same* point, the
 explicit fixed-Gram formula is the live intrinsic normal projection.  This
@@ -420,6 +757,18 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_common_pos_radius_frozenResidualKernelProjector_sub_norm_lt
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_normal_starProjection_of_submersion
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_at_base_eq_original_normalProjection
+#print axioms VPSP.P2NSRSFrozenGramProjection.frozenAmbientBaseNormalProjection_at_base
+#print axioms VPSP.P2NSRSFrozenGramProjection.normalGramFactor_frozenAmbientBaseNormalProjection_at_base
+#print axioms VPSP.P2NSRSFrozenGramProjection.frozenAmbientBaseNormalGramFactor_eq_normalGramFactor
+#print axioms VPSP.P2NSRSFrozenGramProjection.continuousAt_frozenAmbientBaseNormalProjection_at_base
+#print axioms VPSP.P2NSRSFrozenGramProjection.continuousAt_frozenAmbientBaseNormalGramDet_at_base
+#print axioms VPSP.P2NSRSFrozenGramProjection.continuousAt_frozenAmbientBaseNormalGramFactor_at_base
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_frozenAmbientBaseNormalGramFactor_sub_one_lt
+#print axioms VPSP.P2NSRSFrozenGramProjection.frozenAmbientBaseNormalProjection_eq_ambientBaseToLiveNormalProjection_of_liveProjector
+#print axioms VPSP.P2NSRSFrozenGramProjection.frozenAmbientBaseNormalGramFactor_eq_baseToLiveNormalGramFactor_of_liveProjector
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_baseToLiveNormalGramFactor_sub_one_lt_of_liveProjector
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_baseToLiveNormalGramFactor_two_sided_of_liveProjector
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_rankSelectedChart_symm_mapsTo_ambient_ball
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kernel
 #print axioms VPSP.P2NSRSFrozenGramProjection.ker_eq_of_apply_eq_zero_iff
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_apply_iff
