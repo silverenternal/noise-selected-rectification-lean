@@ -1,6 +1,7 @@
 import Research.NoiseSelectedRectification.P2NSRSPeriodicSheetDerivative
 import Research.NoiseSelectedRectification.P2NSRSPeriodicTaylorCertificate
 import Research.NoiseSelectedRectification.P2NSRSGaussianPriorCompatibility
+import Research.NoiseSelectedRectification.P2NSRSGaussianDensityPrior
 import Research.NoiseSelectedRectification.P1PeriodicMixedCodimensionGaussianTail
 
 /-!
@@ -31,6 +32,8 @@ open VPSP.P2NSRSCanonicalComplementSuppression
 open VPSP.P2NSRSPositiveWitnessOwnership
 open VPSP.P2NSRSPeriodicTaylorCertificate
 open VPSP.P2NSRSPeriodicSheetDerivative
+open VPSP.P2NSRSGaussianPriorCompatibility
+open VPSP.P2NSRSGaussianDensityPrior
 
 noncomputable section
 
@@ -68,6 +71,15 @@ theorem measurePreserving_pairToPlane :
     exact (periodicPairToPlaneMeasurableEquiv_apply z).symm
   rw [htransport_eq]
   exact htransport
+
+/-- The literal coordinate transport is a measurable embedding, so its
+volume-preserving identity is available directly to Bochner integrals. -/
+theorem measurableEmbedding_pairToPlane : MeasurableEmbedding pairToPlane := by
+  have htransport_eq : pairToPlane = periodicPairToPlaneMeasurableEquiv := by
+    funext z
+    exact (periodicPairToPlaneMeasurableEquiv_apply z).symm
+  rw [htransport_eq]
+  exact periodicPairToPlaneMeasurableEquiv.measurableEmbedding
 
 /-- The NSR-S Euclidean forward map is exactly the explicit transport of the
 P1 periodic residual. -/
@@ -125,6 +137,54 @@ theorem periodicNSRS_volumeKernel_pairToPlane (epsilon : ℝ) (z : ℝ × ℝ) :
   rw [periodicNSRS_gaussianWeight_pairToPlane, periodicNSRS_likelihood_pairToPlane]
   rfl
 
+/-- The unnormalised NSR-S volume evidence of the periodic calibration is
+exactly P1's physical evidence.  This is an integral identity over genuine
+Lebesgue measures, not a formal pointwise comparison. -/
+theorem integral_periodicNSRS_volumeKernel_eq_periodicEvidence (epsilon : ℝ) :
+    (∫ x : Plane,
+      periodicNSRSSkeleton.gaussianWeight x *
+        residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂volume) =
+      periodicEvidence epsilon := by
+  have hcov := measurePreserving_pairToPlane.integral_comp
+    measurableEmbedding_pairToPlane
+    (fun x : Plane => periodicNSRSSkeleton.gaussianWeight x *
+      residualGaussianLikelihood periodicNSRSSkeleton epsilon x)
+  rw [← hcov]
+  unfold periodicEvidence
+  apply integral_congr_ae
+  filter_upwards with z
+  exact periodicNSRS_volumeKernel_pairToPlane epsilon z
+
+/-- With the concrete finite-dimensional Gaussian prior, the actual NSR-S
+evidence differs from P1's unnormalised evidence by exactly the displayed
+Gaussian normalising constant.  The next posterior-pushforward step can
+therefore cancel a proved scalar rather than assume one. -/
+theorem periodicNSRS_standardGaussianEvidence_eq_normalizingConstant_mul_periodicEvidence
+    (epsilon : ℝ) :
+    (∫ x, residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂
+      gaussianDensityPrior periodicNSRSSkeleton (standardGaussianNormalizingConstant 2)) =
+      standardGaussianNormalizingConstant 2 * periodicEvidence epsilon := by
+  let prior := standardGaussianDensityPriorCompatibility periodicNSRSSkeleton
+  have hprior := prior.setIntegral_residualGaussianLikelihood_eq_gaussianWeighted_volume
+    Set.univ MeasurableSet.univ epsilon
+  have hprior_constant : prior.normalizingConstant = standardGaussianNormalizingConstant 2 := rfl
+  rw [hprior_constant] at hprior
+  simp only [MeasureTheory.setIntegral_univ] at hprior
+  rw [hprior]
+  calc
+    (∫ x : Plane,
+        (standardGaussianNormalizingConstant 2 * periodicNSRSSkeleton.gaussianWeight x) *
+          residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂volume) =
+        standardGaussianNormalizingConstant 2 *
+          ∫ x : Plane, periodicNSRSSkeleton.gaussianWeight x *
+            residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂volume := by
+      rw [← integral_const_mul]
+      apply integral_congr_ae
+      filter_upwards with x
+      ring
+    _ = standardGaussianNormalizingConstant 2 * periodicEvidence epsilon := by
+      rw [integral_periodicNSRS_volumeKernel_eq_periodicEvidence]
+
 end
 
 end VPSP.P2NSRSPeriodicP1Calibration
@@ -133,3 +193,5 @@ end VPSP.P2NSRSPeriodicP1Calibration
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_residualEnergy_pairToPlane
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_volumeKernel_pairToPlane
 #print axioms VPSP.P2NSRSPeriodicP1Calibration.measurePreserving_pairToPlane
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.integral_periodicNSRS_volumeKernel_eq_periodicEvidence
+#print axioms VPSP.P2NSRSPeriodicP1Calibration.periodicNSRS_standardGaussianEvidence_eq_normalizingConstant_mul_periodicEvidence
