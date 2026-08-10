@@ -263,6 +263,38 @@ theorem frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kern
   symm
   exact Submodule.eq_starProjection_of_mem_orthogonal hw horthogonal
 
+/-- Pointwise zero-set equivalence upgrades to equality of derivative
+kernels.  This tiny bridge is intentionally separate: owned-chart arguments
+usually produce the implication pointwise in a vector, whereas normal-space
+geometry consumes an equality of submodules. -/
+theorem ker_eq_of_apply_eq_zero_iff
+    {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (A : E →L[ℝ] F) (B : E →L[ℝ] G)
+    (hzero : ∀ w : E, A w = 0 ↔ B w = 0) :
+    A.toLinearMap.ker = B.toLinearMap.ker := by
+  ext w
+  change A w = 0 ↔ B w = 0
+  exact hzero w
+
+/-- Application-facing form of the same-point bridge.  A literal owned cell
+can feed its vectorwise frozen/true zero equivalence directly into the
+projection theorem without any noncanonical frame conversion. -/
+theorem frozenResidualKernelProjector_eq_live_normalProjection_of_apply_iff
+    {E F G : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    (f : E → F) (z : E) (B : E →L[ℝ] G)
+    (hsubmersion : B.toLinearMap.range = ⊤)
+    (hzero : ∀ w : E, B w = 0 ↔ fderiv ℝ f z w = 0) :
+    frozenResidualKernelProjector B =
+      (VPSP.P1FiniteDimensionalSubmersionNormal.submersionNormalSpace f z).starProjection :=
+  frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kernel f z B hsubmersion
+    (ker_eq_of_apply_eq_zero_iff B (fderiv ℝ f z) hzero)
+
 end
 
 end VPSP.P2NSRSFrozenGramProjection
@@ -274,3 +306,5 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_normal_starProjection_of_submersion
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_at_base_eq_original_normalProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kernel
+#print axioms VPSP.P2NSRSFrozenGramProjection.ker_eq_of_apply_eq_zero_iff
+#print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_apply_iff
