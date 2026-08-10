@@ -1,6 +1,7 @@
 import Research.NoiseSelectedRectification.P1CleanStratumLocalRecognition
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
+import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
 /-!
 # Euclidean rank-selected product coordinates
@@ -51,6 +52,36 @@ noncomputable def euclideanRankSelectedProductCoordinate
   WithLp.toLp 2
     (derivativeRangeResidual f x z,
       orthogonalKernelCoordinate (fderiv ℝ (derivativeRangeResidual f x) x) (z - x))
+
+/-- The same local IFT chart, post-composed with the canonical homeomorphism
+from the raw product into the Euclidean `WithLp 2` product.  It is an actual
+open partial homeomorphism, so subsequent physical tube cells retain the
+original source and target ownership rather than acquiring a second atlas. -/
+noncomputable def euclideanRankSelectedProductChart
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    OpenPartialHomeomorph E (WithLp 2
+      ((fderiv ℝ f x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)) :=
+  (rankSelectedOrthogonalProductChart f hf x).transHomeomorph
+    (WithLp.homeomorphProd 2
+      ((fderiv ℝ f x).toLinearMap.range)
+      ((fderiv ℝ (derivativeRangeResidual f x) x).toLinearMap.ker)).symm
+
+omit [FiniteDimensional ℝ F] in
+/-- Euclideanisation does not create a new source-side atlas: its local chart
+source is definitionally the source of the original rank-selected IFT chart. -/
+theorem euclideanRankSelectedProductChart_source
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x : E) :
+    (euclideanRankSelectedProductChart f hf x).source =
+      (rankSelectedOrthogonalProductChart f hf x).source := rfl
+
+omit [FiniteDimensional ℝ F] in
+/-- The Euclidean chart is pointwise the explicit transported coordinate. -/
+theorem euclideanRankSelectedProductChart_apply
+    (f : E → F) (hf : ContDiff ℝ 1 f) (x z : E) :
+    euclideanRankSelectedProductChart f hf x z =
+      euclideanRankSelectedProductCoordinate f hf x z := by
+  rfl
 
 omit [FiniteDimensional ℝ F] in
 /-- The Euclideanised coordinate has the transported actual strict derivative
@@ -104,5 +135,8 @@ end VPSP.P2NSRSEuclideanProductCoordinate
 
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductDerivative
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductCoordinate
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_source
+#print axioms VPSP.P2NSRSEuclideanProductCoordinate.euclideanRankSelectedProductChart_apply
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.hasStrictFDerivAt_euclideanRankSelectedProductCoordinate
 #print axioms VPSP.P2NSRSEuclideanProductCoordinate.sq_norm_euclideanRankSelectedProductDerivative_normal_add_tangent
