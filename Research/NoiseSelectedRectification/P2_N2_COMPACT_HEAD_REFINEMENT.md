@@ -59,6 +59,16 @@ For a prescribed finite stratum head, the Lean theorem
 the finite union of the corresponding source heads and proves coverage by the
 one resulting open head.
 
+The new composition theorem
+`exists_budget_selected_finite_stratum_cores_and_source_head` makes the
+selection order executable rather than merely narrative: it first obtains a
+finite literal head whose **countable complement** has small mass under the
+single budget, and only then constructs the compact cores and their finite
+canonical source head.  It retains the countable-complement and within-head
+core tails as distinct quantities until the same nonlinear area estimate
+controls both; merging them before that estimate would hide an unjustified
+tail constant.
+
 The actual common physical partition is then the **derived refinement**
 
 \[

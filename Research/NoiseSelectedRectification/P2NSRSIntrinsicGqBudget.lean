@@ -312,6 +312,39 @@ theorem exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt
         closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha) < eta := by
   exact ((tendsto_order.1 (ENNReal.tendsto_tsum_compl_atTop_zero hbudget)).2 _ heta).exists
 
+/-- One intrinsic budget simultaneously selects the only finite literal
+stratum head and the finite canonical physical-source head needed for its
+compact cores.  The two tails are intentionally kept separate in the
+conclusion: the first is the true countable complement of the selected
+strata, while the second is the within-stratum compact-core remainder.  A
+later nonlinear area estimate must charge both to this same `G_q` measure;
+this theorem neither introduces a chartwise summable sequence nor claims
+that a disjoint Borel allocation is compact. -/
+theorem exists_budget_selected_finite_stratum_cores_and_source_head
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    {q : ℕ} {data : NSRSFibreSkeleton d m ι} {hC2 : ContDiff ℝ 2 data.forward}
+    {stratumDim : ι → ℕ}
+    (hbudget : HasClosedGridIntrinsicGqBudget q data hC2 stratumDim)
+    (hclean : VPSP.P2NSRSCleanStratumCompatibility.HasCleanStratumCompatibility data)
+    (howner : VPSP.P2NSRSStratumOwnership.HasLocalStratumOwnership data)
+    (eta : ℝ≥0∞) (heta : 0 < eta) :
+    ∃ (stratumHead : Finset ι) (K : ι → Set (NSRSAmbient d))
+      (sourceHead : Finset (VPSP.P2NSRSNearLevelPhysicalAllocation.CanonicalSourceIndex data)),
+      (∑' alpha : {alpha // alpha ∉ stratumHead},
+        closedGridIntrinsicGqStratumMass q data hC2 stratumDim alpha) < eta ∧
+      ∀ alpha ∈ stratumHead,
+        K alpha ⊆ data.stratum alpha ∧ IsCompact (K alpha) ∧
+        closedGridIntrinsicGqStratumMeasure q data hC2 stratumDim alpha
+          (data.stratum alpha \ K alpha) < eta ∧
+        K alpha ⊆ VPSP.P2NSRSNearLevelPhysicalAllocation.canonicalSourceHeadRegion
+          data hclean howner sourceHead := by
+  obtain ⟨stratumHead, hstratumTail⟩ :=
+    exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt hbudget eta heta
+  obtain ⟨K, sourceHead, hcores⟩ :=
+    exists_finite_stratum_cores_and_common_canonical_source_head
+      hbudget hclean howner stratumHead eta heta
+  exact ⟨stratumHead, K, sourceHead, hstratumTail, hcores⟩
+
 /-- The promoted pointwise field used by the budget is Borel.  This named
 bridge prevents later integral arguments from replacing it by an unrelated
 measurable majorant. -/
@@ -330,6 +363,7 @@ end VPSP.P2NSRSIntrinsicGqBudget
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.summable_closedGridIntrinsicGqStratumMass_toNNReal
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_finset_closedGridIntrinsicGqStratumMass_tail_lt
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt
+#print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_budget_selected_finite_stratum_cores_and_source_head
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.exists_compact_stratum_core_and_finset_canonical_source_head
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.measurable_closedGridIntrinsicGqBudgetIntegrand
 #print axioms VPSP.P2NSRSIntrinsicGqBudget.hasClosedGridIntrinsicGqBudget_reindex_iff
