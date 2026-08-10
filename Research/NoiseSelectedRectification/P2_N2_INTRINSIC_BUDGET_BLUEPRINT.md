@@ -69,6 +69,24 @@ calculation may therefore prove a single concrete local Taylor inequality on
 each literal sheet/root geometry and feed it directly into the promoted
 integrand; it may not replace the canonical selector by a fresh radius.
 
+`P2NSRSPeriodicBudgetReduction` then makes the remaining periodic gate
+literal. It evaluates every isolated stratum using the project's
+zero-dimensional Hausdorff measure and proves
+
+\[
+  M_{\mathrm{root},n}(F,q)
+  = G_q^{\mathrm{closed}}\bigl((n,1)\bigr).
+\]
+
+Consequently the whole periodic budget follows from exactly two finite
+quantities: the one-dimensional sheet mass and the single series
+`∑' n : ℤ, G_q^closed ((n,1))`. This is a reduction theorem, **not** a proof
+that either quantity is finite. The next work must derive uniform explicit
+Taylor/Cramer/Gram bounds for the live fields on those literal components and
+then compare the resulting sequence with the established Gaussian packing
+series. A legacy profile coefficient is not interchangeable with this live
+series.
+
 ## External theorem boundary
 
 The human proof may cite Federer's coarea formula only with its rectifiability,
