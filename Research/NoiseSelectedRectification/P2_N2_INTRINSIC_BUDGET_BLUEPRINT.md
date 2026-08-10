@@ -87,6 +87,22 @@ then compare the resulting sequence with the established Gaussian packing
 series. A legacy profile coefficient is not interchangeable with this live
 series.
 
+The first literal root-side inequality is now kernel-checked in
+`P2NSRSPeriodicBudgetGeometry`: the Euclidean coordinate inequality gives
+
+\[
+ e^{-\|\operatorname{pairToPlane}(n,1)\|^2/2}
+ \le e^{-n^2/2}.
+\]
+
+This supplies the correct Gaussian tail for the *actual* NSR-S prior factor.
+It does not yet dominate `G_q`: the outstanding task is a uniform lower bound
+for the live Cramer scale, together with uniform upper/lower control of the
+canonical closed-grid Taylor fields on the fibre. The pivot implementation is
+not a single-output-minor selector: it builds an orthonormal source normal
+frame and its left inverse from the full output Gram matrix, so an apparent
+`sin(πs)` coordinate zero is not by itself a scale singularity.
+
 ## External theorem boundary
 
 The human proof may cite Federer's coarea formula only with its rectifiability,
