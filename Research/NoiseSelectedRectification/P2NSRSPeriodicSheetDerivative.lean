@@ -169,6 +169,34 @@ theorem finrank_periodicPlaneForward_fderiv_range_on_sheet (s : ℝ) :
   rw [finrank_euclideanSpace_fin, hkernel] at hsum
   omega
 
+/-- The literal derivative has a uniform lower singular bound on its true
+sheet normal line.  The proof reads the second Euclidean coordinate only
+after the certified coordinate transport; it does not identify the ambient
+Euclidean norm with the raw product max norm. -/
+theorem norm_le_fderiv_periodicPlaneForward_on_normal_sheet (s : ℝ)
+    (u : Plane)
+    (hu : u ∈ submersionNormalSpace periodicPlaneForward
+      (pairToPlane (periodicSheetPoint s))) :
+    ‖u‖ ≤ ‖fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s)) u‖ := by
+  rw [periodicPlaneForward_normalSpace_eq_vertical_on_sheet] at hu
+  rcases Submodule.mem_span_singleton.mp hu with ⟨a, ha⟩
+  have hvalue : fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s)) u =
+      a • pairToPlane (Real.sin (Real.pi * s), -1) := by
+    rw [← ha, map_smul, fderiv_periodicPlaneForward_apply_on_sheet,
+      periodicPlane_basis_one_eq_pairToPlane, planeToPair_pairToPlane]
+    norm_num
+  calc
+    ‖u‖ = ‖a • (EuclideanSpace.basisFun (Fin 2) ℝ 1)‖ := by rw [ha]
+    _ = |a| := by
+      rw [norm_smul]
+      simp
+    _ = |(planeToPair (fderiv ℝ periodicPlaneForward
+        (pairToPlane (periodicSheetPoint s)) u)).2| := by
+      rw [hvalue, ← pairToPlane_smul, planeToPair_pairToPlane]
+      simp [smul_eq_mul]
+    _ ≤ ‖fderiv ℝ periodicPlaneForward (pairToPlane (periodicSheetPoint s)) u‖ :=
+      abs_planeToPair_snd_le_norm _
+
 /-- The actual Euclidean image of the vertical coordinate is the literal
 sheet normal vector.  No product norm is used in this equality. -/
 theorem fderiv_periodicPlaneForward_apply_basis_one_on_sheet (s : ℝ) :
@@ -220,4 +248,5 @@ end VPSP.P2NSRSPeriodicSheetDerivative
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_normalSpace_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_normalSpace_eq_vertical_on_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.finrank_periodicPlaneForward_fderiv_range_on_sheet
+#print axioms VPSP.P2NSRSPeriodicSheetDerivative.norm_le_fderiv_periodicPlaneForward_on_normal_sheet
 #print axioms VPSP.P2NSRSPeriodicSheetDerivative.periodicPlaneForward_fderiv_toMatrix_on_sheet

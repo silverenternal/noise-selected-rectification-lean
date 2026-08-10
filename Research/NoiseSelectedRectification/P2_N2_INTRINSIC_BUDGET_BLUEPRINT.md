@@ -271,6 +271,9 @@ following fixed dependency order.
    its kernel is proved to be the horizontal tangent line, its
    derivative-defined normal space is proved to be the vertical line, and
    rank--nullity proves that the literal derivative range has dimension one.
+   The literal derivative is also proved uniformly lower bounded by one on
+   that true normal line, using the transported second Euclidean coordinate
+   rather than a raw-product norm identification.
    This does *not* yet identify the selected codomain range or its normal
    Gram; those must be obtained from the literal restriction, not inferred
    from the matrix display.
