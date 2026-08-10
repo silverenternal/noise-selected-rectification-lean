@@ -326,10 +326,28 @@ following fixed dependency order.
    \]
 
    This is the literal closed-grid/Cramer field, rather than a profile proxy.
-   The remaining task is exclusively the project-normalized (H^1)
-   pushforward/parameterization step.  It must either instantiate the N1
-   nonlinear area/coarea bridge or prove the exact convention for the
-   explicit periodic-sheet parametrization.
+   The parameterization subnode is now also closed: the literal map
+   `s ↦ pairToPlane(s,0)` is a proved isometry whose range is exactly the
+   named sheet stratum.  Its project-normalized one-dimensional Hausdorff
+   pushforward equals the restricted sheet measure.  Mathlib's scalar
+   Gaussian integrability theorem therefore yields the finite sheet mass
+   `periodicSheetIntrinsicGqMass q` for every `q`.
+
+### Periodic positive instance: complete intrinsic budget
+
+`P2NSRSPeriodicSheetHausdorffBudget` joins the exact sheet-mass theorem with
+the already-closed literal root series.  The resulting theorem
+
+\[
+  \operatorname{HasClosedGridIntrinsicGqBudget}
+  (q,\,F_{\mathrm{periodic}})
+\]
+
+is a finite sum of the **actual** project-normalized Hausdorff stratum
+integrals.  It does not appeal to an atlas-summability premise, a profile
+surrogate, or a generic nonlinear coarea axiom.  This closes the positive
+witness gate for N2; it does not close the still-general N1 nonlinear
+Hausdorff/coarea and N2 physical-allocation transfer.
 
 This order follows the blueprint discipline: it isolates the genuinely new
 rank-one/noncompact issue, preserves the literal fields, and prevents the
