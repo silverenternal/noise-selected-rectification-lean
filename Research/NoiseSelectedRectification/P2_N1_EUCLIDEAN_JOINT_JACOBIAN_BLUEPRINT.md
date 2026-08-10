@@ -21,12 +21,10 @@ Lipschitz, literally stratum-owned physical cell into that target.
 
 * **J0 (closed):** establish the `WithLp 2` coordinate and transport chart
   ownership without identifying max-norm and Euclidean balls.
-* **J1 (partially closed):** the base linear decomposition has the required
+* **J1 (closed):** the base linear decomposition has the required
   orthogonal normal/tangent orientation: the tangent block is the identity
   and the normal inverse-volume factor is the reciprocal normal Gram.  The
-  remaining statement is to factor the **full nonlinear joint chart**
-  derivative in the transported Euclidean coordinate, rather than merely its
-  base derivative.  `euclideanRankSelectedProductDerivativeEquiv_symm_apply_block`
+  `euclideanRankSelectedProductDerivativeEquiv_symm_apply_block`
   now records the entire base inverse block directly in `WithLp 2`:
   \[
     D\Xi_x(0)(q,k)=(DF_x|_{N_x})^{-1}q+k.
@@ -43,10 +41,8 @@ Lipschitz, literally stratum-owned physical cell into that target.
   normal--kernel product onto the ambient space, with unit `normDet` and the
   literal formula `(n,k) \mapsto n+k`.  This closes the ambient assembly
   factor and rules out a hidden volume coefficient from changing between the
-  orthogonal sum and ambient coordinates.  What remains inside J1 is the
-  **non-isometric product block** `((DF|_N)^{-1}, id)` and its `normDet`
-  reduction to the already-proved inverse normal determinant; that finite
-  The finite product-determinant lemma is now also closed.  The proof first
+  orthogonal sum and ambient coordinates.  The finite product-determinant
+  lemma is also closed.  The proof first
   closes the range codomain by an explicitly constructed same-dimension
   linear isometry, then identifies the resulting `WithLp` endomorphism as a
   conjugate of `((DF|_N) \times id)`.  Mathlib's `det_prodMap` and the
@@ -74,7 +70,7 @@ Lipschitz, literally stratum-owned physical cell into that target.
   \]
   Thus the base linear joint-volume node is closed; no chart,
   orthogonal-sum, tangent-typing, or product-determinant issue remains mixed
-  into the next nonlinear J3 calculation.
+  into the fixed-slice calculation.
   This prevents a raw-product coordinate from re-entering the subsequent
   determinant calculation.
 * **J2 (closed local comparison):** the frozen-to-intrinsic normal factor is
@@ -83,20 +79,24 @@ Lipschitz, literally stratum-owned physical cell into that target.
   window, and a common window on a finite head of the actual near-level
   allocation.  This controls normal rotation after finite refinement; it is
   not the missing joint-chart determinant identity.
-* **J3 (partially closed; next Lean/analytic node):** the true tangent side
+* **J3 (closed at the derivative level):** the true tangent side
   is now explicit.  `P2NSRSFrozenSliceKernel` proves that a regular
   fixed-first-coordinate inverse slice has injective differential from the
   differentiated chart right-inverse, and that an injective slice
   differential whose range lies in the live `DF` kernel equals that kernel
   as soon as the already-derived local rank equality is supplied.  The
   radius-minimum construction now packages those facts on one literal owned
-  ball.  Thus J3 cannot silently lose tangent directions.  What remains is to factor
-  `D\Psi_x` pointwise through the orthogonal
-  decomposition
-  \(E=N_x\oplus^{\perp}\ker DR_x\), the normal equivalence
-  \(DF_x|_{N_x}\), and the live tangent slice derivative.  The proof must
-  retain the pointwise tangent metric Jacobian and the J2 rotation factor;
-  it cannot freeze either one on a positive-size cell.
+  ball.  Thus J3 cannot silently lose tangent directions.  The later module
+  `P2NSRSEuclideanInverseDifferential` factors the actual derivative
+  pointwise through the orthogonal decomposition
+  \(E=N_x\oplus^{\perp}\ker DR_x\), the normal equivalence, the live
+  tangent equivalence, and an explicitly unit-volume shear.  It proves
+  \[
+    \operatorname{normDet}D\Xi(q)
+      =J(\Xi(q))^{-1}\operatorname{normDet}T_q.
+  \]
+  The proof retains the pointwise tangent metric Jacobian and does not freeze
+  either normal or tangent data on a positive-size cell.
 * **A3 (external analytic node):** on an injective compact fixed tangent
   slice, apply the injective area formula with the pointwise coefficient
   `normalGram (tau u)⁻¹`.  The coefficient must not be frozen at the base

@@ -83,28 +83,32 @@ version
    =\frac{J_\tau(u)}{J(\tau(u))}. \tag{A3.2'}
 \]
 
-The two component calibrations entering (A3.2) are kernel-checked.  The
-normal-rotation comparison needed after finite refinement is also closed in
-`P2NSRSFrozenGramProjection`, but their composition into the full pointwise
-joint `normDet` equality remains the live J3 node in
-`P2_N1_EUCLIDEAN_JOINT_JACOBIAN_BLUEPRINT.md`; it must not be cited as already
-formalized.  Proving the pointwise extension (A3.2') is the remaining
-joint-chart determinant task.  It may not be
-replaced by freezing \(J_x\) across a positive-size cell: the correct limit
-law has the varying field \(J(\tau(u))^{-1}\).  A reciprocal, an ambient
-square determinant, or a secant constant would give the wrong posterior
-density.
+The pointwise linear component of (A3.2') is now kernel-checked.  More
+precisely,
+`normDet_fderiv_localInverse_eq_inv_normalGram_mul_tangent` in
+`P2NSRSEuclideanInverseDifferential` proves, for every literal chart point,
 
-`P2_N1_A4_TWO_SCALE_NORMAL_RESCALE_BLUEPRINT.md` fixes the necessary repair:
-first obtain the frozen-coordinate identity, then compare it with the
-intrinsic Gram factor only after finite-head tangential cell refinement.  It
-must not be compressed into a pointwise equality at positive cell diameter.
+\[
+ \operatorname{normDet}D\Xi(q)
+   =J(\Xi(q))^{-1}\operatorname{normDet}T_q.
+\]
+
+Here \(T_q\) is the live tangent equivalence, not a frozen tangent block.
+The normal-rotation comparison after finite refinement is separately closed
+in `P2NSRSFrozenGramProjection`.  Thus neither a reciprocal ambiguity nor an
+untracked ambient-product coefficient remains in the joint derivative.
+What still has to be supplied is the fixed-slice analytic identification of
+\(\operatorname{normDet}T_q\) with the induced Hausdorff density in (A3.1).
+It may not be replaced by freezing \(J_x\) across a positive-size cell: the
+correct limit law has the varying field \(J(\tau(u))^{-1}\).  A reciprocal,
+an ambient square determinant, or a secant constant would give the wrong
+posterior density.
 
 ## Physical tube consequence
 
 For a compact normal ball \(B_R\) and a bounded measurable test \(\varphi\),
-**once the joint inverse-chart determinant comparison in the next section is
-established**, ordinary square COV and Fubini give locally
+using the closed joint derivative identity together with the injective
+fixed-slice area formula, ordinary square COV and Fubini give locally
 
 \[
  \int_{\Psi_x(C\times\varepsilon B_R)}
@@ -135,10 +139,9 @@ normalisation is included in the finite-noise posterior.
 
 ## What remains after this node
 
-1. Prove the joint inverse-chart determinant comparison used in (A3.2) on
-   every canonical physical product cell, with the same project Hausdorff
-   normalisation.  The product witnesses already verify this calibration but
-   do not prove it for arbitrary NSR-S charts.
+1. Apply the injective fixed-slice area formula under the checked compact,
+   injective-cell hypotheses and identify the live tangent `normDet` with the
+   induced Hausdorff density, retaining the project measure normalisation.
 2. Use the single intrinsic \(G_q\) integral to dominate the normal tails and
    the countable cell tails.  The compact-head result above is intentionally
    insufficient for this step.
