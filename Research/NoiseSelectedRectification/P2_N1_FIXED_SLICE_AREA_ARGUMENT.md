@@ -63,8 +63,9 @@ normal coordinates its determinant is
 The verified linear inverse-volume identity in
 `P2NSRSNormalInverseVolume` fixes the direction: \(dw\) pulls back with
 factor \(J_x^{-1}\), not \(J_x\).  At the **base point** of the joint inverse
-chart, the tangent and derivative-normal images are orthogonal.  Hence the
-base block calculation is
+chart, the verified Euclidean normal--tangent block identity identifies the
+tangent block as the identity and isolates the genuine normal restriction.
+Analytically, the resulting base block calculation is
 
 \[
  \left|\det D\Psi_x(0,0)\right|
@@ -79,8 +80,11 @@ version
    =\frac{J_\tau(u)}{J(\tau(u))}. \tag{A3.2'}
 \]
 
-Equation (A3.2) is the kernel-checked calibration of (A3.2'); proving the
-extension is the remaining joint-chart determinant task.  It may not be
+The two component calibrations entering (A3.2) are kernel-checked, but their
+composition into this joint `normDet` equality is the live J2 Lean node in
+`P2_N1_EUCLIDEAN_JOINT_JACOBIAN_BLUEPRINT.md`; it must not be cited as already
+formalized.  Proving the pointwise extension (A3.2') is the remaining
+joint-chart determinant task.  It may not be
 replaced by freezing \(J_x\) across a positive-size cell: the correct limit
 law has the varying field \(J(\tau(u))^{-1}\).  A reciprocal, an ambient
 square determinant, or a secant constant would give the wrong posterior
