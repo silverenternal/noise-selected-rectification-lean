@@ -167,6 +167,22 @@ noncomputable def nearLevelCanonicalAllocatedStratumSlice
   nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n ∩
     data.stratum (nearLevelCanonicalAllocationLabel data hclean howner hnonescape hne n)
 
+/-- The labelled physical slice is Borel.  This combines the existing Borel
+allocation cell with the literal stratum measurability; no rectifiability or
+Hausdorff mass identity is smuggled into the statement. -/
+theorem measurableSet_nearLevelCanonicalAllocatedStratumSlice
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (n : ℕ) :
+    MeasurableSet
+      (nearLevelCanonicalAllocatedStratumSlice data hclean howner hnonescape hne n) := by
+  exact (measurableSet_nearLevelCanonicalAllocatedCell
+    data hclean howner hnonescape hne n).inter
+      (data.stratum_measurable _)
+
 /-- The zero slice of an allocated near-level cell is exactly its intersection
 with the one literal stratum label carried by that cell. -/
 theorem nearLevelCanonicalAllocatedCell_inter_zeroFibre_eq_inter_stratum
@@ -294,6 +310,7 @@ end VPSP.P2NSRSNearLevelFrozenGramInterface
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedCell_subset_canonicalSourceOfIndex
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.forward_eq_target_iff_mem_stratum_of_mem_nearLevelCanonicalAllocatedCell
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedStratumSlice
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.measurableSet_nearLevelCanonicalAllocatedStratumSlice
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedCell_inter_zeroFibre_eq_inter_stratum
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.zeroFibre_eq_iUnion_nearLevelCanonicalAllocatedStratumSlice
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.pairwiseDisjoint_nearLevelCanonicalAllocatedStratumSlice

@@ -244,6 +244,11 @@ The named `nearLevelCanonicalAllocatedStratumSlice` family is also pairwise
 disjoint, inherited directly from the promoted physical allocation.  Thus its
 future series expansion cannot double-count a point even when different cells
 carry the same literal stratum label.
+`measurableSet_nearLevelCanonicalAllocatedStratumSlice` supplies the matching
+Borel certificate from the already-measurable physical cell and literal
+stratum.  The partition is therefore ready to be the domain of a future
+area/coarea mass calculation; that calculation still has to prove its density
+and its one-budget domination.
 
 ### Fixed-rank minor route (historical alternative)
 
