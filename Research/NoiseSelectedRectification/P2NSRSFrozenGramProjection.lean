@@ -189,6 +189,33 @@ theorem exists_pos_radius_frozenResidualKernelProjector_sub_norm_lt
   intro z hz
   simpa [dist_eq_norm] using hball hz
 
+/-- A finite head of selected cells has one positive projector-modulus radius.
+The radius is the actual finite infimum of the per-centre radii derived above,
+so no uniform reach, frame, or conditioning parameter is added to NSR-S. -/
+theorem exists_common_pos_radius_frozenResidualKernelProjector_sub_norm_lt
+    {E F ι : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (f : E → F) (hf : ContDiff ℝ 1 f) (centres : ι → E)
+    (head : Finset ι) (hhead : head.Nonempty) (delta : ℝ) (hdelta : 0 < delta) :
+    ∃ r : ℝ, 0 < r ∧ ∀ i ∈ head, ∀ z ∈ Metric.ball (centres i) r,
+      ‖frozenResidualKernelProjector
+          (fderiv ℝ (derivativeRangeResidual f (centres i)) z) -
+        frozenResidualKernelProjector
+          (fderiv ℝ (derivativeRangeResidual f (centres i)) (centres i))‖ < delta := by
+  choose radius hradius hbound using fun i =>
+    exists_pos_radius_frozenResidualKernelProjector_sub_norm_lt
+      f hf (centres i) delta hdelta
+  let r : ℝ := head.inf' hhead radius
+  refine ⟨r, ?_, ?_⟩
+  · exact (Finset.lt_inf'_iff _).mpr fun i _hi => hradius i
+  · intro i hi z hz
+    have hle : r ≤ radius i := by
+      exact Finset.inf'_le _ hi
+    have hz' : z ∈ Metric.ball (centres i) (radius i) := by
+      exact Metric.mem_ball.mpr (lt_of_lt_of_le hz hle)
+    exact hbound i z hz'
+
 /-- The explicit Gram formula is exactly the orthogonal projection onto the
 canonical normal space of a surjective residual derivative.  This is the
 finite-dimensional proof of the familiar pseudoinverse identity, obtained
@@ -390,6 +417,7 @@ end VPSP.P2NSRSFrozenGramProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.continuousAt_inverse_frozenResidualGram_at_base
 #print axioms VPSP.P2NSRSFrozenGramProjection.continuousAt_frozenResidualKernelProjector_at_base
 #print axioms VPSP.P2NSRSFrozenGramProjection.exists_pos_radius_frozenResidualKernelProjector_sub_norm_lt
+#print axioms VPSP.P2NSRSFrozenGramProjection.exists_common_pos_radius_frozenResidualKernelProjector_sub_norm_lt
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_normal_starProjection_of_submersion
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_at_base_eq_original_normalProjection
 #print axioms VPSP.P2NSRSFrozenGramProjection.frozenResidualKernelProjector_eq_live_normalProjection_of_samePoint_kernel
