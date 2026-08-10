@@ -250,6 +250,13 @@ stratum.  The partition is therefore ready to be the domain of a future
 area/coarea mass calculation; that calculation still has to prove its density
 and its one-budget domination.
 
+For any caller-supplied finite allocation head, the named
+`nearLevelCanonicalAllocatedStratumHead` is now a Borel subset of the literal
+zero fibre.  This is the exact finite domain on which the common Gram radius
+and a compact normal-coordinate calculation may later meet.  It deliberately
+does not select the head: that selection must still be earned from the single
+intrinsic budget in N2.
+
 ### Fixed-rank minor route (historical alternative)
 
 The live Borel pivot frame must **not** be promoted to a continuous frame:

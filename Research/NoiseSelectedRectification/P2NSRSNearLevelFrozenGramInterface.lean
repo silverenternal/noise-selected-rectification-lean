@@ -264,6 +264,51 @@ theorem pairwiseDisjoint_nearLevelCanonicalAllocatedStratumSlice
     data hclean howner hnonescape hne hij
   exact hcells.mono (inter_subset_left) (inter_subset_left)
 
+/-- The literal labelled zero-slice union for one finite physical head.  The
+head is caller-selected (later by the one intrinsic budget); this definition
+does not select, weight, or reorder any cells. -/
+noncomputable def nearLevelCanonicalAllocatedStratumHead
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (head : Finset ℕ) : Set (NSRSAmbient d) :=
+  ⋃ n ∈ head, nearLevelCanonicalAllocatedStratumSlice data hclean howner hnonescape hne n
+
+/-- A finite physical head has a Borel labelled zero-slice domain. -/
+theorem measurableSet_nearLevelCanonicalAllocatedStratumHead
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (head : Finset ℕ) :
+    MeasurableSet
+      (nearLevelCanonicalAllocatedStratumHead data hclean howner hnonescape hne head) := by
+  exact Finset.measurableSet_biUnion head fun n _ =>
+    measurableSet_nearLevelCanonicalAllocatedStratumSlice data hclean howner hnonescape hne n
+
+/-- Every finite labelled physical head is a subset of the actual zero fibre.
+This leaves tail control open, but it gives the future compact-head area
+calculation its exact physical support. -/
+theorem nearLevelCanonicalAllocatedStratumHead_subset_zeroFibre
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty) (head : Finset ℕ) :
+    nearLevelCanonicalAllocatedStratumHead data hclean howner hnonescape hne head ⊆ data.zeroFibre := by
+  intro z hz
+  change z ∈ ⋃ n ∈ head,
+    nearLevelCanonicalAllocatedStratumSlice data hclean howner hnonescape hne n at hz
+  rcases Set.mem_iUnion.1 hz with ⟨n, hz⟩
+  rcases Set.mem_iUnion.1 hz with ⟨_, hslice⟩
+  rw [← nearLevelCanonicalAllocatedCell_inter_zeroFibre_eq_inter_stratum
+    data hclean howner hnonescape hne n] at hslice
+  exact hslice.2
+
 /-- A finite head of the actual near-level allocation has the same derived
 common reciprocal-Gram control as any finite selected family.  The theorem
 does not claim that the allocation cells themselves are tangent slices; it
@@ -314,4 +359,7 @@ end VPSP.P2NSRSNearLevelFrozenGramInterface
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedCell_inter_zeroFibre_eq_inter_stratum
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.zeroFibre_eq_iUnion_nearLevelCanonicalAllocatedStratumSlice
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.pairwiseDisjoint_nearLevelCanonicalAllocatedStratumSlice
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedStratumHead
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.measurableSet_nearLevelCanonicalAllocatedStratumHead
+#print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.nearLevelCanonicalAllocatedStratumHead_subset_zeroFibre
 #print axioms VPSP.P2NSRSNearLevelFrozenGramInterface.exists_common_pos_radius_nearLevelAllocation_head_liveNormalGramFactor
