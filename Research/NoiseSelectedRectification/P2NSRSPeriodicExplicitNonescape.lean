@@ -1,4 +1,6 @@
 import Research.NoiseSelectedRectification.P2NSRSPeriodicP1Calibration
+import Research.NoiseSelectedRectification.P2NSRSPeriodicCleanCompatibility
+import Research.NoiseSelectedRectification.P1EnergyGapPosteriorTail
 
 /-!
 # Explicit F-side nonescape for the periodic NSR-S calibration
@@ -24,6 +26,8 @@ open VPSP.P2NSRSPositiveWitnessOwnership
 open VPSP.P2NSRSPeriodicP1Calibration
 open VPSP.P2NSRSPromotedComplementTail
 open VPSP.P2NSRSCanonicalComplementSuppression
+open VPSP.P2NSRSPeriodicCleanCompatibility
+open VPSP.P1EnergyGapPosteriorTail
 
 noncomputable section
 
@@ -93,10 +97,10 @@ theorem periodicNSRS_residualGaussianLikelihood_le_on_explicitPhysicalRegion_com
     {epsilon : ℝ} (hepsilon : 0 < epsilon) {x : Plane}
     (hx : x ∉ periodicNSRSExplicitPhysicalRegion) :
     residualGaussianLikelihood periodicNSRSSkeleton epsilon x ≤
-      Real.exp (-((1 / 16 : ℝ) / (2 * epsilon ^ 2))) := by
+      Real.exp (-(1 / 16 : ℝ) / (2 * epsilon ^ 2)) := by
   unfold residualGaussianLikelihood
   change Real.exp (-(residualEnergy periodicNSRSSkeleton x) / (2 * epsilon ^ 2)) ≤
-    Real.exp (-((1 / 16 : ℝ) / (2 * epsilon ^ 2)))
+    Real.exp (-(1 / 16 : ℝ) / (2 * epsilon ^ 2))
   apply Real.exp_le_exp.mpr
   have hbar := one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion hx
   have hden : 0 < 2 * epsilon ^ 2 := by positivity
@@ -108,6 +112,26 @@ theorem periodicNSRS_residualGaussianLikelihood_le_on_explicitPhysicalRegion_com
     neg_le_neg hdiv
   simpa only [neg_div] using hneg
 
+/-- Under any genuine probability prior, the exact finite-noise likelihood
+mass outside the explicit periodic physical region is controlled by the same
+energy barrier.  This is a true set-integral statement, not merely a
+pointwise proxy; it may therefore be paired with a future evidence floor. -/
+theorem setIntegral_periodicNSRS_residualGaussianLikelihood_le_explicit_gap
+    (mu : Measure Plane) [IsProbabilityMeasure mu]
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    (∫ x in periodicNSRSExplicitPhysicalRegionᶜ,
+      residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂mu) ≤
+      Real.exp (-(1 / 16 : ℝ) / (2 * epsilon ^ 2)) := by
+  rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+  apply setIntegral_energyGapLikelihood_le_gapExponential
+  · exact measurable_residualEnergy periodicNSRSSkeleton
+      periodicNSRSSkeleton_hasCleanStratumCompatibility
+  · exact residualEnergy_nonneg periodicNSRSSkeleton
+  · exact hepsilon
+  · exact measurableSet_periodicNSRSExplicitPhysicalRegion.compl
+  · intro x hx
+    exact one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion hx
+
 end
 
 end VPSP.P2NSRSPeriodicExplicitNonescape
@@ -116,3 +140,4 @@ end VPSP.P2NSRSPeriodicExplicitNonescape
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.periodicNSRS_lowEnergy_mem_explicitPhysicalRegion
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.periodicNSRS_residualGaussianLikelihood_le_on_explicitPhysicalRegion_compl
+#print axioms VPSP.P2NSRSPeriodicExplicitNonescape.setIntegral_periodicNSRS_residualGaussianLikelihood_le_explicit_gap
