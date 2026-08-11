@@ -215,6 +215,10 @@ the live determinant.  `integrableOn_euclideanLocalInverse_gaussianCOVIntegrand_
 therefore now consumes precisely the existing pointwise C\(^{1}\) inverse
 cell.  This removes an artificial regularity obstacle without freezing the
 determinant or weakening the compact-cell COV identity.
+`exists_compact_owned_euclideanLocalInverseCOVIntegrableCell` packages that
+integrability with the very same derived owned cell, so later finite-noise
+evidence calculations cannot accidentally combine a Jacobian bound from one
+cell with an ownership or chart-validity certificate from another.
 
 The remaining applications are analytic, not missing linear algebra:
 
