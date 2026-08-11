@@ -197,6 +197,16 @@ both F-derived.  This is exactly the compact-head input for a prior/test or
 fixed-slice Jacobian factor; it is not yet the two-variable inverse-chart
 transport \(\Xi_i(\varepsilon v,u)\), nor does it exhaust the normal tail.
 
+The first chart-validity part of that transport is now checked as well.
+`exists_uniform_scaled_compact_owned_euclideanLocalInverseCell` obtains the
+threshold \(\varepsilon_0=r/(M+1)\) from the *same* compact owned Euclidean
+cell radius \(r\): every coordinate displacement with \(\lVert v\rVert\le M\)
+satisfies \(q_0+\varepsilon v\in C\) for
+\(0\le\varepsilon\le\varepsilon_0\).  Thus the future parameterized
+integral cannot silently leave the chart while applying its local estimates.
+The next proof obligation is not chart membership but a uniform two-variable
+Taylor and live-Jacobian bound on that retained compact cell.
+
 The remaining applications are analytic, not missing linear algebra:
 
 1. apply the injective fixed-slice area formula on the already checked compact

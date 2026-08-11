@@ -225,6 +225,74 @@ theorem exists_compact_borel_lipschitz_c1_owned_euclideanLocalInverseCell
   · intro q hq
     exact hcell1 q (hsub_c1 hq)
 
+/-- Every compact owned Euclidean inverse cell has a derived positive noise
+threshold under which any bounded coordinate displacement stays in that same
+cell.  This is the chart-validity prerequisite for the genuine
+`Xi (q₀ + ε v)` normal rescaling: it is derived from the existing cell radius
+and does not introduce a separate tube radius or a caller-supplied chart
+domain.  The direction `v` is deliberately allowed to be any Euclidean
+product direction; the later normal-rescaling theorem will specialize it to
+the residual block. -/
+theorem exists_uniform_scaled_compact_owned_euclideanLocalInverseCell
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    (target_to_ambient :
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker) ≃L[ℝ]
+          NSRSAmbient d)
+    [MeasurableSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [BorelSpace ((fderiv ℝ data.forward x).toLinearMap.range)]
+    [MeasurableSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    [BorelSpace ((fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)]
+    (M : ℝ) (hM : 0 ≤ M) :
+    ∃ K : NNReal, ∃ r epsilon₀ : ℝ, 0 < r ∧ 0 < epsilon₀ ∧
+      let q0 := euclideanRankSelectedProductCoordinate data.forward
+        (hclean.1.of_le (by norm_num)) x x
+      let C := Metric.closedBall q0 r
+      IsCompact C ∧ MeasurableSet C ∧
+      LipschitzOnWith K
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x) C ∧
+      C ⊆ (euclideanRankSelectedProductChart data.forward
+        (hclean.1.of_le (by norm_num)) x).target ∧
+      (∀ q ∈ C,
+        euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x q =
+          (euclideanRankSelectedProductChart data.forward
+            (hclean.1.of_le (by norm_num)) x).symm q ∧
+        ContDiffAt ℝ 1
+          (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+            (hclean.1.of_le (by norm_num)) x) q ∧
+        (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+          (hclean.1.of_le (by norm_num)) x q ∈ data.stratum alpha ↔
+          q.fst = derivativeRangeProjection (fderiv ℝ data.forward x)
+            (data.forward x))) ∧
+      ∀ epsilon : ℝ, 0 ≤ epsilon → epsilon ≤ epsilon₀ →
+        ∀ v, ‖v‖ ≤ M → q0 + epsilon • v ∈ C := by
+  let q0 := euclideanRankSelectedProductCoordinate data.forward
+    (hclean.1.of_le (by norm_num)) x x
+  rcases exists_compact_borel_lipschitz_c1_owned_euclideanLocalInverseCell
+      data hclean howner alpha hx target_to_ambient with
+    ⟨K, r, hr, hcompact, hmeas, hlip, htarget, hcell⟩
+  let epsilon₀ := r / (M + 1)
+  have hdenom : 0 < M + 1 := by linarith
+  have hepsilon₀ : 0 < epsilon₀ := div_pos hr hdenom
+  refine ⟨K, r, epsilon₀, hr, hepsilon₀, hcompact, hmeas, hlip, htarget, hcell, ?_⟩
+  intro epsilon hepsilon_nonneg hepsilon_le v hv
+  apply Metric.mem_closedBall.mpr
+  calc
+    dist (q0 + epsilon • v) q0 = ‖epsilon • v‖ := by simp [dist_eq_norm]
+    _ = epsilon * ‖v‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hepsilon_nonneg]
+    _ ≤ epsilon * M := mul_le_mul_of_nonneg_left hv hepsilon_nonneg
+    _ ≤ epsilon₀ * M := mul_le_mul_of_nonneg_right hepsilon_le hM
+    _ ≤ epsilon₀ * (M + 1) := mul_le_mul_of_nonneg_left (by linarith) hepsilon₀.le
+    _ = r := by
+      dsimp [epsilon₀]
+      field_simp [ne_of_gt hdenom]
+
 end
 
 end VPSP.P2NSRSEuclideanInverseRegularity
@@ -232,3 +300,4 @@ end VPSP.P2NSRSEuclideanInverseRegularity
 #print axioms VPSP.P2NSRSEuclideanInverseRegularity.contDiffAt_euclideanRankSelectedProductChart_symm_of_raw
 #print axioms VPSP.P2NSRSEuclideanInverseRegularity.exists_owned_euclideanLocalInverseC1Ball
 #print axioms VPSP.P2NSRSEuclideanInverseRegularity.exists_compact_borel_lipschitz_c1_owned_euclideanLocalInverseCell
+#print axioms VPSP.P2NSRSEuclideanInverseRegularity.exists_uniform_scaled_compact_owned_euclideanLocalInverseCell
