@@ -223,6 +223,19 @@ Mathlib's Fréchet rescaling lemma and explicitly reparameterises
 tangent cell nor Jacobian/prior convergence; those remain the next genuine
 two-variable analytic step.
 
+The same module also proves the corresponding limit after the literal
+forward map:
+
+\[
+ \varepsilon^{-1}\{F(\Xi(q_0+\varepsilon v))-F(\Xi(q_0))\}
+ \longrightarrow DF(x)D\Xi(q_0)v.
+\]
+
+The equality (Xi(q_0)=x) is checked from the strict IFT construction,
+not assumed.  Since subtracting the fixed target commutes with the displayed
+difference, this is the real-residual linearisation needed later for the
+Gaussian likelihood; it does not yet estimate it uniformly on a cell.
+
 The fixed-noise COV integrability premise has also been repaired to match the
 actual regularity budget.  Since the rank-selected coordinate already
 contains one derivative of the C\(^{2}\) residual, its inverse is available
