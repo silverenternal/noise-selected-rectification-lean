@@ -237,7 +237,7 @@ theorem exists_compact_owned_euclideanLocalInverseCOVIntegrableCell
         (hclean.1.of_le (by norm_num)) x
       let e := euclideanRankSelectedProductDerivativeEquiv data.forward
         (hclean.1.of_le (by norm_num)) x
-      IsCompact C ∧ LipschitzOnWith K Xi C ∧ C ⊆
+      IsCompact C ∧ MeasurableSet C ∧ LipschitzOnWith K Xi C ∧ C ⊆
         (euclideanRankSelectedProductChart data.forward
           (hclean.1.of_le (by norm_num)) x).target ∧
       (∀ q ∈ C,
@@ -254,7 +254,11 @@ theorem exists_compact_owned_euclideanLocalInverseCOVIntegrableCell
   rcases exists_compact_owned_euclideanLocalInverseCOVCell
       data hclean howner alpha hx target_to_ambient with
     ⟨K, r, hr, hcompact, _hmeas, hlip, htarget, hcell, _hcov⟩
-  refine ⟨K, r, hr, hcompact, hlip, htarget, hcell, ?_⟩
+  have hmeas : MeasurableSet (Metric.closedBall
+      (euclideanRankSelectedProductCoordinate data.forward
+        (hclean.1.of_le (by norm_num)) x x) r) :=
+    Metric.isClosed_closedBall.measurableSet
+  refine ⟨K, r, hr, hcompact, hmeas, hlip, htarget, hcell, ?_⟩
   exact integrableOn_euclideanLocalInverse_gaussianCOVIntegrand_of_isCompact
     hclean prior x _ hcompact (fun q hq => (hcell q hq).2.1) epsilon
 
