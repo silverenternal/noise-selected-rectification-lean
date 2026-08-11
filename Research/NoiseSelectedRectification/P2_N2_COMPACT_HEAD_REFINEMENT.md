@@ -82,6 +82,20 @@ the second term retains the original physical tail.  This is one refinement
 used identically for evidence and every bounded-Lipschitz numerator, not a
 separate numerator cover.
 
+`P2NSRSFiniteSourceHeadRefinement.lean` now kernel-checks this exact
+two-piece identity before any asymptotic estimate: both pieces are Borel,
+disjoint, have union \(\mathcal N\), and
+
+\[
+ \int_{\mathcal N} f
+ =\int_{\mathcal N\cap U_H}f+
+   \int_{\mathcal N\setminus(\mathcal N\cap U_H)}f
+\]
+
+for every integrable scalar or Banach-valued integrand.  Thus the later
+coarea estimate has exactly one location at which to act; it cannot change
+the finite-noise allocation while passing from evidence to an observable.
+
 On the finite head, the existing finite-head normal-Gram radius theorem is
 applied to those same source bases.  On the tail, the N1 local rescaling bound
 must charge each physical slice to the literal \(\nu_\alpha\) mass; the
