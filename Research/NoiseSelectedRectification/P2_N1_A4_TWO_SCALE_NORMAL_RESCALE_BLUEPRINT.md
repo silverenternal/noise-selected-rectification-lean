@@ -98,6 +98,28 @@ Gram on a positive-size cell; the finite-head comparison and the analytic
 normal-rescaling argument above remain necessary.  In particular, no raw
 max-norm product may re-enter the proof.
 
+### Verified pointwise inverse-chart kernel
+
+`P2NSRSEuclideanInverseRescaling` now verifies the other indispensable
+fixed-base atom directly from the strict inverse supplied by the real IFT.
+For a literal stratum point \(x\), its selected coordinate \(q_0\), and a
+fixed Euclidean residual/tangent direction \(v\), Lean proves
+
+\[
+ \varepsilon^{-1}\operatorname{residual}
+ \bigl(\Xi(q_0+\varepsilon v)\bigr)
+ \longrightarrow DF(x)D\Xi(q_0)v,
+\]
+
+and consequently the exact rescaled Gaussian kernel converges to the
+derivative-linearised Gaussian kernel. The proof first establishes
+\(\Xi(q_0)=x\), then uses the literal stratum equality
+\(F(x)=\mathrm{target}\); it does not replace the residual by a chart-local
+proxy. This is intentionally pointwise. Compact-uniform convergence of the
+live Jacobian/prior/test factor and the shared \(G_q\) envelope are still the
+next analytic obligations, so this result alone does not license DCT on an
+expanding or countable physical-cell family.
+
 ### Why rank stability is an F-side consequence here
 
 The required local rank stability is not to be inserted as a new NSR-S

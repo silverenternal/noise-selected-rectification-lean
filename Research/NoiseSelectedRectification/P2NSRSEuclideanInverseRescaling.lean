@@ -168,6 +168,79 @@ theorem tendsto_smallNoise_forwardAlong_euclideanLocalInverse_to_linear
       (data.forward (Xi (q0 + epsilon • v)) - data.forward (Xi q0))
   rw [inv_inv]
 
+/-- Along a literal stratum point, the rescaled *residual* (rather than merely
+the forward-map increment) has the same verified linear limit.  This is the
+form needed by the posterior likelihood: the target cancels because the base
+point belongs to the actual zero fibre, not because a chart-local residual was
+silently substituted for `data.residual`. -/
+theorem tendsto_smallNoise_residualAlong_euclideanLocalInverse_to_linear
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (alpha : ι) (x : NSRSAmbient d) (hx : x ∈ data.stratum alpha)
+    (v : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) :
+    let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+    let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+    let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+    let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+    Tendsto (fun epsilon : ℝ => epsilon⁻¹ •
+      data.residual (Xi (q0 + epsilon • v)))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 (fderiv ℝ data.forward x (e.symm v))) := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+  let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+  let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+  have hXi0 : Xi q0 = x :=
+    euclideanLocalInverse_apply_baseCoordinate data hclean x
+  have hbase : data.forward (Xi q0) = data.target := by
+    rw [hXi0]
+    exact forward_eq_target_of_mem_stratum data alpha hx
+  have hforward := tendsto_smallNoise_forwardAlong_euclideanLocalInverse_to_linear
+    data hclean x v
+  apply hforward.congr'
+  filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+  change epsilon⁻¹ • (data.forward (Xi (q0 + epsilon • v)) - data.forward (Xi q0)) =
+    epsilon⁻¹ • data.residual (Xi (q0 + epsilon • v))
+  simp only [NSRSFibreSkeleton.residual, hbase]
+
+/-- The actual Gaussian likelihood kernel on the inverse chart converges
+pointwise after normal rescaling to its derivative-linearised kernel.  The
+statement retains the true residual until the last line, so it can be paired
+with the live Jacobian in the later fixed-cell DCT rather than with a proxy
+kernel.  Uniformity on compact tangent cells and a common `G_q` majorant are
+separate N1/N2 obligations. -/
+theorem tendsto_smallNoise_residualGaussianKernelAlong_euclideanLocalInverse
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (alpha : ι) (x : NSRSAmbient d) (hx : x ∈ data.stratum alpha)
+    (v : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) :
+    let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+    let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+    let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+    let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+    Tendsto (fun epsilon : ℝ =>
+      Real.exp (-(‖epsilon⁻¹ • data.residual (Xi (q0 + epsilon • v))‖ ^ 2 / 2)))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 (Real.exp (-(‖fderiv ℝ data.forward x (e.symm v)‖ ^ 2 / 2)))) := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+  let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+  let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+  have hres := tendsto_smallNoise_residualAlong_euclideanLocalInverse_to_linear
+    data hclean alpha x hx v
+  have henergy : Tendsto (fun epsilon : ℝ =>
+      -(‖epsilon⁻¹ • data.residual (Xi (q0 + epsilon • v))‖ ^ 2 / 2))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 (-(‖fderiv ℝ data.forward x (e.symm v)‖ ^ 2 / 2))) := by
+    simpa only [neg_div] using ((hres.norm.pow 2).neg.div_const 2)
+  exact Real.continuous_exp.tendsto _ |>.comp henergy
+
 end
 
 end VPSP.P2NSRSEuclideanInverseRescaling
@@ -176,3 +249,5 @@ end VPSP.P2NSRSEuclideanInverseRescaling
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.euclideanLocalInverse_apply_baseCoordinate
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_euclideanLocalInverse_to_baseDerivative
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_forwardAlong_euclideanLocalInverse_to_linear
+#print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_residualAlong_euclideanLocalInverse_to_linear
+#print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_residualGaussianKernelAlong_euclideanLocalInverse
