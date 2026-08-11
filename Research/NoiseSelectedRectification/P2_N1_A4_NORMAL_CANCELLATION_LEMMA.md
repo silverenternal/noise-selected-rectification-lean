@@ -207,6 +207,22 @@ integral cannot silently leave the chart while applying its local estimates.
 The next proof obligation is not chart membership but a uniform two-variable
 Taylor and live-Jacobian bound on that retained compact cell.
 
+The fixed-base rescaling itself is now a checked differential fact rather
+than an informal substitution.  `P2NSRSEuclideanInverseRescaling` proves
+
+\[
+  \varepsilon^{-1}\bigl[\Xi(q_0+\varepsilon v)-\Xi(q_0)\bigr]
+  \longrightarrow D\Xi(q_0)v
+  \qquad (\varepsilon\downarrow0)
+\]
+
+for every fixed Euclidean residual/tangent direction (v).  It derives this
+from the strict derivative of the actual rank-selected inverse through
+Mathlib's Fréchet rescaling lemma and explicitly reparameterises
+(c=\varepsilon^{-1}).  This closes neither uniformity over a compact
+tangent cell nor Jacobian/prior convergence; those remain the next genuine
+two-variable analytic step.
+
 The fixed-noise COV integrability premise has also been repaired to match the
 actual regularity budget.  Since the rank-selected coordinate already
 contains one derivative of the C\(^{2}\) residual, its inverse is available

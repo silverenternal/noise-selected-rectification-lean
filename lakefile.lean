@@ -451,6 +451,7 @@ lean_lib FlowAArchitectureProofs where
     `Research.NoiseSelectedRectification.P2NSRSEuclideanNormalTangentAssembly,
     `Research.NoiseSelectedRectification.P2NSRSEuclideanProductOwnership,
     `Research.NoiseSelectedRectification.P2NSRSEuclideanInverseRegularity,
+    `Research.NoiseSelectedRectification.P2NSRSEuclideanInverseRescaling,
     `Research.NoiseSelectedRectification.P2NSRSEuclideanInverseCOV,
     `Research.NoiseSelectedRectification.P2NSRSEuclideanLocalGaussianCOV,
     `Research.NoiseSelectedRectification.P2NSRSEuclideanInverseDifferential,
