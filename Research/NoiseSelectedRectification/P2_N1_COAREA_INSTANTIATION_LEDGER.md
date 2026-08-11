@@ -22,7 +22,7 @@ values and must not be evaluated pointwise at the selected target.
 
 The bottleneck was checked against Simon's primary text, rather than a
 secondary coarea summary: [*Introduction to Geometric Measure Theory*,
-Chapter 2, §3, Theorem 3.3](https://lwmath.github.io/files/Simon_GMT.pdf).
+Chapter 2, §3, Theorem 3.3 (PDF p. 58)](https://lwmath.github.io/files/Simon_GMT.pdf).
 After identifying the finite-dimensional tangent coordinate space with
 \(\mathbb R^n\), it applies to a locally Lipschitz parametrisation on a
 measurable subset of its domain.  Its injective special case identifies
@@ -45,6 +45,11 @@ This source verifies only the fixed-slice tangential identity.  It does not
 provide A4 frozen-to-live normal comparison, distinguished-target normal
 rescaling, or the countable `G_q` tail bound; those retain their independent
 NSR-S nodes.
+
+Simon Chapter 2, §7, Theorem 7.3 (PDF p. 81) is the distinct coarea result.
+It integrates fibre measures over target values.  It is therefore evidence
+for the ambient disintegration vocabulary only, not a pointwise replacement
+for the preceding injective fixed-slice application.
 
 For a Lipschitz map `f : R^d -> R^r`, the Euclidean coarea formula is
 
