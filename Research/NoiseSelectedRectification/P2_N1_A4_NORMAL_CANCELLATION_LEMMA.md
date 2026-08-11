@@ -220,6 +220,14 @@ integrability with the very same derived owned cell, so later finite-noise
 evidence calculations cannot accidentally combine a Jacobian bound from one
 cell with an ownership or chart-validity certificate from another.
 
+The identical local cell now supports numerator weights as well:
+`integrableOn_euclideanLocalInverse_gaussianCOVIntegrand_mul_continuousWeight_of_isCompact`
+proves integrability of the live determinant times any continuous physical
+weight pulled back through the actual inverse.  Consequently the future
+bounded-Lipschitz proof must obtain global tails from the common `G_q`
+budget, not by changing the COV cell or assuming a separate numerator
+integrability hypothesis.
+
 The remaining applications are analytic, not missing linear algebra:
 
 1. apply the injective fixed-slice area formula on the already checked compact
