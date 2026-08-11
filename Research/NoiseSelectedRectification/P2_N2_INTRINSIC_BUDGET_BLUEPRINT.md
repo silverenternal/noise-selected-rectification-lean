@@ -46,17 +46,16 @@ the global hypothesis that the theorem needs.
 ## Dependencies and next proof edges
 
 1. **Closed now:** the pointwise field is Borel and the one budget yields a
-   summable sequence of literal stratum masses.  The finite-head consequence
-   is now explicit as well:
-   `exists_finset_closedGridIntrinsicGqStratumMass_tail_lt` chooses, for every
-   positive real tolerance, a finite set of literal stratum labels whose
-   disjoint finite remainder has smaller total mass.  This is derived solely
-   from the one budget and is invariant of any allocation enumeration.  Its
-   countable-complement strengthening
-   `exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt` controls the
-   entire `tsum` outside the head.  Neither result yet bounds physical cells:
-   that transfer is exactly what the N1 fixed-level area/coarea bridge must
-   supply.
+   summable sequence of literal stratum masses.  Its sole promoted tail
+   consequence,
+   `exists_finset_closedGridIntrinsicGqStratumMass_tsum_compl_lt`, chooses for
+   every positive tolerance a finite set of literal stratum labels whose full
+   countable-complement `tsum` is smaller than that tolerance.  This is
+   derived solely from the one budget and is invariant under allocation
+   enumeration.  An earlier finite-partial-sum `NNReal` variant was retired
+   because it was weaker and did not enter the N2 theorem route.  The theorem
+   still does not bound physical cells: that transfer is exactly what the N1
+   fixed-level area/coarea bridge must supply.
 2. **N1/A3 (open):** prove, or externally cite in the human theorem, the
    compact injective nonlinear area/coarea identity in the project
    Euclidean-Hausdorff normalization.  Current Lean has only square COV and

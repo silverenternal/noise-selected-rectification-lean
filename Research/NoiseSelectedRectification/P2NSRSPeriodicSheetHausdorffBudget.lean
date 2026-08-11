@@ -1,6 +1,7 @@
 import Research.NoiseSelectedRectification.P2NSRSPeriodicSheetParametrization
 import Research.NoiseSelectedRectification.P2NSRSPeriodicBudgetReduction
 import Research.NoiseSelectedRectification.P2NSRSPeriodicRootEnvelope
+import Research.NoiseSelectedRectification.P2NSRSIntrinsicGqBudgetMass
 
 /-!
 # Hausdorff closure of the periodic sheet budget
