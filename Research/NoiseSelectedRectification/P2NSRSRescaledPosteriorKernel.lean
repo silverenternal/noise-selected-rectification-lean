@@ -42,6 +42,44 @@ def rescaledTotalResidualEvidence
     (q : ℕ) (epsilon : ℝ) : ℝ :=
   ∫ x, rescaledTotalResidualLikelihood data q epsilon x ∂mu
 
+/-- Positive-noise form of the rescaled evidence.  This is an exact identity,
+not an asymptotic approximation. -/
+theorem rescaledTotalResidualEvidence_eq
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (q : ℕ) {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    rescaledTotalResidualEvidence data mu q epsilon =
+      (epsilon ^ q)⁻¹ * energyGapEvidence mu (residualEnergy data) epsilon := by
+  unfold rescaledTotalResidualEvidence rescaledTotalResidualLikelihood
+  simp only [if_pos hepsilon]
+  rw [MeasureTheory.integral_const_mul, residualGaussianLikelihood_eq_energyGapLikelihood]
+  rfl
+
+/-- A rescaled observable numerator on the same prior and likelihood. -/
+def rescaledResidualNumerator
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (mu : Measure (NSRSAmbient d))
+    (q : ℕ) (test : NSRSAmbient d → ℝ) (epsilon : ℝ) : ℝ :=
+  ∫ x, test x * rescaledTotalResidualLikelihood data q epsilon x ∂mu
+
+theorem rescaledResidualNumerator_eq
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (mu : Measure (NSRSAmbient d)) (q : ℕ) (test : NSRSAmbient d → ℝ)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    rescaledResidualNumerator data mu q test epsilon =
+      (epsilon ^ q)⁻¹ *
+        (∫ x, test x * residualGaussianLikelihood data epsilon x ∂mu) := by
+  unfold rescaledResidualNumerator rescaledTotalResidualLikelihood
+  simp only [if_pos hepsilon]
+  have hpoint : (fun x : NSRSAmbient d =>
+      test x * ((epsilon ^ q)⁻¹ * residualGaussianLikelihood data epsilon x)) =
+      fun x => (epsilon ^ q)⁻¹ * (test x * residualGaussianLikelihood data epsilon x) := by
+    funext x
+    ring
+  rw [hpoint, MeasureTheory.integral_const_mul]
+
 theorem rescaledTotalResidualEvidence_pos
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι)
@@ -51,12 +89,7 @@ theorem rescaledTotalResidualEvidence_pos
     0 < rescaledTotalResidualEvidence data mu q epsilon := by
   by_cases hepsilon : 0 < epsilon
   · have hpq : 0 < (epsilon ^ q)⁻¹ := inv_pos.mpr (pow_pos hepsilon q)
-    rw [show rescaledTotalResidualEvidence data mu q epsilon =
-      (epsilon ^ q)⁻¹ * energyGapEvidence mu (residualEnergy data) epsilon by
-        unfold rescaledTotalResidualEvidence rescaledTotalResidualLikelihood
-        simp only [if_pos hepsilon]
-        rw [MeasureTheory.integral_const_mul, residualGaussianLikelihood_eq_energyGapLikelihood]
-        rfl]
+    rw [rescaledTotalResidualEvidence_eq data mu q hepsilon]
     exact mul_pos hpq (residualEvidence_pos data hclean mu hepsilon)
   · rw [show rescaledTotalResidualEvidence data mu q epsilon = 1 by
         unfold rescaledTotalResidualEvidence rescaledTotalResidualLikelihood
@@ -132,10 +165,7 @@ theorem rescaledTotalResidualPosteriorKernel_agrees_positive
   have hpq : (epsilon ^ q)⁻¹ ≠ 0 := ne_of_gt (inv_pos.mpr (pow_pos hepsilon q))
   have hevidence : rescaledTotalResidualEvidence data mu q epsilon =
       (epsilon ^ q)⁻¹ * energyGapEvidence mu (residualEnergy data) epsilon := by
-    unfold rescaledTotalResidualEvidence rescaledTotalResidualLikelihood
-    simp only [if_pos hepsilon]
-    rw [MeasureTheory.integral_const_mul, residualGaussianLikelihood_eq_energyGapLikelihood]
-    rfl
+    exact rescaledTotalResidualEvidence_eq data mu q hepsilon
   unfold NormalizedPosteriorKernel.posteriorMeasure
     rescaledTotalResidualPosteriorKernel residualPosteriorMeasure residualPosteriorWeight
   simp only [rescaledTotalResidualLikelihood, if_pos hepsilon, hevidence]
@@ -144,9 +174,50 @@ theorem rescaledTotalResidualPosteriorKernel_agrees_positive
   congr 1
   field_simp [hpq, ne_of_gt (residualEvidence_pos data hclean mu hepsilon)]
 
+/-- Quotient closure for the real NSR-S posterior.  If N1/N2 derive finite
+rescaled evidence and bounded-Lipschitz numerator limits from the one physical
+allocation, then the limit is already a statement about the true withDensity
+posterior.  This theorem is deliberately agnostic about how those limits are
+obtained; the geometry must still supply the fixed-slice area and one-`G_q`
+tail arguments. -/
+theorem residualPosteriorMeasure_boundedLipschitzConverges_of_rescaled_limits
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (q : ℕ) (limitLaw : Measure (NSRSAmbient d))
+    (denominatorLimit : ℝ) (hdenominator_ne : denominatorLimit ≠ 0)
+    (hdenominator : Tendsto (rescaledTotalResidualEvidence data mu q)
+      (𝓝[>] (0 : ℝ)) (𝓝 denominatorLimit))
+    (numeratorLimit : (NSRSAmbient d → ℝ) → ℝ)
+    (hnumerator : ∀ test : NSRSAmbient d → ℝ,
+      VPSP.P1StratifiedTaggedPosteriorLaw.IsUnitBoundedLipschitz test →
+      Tendsto (rescaledResidualNumerator data mu q test)
+        (𝓝[>] (0 : ℝ)) (𝓝 (numeratorLimit test)))
+    (hlimitLaw : ∀ test : NSRSAmbient d → ℝ,
+      VPSP.P1StratifiedTaggedPosteriorLaw.IsUnitBoundedLipschitz test →
+      (∫ x, test x ∂limitLaw) = numeratorLimit test / denominatorLimit) :
+    VPSP.P1StratifiedTaggedPosteriorLaw.BoundedLipschitzConverges
+      (fun epsilon => residualPosteriorMeasure data mu epsilon) limitLaw := by
+  intro test htest
+  have hquotient := (hnumerator test htest).div hdenominator hdenominator_ne
+  rw [hlimitLaw test htest]
+  apply hquotient.congr'
+  filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+  have hepsilon_pos : 0 < epsilon := hepsilon
+  have hepsilon_pow_ne : epsilon ^ q ≠ 0 := ne_of_gt (pow_pos hepsilon_pos q)
+  rw [integral_test_residualPosteriorMeasure_eq_normalized_numerator data hclean mu hepsilon]
+  change rescaledResidualNumerator data mu q test epsilon /
+      rescaledTotalResidualEvidence data mu q epsilon = _
+  rw [rescaledResidualNumerator_eq data mu q test hepsilon,
+    rescaledTotalResidualEvidence_eq data mu q hepsilon]
+  field_simp [ne_of_gt (residualEvidence_pos data hclean mu hepsilon),
+    hepsilon_pow_ne]
+
 end
 
 end VPSP.P2NSRSRescaledPosteriorKernel
 
 #print axioms VPSP.P2NSRSRescaledPosteriorKernel.rescaledTotalResidualEvidence_pos
 #print axioms VPSP.P2NSRSRescaledPosteriorKernel.rescaledTotalResidualPosteriorKernel_agrees_positive
+#print axioms VPSP.P2NSRSRescaledPosteriorKernel.residualPosteriorMeasure_boundedLipschitzConverges_of_rescaled_limits

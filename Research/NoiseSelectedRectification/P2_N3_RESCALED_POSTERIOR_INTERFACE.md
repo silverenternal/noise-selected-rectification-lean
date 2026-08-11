@@ -37,3 +37,11 @@ No second normalization argument, selected-core posterior, or changed
 allocation is permitted.  The unresolved work remains geometric: the
 fixed-slice area formula, uniform compact normal rescaling, and the one
 intrinsic \(G_q\) tail bound that supplies the above limits.
+
+For the ambient NSR-S posterior itself, the stronger direct closure is also
+kernel-checked:
+`residualPosteriorMeasure_boundedLipschitzConverges_of_rescaled_limits` turns
+these numerator/evidence limits and the proposed limiting-law identity into
+bounded-Lipschitz convergence of `residualPosteriorMeasure`.  Thus the final
+quotient is no longer a future proof obligation; only the geometric inputs to
+its two limits remain.
