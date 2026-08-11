@@ -126,6 +126,14 @@ limit mechanism applies to the Gaussian-compatible prior, to the constant
 one evidence test, and to bounded-Lipschitz observables; none is allowed to
 use a separate frozen weight or a different local cell.
 
+Finally, the live square-COV determinant has a named convergence theorem on
+the corresponding ambient inverse path. It is combined with the weight and
+literal residual kernel in
+`tendsto_smallNoise_liveCOVIntegrandAlong_euclideanLocalInverse`. The result
+is a pointwise limit of the complete local evidence/numerator integrand,
+with no base-Jacobian substitution. It still cannot be integrated until the
+existing compact DCT and the N2 one-\(G_q\) tail transfer are instantiated.
+
 ### Why rank stability is an F-side consequence here
 
 The required local rank stability is not to be inserted as a new NSR-S

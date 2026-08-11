@@ -263,6 +263,107 @@ theorem tendsto_smallNoise_continuousWeightAlong_euclideanLocalInverse
   exact hweight.tendsto.comp
     (tendsto_smallNoise_euclideanLocalInverse_to_base data hclean x v)
 
+/-- The *live* Euclidean COV determinant is continuous along the same physical
+inverse trajectory.  The determinant is deliberately not replaced by its
+base value in the integrand; this theorem supplies exactly the pointwise
+convergence needed to justify that replacement only after compact DCT has
+provided domination. -/
+theorem tendsto_smallNoise_liveInverseJacobianAlong_euclideanLocalInverse
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x)
+      (euclideanRankSelectedProductCoordinate data.forward
+        (hclean.1.of_le (by norm_num)) x x))
+    (u : NSRSAmbient d) :
+    let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+    let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+    let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+    let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+    let phi : NSRSAmbient d → NSRSAmbient d := fun w => Xi (e w)
+    Tendsto (fun epsilon : ℝ =>
+      |(fderiv ℝ phi (e.symm q0 + epsilon • u)).det|)
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 |(fderiv ℝ phi (e.symm q0)).det|) := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+  let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+  let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+  let phi : NSRSAmbient d → NSRSAmbient d := fun w => Xi (e w)
+  have hphi_c1 : ContDiffAt ℝ 1 phi (e.symm q0) := by
+    have hc1_at_image : ContDiffAt ℝ 1 Xi (e (e.symm q0)) := by
+      simpa using hc1
+    exact hc1_at_image.comp _ e.contDiff.contDiffAt
+  have hdet_cont : ContinuousAt (fun w : NSRSAmbient d =>
+      |(fderiv ℝ phi w).det|) (e.symm q0) := by
+    exact (ContinuousLinearMap.continuous_det.continuousAt.comp
+      (hphi_c1.continuousAt_fderiv (by norm_num))).abs
+  have hepsilon : Tendsto (fun epsilon : ℝ => epsilon)
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 0) :=
+    tendsto_id.mono_left nhdsWithin_le_nhds
+  have hpath : Tendsto (fun epsilon : ℝ => e.symm q0 + epsilon • u)
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 (e.symm q0)) := by
+    simpa using tendsto_const_nhds.add (hepsilon.smul_const u)
+  exact hdet_cont.tendsto.comp hpath
+
+/-- The full pointwise local COV integrand has the correct small-noise limit
+along one actual inverse-chart path: it retains the live determinant, a
+continuous physical weight, and the true residual Gaussian kernel until the
+limit. This is the common evidence/numerator integrand atom. It is not a DCT
+theorem: compact uniform domination and the one-`G_q` noncompact tail are
+still required before integrating this statement. -/
+theorem tendsto_smallNoise_liveCOVIntegrandAlong_euclideanLocalInverse
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (alpha : ι) (x : NSRSAmbient d) (hx : x ∈ data.stratum alpha)
+    (hc1 : ContDiffAt ℝ 1
+      (euclideanRankSelectedProductCoordinateLocalInverse data.forward
+        (hclean.1.of_le (by norm_num)) x)
+      (euclideanRankSelectedProductCoordinate data.forward
+        (hclean.1.of_le (by norm_num)) x x))
+    (weight : NSRSAmbient d → ℝ) (hweight : ContinuousAt weight x)
+    (u : NSRSAmbient d) :
+    let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+    let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+    let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+    let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+    let phi : NSRSAmbient d → NSRSAmbient d := fun w => Xi (e w)
+    Tendsto (fun epsilon : ℝ =>
+      |(fderiv ℝ phi (e.symm q0 + epsilon • u)).det| *
+        (weight (Xi (q0 + epsilon • (e u))) *
+          Real.exp (-(‖epsilon⁻¹ • data.residual
+            (Xi (q0 + epsilon • (e u)))‖ ^ 2 / 2))))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 (|(fderiv ℝ phi (e.symm q0)).det| *
+        (weight x * Real.exp (-(‖fderiv ℝ data.forward x u‖ ^ 2 / 2))))) := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+  let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+  let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+  let phi : NSRSAmbient d → NSRSAmbient d := fun w => Xi (e w)
+  have hdet := tendsto_smallNoise_liveInverseJacobianAlong_euclideanLocalInverse
+    data hclean x hc1 u
+  have hweight_path := tendsto_smallNoise_continuousWeightAlong_euclideanLocalInverse
+    data hclean x weight hweight (e u)
+  have hres := tendsto_smallNoise_residualAlong_euclideanLocalInverse_to_linear
+    data hclean alpha x hx (e u)
+  have henergy : Tendsto (fun epsilon : ℝ =>
+      -(‖epsilon⁻¹ • data.residual (Xi (q0 + epsilon • (e u)))‖ ^ 2 / 2))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 (-(‖fderiv ℝ data.forward x (e.symm (e u))‖ ^ 2 / 2))) := by
+    simpa only [neg_div] using ((hres.norm.pow 2).neg.div_const 2)
+  have hkernel : Tendsto (fun epsilon : ℝ =>
+      Real.exp (-(‖epsilon⁻¹ • data.residual
+        (Xi (q0 + epsilon • (e u)))‖ ^ 2 / 2)))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+      (𝓝 (Real.exp (-(‖fderiv ℝ data.forward x (e.symm (e u))‖ ^ 2 / 2)))) :=
+    Real.continuous_exp.tendsto _ |>.comp henergy
+  simpa [Xi, q0, e, phi] using hdet.mul (hweight_path.mul hkernel)
+
 /-- The actual Gaussian likelihood kernel on the inverse chart converges
 pointwise after normal rescaling to its derivative-linearised kernel.  The
 statement retains the true residual until the last line, so it can be paired
@@ -309,4 +410,6 @@ end VPSP.P2NSRSEuclideanInverseRescaling
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_residualAlong_euclideanLocalInverse_to_linear
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_euclideanLocalInverse_to_base
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_continuousWeightAlong_euclideanLocalInverse
+#print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_liveInverseJacobianAlong_euclideanLocalInverse
+#print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_liveCOVIntegrandAlong_euclideanLocalInverse
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_residualGaussianKernelAlong_euclideanLocalInverse
