@@ -34,8 +34,9 @@ noncomputable section
 over literal stratum points.  It is derived from the residual, target, literal
 strata, and N1 geometry; it is not a field of `NSRSFibreSkeleton`.  Selecting
 from the reciprocal grid, rather than from an opaque real witness, leaves one
-countable quantitative source for future uniform nonescape estimates.  It is
-not yet asserted measurable: use the selected countable allocation for integrals.
+countable quantitative source for future uniform nonescape estimates.  The
+raw envelope is open; the selected countable allocation is still retained for
+the one-cell numerator/denominator reassembly required later.
 -/
 def canonicalPhysicalRegion
     {d m : ℕ} {ι : Type*} [Countable ι]
@@ -44,6 +45,31 @@ def canonicalPhysicalRegion
   (howner : HasLocalStratumOwnership data) : Set (NSRSAmbient d) :=
   ⋃ alpha : ι, ⋃ x : data.stratum alpha,
     reciprocalGridCanonicalOwnedCOVCellSource data hclean howner alpha x
+
+/-- The geometry-derived raw envelope is already Borel: it is an arbitrary
+union of the same open metric-ball sources.  The later countable allocation
+is therefore needed for common-cell reassembly, not to repair a hidden
+measurability defect in the envelope. -/
+theorem isOpen_canonicalPhysicalRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data) :
+    IsOpen (canonicalPhysicalRegion data hclean howner) := by
+  unfold canonicalPhysicalRegion
+  apply isOpen_iUnion
+  intro alpha
+  apply isOpen_iUnion
+  intro x
+  exact reciprocalGridCanonicalOwnedCOVCellSource_isOpen data hclean howner alpha x
+
+theorem measurableSet_canonicalPhysicalRegion
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data) :
+    MeasurableSet (canonicalPhysicalRegion data hclean howner) :=
+  (isOpen_canonicalPhysicalRegion data hclean howner).measurableSet
 
 /-- Every literal stratum point belongs to its canonical physical region. -/
 theorem mem_canonicalPhysicalRegion_of_mem_stratum
