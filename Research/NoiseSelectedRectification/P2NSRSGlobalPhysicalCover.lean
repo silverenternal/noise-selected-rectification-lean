@@ -23,6 +23,7 @@ open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSStratumOwnership
 open VPSP.P2NSRSCanonicalCellCover
+open VPSP.P2NSRSCanonicalGridCOV
 open VPSP.P2NSRSCanonicalPhysicalRegion
 open VPSP.P2NSRSCountableOwnershipCover
 
@@ -60,7 +61,7 @@ noncomputable def zeroFibreCanonicalSource
     (hclean : HasCleanStratumCompatibility data)
     (howner : HasLocalStratumOwnership data)
     (x : data.zeroFibre) : Set (NSRSAmbient d) :=
-  canonicalOwnedCellSource data hclean howner (chosenStratumOfZeroFibre data x)
+  reciprocalGridCanonicalOwnedCOVCellSource data hclean howner (chosenStratumOfZeroFibre data x)
     ⟨x, mem_chosenStratumOfZeroFibre data x⟩
 
 theorem zeroFibreCanonicalSource_isOpen
@@ -70,7 +71,7 @@ theorem zeroFibreCanonicalSource_isOpen
     (howner : HasLocalStratumOwnership data)
     (x : data.zeroFibre) :
     IsOpen (zeroFibreCanonicalSource data hclean howner x) :=
-  canonicalOwnedCellSource_isOpen data hclean howner
+  reciprocalGridCanonicalOwnedCOVCellSource_isOpen data hclean howner
     (chosenStratumOfZeroFibre data x) ⟨x, mem_chosenStratumOfZeroFibre data x⟩
 
 theorem mem_zeroFibreCanonicalSource
@@ -80,7 +81,7 @@ theorem mem_zeroFibreCanonicalSource
     (howner : HasLocalStratumOwnership data)
     (x : data.zeroFibre) :
     (x : NSRSAmbient d) ∈ zeroFibreCanonicalSource data hclean howner x :=
-  mem_canonicalOwnedCellSource data hclean howner
+  mem_reciprocalGridCanonicalOwnedCOVCellSource data hclean howner
     (chosenStratumOfZeroFibre data x) ⟨x, mem_chosenStratumOfZeroFibre data x⟩
 
 theorem zeroFibreCanonicalSource_recognizes_chosen_stratum
@@ -91,7 +92,7 @@ theorem zeroFibreCanonicalSource_recognizes_chosen_stratum
     (x : data.zeroFibre) {z : NSRSAmbient d}
     (hz : z ∈ zeroFibreCanonicalSource data hclean howner x) :
     data.forward z = data.target ↔ z ∈ data.stratum (chosenStratumOfZeroFibre data x) :=
-  canonicalOwnedCellSource_recognizes_stratum data hclean howner
+  reciprocalGridCanonicalOwnedCOVCellSource_recognizes_stratum data hclean howner
     (chosenStratumOfZeroFibre data x) ⟨x, mem_chosenStratumOfZeroFibre data x⟩ hz
 
 /-- Lindelöf derives one countable canonical source cover of the complete

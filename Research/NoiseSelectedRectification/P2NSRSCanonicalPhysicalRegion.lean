@@ -1,4 +1,4 @@
-import Research.NoiseSelectedRectification.P2NSRSCanonicalCellCover
+import Research.NoiseSelectedRectification.P2NSRSCanonicalGridCOV
 
 /-!
 # Canonical physical region and near-level nonescape for NSR-S
@@ -25,23 +25,25 @@ open Set
 open VPSP.P1CleanStratumLocalGeometry
 open VPSP.P2NSRSCleanStratumCompatibility
 open VPSP.P2NSRSFibreSkeleton
-open VPSP.P2NSRSCanonicalCellCover
+open VPSP.P2NSRSCanonicalGridCOV
 open VPSP.P2NSRSStratumOwnership
 
 noncomputable section
 
-/-- The raw N2 geometric envelope is the union of the N1 canonical sources
+/-- The raw N2 geometric envelope is the union of the least reciprocal-grid N1 sources
 over literal stratum points.  It is derived from the residual, target, literal
-strata, and N1 geometry; it is not a field of `NSRSFibreSkeleton`.  It is not
-yet asserted measurable: use the selected countable allocation for integrals.
+strata, and N1 geometry; it is not a field of `NSRSFibreSkeleton`.  Selecting
+from the reciprocal grid, rather than from an opaque real witness, leaves one
+countable quantitative source for future uniform nonescape estimates.  It is
+not yet asserted measurable: use the selected countable allocation for integrals.
 -/
 def canonicalPhysicalRegion
     {d m : ℕ} {ι : Type*} [Countable ι]
     (data : NSRSFibreSkeleton d m ι)
-    (hclean : HasCleanStratumCompatibility data)
-    (howner : HasLocalStratumOwnership data) : Set (NSRSAmbient d) :=
+  (hclean : HasCleanStratumCompatibility data)
+  (howner : HasLocalStratumOwnership data) : Set (NSRSAmbient d) :=
   ⋃ alpha : ι, ⋃ x : data.stratum alpha,
-    canonicalOwnedCellSource data hclean howner alpha x
+    reciprocalGridCanonicalOwnedCOVCellSource data hclean howner alpha x
 
 /-- Every literal stratum point belongs to its canonical physical region. -/
 theorem mem_canonicalPhysicalRegion_of_mem_stratum
@@ -53,7 +55,7 @@ theorem mem_canonicalPhysicalRegion_of_mem_stratum
     x ∈ canonicalPhysicalRegion data hclean howner := by
   refine Set.mem_iUnion.2 ⟨alpha, ?_⟩
   refine Set.mem_iUnion.2 ⟨⟨x, hx⟩, ?_⟩
-  exact mem_canonicalOwnedCellSource data hclean howner alpha ⟨x, hx⟩
+  exact mem_reciprocalGridCanonicalOwnedCOVCellSource data hclean howner alpha ⟨x, hx⟩
 
 /-- The exact zero fibre is contained in the one canonical physical region.
 This is derived from the literal fibre decomposition, rather than being an

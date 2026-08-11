@@ -159,6 +159,17 @@ theorem mem_reciprocalGridCanonicalOwnedCOVCellSource
   exact Metric.mem_ball_self
     (reciprocalGridCanonicalOwnedCOVCell_spec data hclean howner alpha x).1
 
+/-- Reciprocal-grid sources are literal metric balls, hence open.  This is the
+topological fact consumed by the one global physical allocation; it avoids
+recovering openness from an opaque chosen radius. -/
+theorem reciprocalGridCanonicalOwnedCOVCellSource_isOpen
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data) (alpha : ι) (x : data.stratum alpha) :
+    IsOpen (reciprocalGridCanonicalOwnedCOVCellSource data hclean howner alpha x) := by
+  unfold reciprocalGridCanonicalOwnedCOVCellSource localCOVCellSource
+  exact Metric.isOpen_ball
+
 /-- The reciprocal-grid source retains the literal target-fibre ownership
 property of the original local COV cell. -/
 theorem reciprocalGridCanonicalOwnedCOVCellSource_recognizes_stratum
