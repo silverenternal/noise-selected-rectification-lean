@@ -30,6 +30,18 @@ noncomputable section
 abbrev periodicStandardGaussianPrior : Measure Plane :=
   gaussianDensityPrior periodicNSRSSkeleton (standardGaussianNormalizingConstant 2)
 
+/-- The generic posterior is a genuine probability law on the positive-noise
+research domain for the periodic witness.  This records the measure-level
+fact separately from observable agreement below. -/
+theorem residualPosteriorMeasure_periodic_isProbability
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    IsProbabilityMeasure (residualPosteriorMeasure periodicNSRSSkeleton
+      periodicStandardGaussianPrior epsilon) := by
+  letI : IsProbabilityMeasure periodicStandardGaussianPrior :=
+    standardGaussianDensityPrior_isProbability periodicNSRSSkeleton
+  exact residualPosteriorMeasure_isProbability periodicNSRSSkeleton
+    periodicNSRSSkeleton_hasCleanStratumCompatibility periodicStandardGaussianPrior hepsilon
+
 /-- At every positive noise level, a continuous observable has the same
 expectation under the generic clean-stratum posterior and the explicitly
 transported periodic posterior.  The proof cancels only the already proved
@@ -72,4 +84,5 @@ end
 end VPSP.P2NSRSPeriodicGenericPosteriorBridge
 
 #print axioms VPSP.P2NSRSPeriodicGenericPosteriorBridge.integral_test_residualPosteriorMeasure_periodic_eq_concrete
+#print axioms VPSP.P2NSRSPeriodicGenericPosteriorBridge.residualPosteriorMeasure_periodic_isProbability
 #print axioms VPSP.P2NSRSPeriodicGenericPosteriorBridge.residualPosteriorMeasure_periodic_boundedLipschitzConverges
