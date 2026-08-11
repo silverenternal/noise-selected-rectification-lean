@@ -238,6 +238,21 @@ normalization instantiated; the separate ambient coarea input requires the
 normal Jacobian `sqrt(det(Df * Df^*))`. The present square COV facts do not
 imply either nonlinear theorem by themselves.
 
+### 2026-08-11 library boundary check
+
+The vendored Mathlib source was searched at the actual development revision.
+`Mathlib/MeasureTheory/Measure/Hausdorff.lean` provides Lipschitz image
+*inequalities* (`hausdorffMeasure_image_le`) and isometry identities; the
+finite-dimensional linear equality used by this project is
+`LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume` in
+`Mathlib/Analysis/InnerProductSpace/NormDet.lean`.  No nonlinear Euclidean
+area/coarea theorem was found.  This is a reproducible library fact, not an
+assumption that the desired theorem is unavailable in principle.  It fixes
+the honest proof split for this revision: invoke Simon's stated analytic
+theorem in the manuscript, while Lean verifies every local hypothesis and
+every downstream algebraic or measure-theoretic consequence that does not
+presuppose that theorem.
+
 ### Fixed-level caveat
 
 The usual coarea statement is integrated over almost every target level,
