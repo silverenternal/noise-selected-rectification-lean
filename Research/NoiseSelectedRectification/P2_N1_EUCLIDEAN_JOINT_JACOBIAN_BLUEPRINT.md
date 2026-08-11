@@ -105,8 +105,8 @@ Lipschitz, literally stratum-owned physical cell into that target.
 ## Exact external boundary
 
 For A3 the human proof may use the injective Lipschitz area formula in
-Leon Simon, *Lectures on Geometric Measure Theory*, §8, formulas
-(8.2)--(8.3) and (8.5), on the
+Leon Simon, *Introduction to Geometric Measure Theory*, Chapter 2, §3,
+Theorem 3.3 and its injective consequence, on the
 verified compact slice.  This is deliberately not a use of a.e.-level coarea:
 the posterior selects a distinguished fixed level.  Mathlib presently supplies
 the needed square change-of-variables and linear Hausdorff scaling, but not the

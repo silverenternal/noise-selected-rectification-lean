@@ -81,14 +81,14 @@ constant multiple of \(\mathcal H^k\), that same constant occurs on both
 sides of (A3.1), so the displayed project-normalised identity follows after
 transporting the coordinate isometry.
 
-The exact analytic input is Leon Simon, *Lectures on Geometric Measure
-Theory*, §8: formulas (8.2)--(8.3) give the injective area formula for a
-locally Lipschitz map from an \(n\)-dimensional submanifold, and (8.5) is its
-weighted form.  After the checked isometric identification of \(K_x\) with
+The exact analytic input is Leon Simon, *Introduction to Geometric Measure
+Theory*, Chapter 2, §3, Theorem 3.3: its injective consequence gives the area
+formula for a locally Lipschitz map on a measurable subset of
+\(\mathbb R^n\).  After the checked isometric identification of \(K_x\) with
 \(\mathbb R^k\), the compact Borel cell is an injective measurable
 restriction, so the multiplicity is one.  The map and set listed above match
 these hypotheses one-by-one.  This is not an appeal to the coarea formula in
-Simon §10, whose target-level conclusion is only a.e.
+Simon Chapter 2, §7, whose target-level conclusion is only a.e.
 
 Since \(|J_\tau-1|<\delta\), (A3.1) yields the sharp local squeeze
 
@@ -129,10 +129,10 @@ than the kernel has verified.
 
 ## Sources
 
-- L. Simon, *Lectures on Geometric Measure Theory*, §8, formulas
-  (8.2)--(8.3), (8.5) (injective/weighted area formula), and §10 (coarea,
-  not used at the selected level):
-  <https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf>.
+- L. Simon, *Introduction to Geometric Measure Theory*, Chapter 2, §3,
+  Theorem 3.3 (area formula and injective consequence), and Chapter 2, §7
+  (coarea, not used at the selected level):
+  <https://lwmath.github.io/files/Simon_GMT.pdf>.
 - L. Nicolaescu, *The Co-Area Formula*, Theorem 2.1 and its coordinate proof,
   for the reciprocal normal-Jacobian orientation used later in A4:
   <https://www3.nd.edu/~lnicolae/Coarea.pdf>.

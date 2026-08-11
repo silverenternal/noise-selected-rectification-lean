@@ -7,9 +7,9 @@ NSR-S local geometry to the usual injective Euclidean area theorem.  It is
 not a Lean declaration, a replacement for the area theorem, or a new atlas
 assumption.  Mathlib currently lacks the required nonlinear Hausdorff area /
 coarea theorem; the project-specific hypotheses below are nevertheless
-kernel-checked.  The external analytic input is Simon, *Lectures on Geometric
-Measure Theory*, §8, especially (8.2)--(8.3) and the weighted form (8.5)
-(injective area formula), used on a compact fixed-level cell.  Nicolaescu's
+kernel-checked.  The external analytic input is Simon, *Introduction to
+Geometric Measure Theory*, Chapter 2, §3, Theorem 3.3 and its injective
+consequence (area formula), used on a compact fixed-level cell.  Nicolaescu's
 *The Co-Area Formula*, Theorem 2.1
 and its local-coordinate proof provide an independent source for the
 submersion coefficient: it is the reciprocal normal Jacobian multiplying the
@@ -155,8 +155,9 @@ summable sequence, posterior floor, or project-local coarea axiom is allowed.
 
 ## Source-verification note
 
-The cited sources support different, noninterchangeable steps.  Simon §8
-gives the injective area formula for the compact parametrised slice.  The
+The cited sources support different, noninterchangeable steps.  Simon Chapter
+2, §3, Theorem 3.3 gives the injective area formula for the compact
+parametrised slice.  The
 submersion calculation in Nicolaescu 2.1 derives the ratio between ambient,
 base, and induced-fibre volume densities, hence the reciprocal normal
 Jacobian.  Neither source licenses evaluating an a.e.-level coarea statement

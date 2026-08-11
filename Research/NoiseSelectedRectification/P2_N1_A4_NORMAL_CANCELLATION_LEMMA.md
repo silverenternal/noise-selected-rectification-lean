@@ -267,9 +267,10 @@ The remaining applications are analytic, not missing linear algebra:
 3. use the single closed-grid intrinsic \(G_q\) budget for normal exhaustion
    and countable physical-cell tails.
 
-Simon, §8, formulas (8.2)--(8.3) and (8.5) supplies only item 1.  No a.e.-level coarea
-formula is evaluated at the distinguished target fibre, and no project-local
-area/coarea axiom may be added.
+Simon, *Introduction to Geometric Measure Theory*, Chapter 2, §3,
+Theorem 3.3 (and its injective consequence) supplies only item 1.  No
+a.e.-level coarea formula is evaluated at the distinguished target fibre, and
+no project-local area/coarea axiom may be added.
 
 ## Implementation consequence
 

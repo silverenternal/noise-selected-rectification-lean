@@ -11,18 +11,18 @@ any Lean interface is added. It is a proof plan, not a theorem declaration.
 **Source correction for the fixed target.**  The final NSR-S target is one
 distinguished, locally regular slice, so its direct analytic dependency is
 the *injective Euclidean area formula*, not an evaluation of the coarea
-formula at a special level.  In Leon Simon's *Lectures on Geometric Measure
-Theory*, §8, formulas (8.2)--(8.3) give the injective area formula and (8.5)
-its weighted form.  This is exactly the fixed-slice conversion for the inverse
-tangent map.  The coarea discussion in Simon §10 remains relevant to the
+formula at a special level.  In Leon Simon's *Introduction to Geometric
+Measure Theory*, Chapter 2, §3, Theorem 3.3 and its injective consequence
+give the needed area formula.  This is exactly the fixed-slice conversion for
+the inverse tangent map.  The coarea discussion in Simon Chapter 2, §7 remains relevant to the
 surrounding ambient normal decomposition, but it is an integral over target
 values and must not be evaluated pointwise at the selected target.
 
 ### 2026-08-10 primary-source check: the fixed-slice theorem
 
-The bottleneck was checked against Simon's original lecture text, rather than
-a secondary coarea summary: [*Lectures on Geometric Measure Theory*, §8,
-formulas (8.2)--(8.3), (8.5)](https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf).
+The bottleneck was checked against Simon's primary text, rather than a
+secondary coarea summary: [*Introduction to Geometric Measure Theory*,
+Chapter 2, §3, Theorem 3.3](https://lwmath.github.io/files/Simon_GMT.pdf).
 After identifying the finite-dimensional tangent coordinate space with
 \(\mathbb R^n\), it applies to a locally Lipschitz parametrisation on a
 measurable subset of its domain.  Its injective special case identifies
@@ -229,8 +229,8 @@ a project-local axiom named `coarea`.
 
 The analytic source is H. Federer, *Geometric Measure Theory* (1969),
 Theorem 3.2.22 for coarea, together with the injective area formula used on
-the fixed slice.  An accessible primary text is [Simon, §8 formulas
-(8.2)--(8.3), (8.5), and §10](https://maths.anu.edu.au/files/CMAProcVol3-Complete_1.pdf).
+the fixed slice.  An accessible primary text is [Simon, Chapter 2, §3,
+Theorem 3.3 (area) and §7 (coarea)](https://lwmath.github.io/files/Simon_GMT.pdf).
 
 The source gate is exact: the fixed-slice map must be Lipschitz and injective
 on the compact cell, with its metric Jacobian and the project Hausdorff
