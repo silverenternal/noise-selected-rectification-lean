@@ -129,6 +129,47 @@ theorem reciprocalGridCanonicalOwnedCOVCellRadius_pos
     0 < 1 / ((reciprocalGridCanonicalOwnedCOVCellIndex data hclean howner alpha x : ℝ) + 1) := by
   positivity
 
+/-- The actual source ball associated to the least reciprocal-grid
+certificate.  This is a usable physical source, not merely a natural-number
+existence proof. -/
+def reciprocalGridCanonicalOwnedCOVCellSource
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data) (alpha : ι) (x : data.stratum alpha) :
+    Set (NSRSAmbient d) :=
+  localCOVCellSource (x : NSRSAmbient d)
+    (1 / ((reciprocalGridCanonicalOwnedCOVCellIndex data hclean howner alpha x : ℝ) + 1))
+
+theorem reciprocalGridCanonicalOwnedCOVCell_spec
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data) (alpha : ι) (x : data.stratum alpha) :
+    IsCanonicalOwnedCOVCell data hclean alpha x
+      (1 / ((reciprocalGridCanonicalOwnedCOVCellIndex data hclean howner alpha x : ℝ) + 1))
+      (1 / ((reciprocalGridCanonicalOwnedCOVCellIndex data hclean howner alpha x : ℝ) + 1)) :=
+  reciprocalGridCanonicalOwnedCOVCellIndex_spec data hclean howner alpha x
+
+theorem mem_reciprocalGridCanonicalOwnedCOVCellSource
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data) (alpha : ι) (x : data.stratum alpha) :
+    (x : NSRSAmbient d) ∈
+      reciprocalGridCanonicalOwnedCOVCellSource data hclean howner alpha x := by
+  unfold reciprocalGridCanonicalOwnedCOVCellSource localCOVCellSource
+  exact Metric.mem_ball_self
+    (reciprocalGridCanonicalOwnedCOVCell_spec data hclean howner alpha x).1
+
+/-- The reciprocal-grid source retains the literal target-fibre ownership
+property of the original local COV cell. -/
+theorem reciprocalGridCanonicalOwnedCOVCellSource_recognizes_stratum
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data) (alpha : ι) (x : data.stratum alpha)
+    {z : NSRSAmbient d}
+    (hz : z ∈ reciprocalGridCanonicalOwnedCOVCellSource data hclean howner alpha x) :
+    data.forward z = data.target ↔ z ∈ data.stratum alpha :=
+  (reciprocalGridCanonicalOwnedCOVCell_spec data hclean howner alpha x).2.2.2.2.2.2.2.2.2.2 z hz
+
 end
 
 end VPSP.P2NSRSCanonicalGridCOV
@@ -136,3 +177,4 @@ end VPSP.P2NSRSCanonicalGridCOV
 #print axioms VPSP.P2NSRSCanonicalGridCOV.isCanonicalOwnedCOVCell_mono
 #print axioms VPSP.P2NSRSCanonicalGridCOV.exists_reciprocalGridCanonicalOwnedCOVCell
 #print axioms VPSP.P2NSRSCanonicalGridCOV.reciprocalGridCanonicalOwnedCOVCellIndex_spec
+#print axioms VPSP.P2NSRSCanonicalGridCOV.reciprocalGridCanonicalOwnedCOVCellSource_recognizes_stratum
