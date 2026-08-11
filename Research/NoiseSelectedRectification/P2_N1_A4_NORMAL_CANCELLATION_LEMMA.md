@@ -188,6 +188,15 @@ a paper-only determinant slogan.  What remains external/analytic is the
 nonlinear normal integration and the fixed-slice Hausdorff change of
 variables below.
 
+The compact normal analytic atom is also now concrete.  On every fixed
+intrinsic normal closed ball, `P2NSRSCompactNormalDCT` proves dominated
+convergence for the literal rescaled residual likelihood, and its
+`...mul_continuous_to_linear` theorem preserves an arbitrary continuous
+slice weight.  The normal Gaussian envelope and the Taylor threshold are
+both F-derived.  This is exactly the compact-head input for a prior/test or
+fixed-slice Jacobian factor; it is not yet the two-variable inverse-chart
+transport \(\Xi_i(\varepsilon v,u)\), nor does it exhaust the normal tail.
+
 The remaining applications are analytic, not missing linear algebra:
 
 1. apply the injective fixed-slice area formula on the already checked compact

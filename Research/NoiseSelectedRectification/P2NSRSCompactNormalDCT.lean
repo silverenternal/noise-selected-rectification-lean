@@ -109,8 +109,100 @@ theorem tendsto_integralOn_rescaledNormalLikelihood_to_linear
     hbound_integrable.restrict hlimit
   simpa only [MeasureTheory.integral] using hDCT
 
+/-- The compact normal DCT remains valid after multiplication by a continuous
+slice weight.  This is the local form needed for the prior, bounded test, and
+fixed-slice Jacobian factors after an actual chart has supplied them.  The
+weight is *not* a new global envelope: its integrability is obtained only on
+the fixed closed normal ball, and no claim is made for an expanding normal
+region or a countable family of cells. -/
+theorem tendsto_integralOn_rescaledNormalLikelihood_mul_continuous_to_linear
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι) (hC2 : ContDiff ℝ 2 data.forward)
+    (alpha : ι) {x : NSRSAmbient d} (hx : x ∈ data.stratum alpha)
+    {r K M : ℝ} (hTaylor : IsCertifiedTaylorWindow data x r K) (hM : 0 ≤ M)
+    (w : submersionNormalSpace data.forward x → ℝ) (hw : Continuous w) :
+    Tendsto
+      (fun epsilon : ℝ => ∫ u in Metric.closedBall 0 M,
+        rescaledNormalLikelihood data x epsilon u * w u)
+      (nhdsWithin (0 : ℝ) (Ioi 0))
+      (𝓝 (∫ u in Metric.closedBall 0 M,
+        linearNormalLikelihood data x u * w u)) := by
+  let N := submersionNormalSpace data.forward x
+  let S : Set N := Metric.closedBall 0 M
+  let bound : N → ℝ := fun u =>
+    Real.exp (-(((VPSP.P2NSRSDerivedNormalScale.derivedNormalLowerScale data x / 2) * ‖u‖) ^ 2) / 2)
+  obtain ⟨epsilon₀, hepsilon₀, hbound⟩ :=
+    exists_uniform_rescaledResidualGaussianKernel_le_normalScaleEnvelope_on_normalBall
+      data alpha hx hTaylor hM
+  have hS : MeasurableSet S := Metric.isClosed_closedBall.measurableSet
+  have hcompact : IsCompact S := isCompact_closedBall _ _
+  have hsmall : ∀ᶠ epsilon : ℝ in nhdsWithin (0 : ℝ) (Ioi 0),
+      epsilon ∈ Ioc 0 (epsilon₀ / 2) :=
+    Ioc_mem_nhdsGT (half_pos hepsilon₀)
+  let b : ℝ := (VPSP.P2NSRSDerivedNormalScale.derivedNormalLowerScale data x / 2) ^ 2 / 2
+  have hb : 0 < b := by
+    dsimp [b]
+    have hsigma : 0 < VPSP.P2NSRSDerivedNormalScale.derivedNormalLowerScale data x :=
+      VPSP.P2NSRSDerivedNormalScale.derivedNormalLowerScale_pos data x
+    positivity
+  have hbound_integrable : Integrable (fun u : N => bound u * |w u|) (volume.restrict S) := by
+    have h := integrableOn_realGaussian_norm_mul_continuous (V := N) hb S hcompact
+      (fun u => |w u|) hw.abs.continuousOn
+    change IntegrableOn (fun u : N => bound u * |w u|) S volume
+    convert h using 1
+    funext u
+    dsimp [bound, b]
+    congr 2
+    ring
+  have hmeas : ∀ᶠ epsilon : ℝ in nhdsWithin (0 : ℝ) (Ioi 0),
+      AEStronglyMeasurable (fun u => rescaledNormalLikelihood data x epsilon u * w u)
+        (volume.restrict S) := by
+    filter_upwards [hsmall] with epsilon hepsilon
+    have hresidual : Continuous data.residual := hC2.continuous.sub continuous_const
+    have hscaled : Continuous (fun u : N =>
+        x + ((epsilon • u : N) : NSRSAmbient d)) := by
+      exact continuous_const.add
+        (((submersionNormalSpace data.forward x).subtypeL.continuous).const_smul epsilon)
+    have hcontinuous : Continuous (rescaledNormalLikelihood data x epsilon) := by
+      unfold rescaledNormalLikelihood
+      fun_prop
+    exact (hcontinuous.mul hw).aestronglyMeasurable
+  have hdom : ∀ᶠ epsilon : ℝ in nhdsWithin (0 : ℝ) (Ioi 0),
+      ∀ᵐ u : N ∂volume.restrict S,
+        ‖rescaledNormalLikelihood data x epsilon u * w u‖ ≤ bound u * |w u| := by
+    filter_upwards [hsmall] with epsilon hepsilon
+    apply ae_restrict_of_forall_mem hS
+    intro u hu
+    have hu_norm : ‖u‖ ≤ M := by
+      simpa [S, Metric.mem_closedBall, dist_zero_right] using hu
+    have hepsilon_lt : epsilon < epsilon₀ :=
+      lt_of_le_of_lt hepsilon.2 (half_lt_self hepsilon₀)
+    have hle := hbound hepsilon.1 hepsilon_lt u hu_norm
+    have hle' : rescaledNormalLikelihood data x epsilon u ≤ bound u := by
+      simpa only [rescaledNormalLikelihood, bound, neg_div] using hle
+    have hnonneg : 0 ≤ rescaledNormalLikelihood data x epsilon u := by
+      unfold rescaledNormalLikelihood
+      positivity
+    calc
+      ‖rescaledNormalLikelihood data x epsilon u * w u‖ =
+          rescaledNormalLikelihood data x epsilon u * |w u| := by
+            rw [norm_mul, Real.norm_eq_abs, abs_of_nonneg hnonneg, Real.norm_eq_abs]
+      _ ≤ bound u * |w u| := mul_le_mul_of_nonneg_right hle' (abs_nonneg _)
+  have hlimit : ∀ᵐ u : N ∂volume.restrict S,
+      Tendsto (fun epsilon : ℝ => rescaledNormalLikelihood data x epsilon u * w u)
+        (nhdsWithin (0 : ℝ) (Ioi 0))
+        (𝓝 (linearNormalLikelihood data x u * w u)) := by
+    apply ae_of_all
+    intro u
+    exact (tendsto_rescaledResidualGaussianKernel_to_linearGaussian_of_mem_stratum
+      data alpha hx hTaylor u).mul tendsto_const_nhds
+  have hDCT := tendsto_integral_filter_of_dominated_convergence
+    (fun u : N => bound u * |w u|) hmeas hdom hbound_integrable hlimit
+  simpa only [MeasureTheory.integral] using hDCT
+
 end
 
 end VPSP.P2NSRSCompactNormalDCT
 
 #print axioms VPSP.P2NSRSCompactNormalDCT.tendsto_integralOn_rescaledNormalLikelihood_to_linear
+#print axioms VPSP.P2NSRSCompactNormalDCT.tendsto_integralOn_rescaledNormalLikelihood_mul_continuous_to_linear
