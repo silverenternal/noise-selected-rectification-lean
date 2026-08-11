@@ -207,6 +207,15 @@ integral cannot silently leave the chart while applying its local estimates.
 The next proof obligation is not chart membership but a uniform two-variable
 Taylor and live-Jacobian bound on that retained compact cell.
 
+The fixed-noise COV integrability premise has also been repaired to match the
+actual regularity budget.  Since the rank-selected coordinate already
+contains one derivative of the C\(^{2}\) residual, its inverse is available
+as a C\(^{1}\) map; C\(^{1}\), not C\(^{2}\), is sufficient for continuity of
+the live determinant.  `integrableOn_euclideanLocalInverse_gaussianCOVIntegrand_of_isCompact`
+therefore now consumes precisely the existing pointwise C\(^{1}\) inverse
+cell.  This removes an artificial regularity obstacle without freezing the
+determinant or weakening the compact-cell COV identity.
+
 The remaining applications are analytic, not missing linear algebra:
 
 1. apply the injective fixed-slice area formula on the already checked compact

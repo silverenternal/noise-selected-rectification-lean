@@ -149,7 +149,7 @@ theorem integrableOn_euclideanLocalInverse_image_gaussianWeightedLikelihood
     (isCompact_euclideanLocalInverse_image_of_isCompact data hclean x C hC hc1)
 
 /-- The live-Jacobian integrand on a compact inverse COV cell is integrable
-once the same physical inverse is locally `C²`.  This is the precise
+once the same physical inverse is locally `C¹`.  This is the precise
 right-side Fubini precondition for the square COV formula: it keeps the full
 nonlinear determinant, derives its continuity from the actual inverse, and
 does not freeze it at the cell base.  It remains a fixed-cell statement and
@@ -164,8 +164,8 @@ theorem integrableOn_euclideanLocalInverse_gaussianCOVIntegrand_of_isCompact
       ((fderiv ℝ data.forward x).toLinearMap.range ×
         (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)))
     (hC : IsCompact C)
-    (hc2 : ∀ q ∈ C,
-      ContDiffAt ℝ 2
+    (hc1 : ∀ q ∈ C,
+      ContDiffAt ℝ 1
         (euclideanRankSelectedProductCoordinateLocalInverse data.forward
           (hclean.1.of_le (by norm_num)) x) q)
     (epsilon : ℝ) :
@@ -189,19 +189,19 @@ theorem integrableOn_euclideanLocalInverse_gaussianCOVIntegrand_of_isCompact
       residualGaussianLikelihood data epsilon z
   have hScompact : IsCompact S := by
     exact e.toHomeomorph.isCompact_preimage.mpr hC
-  have hphi_c2 : ∀ w ∈ S, ContDiffAt ℝ 2 phi w := by
+  have hphi_c1 : ∀ w ∈ S, ContDiffAt ℝ 1 phi w := by
     intro w hw
-    exact (hc2 (e w) hw).comp w e.contDiff.contDiffAt
+    exact (hc1 (e w) hw).comp w e.contDiff.contDiffAt
   have hdet : ContinuousOn (fun w => |(fderiv ℝ phi w).det|) S := by
     intro w hw
     exact (ContinuousLinearMap.continuous_det.continuousAt.comp_continuousWithinAt
-      ((hphi_c2 w hw).continuousAt_fderiv (by norm_num)).continuousWithinAt).abs
+      ((hphi_c1 w hw).continuousAt_fderiv (by norm_num)).continuousWithinAt).abs
   have hdensity : Continuous density :=
     (prior.continuous_gaussianDensity).mul
       (continuous_residualGaussianLikelihood data hclean epsilon)
   have hweight : ContinuousOn (fun w => density (phi w)) S := by
     intro w hw
-    exact hdensity.continuousAt.comp_continuousWithinAt (hphi_c2 w hw).continuousAt.continuousWithinAt
+    exact hdensity.continuousAt.comp_continuousWithinAt (hphi_c1 w hw).continuousAt.continuousWithinAt
   have hintegrable : IntegrableOn (fun w => |(fderiv ℝ phi w).det| * density (phi w)) S volume :=
     (hdet.mul hweight).integrableOn_compact hScompact
   simpa [Xi, e, phi, S, density] using hintegrable
