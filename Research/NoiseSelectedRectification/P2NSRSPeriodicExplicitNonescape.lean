@@ -63,9 +63,32 @@ theorem periodicNSRS_residual_sq_lowEnergy_mem_explicitPhysicalRegion
   apply periodicNSRS_lowEnergy_mem_explicitPhysicalRegion x
   simpa [residualEnergy] using hx
 
+/-- The complementary barrier is the exact contrapositive of the certified
+low-energy cover.  It is stated in NSR-S residual energy, so later likelihood
+arguments do not need to return to P1 product coordinates. -/
+theorem one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion
+    {x : Plane} (hx : x ∉ periodicNSRSExplicitPhysicalRegion) :
+    (1 / 16 : ℝ) ≤ residualEnergy periodicNSRSSkeleton x := by
+  by_contra h
+  have hlow : residualEnergy periodicNSRSSkeleton x ≤ (1 / 16 : ℝ) :=
+    le_of_not_ge h
+  exact hx (periodicNSRS_lowEnergy_mem_explicitPhysicalRegion x hlow)
+
+/-- The literal periodic zero fibre lies in the same explicit region.  This
+is separated from the generic canonical allocation because it is a realised
+positive-witness calibration, not an identification of two tube systems. -/
+theorem periodicNSRS_zeroFibre_subset_explicitPhysicalRegion :
+    periodicNSRSSkeleton.zeroFibre ⊆ periodicNSRSExplicitPhysicalRegion := by
+  intro x hx
+  apply periodicNSRS_lowEnergy_mem_explicitPhysicalRegion x
+  have hzero : periodicNSRSSkeleton.residual x = 0 := by
+    exact hx
+  simp [residualEnergy, hzero]
+
 end
 
 end VPSP.P2NSRSPeriodicExplicitNonescape
 
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.measurableSet_periodicNSRSExplicitPhysicalRegion
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.periodicNSRS_lowEnergy_mem_explicitPhysicalRegion
+#print axioms VPSP.P2NSRSPeriodicExplicitNonescape.one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion
