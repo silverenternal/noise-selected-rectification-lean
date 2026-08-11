@@ -120,6 +120,12 @@ live Jacobian/prior/test factor and the shared \(G_q\) envelope are still the
 next analytic obligations, so this result alone does not license DCT on an
 expanding or countable physical-cell family.
 
+The unscaled trajectory \(\Xi(q_0+\varepsilon v)\to x\) and hence every
+continuous physical weight along it are also formalized. Thus the same local
+limit mechanism applies to the Gaussian-compatible prior, to the constant
+one evidence test, and to bounded-Lipschitz observables; none is allowed to
+use a separate frozen weight or a different local cell.
+
 ### Why rank stability is an F-side consequence here
 
 The required local rank stability is not to be inserted as a new NSR-S

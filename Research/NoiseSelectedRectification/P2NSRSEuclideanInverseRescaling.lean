@@ -206,6 +206,63 @@ theorem tendsto_smallNoise_residualAlong_euclideanLocalInverse_to_linear
     epsilon⁻¹ • data.residual (Xi (q0 + epsilon • v))
   simp only [NSRSFibreSkeleton.residual, hbase]
 
+/-- The actual inverse-chart trajectory itself returns to its literal physical
+base point as positive noise vanishes. This small lemma is kept separate from
+the rescaled derivative limit because continuous prior and test factors use
+the unscaled physical point. -/
+theorem tendsto_smallNoise_euclideanLocalInverse_to_base
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (v : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) :
+    let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+    let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+    let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+    Tendsto (fun epsilon : ℝ => Xi (q0 + epsilon • v))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 x) := by
+  let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+  let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+  let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+  let e := euclideanRankSelectedProductDerivativeEquiv data.forward hf x
+  have hXi0 : Xi q0 = x := euclideanLocalInverse_apply_baseCoordinate data hclean x
+  have hXiDeriv : HasFDerivAt Xi e.symm.toContinuousLinearMap q0 := by
+    simpa [Xi, q0, e] using
+      (hasStrictFDerivAt_euclideanRankSelectedProductCoordinateLocalInverse
+        data.forward hf x).hasFDerivAt
+  have hepsilon : Tendsto (fun epsilon : ℝ => epsilon)
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 0) :=
+    tendsto_id.mono_left nhdsWithin_le_nhds
+  have hcoordinate : Tendsto (fun epsilon : ℝ => q0 + epsilon • v)
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 q0) := by
+    simpa using tendsto_const_nhds.add (hepsilon.smul_const v)
+  change Tendsto (Xi ∘ fun epsilon : ℝ => q0 + epsilon • v)
+    (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 x)
+  simpa [hXi0] using hXiDeriv.continuousAt.tendsto.comp hcoordinate
+
+/-- Every continuous physical prior or bounded-Lipschitz test factor follows
+the same true inverse-chart trajectory to its value on the selected fibre.
+This is the numerator-side companion of the kernel limit and deliberately
+does not freeze the factor at a nearby physical point. -/
+theorem tendsto_smallNoise_continuousWeightAlong_euclideanLocalInverse
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (x : NSRSAmbient d)
+    (weight : NSRSAmbient d → ℝ) (hweight : ContinuousAt weight x)
+    (v : WithLp 2
+      ((fderiv ℝ data.forward x).toLinearMap.range ×
+        (fderiv ℝ (derivativeRangeResidual data.forward x) x).toLinearMap.ker)) :
+    let hf : ContDiff ℝ 1 data.forward := hclean.1.of_le (by norm_num)
+    let Xi := euclideanRankSelectedProductCoordinateLocalInverse data.forward hf x
+    let q0 := euclideanRankSelectedProductCoordinate data.forward hf x x
+    Tendsto (fun epsilon : ℝ => weight (Xi (q0 + epsilon • v)))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (𝓝 (weight x)) := by
+  exact hweight.tendsto.comp
+    (tendsto_smallNoise_euclideanLocalInverse_to_base data hclean x v)
+
 /-- The actual Gaussian likelihood kernel on the inverse chart converges
 pointwise after normal rescaling to its derivative-linearised kernel.  The
 statement retains the true residual until the last line, so it can be paired
@@ -250,4 +307,6 @@ end VPSP.P2NSRSEuclideanInverseRescaling
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_euclideanLocalInverse_to_baseDerivative
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_forwardAlong_euclideanLocalInverse_to_linear
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_residualAlong_euclideanLocalInverse_to_linear
+#print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_euclideanLocalInverse_to_base
+#print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_continuousWeightAlong_euclideanLocalInverse
 #print axioms VPSP.P2NSRSEuclideanInverseRescaling.tendsto_smallNoise_residualGaussianKernelAlong_euclideanLocalInverse
