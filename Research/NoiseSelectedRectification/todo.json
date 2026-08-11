@@ -338,6 +338,7 @@
         "The paper proof and Lean dependency graph have matching theorem nodes and explicit external citations.",
         "Novelty wording is limited to the exact verified theorem; historical-first language is absent."
       ],
+      "current_hard_gate": "N1 presently cites Simon's nonlinear injective area formula as a paper-level node. That is admissible for the analytic manuscript but fails this N6 Lean-completeness gate. Before N6 can be completed, the team must either formalize the specialized fixed-slice area identity from the already checked compact Lipschitz/injective chart data, or deliberately revise the theorem class and rerun the comparator matrix. No status promotion may treat the citation as a Lean theorem.",
       "status": "pending",
       "depends_on": ["N3", "N4"]
     }
