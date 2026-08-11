@@ -23,6 +23,7 @@ open VPSP.P2NSRSFibreSkeleton
 open VPSP.P2NSRSPositiveWitnessOwnership
 open VPSP.P2NSRSPeriodicP1Calibration
 open VPSP.P2NSRSPromotedComplementTail
+open VPSP.P2NSRSCanonicalComplementSuppression
 
 noncomputable section
 
@@ -85,6 +86,28 @@ theorem periodicNSRS_zeroFibre_subset_explicitPhysicalRegion :
     exact hx
   simp [residualEnergy, hzero]
 
+/-- The realised residual barrier gives the Gaussian likelihood suppression
+on the same explicit complement.  This is the NSR-S-coordinate version of
+the periodic tail input; no posterior quotient is taken here. -/
+theorem periodicNSRS_residualGaussianLikelihood_le_on_explicitPhysicalRegion_compl
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) {x : Plane}
+    (hx : x ∉ periodicNSRSExplicitPhysicalRegion) :
+    residualGaussianLikelihood periodicNSRSSkeleton epsilon x ≤
+      Real.exp (-((1 / 16 : ℝ) / (2 * epsilon ^ 2))) := by
+  unfold residualGaussianLikelihood
+  change Real.exp (-(residualEnergy periodicNSRSSkeleton x) / (2 * epsilon ^ 2)) ≤
+    Real.exp (-((1 / 16 : ℝ) / (2 * epsilon ^ 2)))
+  apply Real.exp_le_exp.mpr
+  have hbar := one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion hx
+  have hden : 0 < 2 * epsilon ^ 2 := by positivity
+  have hdiv : (1 / 16 : ℝ) / (2 * epsilon ^ 2) ≤
+      residualEnergy periodicNSRSSkeleton x / (2 * epsilon ^ 2) :=
+    div_le_div_of_nonneg_right hbar hden.le
+  have hneg : -(residualEnergy periodicNSRSSkeleton x / (2 * epsilon ^ 2)) ≤
+      -((1 / 16 : ℝ) / (2 * epsilon ^ 2)) :=
+    neg_le_neg hdiv
+  simpa only [neg_div] using hneg
+
 end
 
 end VPSP.P2NSRSPeriodicExplicitNonescape
@@ -92,3 +115,4 @@ end VPSP.P2NSRSPeriodicExplicitNonescape
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.measurableSet_periodicNSRSExplicitPhysicalRegion
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.periodicNSRS_lowEnergy_mem_explicitPhysicalRegion
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion
+#print axioms VPSP.P2NSRSPeriodicExplicitNonescape.periodicNSRS_residualGaussianLikelihood_le_on_explicitPhysicalRegion_compl
