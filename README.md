@@ -63,3 +63,17 @@ the near-level escape gate is checked in
 formal claim boundary is the theorem statements and their imports; Markdown
 notes and manuscript drafts may describe open analytic bridges and are not
 automatically certified by a build.
+
+## FlowA component boundary
+
+This repository is the formal-contract component of the FlowA system. The
+runtime model is governed by `flowa-denovo-core`; this project owns theorem
+statements, assumptions, counterexamples, and proof artifacts only. A Lean
+proof may establish an architectural invariant or expose a missing assumption,
+but it does not establish training convergence, molecular validity, binding,
+ADMET, or clinical effect.
+
+When a proof relies on an implementation-facing contract, pin the corresponding
+FlowA source and evidence provenance in the proof notes. Changes to model state,
+Flow-oE routing, or re-inference semantics require reviewing the relevant Lean
+assumptions before any claim is promoted.
