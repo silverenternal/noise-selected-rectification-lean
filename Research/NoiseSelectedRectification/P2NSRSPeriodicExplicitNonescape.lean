@@ -18,7 +18,7 @@ a genuine residual sublevel cover before any posterior estimate is used.
 
 namespace VPSP.P2NSRSPeriodicExplicitNonescape
 
-open MeasureTheory Set
+open Filter MeasureTheory Set Topology
 open VPSP.P1PeriodicMixedCodimensionPhysicalAllocation
 open VPSP.P1PeriodicMixedCodimensionWitness
 open VPSP.P2NSRSFibreSkeleton
@@ -28,6 +28,7 @@ open VPSP.P2NSRSPromotedComplementTail
 open VPSP.P2NSRSCanonicalComplementSuppression
 open VPSP.P2NSRSPeriodicCleanCompatibility
 open VPSP.P1EnergyGapPosteriorTail
+open VPSP.P1EnergyGapComplement
 
 noncomputable section
 
@@ -132,6 +133,32 @@ theorem setIntegral_periodicNSRS_residualGaussianLikelihood_le_explicit_gap
   · intro x hx
     exact one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion hx
 
+/-- The realised explicit complement is super-polynomially negligible at
+every finite NSR-S codimension scale.  The proof uses the same physical
+region and the same genuine likelihood integral as the preceding bound. -/
+theorem rescaled_setIntegral_periodicNSRS_explicitComplement_tendsto_zero
+    (mu : Measure Plane) [IsProbabilityMeasure mu] (q : ℕ) :
+    Tendsto
+      (fun epsilon : ℝ =>
+        (∫ x in periodicNSRSExplicitPhysicalRegionᶜ,
+          residualGaussianLikelihood periodicNSRSSkeleton epsilon x ∂mu) /
+          epsilon ^ q)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  have htail := rescaled_energyGap_tail_tendsto_zero (by norm_num : (0 : ℝ) < 1 / 16) q
+  apply squeeze_zero'
+    (by
+      filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+      apply div_nonneg
+      · apply integral_nonneg_of_ae
+        exact ae_restrict_of_ae (ae_of_all mu fun x =>
+          (residualGaussianLikelihood_nonneg_le_one periodicNSRSSkeleton hepsilon x).1)
+      · exact (pow_pos hepsilon _).le)
+    ?_ htail
+  filter_upwards [self_mem_nhdsWithin] with epsilon hepsilon
+  exact div_le_div_of_nonneg_right
+    (setIntegral_periodicNSRS_residualGaussianLikelihood_le_explicit_gap mu hepsilon)
+    (pow_pos hepsilon _).le
+
 end
 
 end VPSP.P2NSRSPeriodicExplicitNonescape
@@ -141,3 +168,4 @@ end VPSP.P2NSRSPeriodicExplicitNonescape
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.one_sixteenth_le_periodicNSRS_residualEnergy_outside_explicitPhysicalRegion
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.periodicNSRS_residualGaussianLikelihood_le_on_explicitPhysicalRegion_compl
 #print axioms VPSP.P2NSRSPeriodicExplicitNonescape.setIntegral_periodicNSRS_residualGaussianLikelihood_le_explicit_gap
+#print axioms VPSP.P2NSRSPeriodicExplicitNonescape.rescaled_setIntegral_periodicNSRS_explicitComplement_tendsto_zero
