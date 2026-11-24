@@ -1,5 +1,7 @@
 # QTDS transfer package — Online Resource 1 candidate
 
+当前材料和校验记录见 [QTDS 43 页版交接](QTDS_HANDOFF_20261125.md)。
+
 > **Historical 39-page baseline, not the current manuscript or an upload
 > instruction (2026-11-25).** The old `QTDS_Main_Manuscript_Source_Candidate.zip`
 > and `QTDS_Review.pdf` below do **not** represent the current review draft and

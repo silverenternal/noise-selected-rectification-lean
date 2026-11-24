@@ -331,7 +331,7 @@
     "status": "in_progress",
     "last_updated": "2026-11-25",
     "integrated_working_draft": "43 页修订稿以同局部映射、同一完整一步原像但轨道律不同的例子开场。增加空间 BL 距离 O(eps) 推导并加强噪声尺度首次进入证明。保留全部原定理和三图。详见 ../QTDS/QTDS_THREE_RISK_REVISION_20261125.md。",
-    "submission_candidate": "以 upload-candidate/main.tex 及冻结候选 ZIP 为实际基线，尚未完成本轮数学审读与放行。",
+    "submission_candidate": "43 页稿投稿准备包：源码、同版 PDF、投稿信、标题页及声明草稿已分项就绪；作者事实和最终门户核对待完成。",
     "external_requests": "未向外部人员发送；已收到用户关于负责人和默认邮箱的指示。",
     "scope": "所有项目文件均服务 QTDS 投稿；用户明确纠正此前第二阶段排除规则。根/子项目索引、工作记忆及旧稿上传入口已同步当前范围，历史研究证据保留并按实际假设、来源和重合关系核查。",
     "journal_recheck": "../QTDS/QT_JOURNAL_RECHECK_20261124.md",
@@ -352,6 +352,10 @@
     "lean_revised_review_sha256": "d769f2b40065c0631e2618c9e6874ca0498a3081484fe865d32c150316b8f717",
     "english_review_request": "QTDS_READER_REVIEW_REQUEST_EN_20261125.md",
     "user_scope_update": "用户指示不要求投稿前另请独立读者，不再设 H+6 审读或独立 Lean 负责人签核为门槛；QT12 根据证据评估，不因无读者自动撤出。仍需符合期刊实际要求，诚实披露材料和审查性质。",
-    "cover_letter": "QTDS_COVER_LETTER_DRAFT.md"
+    "cover_letter": "QTDS_COVER_LETTER_DRAFT.md",
+    "preparation_bundle": "../../outputs/QTDS_Submission_Package/QTDS_SUBMISSION_PREPARATION_20261125.zip",
+    "preparation_bundle_sha256": "49e13a797b67cf3173ee4f4b8f445b20088b7e4499c6616a99a8a8ab970448fa",
+    "evidence_bundle": "../../outputs/QTDS_Submission_Package/QTDS_EVIDENCE_REVIEW_20261125.zip",
+    "evidence_bundle_sha256": "283ddd6f560fc777a3be270fe96908416c62a4d7477a586d6d773d7d45e83222"
   }
 }
