@@ -16,6 +16,7 @@
 
 ## 当前进度依据
 
+- 独立读者反馈逐条登记模板：[待启动的审读反馈记录](QTDS_READER_FEEDBACK_LOG_20261124.md)，不代表已发出或已收到反馈。
 - 标题页待核对草稿：[LaTeX](QTDS_WORKING_TITLE_PAGE_20261124.tex) / [PDF](QTDS_WORKING_TITLE_PAGE_20261124.pdf)；作者信息和默认邮箱均未签核。
 - Lean 附件图注和日志访问选项：[待确认方案](QTDS_LEAN_CAPTION_AND_LOG_ACCESS_DRAFT_20261124.md)。
 
