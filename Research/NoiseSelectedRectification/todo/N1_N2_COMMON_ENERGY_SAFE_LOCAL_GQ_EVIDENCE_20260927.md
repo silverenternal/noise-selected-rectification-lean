@@ -1,0 +1,5 @@
+# One owned energy-safe radius and a local finite-noise Gq bound
+
+`N1N2CommonEnergySafeLocalGq20260927.lean` chooses one positive radius shared by N1's energy-safe strengthened inverse rectangle and the actual selected owned zero-section ball. On that same radius the live principal density comparison follows from the previously derived local normal-Gram floor `c > 0`, with exact factor `K = ENNReal.ofReal c⁻¹`; the theorem no longer takes `hprincipal` as a caller premise. For each positive noise level, if the N1 integrated finite-noise factor has a finite bound `C` on that compact selected tangent cell, and the selected physical stratum slice has a normal-Gram upper bound `D`, its rescaled normal rectangle mass is at most `C * K * D` times that **same promoted cell's** intrinsic `G_q` integral.
+
+The theorem does not prove a uniform `C` or `D` across the full countable allocation, or identify the entire actual selected physical cell with this local normal rectangle. Focused Lean compilation passed; the two printed declarations use only `propext`, `Classical.choice`, and `Quot.sound`.

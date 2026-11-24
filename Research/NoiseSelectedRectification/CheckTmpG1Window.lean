@@ -1,0 +1,10 @@
+import Research.NoiseSelectedRectification.P2NSRSLocalChart
+open VPSP.P1CleanStratumLocalGeometry VPSP.P1RankSelectedProductCoV
+#check rankSelectedOrthogonalProductDerivativeEquiv
+#check VPSP.P1RankSelectedProductCoV.rankSelectedOrthogonalProductDerivativeEquiv
+#check orthogonalKernelCoordinate
+#check VPSP.P1CleanStratumLocalGeometry.orthogonalKernelCoordinate
+#check WithLp.toLp_ofLp
+#check WithLp.ofLp_toLp
+#check WithLp.ofLp_fst
+#check WithLp.ofLp_snd

@@ -1,0 +1,85 @@
+\begin{proposition}[Log-power critical phases]
+\label{prop:logpower}
+Let \(b(t)=\log(e+t)\),
+\(a(x)=e^{-x^2/2}(1+x^2)^{1/2}\), and
+\(F_\eta(x,y)=a(x)b(x^2)^\eta y\), with \(\eta\in\R\).  Let
+\(T_L\) solve
+\[
+ T_L-\log(1+T_L)-2\eta\log b(T_L)=2\log(1/\varepsilon),
+\]
+and define
+\[
+ w_\eta(t)=\frac{1}{\sqrt{t(1+t)}b(t)^\eta},
+ \qquad H_\eta(t)=\int_0^t w_\eta(v)\,dv.
+\]
+Then
+\[
+ T_L=2L+\log(2L)+2\eta\log\log(2L)+o(1),
+ \qquad L=\log(1/\varepsilon),
+\]
+and the evidence has the phases
+\[
+ Z_\eta(\varepsilon)\sim
+ \begin{cases}
+ \displaystyle\frac{\varepsilon(\log T_L)^{1-\eta}}
+ {(1-\eta)\sqrt{2\pi}},&\eta<1,\\[5pt]
+ \displaystyle\frac{\varepsilon\log\log T_L}{\sqrt{2\pi}},&\eta=1,\\[5pt]
+ \displaystyle\frac{\varepsilon H_\eta(\infty)}{\sqrt{2\pi}},&\eta>1.
+ \end{cases}
+\]
+For \(\eta\leq1\), with
+\(U_L=H_\eta(X^2)/H_\eta(T_L)\) and
+\(W_\varepsilon=F_\eta(X,Y)/\varepsilon\),
+\[
+ (\operatorname{sgn}X,U_L,W_\varepsilon)
+ \longrightarrow_{\rm TV}
+ \operatorname{Unif}\{-1,+1\}\otimes\operatorname{Unif}(0,1)
+ \otimes\mathcal N(0,1).
+\]
+For \(\eta>1\), \((X,W_\varepsilon)\) converges in total variation to
+\(p_\eta(x)\,dx\otimes\mathcal N(0,1)\), where
+\[
+ p_\eta(x)=\frac{(1+x^2)^{-1/2}b(x^2)^{-\eta}}{H_\eta(\infty)}.
+\]
+In particular, the middle phase is
+\(Z_1(\varepsilon)\sim\varepsilon\log\log\log(1/\varepsilon)/\sqrt{2\pi}\).
+\end{proposition}
+
+\begin{proof}
+Gaussian integration gives
+\[
+ Z_\eta(\varepsilon)=\frac{\varepsilon}{\sqrt{2\pi}}K_L,
+ \quad K_L=\int_0^\infty w_\eta(t)(1+e^{S_L(t)})^{-1/2}\,dt,
+\]
+where \(S_L(t)=t-2L-\log(1+t)-2\eta\log b(t)\). The cutoff equation
+first yields \(T_L/(2L)\to1\), then the displayed expansion for \(T_L\).
+On a fixed relative cutoff window, \(S_L'(t)=1+O_\eta(T_L^{-1})\); the
+inner loss and outer tail are consequently exponentially bounded away from
+that window. The window itself has negligible \(w_\eta\)-mass. Thus
+\[
+ K_L/H_\eta(T_L)\to1\quad(\eta\leq1),
+ \qquad K_L\to H_\eta(\infty)\quad(\eta>1).
+\]
+The substitution \(u=\log(1+t)\) gives
+\(H_\eta(T)=(\log T)^{1-\eta}/(1-\eta)+O(1)\) for \(\eta<1\) and
+\(H_1(T)=\log\log T+O(1)\), proving the evidence claims.
+
+For \(\eta\leq1\), set
+\(t_L(r)=H_\eta^{-1}(rH_\eta(T_L))\). The signed square and fibre changes
+to \((s,r,z)=(\operatorname{sgn}X,U_L,W_\varepsilon)\) give density
+\[
+ \frac{H_\eta(T_L)}{2K_L}\varphi(z)
+ \exp\!\left\{-\frac{e^{S_L(t_L(r))}z^2}{2}\right\}.
+\]
+It converges almost everywhere to
+\(\tfrac12\boldsymbol{1}_{(0,1)}(r)\varphi(z)\); Scheffe's lemma proves
+the joint limit. For \(\eta>1\), the direct \((x,F_\eta/\varepsilon)\)
+fibre density is the stated integrable limit density times a factor in
+\((0,1]\) converging pointwise to one, so bounded convergence and Scheffe
+prove the final assertion.
+\end{proof}
+
+\paragraph{Boundary.}
+This proposition concerns only the explicit even Gaussian coefficient
+\([\log(e+x^2)]^\eta\). It does not establish an arbitrary slowly varying
+coefficient theorem, a general noncompact-fibre theorem, or a priority claim.

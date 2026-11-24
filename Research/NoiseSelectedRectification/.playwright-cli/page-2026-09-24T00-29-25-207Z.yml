@@ -1,0 +1,248 @@
+- generic [ref=e2]:
+  - link "Skip to main content" [ref=e3] [cursor=pointer]:
+    - /url: "#content"
+  - banner [ref=e4]:
+    - link [aria-hidden] [ref=e5] [cursor=pointer]:
+      - /url: https://arxiv.org/IgnoreMe
+    - link "archive home" [ref=e6] [cursor=pointer]:
+      - /url: https://arxiv.org/
+      - img "archive" [ref=e7]
+    - navigation "Main navigation" [ref=e8]:
+      - link "Search" [ref=e9] [cursor=pointer]:
+        - /url: https://arxiv.org/search
+      - link "Submit" [ref=e13] [cursor=pointer]:
+        - /url: https://arxiv.org/user/create
+      - link "Donate" [ref=e14] [cursor=pointer]:
+        - /url: https://info.arxiv.org/about/donate.html
+      - link "Log in" [ref=e16] [cursor=pointer]:
+        - /url: https://arxiv.org/login
+  - main [ref=e17]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - heading "Mathematics > Classical Analysis and ODEs" [level=1] [ref=e22]
+        - generic [ref=e24]:
+          - generic [ref=e25]: "[Submitted on 22 Jul 2026]"
+          - heading "Laplace Asymptotics near Stratified Minimum Sets" [level=1] [ref=e26]
+          - link "Pavel Ievlev" [ref=e28] [cursor=pointer]:
+            - /url: https://arxiv.org/search/math?searchtype=author&query=Ievlev,+P
+          - blockquote [ref=e29]: "We develop a real Laplace method for integrals I(z)=\\int_N a(x)e^{-z f(x)}\\operatorname{dvol}_g(x),\\qquad z\\to\\infty, near a compact, possibly stratified, minimum set of the phase. The basic input is an adapted normal-cell disintegration, defined up to null sets, together with piecewise anisotropic dilations and homogeneous limiting models. The framework simultaneously permits finite C^2 stratifications; Borel base refinements and C^1 adapted charts; measurable base-dependent cells, relative domains, and incident-stratum assignments; different fiber dimensions and weights on different pieces; a continuous phase and a merely measurable amplitude; and limiting models controlled either by ambient coercivity or directly by cellwise exponential tightness. The cells may converge only in weighted measure, or pointwise under an integrable base majorant. To the best of our knowledge, no existing theorem for real Laplace integrals accommodates this full combination of geometric and analytic assumptions. The tradeoff is that the adapted disintegration and limiting models are supplied hypotheses to be verified in each application."
+          - table "Additional metadata" [ref=e31]:
+            - rowgroup [ref=e32]:
+              - row [ref=e33]:
+                - cell "Subjects:" [ref=e34]
+                - cell "Classical Analysis and ODEs (math.CA); Probability (math.PR)" [ref=e35]
+              - row [ref=e36]:
+                - cell "MSC classes:" [ref=e37]
+                - cell "41A60, 53B20, 28A75" [ref=e38]
+              - row [ref=e39]:
+                - cell "Cite as:" [ref=e40]
+                - cell [ref=e41]:
+                  - generic [ref=e42]:
+                    - link "arXiv:2608.02626" [ref=e43] [cursor=pointer]:
+                      - /url: https://arxiv.org/abs/2608.02626
+                    - text: "[math.CA]"
+              - row [ref=e44]:
+                - cell [ref=e45]
+                - cell [ref=e46]:
+                  - text: (or
+                  - generic [ref=e47]:
+                    - link "arXiv:2608.02626v1" [ref=e48] [cursor=pointer]:
+                      - /url: https://arxiv.org/abs/2608.02626v1
+                    - text: "[math.CA]"
+                  - text: for this version)
+              - row [ref=e49]:
+                - cell [ref=e50]
+                - cell [ref=e51]:
+                  - link "https://doi.org/10.48550/arXiv.2608.02626" [ref=e52] [cursor=pointer]:
+                    - /url: https://doi.org/10.48550/arXiv.2608.02626
+                  - button "Focus to learn more" [ref=e54]
+        - generic [ref=e57]:
+          - heading "Submission history" [level=2] [ref=e58]
+          - text: "From: Pavel Ievlev ["
+          - link "view email" [ref=e59] [cursor=pointer]:
+            - /url: /show-email/62c704b1/2608.02626
+          - text: "]"
+          - strong [ref=e60]: "[v1]"
+          - text: Wed, 22 Jul 2026 07:39:19 UTC (4,293 KB)
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - heading "Access Paper:" [level=2] [ref=e63]
+          - list [ref=e64]:
+            - listitem [ref=e65]:
+              - link "View PDF" [ref=e66] [cursor=pointer]:
+                - /url: /pdf/2608.02626
+            - listitem [ref=e67]:
+              - link "HTML (experimental)" [ref=e68] [cursor=pointer]:
+                - /url: https://arxiv.org/html/2608.02626v1
+            - listitem [ref=e69]:
+              - link "TeX Source" [ref=e70] [cursor=pointer]:
+                - /url: /src/2608.02626
+          - link "view license" [ref=e72] [cursor=pointer]:
+            - /url: http://creativecommons.org/licenses/by/4.0/
+        - generic [ref=e74]:
+          - heading "Current browse context:" [level=3] [ref=e75]
+          - generic [ref=e76]: math.CA
+          - generic [ref=e77]:
+            - link "< prev" [ref=e79] [cursor=pointer]:
+              - /url: /prevnext?id=2608.02626&function=prev&context=math.CA
+            - text: "|"
+            - link "next >" [ref=e81] [cursor=pointer]:
+              - /url: /prevnext?id=2608.02626&function=next&context=math.CA
+          - generic [ref=e82]:
+            - link "new" [ref=e83] [cursor=pointer]:
+              - /url: /list/math.CA/new
+            - text: "|"
+            - link "recent" [ref=e84] [cursor=pointer]:
+              - /url: /list/math.CA/recent
+            - text: "|"
+            - link "2026-08" [ref=e85] [cursor=pointer]:
+              - /url: /list/math.CA/2026-08
+          - generic [ref=e86]:
+            - text: "Change to browse by:"
+            - generic [ref=e87]:
+              - link "math" [ref=e88] [cursor=pointer]:
+                - /url: /abs/2608.02626?context=math
+              - link "math.PR" [ref=e89] [cursor=pointer]:
+                - /url: /abs/2608.02626?context=math.PR
+        - generic [ref=e90]:
+          - heading "References & Citations" [level=3] [ref=e91]
+          - list [ref=e92]:
+            - listitem [ref=e93]:
+              - link "NASA ADS" [ref=e94] [cursor=pointer]:
+                - /url: https://ui.adsabs.harvard.edu/abs/arXiv:2608.02626
+            - listitem [ref=e95]:
+              - link "Google Scholar" [ref=e96] [cursor=pointer]:
+                - /url: https://scholar.google.com/scholar_lookup?arxiv_id=2608.02626
+            - listitem [ref=e97]:
+              - link "Semantic Scholar" [ref=e98] [cursor=pointer]:
+                - /url: https://api.semanticscholar.org/arXiv:2608.02626
+        - button "export BibTeX citation" [ref=e100]
+        - generic [ref=e101]:
+          - heading "Bookmark" [level=3] [ref=e103]
+          - link [ref=e104] [cursor=pointer]:
+            - /url: http://www.bibsonomy.org/BibtexHandler?requTask=upload&url=https://arxiv.org/abs/2608.02626&description=Laplace Asymptotics near Stratified Minimum Sets
+            - img "BibSonomy" [ref=e105]
+          - link [ref=e106] [cursor=pointer]:
+            - /url: https://reddit.com/submit?url=https://arxiv.org/abs/2608.02626&title=Laplace Asymptotics near Stratified Minimum Sets
+            - img "Reddit" [ref=e107]
+      - tablist "arXivLabs tools" [ref=e109]:
+        - radio "Bibliographic Tools" [checked] [ref=e110]
+        - tab "Bibliographic Tools" [selected] [ref=e111] [cursor=pointer]
+        - tabpanel "Bibliographic Tools" [ref=e112]:
+          - heading "Bibliographic and Citation Tools" [level=1] [ref=e113]
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - generic [ref=e117]:
+                - checkbox "Bibliographic Explorer Toggle"
+                - generic [ref=e118] [cursor=pointer]
+                - generic [ref=e119]: Bibliographic Explorer Toggle
+              - generic [ref=e120]:
+                - text: Bibliographic Explorer
+                - emphasis [ref=e121]:
+                  - text: (
+                  - link "What is the Explorer?" [ref=e122] [cursor=pointer]:
+                    - /url: https://info.arxiv.org/labs/showcase.html#arxiv-bibliographic-explorer
+                  - text: )
+            - generic [ref=e123]:
+              - generic [ref=e125]:
+                - checkbox "Connected Papers"
+                - generic [ref=e126] [cursor=pointer]
+                - generic [ref=e127]: Connected Papers Toggle
+              - generic [ref=e128]:
+                - text: Connected Papers
+                - emphasis [ref=e129]:
+                  - text: (
+                  - link "What is Connected Papers?" [ref=e130] [cursor=pointer]:
+                    - /url: https://www.connectedpapers.com/about
+                  - text: )
+            - generic [ref=e131]:
+              - generic [ref=e133]:
+                - checkbox "Litmaps"
+                - generic [ref=e134] [cursor=pointer]
+                - generic [ref=e135]: Litmaps Toggle
+              - generic [ref=e136]:
+                - text: Litmaps
+                - emphasis [ref=e137]:
+                  - text: (
+                  - link "What is Litmaps?" [ref=e138] [cursor=pointer]:
+                    - /url: https://www.litmaps.co/
+                  - text: )
+            - generic [ref=e139]:
+              - generic [ref=e141]:
+                - checkbox "scite Smart Citations"
+                - generic [ref=e142] [cursor=pointer]
+                - generic [ref=e143]: scite.ai Toggle
+              - generic [ref=e144]:
+                - text: scite Smart Citations
+                - emphasis [ref=e145]:
+                  - text: (
+                  - link "What are Smart Citations?" [ref=e146] [cursor=pointer]:
+                    - /url: https://www.scite.ai/
+                  - text: )
+        - radio "Code, Data, Media" [ref=e150]
+        - tab "Code, Data, Media" [ref=e151] [cursor=pointer]
+        - radio "Demos" [ref=e152]
+        - tab "Demos" [ref=e153] [cursor=pointer]
+        - radio "Related Papers" [ref=e154]
+        - tab "Related Papers" [ref=e155] [cursor=pointer]
+        - radio "About arXivLabs" [ref=e156]
+        - tab "About arXivLabs" [ref=e157] [cursor=pointer]
+      - generic [ref=e158]:
+        - link "Which authors of this paper are endorsers?" [ref=e159] [cursor=pointer]:
+          - /url: /auth/show-endorsers/2608.02626
+        - text: "|"
+        - link "Disable MathJax" [ref=e160] [cursor=pointer]:
+          - /url: javascript:setMathjaxCookie()
+        - text: (
+        - link "What is MathJax?" [ref=e161] [cursor=pointer]:
+          - /url: https://info.arxiv.org/help/mathjax.html
+        - text: )
+  - contentinfo [ref=e162]:
+    - generic [ref=e163]:
+      - generic [ref=e164]:
+        - generic [ref=e165]:
+          - text: We gratefully acknowledge support from our
+          - strong [ref=e166]: major funders
+          - text: ","
+          - link [ref=e167] [cursor=pointer]:
+            - /url: https://info.arxiv.org/about/ourmembers.html
+            - strong [ref=e168]: member institutions
+          - text: ", and all contributors."
+        - navigation "Site navigation" [ref=e169]:
+          - link "About" [ref=e170] [cursor=pointer]:
+            - /url: https://info.arxiv.org/about
+          - generic [aria-hidden] [ref=e171]: ·
+          - link "Help" [ref=e172] [cursor=pointer]:
+            - /url: https://info.arxiv.org/help
+          - generic [aria-hidden] [ref=e173]: ·
+          - link "Contact" [ref=e174] [cursor=pointer]:
+            - /url: https://info.arxiv.org/help/contact.html
+          - generic [aria-hidden] [ref=e175]: ·
+          - link "Subscribe" [ref=e176] [cursor=pointer]:
+            - /url: https://info.arxiv.org/help/subscribe
+          - generic [aria-hidden] [ref=e177]: ·
+          - link "Copyright" [ref=e178] [cursor=pointer]:
+            - /url: https://info.arxiv.org/help/license/index.html
+          - generic [aria-hidden] [ref=e179]: ·
+          - link "Privacy" [ref=e180] [cursor=pointer]:
+            - /url: https://info.arxiv.org/help/policies/privacy_policy.html
+          - generic [aria-hidden] [ref=e181]: ·
+          - link "Accessibility" [ref=e182] [cursor=pointer]:
+            - /url: https://info.arxiv.org/help/web_accessibility.html
+          - generic [aria-hidden] [ref=e183]: ·
+          - link "Operational Status (opens in new tab)" [ref=e184] [cursor=pointer]:
+            - /url: https://status.arxiv.org
+            - text: Operational Status
+            - generic [ref=e185]: (opens in new tab)
+      - generic "Major funders" [ref=e186]:
+        - generic [ref=e187]: Major funding support from
+        - generic [ref=e188]:
+          - link [ref=e189] [cursor=pointer]:
+            - /url: https://www.simonsfoundation.org/
+            - img "Simons Foundation" [ref=e190]
+          - link [ref=e191] [cursor=pointer]:
+            - /url: https://www.sfi.org.bm/
+            - img "Simons Foundation International" [ref=e192]
+          - link [ref=e193] [cursor=pointer]:
+            - /url: https://www.schmidtsciences.org/
+            - img "Schmidt Sciences" [ref=e194]

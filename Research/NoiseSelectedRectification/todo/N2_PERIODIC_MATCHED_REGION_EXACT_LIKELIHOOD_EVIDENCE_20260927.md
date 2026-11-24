@@ -1,0 +1,5 @@
+# Exact likelihood equality for the matched replacement region
+
+`N2PeriodicMatchedRegionExactLikelihood20260927.lean` reassembles the previously proved matched-cell likelihood equality over the **same countable explicit physical owners**. The matched replacement cells are measurable and pairwise disjoint, so the actual Gaussian-prior likelihood integral over their union equals the integral over the full explicit sheet/isolated physical allocation for every positive noise level. Dividing by the same full evidence gives exact equality of their genuine posterior event masses at each positive noise level, rather than only equality of leading coefficients.
+
+The omitted sheet boundary lines have zero Gaussian likelihood measure. This theorem is about the deterministic replacement allocation; it does not identify the matched union with the original least-grid canonical source union or establish canonical `hnonescape`. Focused Lean compilation passed; both printed theorems use only `propext`, `Classical.choice`, and `Quot.sound`.

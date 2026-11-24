@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Eps}{\mathcal{E}}
+
+\title{Selection Among Finite Higher-Order Contacts Under Gaussian Small Noise}
+\author{Working draft}
+\date{September 2026}
+\hypersetup{hidelinks,pdftitle={Selection Among Finite Higher-Order Contacts Under Gaussian Small Noise}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We identify the small-noise posterior selected by a finite family of isolated
+contacts of possibly different orders. For a positive continuous prior density
+on a compact interval and a residual with local leading terms
+$a_i(x-z_i)^{k_i}$, the Gaussian posterior concentrates on precisely the
+contacts of maximal order. We give the exact evidence coefficient and the
+limiting atomic weights. The proof uses only a local rescaling, dominated
+convergence, and an exterior energy gap derived from compactness. This draft
+has a complete analytic proof. Its theorem-level priority audit is in progress,
+so it makes no claim of first discovery.
+\end{abstract}
+
+\noindent\textbf{Keywords:} small-noise asymptotics; Laplace method; degenerate
+minimum; posterior selection; higher-order contact.
+
+\section{Introduction}
+
+Let $I=[A,B]$ be a compact interval and consider the evidence
+\[
+ \Eps_\eps(D)=\int_D \rho(x)\exp\!\left(-\frac{r(x)^2}{2\eps^2}\right)dx.
+\]
+If $r$ has several isolated zeroes, the local order of vanishing determines
+the evidence scale. The result below gives the resulting normalized selection
+rule, including the exact coefficient. It is designed as a finite-contact
+building block for Gaussian residual posteriors. It neither concerns
+noncompact fibres nor assumes a global coarea formula.
+
+\section{Finite-contact theorem}
+
+\begin{theorem}[Finite-contact Gaussian selection]\label{thm:selection}
+Let $\rho:I\to\R$ be continuous and strictly positive, and let $r:I\to\R$
+be continuous with finite nonempty zero set
+\[
+ Z=\{z_1,\ldots,z_N\}\subset(A,B).
+\]
+Suppose that for each $i$ there are an integer $k_i\geq1$ and $a_i\neq0$
+such that
+\[
+ r(z_i+h)=a_i h^{k_i}+o(|h|^{k_i})\qquad(h\to0).
+\]
+Set $K=\max_i k_i$, $M=\{i:k_i=K\}$, and
+\[
+ C_k:=\int_\R \exp(-|u|^{2k}/2)du
+      =\frac{2^{1/(2k)}}{k}\Gamma\!\left(\frac1{2k}\right).
+\]
+For every sufficiently small pairwise disjoint contact neighbourhoods $U_i$
+of $z_i$,
+\[
+ \frac{\Eps_\eps(U_i)}{\eps^{1/k_i}}
+ \longrightarrow \rho(z_i)|a_i|^{-1/k_i}C_{k_i}.
+\]
+Moreover,
+\[
+ \frac{\Eps_\eps(I)}{\eps^{1/K}}
+ \longrightarrow C_K\sum_{i\in M}\rho(z_i)|a_i|^{-1/K}.
+\]
+Consequently the probability measures
+\[
+ \mu_\eps(dx)=\frac{\rho(x)\exp(-r(x)^2/(2\eps^2))}{\Eps_\eps(I)}dx
+\]
+converge weakly to
+\[
+ \sum_{i\in M}
+ \frac{\rho(z_i)|a_i|^{-1/K}}
+ {\sum_{j\in M}\rho(z_j)|a_j|^{-1/K}}\,\delta_{z_i}.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose $\delta_i>0$ so that the closed intervals centred at $z_i$ with
+radius $\delta_i$ lie in $(A,B)$ and their interiors $U_i$ are pairwise
+disjoint. After decreasing $\delta_i$, the local expansion gives
+\begin{equation}\label{eq:coercive}
+ |r(z_i+h)|\geq\frac{|a_i|}{2}|h|^{k_i}\qquad(|h|<\delta_i).
+\end{equation}
+The compact complement of the $U_i$ has no zero of $r$, and hence
+\begin{equation}\label{eq:gap}
+ |r(x)|\geq\eta>0\qquad\left(x\in I\setminus\bigcup_iU_i\right).
+\end{equation}
+
+Fix $i$, abbreviate $k=k_i$, $a=a_i$, $z=z_i$, and put
+$\lambda_\eps=(\eps/|a|)^{1/k}$. The substitution $x=z+\lambda_\eps u$
+gives
+\[
+ \frac{\Eps_\eps(U_i)}{\eps^{1/k}}
+ =|a|^{-1/k}\int_\R f_\eps(u)du,
+\]
+where
+\[
+ f_\eps(u)=\boldsymbol{1}_{\{|u|<\delta_i/\lambda_\eps\}}
+ \rho(z+\lambda_\eps u)
+ \exp\!\left(-\frac{r(z+\lambda_\eps u)^2}{2\eps^2}\right).
+\]
+For fixed $u$, the leading expansion gives
+\[
+ f_\eps(u)\longrightarrow\rho(z)\exp(-|u|^{2k}/2).
+\]
+Writing $R=\max_I\rho$, \eqref{eq:coercive} yields the integrable bound
+\[
+ 0\leq f_\eps(u)\leq R\exp(-|u|^{2k}/8).
+\]
+Dominated convergence proves the first assertion. The stated formula for
+$C_k$ follows by the substitution $v=u^{2k}/2$ on the positive half-axis.
+
+The exterior contribution satisfies
+\[
+ 0\leq\Eps_\eps\left(I\setminus\bigcup_iU_i\right)
+ \leq R(B-A)\exp(-\eta^2/(2\eps^2)),
+\]
+by \eqref{eq:gap}. A contact of order $k_i<K$ has contribution
+$o(\eps^{1/K})$, while every contact in $M$ has the displayed limit at scale
+$\eps^{1/K}$. Summing finitely many terms proves the total-evidence formula.
+
+For a continuous test function $\varphi$, the same argument with multiplier
+$\rho\varphi$ gives
+\[
+ \frac{1}{\eps^{1/K}}\int_I\varphi(x)\rho(x)
+ \exp\!\left(-\frac{r(x)^2}{2\eps^2}\right)dx
+ \longrightarrow
+ C_K\sum_{i\in M}\varphi(z_i)\rho(z_i)|a_i|^{-1/K}.
+\]
+Divide by the positive total-evidence asymptotic to obtain the asserted weak
+convergence.
+\end{proof}
+
+\section{A formally checked calibration}
+
+For $r(x)=x^2(x-1)^4$ and the standard Gaussian prior on the real line, the
+project's Lean development verifies that evidence in a fixed quartic-contact
+cutoff divided by total evidence tends to one. This is a concrete calibration
+of the maximal-order rule, but it is not a formalization of
+Theorem~\ref{thm:selection}. The theorem above has compact support hypotheses;
+the calibration uses a separate Gaussian exterior-tail argument.
+
+\section{Scope and priority boundary}
+
+The theorem is a finite, one-dimensional, compact-contact result. It does not
+prove a general noncompact posterior theorem, a stratified coarea formula, or
+an NSR-S selection theorem. Whether the precise theorem and its assumptions
+are new is reserved for a primary-source, theorem-level audit; this draft does
+not use ``first'' or ``novel'' as a mathematical conclusion.
+
+\end{document}

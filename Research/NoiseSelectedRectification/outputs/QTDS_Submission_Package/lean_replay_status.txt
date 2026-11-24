@@ -1,0 +1,13 @@
+QTDS Online Resource 1 build/replay status — 2026-10-25
+
+Exact candidate archive SHA-256:
+ee2b47cde0587a6319fffcae3b510f1aedbe3e81f7d0b9d92ffc3b6bb927278d
+
+Archive integrity: PASS (`unzip -t` reports no errors).
+Archive contents: 102 members; 95 project-local Lean source modules, one scoped trusted-boundary checker, selected Lake configuration declaring all included modules as roots, pinned manifest/toolchain, module map, README, coverage limits. Every archived file was byte-compared with its standalone source counterpart; no differences.
+
+Clean-source replay: PASS. Extracted this exact ZIP into a fresh directory. Reused the local Lake dependency cache only after independently checking all nine cached Git revisions against the archive's pinned `lake-manifest.json`; every dependency matched exactly (including Mathlib `520045ab14e26149ee970e2e617ca04b09bde5d6`). `lake build` completed successfully: 8,750 jobs. The complete output is retained at `verification/lean_build_replay_20261025.log`.
+
+Scoped trusted-boundary replay: PASS. `lake env lean scripts/QTDSCompanionTrustedBoundary.lean` reports `QTDS Lean companion trusted boundary checked 2369 VPSP declarations`. The checker accepts only `propext`, `Classical.choice`, and `Quot.sound`. Output is retained at `verification/trusted_boundary_replay_20261025.log`.
+
+Scope: this is an isolated build of the selected source closure, not the entire research repository and not formal verification of every manuscript theorem. The limits in the included `COVERAGE_AND_LIMITS.md` still apply. The Lean-workstream owner's independent review and author approval of the exact archive/hash remain required before upload.

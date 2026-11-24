@@ -1,0 +1,56 @@
+{
+  "scanned_tracks": ["R7", "R4", "G1-2", "G2-1", "G2-2"],
+  "blueprints_with_targets": 3,
+  "missing_lean_modules": 3,
+  "candidates": [
+    {
+      "id": "R7-glue-LogTailSection",
+      "blueprint_path": "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/todo/R7_INDEPENDENT_ADVERSARIAL_AUDIT_20260916.md",
+      "target_lean_module": "R7LogTailSectionBridgeAtom.lean",
+      "lean_statement_summary": "Glue R7LogTailCriticalIntegralComparison + R7CriticalTailDecayAtom + R7LogTailScalarIntegrableMovingPhase + R7GeneralMatrixSoftCutoffSpectral into a single Tendsto (escape coordinate total-variation) statement VPSP.R7LogTailSectionBridgeAtom.R7_total_variation_escape.",
+      "predecessor_paths": [
+        "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/R7LogTailCriticalIntegralComparison.lean",
+        "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/R7CriticalTailDecayAtom.lean",
+        "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/R7LogTailScalarIntegrableMovingPhase.lean",
+        "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/R7GeneralMatrixSoftCutoffSpectral.lean"
+      ],
+      "warrant_reason": "R7_HWANG_1980_PRIMARY_THEOREM_COMPARISON_20260916.md non-including verdict is asserted against an R7 object whose Lean atom is not registered; explicit Lean identifier named in audit 1.2."
+    },
+    {
+      "id": "R7-glue-MinSetGeometry",
+      "blueprint_path": "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/todo/R7_INDEPENDENT_ADVERSARIAL_AUDIT_20260916.md",
+      "target_lean_module": "R7MinSetGeometryAtom.lean",
+      "lean_statement_summary": "Prove the R7 minimum set equals {x} × {0} over x ∈ univ and is not compact: VPSP.R7MinSetGeometryAtom.R7_minimum_set_eq_product_univ_zero, exporting ¬IsCompact R7_minimum_set.",
+      "predecessor_paths": [
+        "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/R7CriticalTailDecayAtom.lean",
+        "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/R7LogTailCriticalIntegralComparison.lean"
+      ],
+      "warrant_reason": "R7_PITERBARG_FATALOV_PRIMARY_THEOREM_COMPARISON_20260916.md non-inclusion row on noncompact minimum fibre needs an R7-side positive Lean fact; audit 1.3 names the missing Lean identifier verbatim."
+    },
+    {
+      "id": "R7-glue-LogLogNormalizer",
+      "blueprint_path": "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/todo/R7_INDEPENDENT_ADVERSARIAL_AUDIT_20260916.md",
+      "target_lean_module": "R7LogLogNormalizerAtom.lean",
+      "lean_statement_summary": "Assemble R7LogTailScalarEquation49Normalizer + R7CriticalTailDecayAtom + R7LogTailScalarIntegrableMovingPhase into the critical-regime log-log normalizer Z_eps ~ 2 sqrt(pi) * eps * log(1/eps): VPSP.R7LogLogNormalizerAtom.R7_logLog_normalizer_value.",
+      "predecessor_paths": [
+        "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/R7LogTailScalarIntegrableMovingPhase.lean",
+        "/home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/R7CriticalTailDecayAtom.lean"
+      ],
+      "warrant_reason": "R7_RICHTER_1985_PRIMARY_THEOREM_COMPARISON_20260916.md three-regime tail-exponent transition column is 'not supplied' without a registered log-log normalizer atom; audit 1.4 names the missing Lean identifier verbatim."
+    }
+  ],
+  "excluded": [
+    {"id": "R7-soft-cutoff-bridge-tail-vanish", "reason": "File R7SoftCutoffTailVanishBridge.lean already exists; blueprint SOFT_CUTOFF_EXTERNAL_THEORY_20260917.md §6 plans four additive declarations on top of it, but the module is on disk with at least one existing declaration. Per task spec we only record 'target .lean filename explicitly mentioned but file missing'; this case is additive-lemma plan, not module missing."},
+    {"id": "R7-GeneralMatrixSoftCutoffSpectral", "reason": "File R7GeneralMatrixSoftCutoffSpectral.lean exists on disk. Status flag is 'unregistered in NSRTrustedBoundary.lean' per STATUS_SYNC_20260916.md, which is a trust-boundary registration gap, not a missing .lean file."},
+    {"id": "R7-quartic-repair-declarations", "reason": "Audit R7_NONLINEAR_QUARTIC_SMALL_NOISE_INDEPENDENT_AUDIT_20260915.md names two missing declarations (quarticPhaseMass_pos, tendsto_actualQuarticPhasePositiveBranchCutoff) inside an existing file R7NonlinearQuarticPhaseCutoff.lean; this is declaration drift, not a missing .lean module."},
+    {"id": "R7-convergence-div-suffix", "reason": "R7_CONVERGENCE_EXTERNAL_THEORY_20260917.md names scalarEquation49K_critical_le_truncatedMellinMass_add_four_div vs _no-suffix; both already exist in R7CriticalNormalizerLogBoundsAtom.lean and R7CriticalUniformTailMassAtom.lean. Declaration drift, not module missing."},
+    {"id": "R7-mathlib-tauberian-named", "reason": "R7_MATHLIB_TAUBERIAN_AUDIT_20260917.md is itself the corrective record; it does not name a target NSR .lean module to be written."},
+    {"id": "R4-direct-comparator-candidates", "reason": "R4_READABLE_DIRECT_COMPARATOR_CANDIDATES_20260917.md lists external prior-art sources (Misumi-Pazarbasi, Wong, Neuschel, Olde Daalhuis, Bleistein 1966); none names a target .lean module to be written."},
+    {"id": "R4-all-other", "reason": "All other R4 todo files (R4_COALESCING_CONTACT_*, R4_TWO_CONTACT_*, R4_PRIORITY_*, R4_FINITE_*, R4_DIRECT_*, R4_INDEPENDENT_ADVERSARIAL_AUDIT_20260916.md, R4_CONNOR_CURTIS_FARRELLY_*, R4_BERGLUND_GENTZ_*, R4_BRAS_2022_*, R4_NORMALIZED_LAW_*, R4_HK_*, R4_RICE_*, etc.) cite already-existing .lean modules on disk; no missing module warranted."},
+    {"id": "G1-2-all", "reason": "No G1-2 blueprint names a target .lean filename that does not already exist on disk. The two on-disk G1_2_*.lean files (G1_2_COMMON_PHYSICAL_TUBE_REFINEMENT_COUNTERMODEL_20260915.lean, G1_2_PERIODIC_SECTION_CONTROLLED_REFINEMENT_20260915.lean) match the blueprint references exactly."},
+    {"id": "G2-1-all", "reason": "G2-1 blueprint G2_1_CANONICAL_SLICE_EXACT_ASSEMBLY_EVIDENCE_20260915.md, G2_1_FIXED_SOURCE_WINDOW_BOREL_PULLBACK_FAILURE_20260915.md, G2_1_FIXED_SOURCE_ZERO_FIBRE_CHART_REALIZATION_BLOCKER_20260915.md are audit/blocker records; none names a target .lean filename that does not already exist."},
+    {"id": "G2-2-cross-cell", "reason": "G2_2_CROSS_CELL_BRIDGE_BLUEPRINT_20260917.md describes three target theorem statements (C1, C2, C3) inline; it does NOT bind any of them to a new .lean filename (the existing P2CrossCellPhysicalBaseRedistributionSufficient.lean and P2PeriodicIsolatedCountableCrossCellRedistribution.lean are referenced and on disk). The blueprint is blueprint-only and explicitly states no .lean source has been added. Per task spec ('blueprint 显式提到目标 Lean 模块路径'), no module path is given."},
+    {"id": "G2-2-all-other", "reason": "G2_2_* blueprints reference on-disk modules (P2NSRSEmptySliceDomination, P2NSRSOwnerMultiplicity, P2NSRSActualZeroSlicePhysicalBaseArea, P2NSRSCanonicalSliceTailTransfer, P2NSRSCountablePhysicalBaseAreaAggregation, P2G1_2ENNRealPhysicalTubeReassembly, P2ProductSectionDomination, etc.) that already exist; no missing module warranted."},
+    {"id": "G3-G4-track", "reason": "Task spec rule 5: G3 / G4 tracks remain blocked. Even if missing modules were named, they would be excluded by the rule."}
+  ]
+}

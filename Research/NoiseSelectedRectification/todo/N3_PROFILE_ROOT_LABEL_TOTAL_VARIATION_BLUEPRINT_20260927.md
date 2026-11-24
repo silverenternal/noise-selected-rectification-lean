@@ -1,0 +1,9 @@
+# Profile-class physical root-label total variation
+
+Target: for the same common physical root-box radius `ρ`, let `p_{ε,i}` be the actual Gaussian-prior mass of box `i` divided by the mass of their union. Prove `∑'_i |p_{ε,i} − a_i/A_g| → 0`, where `a_i` is the proven isolated coefficient and `A_g=∑'_i a_i>0`. This is the `ℓ¹` form of total variation convergence for the discrete root label.
+
+Proof atoms: exact physical COV makes `p_{ε,i}` eventually equal to the normalized rescaled mass `x_{ε,i}/Σ_j x_{ε,j}`. The existing countable dominated theorem gives `Σ_j x_{ε,j}→A_g`; hence it is at least `A_g/2` eventually. Pointwise normalized masses tend to `a_i/A_g`. The summable bound `x_{ε,i}≤M_i` then dominates the absolute error by `2M_i/A_g+a_i/A_g`, allowing dominated exchange of the countable sum.
+
+Scope: literal physical root boxes, not canonical selected cells. The result strengthens the already proved weak conditional atomic law and uses no unproved cell matching.
+
+Verified 2026-09-27: `N3ProfileRootLabelTotalVariation20260927.lean` proves `exists_physicalRootLabel_l1_limit` for the actual box masses divided by the actual union mass. The reusable `normalizedSeries_l1_tendsto` proves the summable normalized-array step; `physicalRootLabelConditionalWeight_eq_scaled` supplies the exact physical COV bridge. `exists_joint_rootUnion_atomicBL_and_l1` selects a **single** radius at which this ℓ¹ limit and the previously proved conditional BL law both hold. Focused `lake env lean` exits 0; both final `#print axioms` list only `propext`, `Classical.choice`, and `Quot.sound`. This is total variation on the discrete root-label distribution; it does not claim total variation convergence of the continuous physical posterior to an atomic measure, which would be false at every positive noise level.

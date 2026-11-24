@@ -1,0 +1,5 @@
+# Exact selected principal density and local Gram factor
+
+`N1N2SelectedPrincipalExactGeometry20260927.lean` proves the selected zero-section area density is exactly the inverse-tangent metric Jacobian. On a derived owned tangent ball, the actual zero slice equals the selected Euclidean inverse and its live tangent Jacobian equals that selected area density. Thus the N1 principal integrand is **exactly** selected area density times `gaussianWeight / live normalGram` there; no frozen base coefficient or tangent distortion factor appears.
+
+Using F-side normal-Gram positivity on the owned stratum and continuity, the file shrinks to a positive ball with a derived live Gram floor `c > 0`. It thereby proves the previously caller-supplied local `hprincipal` comparison with explicit `K = 1/c`. This local floor need not be uniform across infinitely many selected cells; the global factor and full physical finite-noise incidence remain open. Focused Lean compilation passed; all five printed theorems use only `propext`, `Classical.choice`, and `Quot.sound`.

@@ -1,0 +1,108 @@
+{
+  "scope": "Fixed prior proportional to uniform[0,1] + sum b_n dirac(a_n); fixed residual identity.",
+  "warning": "Finite arithmetic checks do not prove measure inequalities or asymptotics. Logarithmic output avoids displaying rounded values as exact posterior mass one.",
+  "rows": [
+    {
+      "n": 0,
+      "s": 4,
+      "log_residual_level": -4,
+      "log_fixed_prior_spike_weight": -2.0,
+      "log_noise": -4.346573590279973,
+      "log_selected_mass": -3.0,
+      "residual_over_noise": 1.4142135623730951,
+      "log_competing_over_selected_upper": 0.11074876867552184,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))",
+      "posterior_lower_float_approx": 0.47234107245047435
+    },
+    {
+      "n": 1,
+      "s": 16,
+      "log_residual_level": -16,
+      "log_fixed_prior_spike_weight": -8.0,
+      "log_noise": -17.039720770839917,
+      "log_selected_mass": -12.0,
+      "residual_over_noise": 2.8284271247461903,
+      "log_competing_over_selected_upper": -2.901387636308443,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))",
+      "posterior_lower_float_approx": 0.9479149901234459
+    },
+    {
+      "n": 2,
+      "s": 64,
+      "log_residual_level": -64,
+      "log_fixed_prior_spike_weight": -32.0,
+      "log_noise": -65.73286795139987,
+      "log_selected_mass": -48.0,
+      "residual_over_noise": 5.656854249492381,
+      "log_competing_over_selected_upper": -14.90138771133189,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))",
+      "posterior_lower_float_approx": 0.9999996623945898
+    },
+    {
+      "n": 3,
+      "s": 256,
+      "log_residual_level": -256,
+      "log_fixed_prior_spike_weight": -128.0,
+      "log_noise": -258.4260151319598,
+      "log_selected_mass": -192.0,
+      "residual_over_noise": 11.313708498984761,
+      "log_competing_over_selected_upper": -62.90138771133189,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))"
+    },
+    {
+      "n": 4,
+      "s": 1024,
+      "log_residual_level": -1024,
+      "log_fixed_prior_spike_weight": -512.0,
+      "log_noise": -1027.1191623125198,
+      "log_selected_mass": -768.0,
+      "residual_over_noise": 22.627416997969522,
+      "log_competing_over_selected_upper": -254.9013877113319,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))"
+    },
+    {
+      "n": 5,
+      "s": 4096,
+      "log_residual_level": -4096,
+      "log_fixed_prior_spike_weight": -2048.0,
+      "log_noise": -4099.81230949308,
+      "log_selected_mass": -3072.0,
+      "residual_over_noise": 45.254833995939045,
+      "log_competing_over_selected_upper": -1022.9013877113318,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))"
+    },
+    {
+      "n": 6,
+      "s": 16384,
+      "log_residual_level": -16384,
+      "log_fixed_prior_spike_weight": -8192.0,
+      "log_noise": -16388.50545667364,
+      "log_selected_mass": -12288.0,
+      "residual_over_noise": 90.50966799187809,
+      "log_competing_over_selected_upper": -4094.901387711332,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))"
+    },
+    {
+      "n": 7,
+      "s": 65536,
+      "log_residual_level": -65536,
+      "log_fixed_prior_spike_weight": -32768.0,
+      "log_noise": -65541.1986038542,
+      "log_selected_mass": -49152.0,
+      "residual_over_noise": 181.01933598375618,
+      "log_competing_over_selected_upper": -16382.901387711332,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))"
+    },
+    {
+      "n": 8,
+      "s": 262144,
+      "log_residual_level": -262144,
+      "log_fixed_prior_spike_weight": -131072.0,
+      "log_noise": -262149.89175103477,
+      "log_selected_mass": -196608.0,
+      "residual_over_noise": 362.03867196751236,
+      "log_competing_over_selected_upper": -65534.90138771133,
+      "posterior_lower_formula": "1 / (1 + exp(log_competing_over_selected_upper))"
+    }
+  ]
+}

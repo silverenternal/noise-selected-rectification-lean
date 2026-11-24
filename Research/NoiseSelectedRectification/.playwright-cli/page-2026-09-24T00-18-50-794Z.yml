@@ -1,0 +1,310 @@
+- generic:
+  - generic:
+    - list [ref=f4e1]:
+      - listitem [ref=f4e2]:
+        - link "MSC2010 database" [ref=f4e5] [cursor=pointer]:
+          - /url: msc2010.html
+      - listitem [ref=f4e6]:
+        - link "MSC2020 database" [ref=f4e9] [cursor=pointer]:
+          - /url: msc2020.html
+      - listitem [ref=f4e10]:
+        - link "How to use the MSC" [ref=f4e13] [cursor=pointer]:
+          - /url: useMSC.html
+    - generic [ref=f4e14]:
+      - generic [ref=f4e19]:
+        - generic:
+          - generic [ref=f4e20]:
+            - heading "Browse Classification" [level=3] [ref=f4e21]
+            - generic [ref=f4e22]: Select a 2 digit classification
+            - combobox [ref=f4e23]:
+              - option "Select a Mathematics subject classification"
+              - option "00 General and overarching topics; collections"
+              - option "01 History and biography"
+              - option "03 Mathematical logic and foundations"
+              - option "05 Combinatorics"
+              - option "06 Order, lattices, ordered algebraic structures"
+              - option "08 General algebraic systems"
+              - option "11 Number theory"
+              - option "12 Field theory and polynomials"
+              - option "13 Commutative algebra"
+              - option "14 Algebraic geometry"
+              - option "15 Linear and multilinear algebra; matrix theory"
+              - option "16 Associative rings and algebras"
+              - option "17 Nonassociative rings and algebras"
+              - option "18 Category theory; homological algebra"
+              - option "19 $K$-theory"
+              - option "20 Group theory and generalizations"
+              - option "22 Topological groups, Lie groups"
+              - option "26 Real functions"
+              - option "28 Measure and integration"
+              - option "30 Functions of a complex variable"
+              - option "31 Potential theory"
+              - option "32 Several complex variables and analytic spaces"
+              - option "33 Special functions (33-XX deals with the properties of functions as functions)"
+              - option "34 Ordinary differential equations"
+              - option "35 Partial differential equations"
+              - option "37 Dynamical systems and ergodic theory" [selected]
+              - option "39 Difference and functional equations"
+              - option "40 Sequences, series, summability"
+              - option "41 Approximations and expansions"
+              - option "42 Harmonic analysis on Euclidean spaces"
+              - option "43 Abstract harmonic analysis"
+              - option "44 Integral transforms, operational calculus"
+              - option "45 Integral equations"
+              - option "46 Functional analysis"
+              - option "47 Operator theory"
+              - option "49 Calculus of variations and optimal control; optimization"
+              - option "51 Geometry"
+              - option "52 Convex and discrete geometry"
+              - option "53 Differential geometry"
+              - option "54 General topology"
+              - option "55 Algebraic topology"
+              - option "57 Manifolds and cell complexes"
+              - option "58 Global analysis, analysis on manifolds"
+              - option "60 Probability theory and stochastic processes"
+              - option "62 Statistics"
+              - option "65 Numerical analysis"
+              - option "68 Computer science"
+              - option "70 Mechanics of particles and systems"
+              - option "74 Mechanics of deformable solids"
+              - option "76 Fluid mechanics"
+              - option "78 Optics, electromagnetic theory"
+              - option "80 Classical thermodynamics, heat transfer"
+              - option "81 Quantum theory"
+              - option "82 Statistical mechanics, structure of matter"
+              - option "83 Relativity and gravitational theory"
+              - option "85 Astronomy and astrophysics"
+              - option "86 Geophysics"
+              - option "90 Operations research, mathematical programming"
+              - option "91 Game theory, economics, finance, and other social and behavioral sciences"
+              - option "92 Biology and other natural sciences"
+              - option "93 Systems theory; control"
+              - option "94 Information and communication theory, circuits"
+              - option "97 Mathematics education"
+          - generic [ref=f4e24]:
+            - heading "Search Classifications" [level=3] [ref=f4e25]
+            - generic [ref=f4e26]: Enter a keyword, phrase or a 2-, 3-, or 5-digit classification
+            - textbox [active] [ref=f4e27]
+            - button "Search" [ref=f4e29]
+        - generic [ref=f4e30]:
+          - button "Clear" [ref=f4e32]
+          - generic [ref=f4e33]:
+            - text: <
+            - link "37Bxx" [ref=f4e34] [cursor=pointer]:
+              - /url: msc2020.html?t=37Bxx&btn=Current
+            - text: "|"
+            - link "37-XX" [ref=f4e35] [cursor=pointer]:
+              - /url: msc2020.html?t=37-XX&btn=Current
+            - text: "|"
+            - link "37Dxx" [ref=f4e36] [cursor=pointer]:
+              - /url: msc2020.html?t=37Dxx&btn=Current
+            - text: ">"
+          - table [ref=f4e37]:
+            - rowgroup [ref=f4e38]:
+              - row [ref=f4e39]:
+                - cell [ref=f4e40]:
+                  - link "37-XX" [ref=f4e41] [cursor=pointer]:
+                    - /url: msc2020.html?t=37-XX&btn=Current
+                - cell [ref=f4e42]
+                - cell [ref=f4e43]
+                - cell [ref=f4e44]:
+                  - generic [ref=f4e45]:
+                    - text: Dynamical systems and ergodic theory [See also
+                    - link "26A18" [ref=f4e46] [cursor=pointer]:
+                      - /url: msc2020.html?t=26A18&btn=Current
+                    - text: ","
+                    - link "28Dxx" [ref=f4e47] [cursor=pointer]:
+                      - /url: msc2020.html?t=28Dxx&btn=Current
+                    - text: ","
+                    - link "34Cxx" [ref=f4e48] [cursor=pointer]:
+                      - /url: msc2020.html?t=34Cxx&btn=Current
+                    - text: ","
+                    - link "34Dxx" [ref=f4e49] [cursor=pointer]:
+                      - /url: msc2020.html?t=34Dxx&btn=Current
+                    - text: ","
+                    - link "35Bxx" [ref=f4e50] [cursor=pointer]:
+                      - /url: msc2020.html?t=35Bxx&btn=Current
+                    - text: ","
+                    - link "46Lxx" [ref=f4e51] [cursor=pointer]:
+                      - /url: msc2020.html?t=46Lxx&btn=Current
+                    - text: ","
+                    - link "58Jxx" [ref=f4e52] [cursor=pointer]:
+                      - /url: msc2020.html?t=58Jxx&btn=Current
+                    - text: ","
+                    - link "70-XX" [ref=f4e53] [cursor=pointer]:
+                      - /url: msc2020.html?t=70-XX&btn=Current
+                    - text: "]"
+              - row [ref=f4e54]:
+                - cell [ref=f4e55]
+                - cell [ref=f4e56]:
+                  - link "37Cxx" [ref=f4e57] [cursor=pointer]:
+                    - /url: msc2020.html?t=37Cxx&btn=Current
+                - cell [ref=f4e58]
+                - cell [ref=f4e59]:
+                  - text: "Smooth dynamical systems: general theory [See also"
+                  - link "34Cxx" [ref=f4e60] [cursor=pointer]:
+                    - /url: msc2020.html?t=34Cxx&btn=Current
+                  - text: ","
+                  - link "34Dxx" [ref=f4e61] [cursor=pointer]:
+                    - /url: msc2020.html?t=34Dxx&btn=Current
+                  - text: "]"
+              - row [ref=f4e62]:
+                - cell [ref=f4e63]
+                - cell [ref=f4e64]
+                - cell "37C05" [ref=f4e65]
+                - cell "Dynamical systems involving smooth mappings and diffeomorphisms" [ref=f4e66]
+              - row [ref=f4e67]:
+                - cell [ref=f4e68]
+                - cell [ref=f4e69]
+                - cell "37C10" [ref=f4e70]
+                - cell "Dynamics induced by flows and semiflows" [ref=f4e71]
+              - row [ref=f4e72]:
+                - cell [ref=f4e73]
+                - cell [ref=f4e74]
+                - cell "37C15" [ref=f4e75]
+                - cell "Topological and differentiable equivalence, conjugacy, moduli, classification of dynamical systems" [ref=f4e76]
+              - row [ref=f4e77]:
+                - cell [ref=f4e78]
+                - cell [ref=f4e79]
+                - cell "37C20" [ref=f4e80]
+                - cell "Generic properties, structural stability of dynamical systems" [ref=f4e81]
+              - row [ref=f4e82]:
+                - cell [ref=f4e83]
+                - cell [ref=f4e84]
+                - cell "37C25" [ref=f4e85]
+                - cell "Fixed points and periodic points of dynamical systems; fixed-point index theory; local dynamics" [ref=f4e86]
+              - row [ref=f4e87]:
+                - cell [ref=f4e88]
+                - cell [ref=f4e89]
+                - cell "37C27" [ref=f4e90]
+                - cell "Periodic orbits of vector fields and flows" [ref=f4e91]
+              - row [ref=f4e92]:
+                - cell [ref=f4e93]
+                - cell [ref=f4e94]
+                - cell "37C29" [ref=f4e95]
+                - cell "Homoclinic and heteroclinic orbits for dynamical systems" [ref=f4e96]
+              - row [ref=f4e97]:
+                - cell [ref=f4e98]
+                - cell [ref=f4e99]
+                - cell "37C30" [ref=f4e100]
+                - cell "Functional analytic techniques in dynamical systems; zeta functions, (Ruelle-Frobenius) transfer operators, etc." [ref=f4e101]
+              - row [ref=f4e102]:
+                - cell [ref=f4e103]
+                - cell [ref=f4e104]
+                - cell "37C35" [ref=f4e105]
+                - cell "Orbit growth in dynamical systems" [ref=f4e106]
+              - row [ref=f4e107]:
+                - cell [ref=f4e108]
+                - cell [ref=f4e109]
+                - cell "37C40" [ref=f4e110]
+                - cell [ref=f4e111]:
+                  - text: Smooth ergodic theory, invariant measures for smooth dynamical systems [See also
+                  - link "37Dxx" [ref=f4e112] [cursor=pointer]:
+                    - /url: msc2020.html?t=37Dxx&btn=Current
+                  - text: "]"
+              - row [ref=f4e113]:
+                - cell [ref=f4e114]
+                - cell [ref=f4e115]
+                - cell "37C45" [ref=f4e116]
+                - cell "Dimension theory of smooth dynamical systems" [ref=f4e117]
+              - row [ref=f4e118]:
+                - cell [ref=f4e119]
+                - cell [ref=f4e120]
+                - cell "37C50" [ref=f4e121]
+                - cell "Approximate trajectories (pseudotrajectories, shadowing, etc.) in smooth dynamics" [ref=f4e122]
+              - row [ref=f4e123]:
+                - cell [ref=f4e124]
+                - cell [ref=f4e125]
+                - cell "37C55" [ref=f4e126]
+                - cell "Periodic and quasi-periodic flows and diffeomorphisms" [ref=f4e127]
+              - row [ref=f4e128]:
+                - cell [ref=f4e129]
+                - cell [ref=f4e130]
+                - cell "37C60" [ref=f4e131]
+                - cell "Nonautonomous smooth dynamical systems" [ref=f4e132]
+              - row [ref=f4e133]:
+                - cell [ref=f4e134]
+                - cell [ref=f4e135]
+                - cell "37C65" [ref=f4e136]
+                - cell "Monotone flows as dynamical systems" [ref=f4e137]
+              - row [ref=f4e138]:
+                - cell [ref=f4e139]
+                - cell [ref=f4e140]
+                - cell "37C70" [ref=f4e141]
+                - cell "Attractors and repellers of smooth dynamical systems and their topological structure" [ref=f4e142]
+              - row [ref=f4e143]:
+                - cell [ref=f4e144]
+                - cell [ref=f4e145]
+                - cell "37C75" [ref=f4e146]
+                - cell "Stability theory for smooth dynamical systems" [ref=f4e147]
+              - row [ref=f4e148]:
+                - cell [ref=f4e149]
+                - cell [ref=f4e150]
+                - cell "37C79" [ref=f4e151]
+                - cell [ref=f4e152]:
+                  - text: Symmetries and invariants of dynamical systems [See also
+                  - link "34C14" [ref=f4e153] [cursor=pointer]:
+                    - /url: msc2020.html?t=34C14&btn=Current
+                  - text: ","
+                  - link "34K04" [ref=f4e154] [cursor=pointer]:
+                    - /url: msc2020.html?t=34K04&btn=Current
+                  - text: "]"
+              - row [ref=f4e155]:
+                - cell [ref=f4e156]
+                - cell [ref=f4e157]
+                - cell "37C81" [ref=f4e158]
+                - cell "Equivariant dynamical systems" [ref=f4e159]
+              - row [ref=f4e160]:
+                - cell [ref=f4e161]
+                - cell [ref=f4e162]
+                - cell "37C83" [ref=f4e163]
+                - cell "Dynamical systems with singularities (billiards, etc.)" [ref=f4e164]
+              - row [ref=f4e165]:
+                - cell [ref=f4e166]
+                - cell [ref=f4e167]
+                - cell "37C85" [ref=f4e168]
+                - cell [ref=f4e169]:
+                  - text: "Dynamics induced by group actions other than $\\mathbb{Z}$ and $\\mathbb{R}$ , and $\\mathbb{C}$ [See mainly"
+                  - link "22Fxx" [ref=f4e170] [cursor=pointer]:
+                    - /url: msc2020.html?t=22Fxx&btn=Current
+                  - text: ", and also"
+                  - link "32M25" [ref=f4e171] [cursor=pointer]:
+                    - /url: msc2020.html?t=32M25&btn=Current
+                  - text: ","
+                  - link "57R30" [ref=f4e172] [cursor=pointer]:
+                    - /url: msc2020.html?t=57R30&btn=Current
+                  - text: ","
+                  - link "57Sxx" [ref=f4e173] [cursor=pointer]:
+                    - /url: msc2020.html?t=57Sxx&btn=Current
+                  - text: "]"
+              - row [ref=f4e174]:
+                - cell [ref=f4e175]
+                - cell [ref=f4e176]
+                - cell "37C86" [ref=f4e177]
+                - cell "Foliations generated by dynamical systems" [ref=f4e178]
+              - row [ref=f4e179]:
+                - cell [ref=f4e180]
+                - cell [ref=f4e181]
+                - cell "37C99" [ref=f4e182]
+                - cell "None of the above, but in this section" [ref=f4e183]
+          - button "Clear" [ref=f4e185]
+          - generic [ref=f4e186]:
+            - text: <
+            - link "37Bxx" [ref=f4e187] [cursor=pointer]:
+              - /url: msc2020.html?t=37Bxx&btn=Current
+            - text: "|"
+            - link "37-XX" [ref=f4e188] [cursor=pointer]:
+              - /url: msc2020.html?t=37-XX&btn=Current
+            - text: "|"
+            - link "37Dxx" [ref=f4e189] [cursor=pointer]:
+              - /url: msc2020.html?t=37Dxx&btn=Current
+            - text: ">"
+      - generic [ref=f4e193]:
+        - link "© Copyright 2026, American Mathematical Society" [ref=f4e194] [cursor=pointer]:
+          - /url: http://www.ams.org/ams/copyright.html
+        - link "Privacy Statement" [ref=f4e195] [cursor=pointer]:
+          - /url: http://www.ams.org/ams/privacy.html
+      - generic [ref=f4e196]:
+        - link "American Mathematical Society":
+          - /url: http://www.ams.org
+          - img "American Mathematical Society" [ref=f4e197] [cursor=pointer]

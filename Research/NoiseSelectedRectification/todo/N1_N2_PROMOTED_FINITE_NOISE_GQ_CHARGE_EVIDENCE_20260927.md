@@ -1,0 +1,11 @@
+# Conditional finite-noise normal rectangle charge on one promoted cell
+
+`N1N2PromotedFiniteNoiseGqCharge20260927.lean` proves `promoted_compact_normalMass_le_selected_cellGq`. Its left side is the N1 `finiteNoiseCellMass` on a compact part of the **original promoted cell's selected zero-normal section**, not the entire actual selected physical cell likelihood. It combines the energy-safe integrated normal rectangle bound with the existing same-cell selected zero-section Gaussian-area to intrinsic `G_q` comparison.
+
+The theorem explicitly requires a valid energy-safe inverse rectangle; selected-section stratum ownership; a finite uniform integrated normal multiplier `C`; a pointwise principal-density comparison with the live selected Gaussian area density by finite `K`; and a same-cell `normalGram ≤ D` upper bound. Under these displayed assumptions, the finite-noise rectangle mass is at most `C*K*D` times that cell's intrinsic `G_q` integral. The remaining source/image incidence needed to cover the full actual selected finite-noise cell, and the uniform/summable versions of the geometric bounds, are **not** proved here.
+
+The same file proves `promoted_compact_tangent_remainder_contains_zero`: if the actual selected zero-normal section has a point outside the chosen compact tangent ball, the remainder of the promoted physical cell after removing that compact selected image contains a literal residual-zero point. Therefore a positive residual gap cannot suppress that remainder; tangent-tail control or further local charts are needed. It does not assert that such a point exists for every cell.
+
+`tsum_promoted_physical_finiteNoiseMass_le_ownerGq` gives the exact countable reassembly inequality for normalized **actual physical** promoted-cell likelihoods, provided a per-cell physical-to-selected-zero-charge comparison is supplied. The theorem bounds their `ENNReal` sum by `C*K*D` times the sum of intrinsic owner-stratum `G_q` masses. It does not prove the per-cell comparison, finiteness of the factors, or finiteness of that `G_q` sum; finite summability is therefore conditional on additional displayed or downstream inputs.
+
+Focused Lean compilation passed; all three printed theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`.

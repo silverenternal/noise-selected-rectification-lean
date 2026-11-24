@@ -1,0 +1,16 @@
+HTTP/2 200 
+content-type: application/json
+content-length: 334
+date: Sun, 13 Sep 2026 07:06:04 GMT
+x-amzn-remapped-date: Sun, 13 Sep 2026 07:06:04 GMT
+x-amzn-requestid: 2d37b42b-6800-4cda-a3b0-b59b7b3b027b
+access-control-allow-origin: *
+x-amzn-remapped-content-length: 334
+x-amzn-remapped-connection: keep-alive
+x-amz-apigw-id: DoC2lFi7PHcEHow=
+x-amzn-remapped-server: gunicorn
+x-cache: Miss from cloudfront
+via: 1.1 9a42545af7c0e831606287d59d6ced80.cloudfront.net (CloudFront)
+x-amz-cf-pop: HKG61-P1
+x-amz-cf-id: WFvCC8rp7UqH776mn4XG_v8Fw3tYP_r-llJNJPAIte2no63dfpPdZw==
+

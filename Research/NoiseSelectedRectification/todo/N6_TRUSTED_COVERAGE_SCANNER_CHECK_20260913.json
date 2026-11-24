@@ -1,0 +1,20 @@
+[
+  {
+    "fixture": "existing cited source without import",
+    "exit_code": 1,
+    "expected_observed": true,
+    "output": "NSR audit coverage failed: missing=[], uncovered=['Research/NoiseSelectedRectification/Example.lean']"
+  },
+  {
+    "fixture": "cited and imported source",
+    "exit_code": 0,
+    "expected_observed": true,
+    "output": "NSR audit coverage: 1 cited Lean sources, 2 local sources in import closure, 0 missing, 0 uncovered"
+  },
+  {
+    "fixture": "missing cited source",
+    "exit_code": 1,
+    "expected_observed": true,
+    "output": "NSR audit coverage failed: missing=['Example.lean'], uncovered=[]"
+  }
+]

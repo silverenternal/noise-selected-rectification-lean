@@ -1,0 +1,754 @@
+- generic [ref=e1]:
+  - dialog [ref=e2]:
+    - generic [ref=e4]:
+      - heading "Your privacy, your choice" [level=2] [ref=e6]
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+        - paragraph [ref=e10]: By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+        - paragraph [ref=e11]:
+          - text: See our
+          - link "privacy policy" [ref=e12] [cursor=pointer]:
+            - /url: https://link.springer.com/privacystatement
+          - text: for more information on the use of your personal data.
+        - paragraph [ref=e13]:
+          - button "Manage preferences" [ref=e14] [cursor=pointer]
+          - text: for further information and to change your choices.
+      - generic [ref=e15]:
+        - button "Accept all cookies" [ref=e16] [cursor=pointer]
+        - button "Reject optional cookies" [ref=e17] [cursor=pointer]
+  - link "Skip to main content" [ref=e20] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e21]:
+    - generic [ref=e22]:
+      - link [ref=e24] [cursor=pointer]:
+        - /url: https://link.springer.com
+        - img "Springer Nature Link" [ref=e25]
+      - link "Log in" [ref=e26] [cursor=pointer]:
+        - /url: https://idp.springer.com/auth/personal/springernature?redirect_uri=https://link.springer.com/article/10.1007/s12346-025-01339-2
+    - navigation "Site" [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - link "Find a journal" [ref=e30] [cursor=pointer]:
+            - /url: https://link.springer.com/journals/
+          - link "Publish with us" [ref=e31] [cursor=pointer]:
+            - /url: https://www.springernature.com/gp/authors
+          - link "Track your research" [ref=e32] [cursor=pointer]:
+            - /url: https://link.springernature.com/home/
+        - generic [ref=e33]:
+          - button "Search" [ref=e35] [cursor=pointer]
+          - generic [ref=e38]:
+            - link "Saved research" [ref=e40] [cursor=pointer]:
+              - /url: /saved-research
+            - link "Cart" [ref=e44] [cursor=pointer]:
+              - /url: https://order.springer.com/public/cart
+  - article [ref=e47]:
+    - region "About this article" [ref=e48]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - navigation "breadcrumbs" [ref=e52]:
+            - list [ref=e53]:
+              - listitem [ref=e54]:
+                - link "Home" [ref=e55] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e58]:
+                - link "Qualitative Theory of Dynamical Systems" [ref=e59] [cursor=pointer]:
+                  - /url: /journal/12346
+              - listitem [ref=e62]: Article
+          - heading "Topological Pressure of Non-Autonomous Iterated Function Systems for Non-Compact Sets" [level=1] [ref=e63]
+          - list [ref=e64]:
+            - listitem [ref=e65]:
+              - text: "Published:"
+              - time [ref=e66]: 10 July 2025
+          - list [ref=e67]:
+            - listitem [ref=e68]: Volume 24, article number 178 (2025)
+            - listitem [ref=e69]:
+              - link "Cite this article" [ref=e70] [cursor=pointer]:
+                - /url: "#citeas"
+          - link "Save article" [ref=e74] [cursor=pointer]:
+            - /url: /article/10.1007/s12346-025-01339-2/save-research?_csrf=0BkoErqBlBA8Iqp_nzr84S8ghhHArGEy
+        - generic [ref=e77]:
+          - link "Qualitative Theory of Dynamical Systems" [ref=e78] [cursor=pointer]:
+            - /url: /journal/12346
+          - link "Aims and scope" [ref=e81] [cursor=pointer]:
+            - /url: /journal/12346/aims-and-scope
+          - link "Submit manuscript" [ref=e84] [cursor=pointer]:
+            - /url: https://submission.nature.com/new-submission/12346/3
+    - generic [ref=e87]:
+      - main [ref=e88]:
+        - generic [ref=e90]:
+          - list [ref=e91]:
+            - listitem [ref=e92]:
+              - link "Zhongxuan Yang" [ref=e93] [cursor=pointer]:
+                - /url: "#auth-Zhongxuan-Yang-Aff1"
+              - text: "&"
+            - listitem [ref=e96]:
+              - link "Xiaojun Huang" [ref=e97] [cursor=pointer]:
+                - /url: "#auth-Xiaojun-Huang-Aff1"
+          - list [ref=e99]:
+            - listitem [ref=e100]:
+              - paragraph [ref=e101]: 236 Accesses
+            - listitem [ref=e104]:
+              - paragraph [ref=e105]: 6 Citations
+            - listitem [ref=e108]:
+              - paragraph [ref=e109]:
+                - link "Explore all metrics" [ref=e110] [cursor=pointer]:
+                  - /url: /article/10.1007/s12346-025-01339-2/metrics
+        - generic [ref=e113]:
+          - region [ref=e114]:
+            - generic [ref=e115]:
+              - heading "Abstract" [level=2] [ref=e116]
+              - paragraph [ref=e118]: In this manuscript, we introduce the topological pressure and the capacity topological pressure of non-autonomous iterated function systems via the Carathéodory–Pesin structure. Some properties of these pressures are established. Subsequently, we discuss the relationship between the upper capacity topological pressure of a skew-product transformation and a non-autonomous iterated function system for an arbitrary subset. Finally, we give lower and upper estimates of the topological pressure of non-autonomous iterated function systems using local pressure.
+          - paragraph [ref=e120]:
+            - text: This is a preview of subscription content,
+            - link "log in via an institution" [ref=e123] [cursor=pointer]:
+              - /url: //wayf.springernature.com?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs12346-025-01339-2
+            - text: to check access.
+          - region [ref=e126]:
+            - heading "Similar content being viewed by others" [level=3] [ref=e127]
+            - generic [ref=e128]:
+              - article [ref=e130]:
+                - generic [ref=e132]:
+                  - heading [level=3] [ref=e133]:
+                    - link "Topological Pressures of a Factor Map for Nonautonomous Iterated Function Systems" [ref=e134] [cursor=pointer]:
+                      - /url: https://link.springer.com/article/10.1007/s12346-025-01427-3?fromPaywallRec=true
+                  - generic [ref=e135]: Article 12 December 2025
+              - article [ref=e137]:
+                - generic [ref=e139]:
+                  - heading [level=3] [ref=e140]:
+                    - link "Topological Pressure of Free Semigroup Actions for Non-Compact Sets and Bowen’s Equation, I" [ref=e141] [cursor=pointer]:
+                      - /url: https://link.springer.com/article/10.1007/s10884-021-09983-3?fromPaywallRec=true
+                  - generic [ref=e142]: Article 22 March 2021
+              - article [ref=e144]:
+                - generic [ref=e146]:
+                  - heading [level=3] [ref=e147]:
+                    - link "Variational Principle for Topological Pressure on Subsets of Non-autonomous Dynamical Systems" [ref=e148] [cursor=pointer]:
+                      - /url: https://link.springer.com/article/10.1007/s40840-024-01656-w?fromPaywallRec=true
+                  - generic [ref=e149]: Article 21 February 2024
+          - region [ref=e150]:
+            - heading "Explore related subjects" [level=3] [ref=e151]
+            - generic [ref=e152]: Discover the latest articles, books and news in related subjects, suggested using machine learning.
+            - list [ref=e153]:
+              - listitem [ref=e154]:
+                - link "Functions of a Complex Variable" [ref=e155] [cursor=pointer]:
+                  - /url: /subjects/functions-of-a-complex-variable
+              - listitem [ref=e156]:
+                - link "Real Functions" [ref=e157] [cursor=pointer]:
+                  - /url: /subjects/real-functions
+              - listitem [ref=e158]:
+                - link "Set Theory" [ref=e159] [cursor=pointer]:
+                  - /url: /subjects/set-theory
+              - listitem [ref=e160]:
+                - link "Functional Analysis" [ref=e161] [cursor=pointer]:
+                  - /url: /subjects/functional-analysis
+              - listitem [ref=e162]:
+                - link "Algebraic Topology" [ref=e163] [cursor=pointer]:
+                  - /url: /subjects/algebraic-topology
+              - listitem [ref=e164]:
+                - link "Topology" [ref=e165] [cursor=pointer]:
+                  - /url: /subjects/topology
+              - listitem [ref=e166]:
+                - link "Dynamical Systems and Ergodic Theory" [ref=e167] [cursor=pointer]:
+                  - /url: /subjects/dynamical-systems-and-ergodic-theory
+          - generic [ref=e169]:
+            - heading "Data Availability" [level=2] [ref=e170]
+            - paragraph [ref=e172]: Data sharing not applicable to this article as no datasets were generated or analysed during the current study.
+          - region [ref=e174]:
+            - generic [ref=e175]:
+              - heading "References" [level=2] [ref=e176]
+              - generic [ref=e178]:
+                - list [ref=e179]:
+                  - listitem [ref=e180]:
+                    - text: "1."
+                    - paragraph [ref=e181]: "Adler, R.L., Konheim, A.G., McAndrew, M.H.: Topological entropy. Trans. Am. Math. Soc. 114(2), 309–319 (1965)"
+                    - paragraph [ref=e182]:
+                      - link "Article reference 1" [ref=e183] [cursor=pointer]:
+                        - /url: https://doi.org/10.1090%2FS0002-9947-1965-0175106-9
+                        - text: Article
+                      - link "MathSciNet reference 1" [ref=e184] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=175106
+                        - text: MathSciNet
+                      - link "Google Scholar reference 1" [ref=e185] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Topological%20entropy&journal=Trans.%20Am.%20Math.%20Soc.&doi=10.1090%2FS0002-9947-1965-0175106-9&volume=114&issue=2&pages=309-319&publication_year=1965&author=Adler%2CRL&author=Konheim%2CAG&author=McAndrew%2CMH
+                        - text: Google Scholar
+                  - listitem [ref=e186]:
+                    - text: "2."
+                    - paragraph [ref=e187]: "Barreira, L.M.: A non-additive thermodynamic formalism and applications to dimension theory of hyperbolic dynamical systems. Ergodic Theory Dynam. Systems 16(5), 871–927 (1996)"
+                    - paragraph [ref=e188]:
+                      - link "Article reference 2" [ref=e189] [cursor=pointer]:
+                        - /url: https://doi.org/10.1017%2FS0143385700010117
+                        - text: Article
+                      - link "MathSciNet reference 2" [ref=e190] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1417767
+                        - text: MathSciNet
+                      - link "Google Scholar reference 2" [ref=e191] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=A%20non-additive%20thermodynamic%20formalism%20and%20applications%20to%20dimension%20theory%20of%20hyperbolic%20dynamical%20systems&journal=Ergodic%20Theory%20Dynam.%20Systems&doi=10.1017%2FS0143385700010117&volume=16&issue=5&pages=871-927&publication_year=1996&author=Barreira%2CLM
+                        - text: Google Scholar
+                  - listitem [ref=e192]:
+                    - text: "3."
+                    - paragraph [ref=e193]: "Biś, A.: Topological and measure-theoretical entropies of nonautonomous dynamical systems. J. Dyn. Diff. Equat. 30, 273–285 (2018)"
+                    - paragraph [ref=e194]:
+                      - link "Article reference 3" [ref=e195] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/s10884-016-9554-2
+                        - text: Article
+                      - link "MathSciNet reference 3" [ref=e196] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3770303
+                        - text: MathSciNet
+                      - link "Google Scholar reference 3" [ref=e197] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Topological%20and%20measure-theoretical%20entropies%20of%20nonautonomous%20dynamical%20systems&journal=J.%20Dyn.%20Diff.%20Equat.&doi=10.1007%2Fs10884-016-9554-2&volume=30&pages=273-285&publication_year=2018&author=Bi%C5%9B%2CA
+                        - text: Google Scholar
+                  - listitem [ref=e198]:
+                    - text: "4."
+                    - paragraph [ref=e199]: "Biś, A., Mihailescu, E.: Inverse pressure for finitely generated semigroups. Nonlinear Anal. 222, 112942 (2022)"
+                    - paragraph [ref=e200]:
+                      - link "Article reference 4" [ref=e201] [cursor=pointer]:
+                        - /url: https://doi.org/10.1016%2Fj.na.2022.112942
+                        - text: Article
+                      - link "MathSciNet reference 4" [ref=e202] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=4423062
+                        - text: MathSciNet
+                      - link "Google Scholar reference 4" [ref=e203] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Inverse%20pressure%20for%20finitely%20generated%20semigroups&journal=Nonlinear%20Anal.&doi=10.1016%2Fj.na.2022.112942&volume=222&publication_year=2022&author=Bi%C5%9B%2CA&author=Mihailescu%2CE
+                        - text: Google Scholar
+                  - listitem [ref=e204]:
+                    - text: "5."
+                    - paragraph [ref=e205]: "Bowen, R.: Entropy for group endomorphisms and homogeneous spaces. Trans. Am. Math. Soc. 153, 401–414 (1971)"
+                    - paragraph [ref=e206]:
+                      - link "Article reference 5" [ref=e207] [cursor=pointer]:
+                        - /url: https://doi.org/10.1090%2FS0002-9947-1971-0274707-X
+                        - text: Article
+                      - link "MathSciNet reference 5" [ref=e208] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=274707
+                        - text: MathSciNet
+                      - link "Google Scholar reference 5" [ref=e209] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Entropy%20for%20group%20endomorphisms%20and%20homogeneous%20spaces&journal=Trans.%20Am.%20Math.%20Soc.&doi=10.1090%2FS0002-9947-1971-0274707-X&volume=153&pages=401-414&publication_year=1971&author=Bowen%2CR
+                        - text: Google Scholar
+                  - listitem [ref=e210]:
+                    - text: "6."
+                    - paragraph [ref=e211]: "Bowen, R.: Topological entropy for noncompact sets. Trans. Am. Math. Soc. 184, 125–136 (1973)"
+                    - paragraph [ref=e212]:
+                      - link "Article reference 6" [ref=e213] [cursor=pointer]:
+                        - /url: https://doi.org/10.1090%2FS0002-9947-1973-0338317-X
+                        - text: Article
+                      - link "MathSciNet reference 6" [ref=e214] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=338317
+                        - text: MathSciNet
+                      - link "Google Scholar reference 6" [ref=e215] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Topological%20entropy%20for%20noncompact%20sets&journal=Trans.%20Am.%20Math.%20Soc.&doi=10.1090%2FS0002-9947-1973-0338317-X&volume=184&pages=125-136&publication_year=1973&author=Bowen%2CR
+                        - text: Google Scholar
+                  - listitem [ref=e216]:
+                    - text: "7."
+                    - paragraph [ref=e217]: "Brin, M., Katok, A.: On local entropy. Geometric Dynamics, pages 30–38, (1983)"
+                  - listitem [ref=e218]:
+                    - text: "8."
+                    - paragraph [ref=e219]: "Bufetov, A.: Topological entropy of free semigroup actions and skew-product transformations. Journal of dynamical and control systems 5, 137–143 (1999)"
+                    - paragraph [ref=e220]:
+                      - link "Article reference 8" [ref=e221] [cursor=pointer]:
+                        - /url: https://doi.org/10.1023%2FA%3A1021796818247
+                        - text: Article
+                      - link "MathSciNet reference 8" [ref=e222] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1681003
+                        - text: MathSciNet
+                      - link "Google Scholar reference 8" [ref=e223] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Topological%20entropy%20of%20free%20semigroup%20actions%20and%20skew-product%20transformations&journal=Journal%20of%20dynamical%20and%20control%20systems&doi=10.1023%2FA%3A1021796818247&volume=5&pages=137-143&publication_year=1999&author=Bufetov%2CA
+                        - text: Google Scholar
+                  - listitem [ref=e224]:
+                    - text: "9."
+                    - paragraph [ref=e225]: "Climenhaga, V.A.: Thermodynamic formalism and multifractal analysis for general topological dynamical systems. The Pennsylvania State University, (2010)"
+                  - listitem [ref=e226]:
+                    - text: "10."
+                    - paragraph [ref=e227]: "Cui, M., Li, Z.: A variational principle of the topological pressures for non-autonomous iterated function systems. Qualitative Theory of Dynamical Systems 22(4), 150 (2023)"
+                    - paragraph [ref=e228]:
+                      - link "Article reference 10" [ref=e229] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/s12346-023-00848-2
+                        - text: Article
+                      - link "MathSciNet reference 10" [ref=e230] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=4627384
+                        - text: MathSciNet
+                      - link "Google Scholar reference 10" [ref=e231] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=A%20variational%20principle%20of%20the%20topological%20pressures%20for%20non-autonomous%20iterated%20function%20systems&journal=Qualitative%20Theory%20of%20Dynamical%20Systems&doi=10.1007%2Fs12346-023-00848-2&volume=22&issue=4&publication_year=2023&author=Cui%2CM&author=Li%2CZ
+                        - text: Google Scholar
+                  - listitem [ref=e232]:
+                    - text: "11."
+                    - paragraph [ref=e233]: "Feng, D.-J., Huang, W.: Variational principles for topological entropies of subsets. J. Funct. Anal. 263(8), 2228–2254 (2012)"
+                    - paragraph [ref=e234]:
+                      - link "Article reference 11" [ref=e235] [cursor=pointer]:
+                        - /url: https://doi.org/10.1016%2Fj.jfa.2012.07.010
+                        - text: Article
+                      - link "MathSciNet reference 11" [ref=e236] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=2964682
+                        - text: MathSciNet
+                      - link "Google Scholar reference 11" [ref=e237] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Variational%20principles%20for%20topological%20entropies%20of%20subsets&journal=J.%20Funct.%20Anal.&doi=10.1016%2Fj.jfa.2012.07.010&volume=263&issue=8&pages=2228-2254&publication_year=2012&author=Feng%2CD-J&author=Huang%2CW
+                        - text: Google Scholar
+                  - listitem [ref=e238]:
+                    - text: "12."
+                    - paragraph [ref=e239]: "Ghane, F.H., Sarkooh, J.N.: On topological entropy and topological pressure of non-autonomous iterated function systems. Journal of the Korean Mathematical Society 56(6), 1561–1597 (2019)"
+                    - paragraph [ref=e240]:
+                      - link "MathSciNet reference 12" [ref=e241] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=4015986
+                        - text: MathSciNet
+                      - link "Google Scholar reference 12" [ref=e242] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=On%20topological%20entropy%20and%20topological%20pressure%20of%20non-autonomous%20iterated%20function%20systems&journal=Journal%20of%20the%20Korean%20Mathematical%20Society&volume=56&issue=6&pages=1561-1597&publication_year=2019&author=Ghane%2CFH&author=Sarkooh%2CJN
+                        - text: Google Scholar
+                  - listitem [ref=e243]:
+                    - text: "13."
+                    - paragraph [ref=e244]: "Huang, X., Li, Z., Zhou, Y.: A variational principle of topological pressure on subsets for amenable group actions. Discrete & Continuous Dynamical Systems: Series A, 40(5), (2020)"
+                  - listitem [ref=e245]:
+                    - text: "14."
+                    - paragraph [ref=e246]: "Huang, X., Wen, X., Zeng, F.: Topological pressure of nonautonomous dynamical systems. Nonlinear Dyn. Syst. Theory 8(1), 43–48 (2008)"
+                    - paragraph [ref=e247]:
+                      - link "MathSciNet reference 14" [ref=e248] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=2463302
+                        - text: MathSciNet
+                      - link "Google Scholar reference 14" [ref=e249] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Topological%20pressure%20of%20nonautonomous%20dynamical%20systems&journal=Nonlinear%20Dyn.%20Syst.%20Theory&volume=8&issue=1&pages=43-48&publication_year=2008&author=Huang%2CX&author=Wen%2CX&author=Zeng%2CF
+                        - text: Google Scholar
+                  - listitem [ref=e250]:
+                    - text: "15."
+                    - paragraph [ref=e251]: "Ju, Y., Liu, H., Yang, Q.: Entropy of non-autonomous iterated function systems. RM 79(5), 204 (2024)"
+                    - paragraph [ref=e252]:
+                      - link "MathSciNet reference 15" [ref=e253] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=4775328
+                        - text: MathSciNet
+                      - link "Google Scholar reference 15" [ref=e254] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Entropy%20of%20non-autonomous%20iterated%20function%20systems&journal=RM&volume=79&issue=5&publication_year=2024&author=Ju%2CY&author=Liu%2CH&author=Yang%2CQ
+                        - text: Google Scholar
+                  - listitem [ref=e255]:
+                    - text: "16."
+                    - paragraph [ref=e256]: "Ju, Y., Ma, D., Wang, Y.: Topological entropy of free semigroup actions for noncompact sets. Discrete & Continuous Dynamical Systems: Series A, 39(2), (2019)"
+                  - listitem [ref=e257]:
+                    - text: "17."
+                    - paragraph [ref=e258]: "Kolyada, S., Snoha, L., et al.: Topological entropy of nonautonomous dynamical systems. Random and computational dynamics 4(2), 205 (1996)"
+                    - paragraph [ref=e259]:
+                      - link "MathSciNet reference 17" [ref=e260] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1402417
+                        - text: MathSciNet
+                      - link "Google Scholar reference 17" [ref=e261] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Topological%20entropy%20of%20nonautonomous%20dynamical%20systems&journal=Random%20and%20computational%20dynamics&volume=4&issue=2&publication_year=1996&author=Kolyada%2CS&author=Snoha%2CL
+                        - text: Google Scholar
+                  - listitem [ref=e262]:
+                    - text: "18."
+                    - paragraph [ref=e263]: "Lin, X., Ma, D., Wang, Y.: On the measure-theoretic entropy and topological pressure of free semigroup actions. Ergodic Theory Dynam. Systems 38(2), 686–716 (2018)"
+                    - paragraph [ref=e264]:
+                      - link "Article reference 18" [ref=e265] [cursor=pointer]:
+                        - /url: https://doi.org/10.1017%2Fetds.2016.41
+                        - text: Article
+                      - link "MathSciNet reference 18" [ref=e266] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3774838
+                        - text: MathSciNet
+                      - link "Google Scholar reference 18" [ref=e267] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=On%20the%20measure-theoretic%20entropy%20and%20topological%20pressure%20of%20free%20semigroup%20actions&journal=Ergodic%20Theory%20Dynam.%20Systems&doi=10.1017%2Fetds.2016.41&volume=38&issue=2&pages=686-716&publication_year=2018&author=Lin%2CX&author=Ma%2CD&author=Wang%2CY
+                        - text: Google Scholar
+                  - listitem [ref=e268]:
+                    - text: "19."
+                    - paragraph [ref=e269]: "Ma, J.-H., Wen, Z.-Y.: A billingsley type theorem for bowen entropy. Comptes Rendus. Mathématique 346(9–10), 503–507 (2008)"
+                    - paragraph [ref=e270]:
+                      - link "Article reference 19" [ref=e271] [cursor=pointer]:
+                        - /url: https://doi.org/10.1016%2Fj.crma.2008.03.010
+                        - text: Article
+                      - link "MathSciNet reference 19" [ref=e272] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=2412786
+                        - text: MathSciNet
+                      - link "Google Scholar reference 19" [ref=e273] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=A%20billingsley%20type%20theorem%20for%20bowen%20entropy&journal=Comptes%20Rendus.%20Math%C3%A9matique&doi=10.1016%2Fj.crma.2008.03.010&volume=346&issue=9%E2%80%9310&pages=503-507&publication_year=2008&author=Ma%2CJ-H&author=Wen%2CZ-Y
+                        - text: Google Scholar
+                  - listitem [ref=e274]:
+                    - text: "20."
+                    - paragraph [ref=e275]: "Mihailescu, E.: Amalgamated pressure of multipotentials for semigroups. The Journal of Geometric Analysis 35(2), 64 (2025)"
+                    - paragraph [ref=e276]:
+                      - link "Article reference 20" [ref=e277] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/s12220-024-01880-7
+                        - text: Article
+                      - link "MathSciNet reference 20" [ref=e278] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=4847335
+                        - text: MathSciNet
+                      - link "Google Scholar reference 20" [ref=e279] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Amalgamated%20pressure%20of%20multipotentials%20for%20semigroups&journal=The%20Journal%20of%20Geometric%20Analysis&doi=10.1007%2Fs12220-024-01880-7&volume=35&issue=2&publication_year=2025&author=Mihailescu%2CE
+                        - text: Google Scholar
+                  - listitem [ref=e280]:
+                    - text: "21."
+                    - paragraph [ref=e281]: "Pesin, Y.B.: Dimension theory in dynamical systems: contemporary views and applications. University of Chicago Press, (2008)"
+                  - listitem [ref=e282]:
+                    - text: "22."
+                    - paragraph [ref=e283]: "Pesin, Y.B., Pitskel’, B.S.: Topological pressure and the variational principle for noncompact sets. Funct. Anal. Appl. 18, 307–318 (1984)"
+                    - paragraph [ref=e284]:
+                      - link "Article reference 22" [ref=e285] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/BF01083692
+                        - text: Article
+                      - link "MathSciNet reference 22" [ref=e286] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=775933
+                        - text: MathSciNet
+                      - link "Google Scholar reference 22" [ref=e287] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Topological%20pressure%20and%20the%20variational%20principle%20for%20noncompact%20sets&journal=Funct.%20Anal.%20Appl.&doi=10.1007%2FBF01083692&volume=18&pages=307-318&publication_year=1984&author=Pesin%2CYB&author=Pitskel%E2%80%99%2CBS
+                        - text: Google Scholar
+                  - listitem [ref=e288]:
+                    - text: "23."
+                    - paragraph [ref=e289]: "Rempe-Gillen, L., Urbański, M.: Non-autonomous conformal iterated function systems and moran-set constructions. Trans. Am. Math. Soc. 368(3), 1979–2017 (2016)"
+                    - paragraph [ref=e290]:
+                      - link "Article reference 23" [ref=e291] [cursor=pointer]:
+                        - /url: https://doi.org/10.1090%2Ftran%2F6490
+                        - text: Article
+                      - link "MathSciNet reference 23" [ref=e292] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3449231
+                        - text: MathSciNet
+                      - link "Google Scholar reference 23" [ref=e293] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Non-autonomous%20conformal%20iterated%20function%20systems%20and%20moran-set%20constructions&journal=Trans.%20Am.%20Math.%20Soc.&doi=10.1090%2Ftran%2F6490&volume=368&issue=3&pages=1979-2017&publication_year=2016&author=Rempe-Gillen%2CL&author=Urba%C5%84ski%2CM
+                        - text: Google Scholar
+                  - listitem [ref=e294]:
+                    - text: "24."
+                    - paragraph [ref=e295]: "Ruelie, D.: Statistical mechanics on a compact set with \\({\\mathbb{Z} }^{v}\\) action satisfying expansiveness and specification. Trans. Am. Math. Soc. 185, 237–251 (1973)"
+                    - paragraph [ref=e296]:
+                      - link "Article reference 24" [ref=e297] [cursor=pointer]:
+                        - /url: https://doi.org/10.1090%2FS0002-9947-1973-0417391-6
+                        - text: Article
+                      - link "Google Scholar reference 24" [ref=e298] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Statistical%20mechanics%20on%20a%20compact%20set%20with%20%24%24%7B%5Cmathbb%7BZ%7D%20%7D%5E%7Bv%7D%24%24%20Z%20v%20action%20satisfying%20expansiveness%20and%20specification&journal=Trans.%20Am.%20Math.%20Soc.&doi=10.1090%2FS0002-9947-1973-0417391-6&volume=185&pages=237-251&publication_year=1973&author=Ruelie%2CD
+                        - text: Google Scholar
+                  - listitem [ref=e299]:
+                    - text: "25."
+                    - paragraph [ref=e300]:
+                      - text: "Sarkooh, J.N.: Variational principles on subsets of non-autonomous dynamical systems: topological pressure and topological entropy. arXiv preprint"
+                      - link "arXiv:2206.00714" [ref=e301] [cursor=pointer]:
+                        - /url: http://arxiv.org/abs/2206.00714
+                      - text: ", (2022)"
+                  - listitem [ref=e302]:
+                    - text: "26."
+                    - paragraph [ref=e303]: "Si, H., Liang, Y., Zhang, J.: Topological entropy for non-autonomous iterated function systems. Journal of Difference Equations and Applications, pages 1–16, (2024)"
+                  - listitem [ref=e304]:
+                    - text: "27."
+                    - paragraph [ref=e305]: "Tang, J., Li, B., Cheng, W.-C.: Some properties on topological entropy of free semigroup action. Dynamical Systems 33(1), 54–71 (2018)"
+                    - paragraph [ref=e306]:
+                      - link "Article reference 27" [ref=e307] [cursor=pointer]:
+                        - /url: https://doi.org/10.1080%2F14689367.2017.1298724
+                        - text: Article
+                      - link "MathSciNet reference 27" [ref=e308] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3750457
+                        - text: MathSciNet
+                      - link "Google Scholar reference 27" [ref=e309] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Some%20properties%20on%20topological%20entropy%20of%20free%20semigroup%20action&journal=Dynamical%20Systems&doi=10.1080%2F14689367.2017.1298724&volume=33&issue=1&pages=54-71&publication_year=2018&author=Tang%2CJ&author=Li%2CB&author=Cheng%2CW-C
+                        - text: Google Scholar
+                  - listitem [ref=e310]:
+                    - text: "28."
+                    - paragraph [ref=e311]: "Tang, X., Cheng, W.-C., Zhao, Y.: Variational principle for topological pressures on subsets. J. Math. Anal. Appl. 424(2), 1272–1285 (2015)"
+                    - paragraph [ref=e312]:
+                      - link "Article reference 28" [ref=e313] [cursor=pointer]:
+                        - /url: https://doi.org/10.1016%2Fj.jmaa.2014.11.066
+                        - text: Article
+                      - link "MathSciNet reference 28" [ref=e314] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3292727
+                        - text: MathSciNet
+                      - link "Google Scholar reference 28" [ref=e315] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Variational%20principle%20for%20topological%20pressures%20on%20subsets&journal=J.%20Math.%20Anal.%20Appl.&doi=10.1016%2Fj.jmaa.2014.11.066&volume=424&issue=2&pages=1272-1285&publication_year=2015&author=Tang%2CX&author=Cheng%2CW-C&author=Zhao%2CY
+                        - text: Google Scholar
+                  - listitem [ref=e316]:
+                    - text: "29."
+                    - paragraph [ref=e317]: "Walters, P.: An introduction to ergodic theory. Springer-Verlag, (1982)"
+                  - listitem [ref=e318]:
+                    - text: "30."
+                    - paragraph [ref=e319]: "Xiao, Q., Ma, D.: Topological pressure of free semigroup actions for non-compact sets and bowen’s equation, i. Journal of Dynamics and Differential Equations, pages 1–38, (2021)"
+                  - listitem [ref=e320]:
+                    - text: "31."
+                    - paragraph [ref=e321]: "Xiao, Q., Ma, D.: Variational principle of topological pressure of free semigroup actions for subsets. Qualitative theory of dynamical systems 21(4), 99 (2022)"
+                    - paragraph [ref=e322]:
+                      - link "Article reference 31" [ref=e323] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/s12346-022-00626-6
+                        - text: Article
+                      - link "MathSciNet reference 31" [ref=e324] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=4455124
+                        - text: MathSciNet
+                      - link "Google Scholar reference 31" [ref=e325] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Variational%20principle%20of%20topological%20pressure%20of%20free%20semigroup%20actions%20for%20subsets&journal=Qualitative%20theory%20of%20dynamical%20systems&doi=10.1007%2Fs12346-022-00626-6&volume=21&issue=4&publication_year=2022&author=Xiao%2CQ&author=Ma%2CD
+                        - text: Google Scholar
+                  - listitem [ref=e326]:
+                    - text: "32."
+                    - paragraph [ref=e327]: "Zheng, D., Chen, E.: Bowen entropy for actions of amenable groups. Israel J. Math. 212, 895–911 (2016)"
+                    - paragraph [ref=e328]:
+                      - link "Article reference 32" [ref=e329] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/s11856-016-1312-y
+                        - text: Article
+                      - link "MathSciNet reference 32" [ref=e330] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3505406
+                        - text: MathSciNet
+                      - link "Google Scholar reference 32" [ref=e331] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Bowen%20entropy%20for%20actions%20of%20amenable%20groups&journal=Israel%20J.%20Math.&doi=10.1007%2Fs11856-016-1312-y&volume=212&pages=895-911&publication_year=2016&author=Zheng%2CD&author=Chen%2CE
+                        - text: Google Scholar
+                  - listitem [ref=e332]:
+                    - text: "33."
+                    - paragraph [ref=e333]: "Zhong, X.F., Chen, Z.J.: Variational principle for topological pressure on subsets of free semigroup actions. Acta Mathematica Sinica, English Series 37(9), 1401–1414 (2021)"
+                    - paragraph [ref=e334]:
+                      - link "Article reference 33" [ref=e335] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/s10114-021-0403-9
+                        - text: Article
+                      - link "MathSciNet reference 33" [ref=e336] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=4315630
+                        - text: MathSciNet
+                      - link "Google Scholar reference 33" [ref=e337] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Variational%20principle%20for%20topological%20pressure%20on%20subsets%20of%20free%20semigroup%20actions&journal=Acta%20Mathematica%20Sinica%2C%20English%20Series&doi=10.1007%2Fs10114-021-0403-9&volume=37&issue=9&pages=1401-1414&publication_year=2021&author=Zhong%2CXF&author=Chen%2CZJ
+                        - text: Google Scholar
+                - paragraph [ref=e338]:
+                  - link "Download references" [ref=e339] [cursor=pointer]:
+                    - /url: https://citation-needed.springer.com/v2/references/10.1007/s12346-025-01339-2?format=refman&flavour=references
+          - generic [ref=e343]:
+            - heading "Acknowledgements" [level=2] [ref=e344]
+            - paragraph [ref=e346]: The authors are grateful to the referee for a careful reading of the manuscript and a multitude of corrections and helpful suggestions.
+          - generic [ref=e348]:
+            - heading "Funding" [level=2] [ref=e349]
+            - paragraph [ref=e351]: The research was partially supported by NNSF of China (No. 12461012) and NSF of Chongqing (No.CSTB2024NSCQ-MSX1246).
+          - region [ref=e352]:
+            - generic [ref=e353]:
+              - heading "Author information" [level=2] [ref=e354]
+              - generic [ref=e355]:
+                - heading "Authors and Affiliations" [level=3] [ref=e356]
+                - list [ref=e357]:
+                  - listitem [ref=e358]:
+                    - paragraph [ref=e359]: College of Mathematics and Statistics, Chongqing University, 401331, Chongqing, China
+                    - paragraph [ref=e360]: Zhongxuan Yang & Xiaojun Huang
+                - heading "Contributions" [level=3] [ref=e361]
+                - paragraph [ref=e362]: "Zhongxuan Yang (Corresponding Author): writing the manuscript; theoretical derivation; ideas H: formulation of overarching research goals."
+                - heading "Corresponding author" [level=3] [ref=e363]
+                - paragraph [ref=e364]:
+                  - text: Correspondence to
+                  - link "email Zhongxuan Yang" [ref=e365] [cursor=pointer]:
+                    - /url: mailto:yzx@stu.cqu.edu.cn
+                    - text: Zhongxuan Yang
+                  - text: .
+          - generic [ref=e367]:
+            - heading "Ethics declarations" [level=2] [ref=e368]
+            - generic [ref=e369]:
+              - heading "Conflict of interest" [level=3] [ref=e370]
+              - paragraph [ref=e371]: The authors have no financial or proprietary interests in any material discussed in this article.
+              - heading "Ethical Approval" [level=3] [ref=e372]
+              - paragraph [ref=e373]: Not applicable.
+          - generic [ref=e375]:
+            - heading "Additional information" [level=2] [ref=e376]
+            - generic [ref=e377]:
+              - heading "Publisher's Note" [level=3] [ref=e378]
+              - paragraph [ref=e379]: Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+          - generic [ref=e381]:
+            - heading "Rights and permissions" [level=2] [ref=e382]
+            - generic [ref=e383]:
+              - paragraph [ref=e384]: Springer Nature or its licensor (e.g. a society or other partner) holds exclusive rights to this article under a publishing agreement with the author(s) or other rightsholder(s); author self-archiving of the accepted manuscript version of this article is solely governed by the terms of such publishing agreement and applicable law.
+              - paragraph [ref=e385]:
+                - link "Reprints and permissions" [ref=e386] [cursor=pointer]:
+                  - /url: https://s100.copyright.com/AppDispatchServlet?title=Topological%20Pressure%20of%20Non-Autonomous%20Iterated%20Function%20Systems%20for%20Non-Compact%20Sets&author=Zhongxuan%20Yang%20et%20al&contentID=10.1007%2Fs12346-025-01339-2&copyright=The%20Author%28s%29%2C%20under%20exclusive%20licence%20to%20Springer%20Nature%20Switzerland%20AG&publication=1575-5460&publicationDate=2025-07-10&publisherName=SpringerNature&orderBeanReset=true
+          - region [ref=e387]:
+            - generic [ref=e388]:
+              - heading "About this article" [level=2] [ref=e389]
+              - generic [ref=e391]:
+                - link [ref=e393] [cursor=pointer]:
+                  - /url: https://crossmark.crossref.org/dialog/?doi=10.1007/s12346-025-01339-2
+                  - img "Check for updates. Verify currency and authenticity via CrossMark" [ref=e394]
+                - generic [ref=e395]:
+                  - heading "Cite this article" [level=3] [ref=e396]
+                  - paragraph [ref=e397]: Yang, Z., Huang, X. Topological Pressure of Non-Autonomous Iterated Function Systems for Non-Compact Sets. Qual. Theory Dyn. Syst. 24, 178 (2025). https://doi.org/10.1007/s12346-025-01339-2
+                  - paragraph [ref=e398]:
+                    - link "Download citation" [ref=e399] [cursor=pointer]:
+                      - /url: https://citation-needed.springer.com/v2/references/10.1007/s12346-025-01339-2?format=refman&flavour=citation
+                  - list [ref=e402]:
+                    - listitem [ref=e403]:
+                      - paragraph [ref=e404]:
+                        - text: Received
+                        - time [ref=e406]: 07 February 2025
+                    - listitem [ref=e407]:
+                      - paragraph [ref=e408]:
+                        - text: Accepted
+                        - time [ref=e410]: 06 July 2025
+                    - listitem [ref=e411]:
+                      - paragraph [ref=e412]:
+                        - text: Published
+                        - time [ref=e414]: 10 July 2025
+                    - listitem [ref=e415]:
+                      - paragraph [ref=e416]:
+                        - text: Version of record
+                        - time [ref=e418]: 10 July 2025
+                    - listitem [ref=e419]:
+                      - paragraph [ref=e420]:
+                        - text: DOI
+                        - generic [ref=e421]: https://doi.org/10.1007/s12346-025-01339-2
+                  - heading "Keywords" [level=3] [ref=e422]
+                  - list [ref=e423]:
+                    - listitem [ref=e424]:
+                      - link "Topological pressure" [ref=e426] [cursor=pointer]:
+                        - /url: /search?query=Topological%20pressure&facet-discipline="Mathematics"
+                    - listitem [ref=e427]:
+                      - link "Carathéodory–Pesin structure" [ref=e429] [cursor=pointer]:
+                        - /url: /search?query=Carath%C3%A9odory%E2%80%93Pesin%20structure&facet-discipline="Mathematics"
+                    - listitem [ref=e430]:
+                      - link "Non-autonomous iterated function systems" [ref=e432] [cursor=pointer]:
+                        - /url: /search?query=Non-autonomous%20iterated%20function%20systems&facet-discipline="Mathematics"
+                  - heading "Mathematics Subject Classification" [level=3] [ref=e433]
+                  - list [ref=e434]:
+                    - listitem [ref=e435]:
+                      - link "37A35" [ref=e437] [cursor=pointer]:
+                        - /url: /search?query=37A35&facet-discipline="Mathematics"
+                    - listitem [ref=e438]:
+                      - link "37B40" [ref=e440] [cursor=pointer]:
+                        - /url: /search?query=37B40&facet-discipline="Mathematics"
+      - complementary "reading companion" [ref=e442]:
+        - generic [ref=e444]:
+          - generic [ref=e445]:
+            - heading "Access this article" [level=2] [ref=e446]
+            - link "Log in via an institution" [ref=e448] [cursor=pointer]:
+              - /url: //wayf.springernature.com?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs12346-025-01339-2
+            - generic [ref=e452]:
+              - generic [ref=e454]:
+                - generic [ref=e455]:
+                  - heading "Subscribe and save" [level=2] [ref=e456]
+                  - generic [ref=e457]:
+                    - generic [ref=e458]:
+                      - generic [ref=e459]: Springer+
+                      - generic [ref=e463]: from €37.37 /Month
+                    - list [ref=e464]:
+                      - listitem [ref=e465]: Starting from 10 chapters or articles per month
+                      - listitem [ref=e466]: Access and download chapters and articles from more than 300k books and 2,500 journals
+                      - listitem [ref=e467]: Cancel anytime
+                    - link "View plans" [ref=e468] [cursor=pointer]:
+                      - /url: https://link.springer.com/product/springer-plus
+                  - heading "Buy Now" [level=2] [ref=e471]
+                - generic [ref=e472]:
+                  - button "Buy article PDF 39,95 €" [ref=e475] [cursor=pointer]
+                  - paragraph [ref=e476]: Price includes VAT (China (P.R.))
+                  - paragraph [ref=e477]: Instant access to the full article PDF.
+              - paragraph [ref=e479]:
+                - link "Institutional subscriptions" [ref=e480] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/librarians/licensing/agc/journals
+          - tablist [ref=e483]:
+            - tab "Sections" [selected] [ref=e484] [cursor=pointer]
+            - tab "References" [ref=e485] [cursor=pointer]
+          - tabpanel "Sections" [ref=e486]:
+            - list [ref=e488]:
+              - listitem [ref=e489]:
+                - link "Abstract" [ref=e490] [cursor=pointer]:
+                  - /url: "#Abs1"
+              - listitem [ref=e491]:
+                - link "Data Availability" [ref=e492] [cursor=pointer]:
+                  - /url: "#data-availability"
+              - listitem [ref=e493]:
+                - link "References" [ref=e494] [cursor=pointer]:
+                  - /url: "#Bib1"
+              - listitem [ref=e495]:
+                - link "Acknowledgements" [ref=e496] [cursor=pointer]:
+                  - /url: "#Ack1"
+              - listitem [ref=e497]:
+                - link "Funding" [ref=e498] [cursor=pointer]:
+                  - /url: "#Fun"
+              - listitem [ref=e499]:
+                - link "Author information" [ref=e500] [cursor=pointer]:
+                  - /url: "#author-information"
+              - listitem [ref=e501]:
+                - link "Ethics declarations" [ref=e502] [cursor=pointer]:
+                  - /url: "#ethics"
+              - listitem [ref=e503]:
+                - link "Additional information" [ref=e504] [cursor=pointer]:
+                  - /url: "#additional-information"
+              - listitem [ref=e505]:
+                - link "Rights and permissions" [ref=e506] [cursor=pointer]:
+                  - /url: "#rightslink"
+              - listitem [ref=e507]:
+                - link "About this article" [ref=e508] [cursor=pointer]:
+                  - /url: "#article-info"
+            - paragraph [ref=e512]: Advertisement
+  - generic [ref=e513]:
+    - navigation
+    - contentinfo [ref=e514]:
+      - generic [ref=e515]:
+        - heading "Footer Navigation" [level=2] [ref=e516]
+        - navigation "Footer" [ref=e517]:
+          - generic [ref=e519]:
+            - generic [ref=e520]:
+              - heading "Discover content" [level=3] [ref=e521]
+              - list [ref=e522]:
+                - listitem [ref=e523]:
+                  - link "Journals A-Z" [ref=e524] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals/a/1
+                - listitem [ref=e525]:
+                  - link "Books A-Z" [ref=e526] [cursor=pointer]:
+                    - /url: https://link.springer.com/books/a/1
+                - listitem [ref=e527]:
+                  - link "Subjects A-Z" [ref=e528] [cursor=pointer]:
+                    - /url: https://link.springer.com/subjects
+            - generic [ref=e529]:
+              - heading "Publish with us" [level=3] [ref=e530]
+              - list [ref=e531]:
+                - listitem [ref=e532]:
+                  - link "Journal finder" [ref=e533] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals
+                - listitem [ref=e534]:
+                  - link "Publish your research" [ref=e535] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/authors
+                - listitem [ref=e536]:
+                  - link "Language editing" [ref=e537] [cursor=pointer]:
+                    - /url: https://authorservices.springernature.com/go/sn/?utm_source=SNLinkfooter&utm_medium=Web&utm_campaign=SNReferral
+                - listitem [ref=e538]:
+                  - link "Open access publishing" [ref=e539] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+            - generic [ref=e540]:
+              - heading "Products and services" [level=3] [ref=e541]
+              - list [ref=e542]:
+                - listitem [ref=e543]:
+                  - link "Our products" [ref=e544] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/products
+                - listitem [ref=e545]:
+                  - link "Librarians" [ref=e546] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/librarians
+                - listitem [ref=e547]:
+                  - link "Societies" [ref=e548] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/societies
+                - listitem [ref=e549]:
+                  - link "Partners and advertisers" [ref=e550] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/partners
+            - generic [ref=e551]:
+              - heading "Our brands" [level=3] [ref=e552]
+              - list [ref=e553]:
+                - listitem [ref=e554]:
+                  - link "Springer" [ref=e555] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/springer
+                - listitem [ref=e556]:
+                  - link "Nature Portfolio" [ref=e557] [cursor=pointer]:
+                    - /url: https://www.nature.com/
+                - listitem [ref=e558]:
+                  - link "BMC" [ref=e559] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/bmc
+                - listitem [ref=e560]:
+                  - link "Palgrave Macmillan" [ref=e561] [cursor=pointer]:
+                    - /url: /brands/palgrave
+                - listitem [ref=e562]:
+                  - link "Apress" [ref=e563] [cursor=pointer]:
+                    - /url: /brands/apress
+                - listitem [ref=e564]:
+                  - link "Discover" [ref=e565] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/discover
+          - generic [ref=e566]:
+            - heading "Corporate Navigation" [level=3] [ref=e567]
+            - list [ref=e568]:
+              - listitem [ref=e569]:
+                - button "Your privacy choices/Manage cookies" [ref=e570] [cursor=pointer]
+              - listitem [ref=e571]:
+                - link "Your US state privacy rights" [ref=e572] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/legal/ccpa
+              - listitem [ref=e573]:
+                - link "Accessibility statement" [ref=e574] [cursor=pointer]:
+                  - /url: https://link.springer.com/accessibility
+              - listitem [ref=e575]:
+                - link "Terms and conditions" [ref=e576] [cursor=pointer]:
+                  - /url: https://link.springer.com/termsandconditions
+              - listitem [ref=e577]:
+                - link "Privacy policy" [ref=e578] [cursor=pointer]:
+                  - /url: https://link.springer.com/privacystatement
+              - listitem [ref=e579]:
+                - link "Help and support" [ref=e580] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/home
+              - listitem [ref=e581]:
+                - link "Legal notice" [ref=e582] [cursor=pointer]:
+                  - /url: https://link.springer.com/legal-notice
+              - listitem [ref=e583]:
+                - link "Cancel contracts here" [ref=e584] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/solutions/articles/6000255911-subscription-cancellations
+        - generic [ref=e585]:
+          - generic [ref=e586]:
+            - paragraph [ref=e587]: 120.199.57.184
+            - paragraph [ref=e588]: China Jiliang University (3000117958) - SLCC East China eJournals Consortium 2015-2017 19709 (3991462790) - China Institute of Science & Technology acting through National Science and (3000202650) - 10846 SLCC East China Consortium (3000805169) - Springer East China Regional ejournal consortium (3902333203)
+          - link [ref=e589] [cursor=pointer]:
+            - /url: https://www.springernature.com/
+            - img "Springer Nature" [ref=e590]
+          - paragraph [ref=e591]: © 2026 Springer Nature

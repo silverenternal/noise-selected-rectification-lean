@@ -1,0 +1,5 @@
+# True posterior composition on original periodic selected labels
+
+`N3PeriodicCanonicalSelectedPosteriorComposition20260927.lean` proves, under the displayed original canonical `HasCanonicalNearLevelNonescape` premise and zero-fibre nonemptiness, an exact finite-noise partition of the **true full-evidence posterior** into original selected sheet labels, original selected isolated labels, and the selected complement. It then combines the existing `O(epsilon)` isolated true-posterior estimate and complement vanishing to prove sheet-label posterior mass tends to one. The finite-noise companion bounds its defect by `selectedIsolatedPosteriorRateConstant * epsilon` plus the selected-complement posterior mass for `0 < epsilon ≤ 1/2`.
+
+This is not an unconditional periodic canonical selected-allocation theorem: the source nonescape premise remains open. It also does not identify all sheet-labelled cells with the separate tagged-image sheet branch, which covers their intersection with `periodicSheetTube`. Focused Lean compilation passed; all three printed theorems have only `propext`, `Classical.choice`, and `Quot.sound`.

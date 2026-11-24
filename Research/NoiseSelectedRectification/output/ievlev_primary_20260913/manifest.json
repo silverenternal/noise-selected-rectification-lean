@@ -1,0 +1,149 @@
+{
+  "recorded_utc": "2026-09-13T07:08:29.822244+00:00",
+  "source_status": "primary_not_recovered; secondary_metadata_recovered",
+  "requests": [
+    {
+      "endpoint": "abs",
+      "http_status": "000",
+      "effective_url": "https://arxiv.org/abs/2608.02626",
+      "content_type": "",
+      "curl_exit": 35,
+      "response_file": null,
+      "response_sha256": null,
+      "response_bytes": 0,
+      "stderr": "curl: (35) Recv failure: Connection reset by peer\n"
+    },
+    {
+      "endpoint": "ar5iv",
+      "http_status": "000",
+      "effective_url": "https://ar5iv.labs.arxiv.org/html/2608.02626",
+      "content_type": "",
+      "curl_exit": 35,
+      "response_file": null,
+      "response_sha256": null,
+      "response_bytes": 0,
+      "stderr": "curl: (35) Recv failure: Connection reset by peer\n"
+    },
+    {
+      "endpoint": "arxiv_http",
+      "http_status": "000",
+      "effective_url": "http://arxiv.org/abs/2608.02626",
+      "content_type": "",
+      "curl_exit": 28,
+      "response_file": null,
+      "response_sha256": null,
+      "response_bytes": 0,
+      "stderr": "curl: (28) Connection timed out after 15001 milliseconds\n"
+    },
+    {
+      "endpoint": "crossref",
+      "http_status": "200",
+      "effective_url": "https://api.crossref.org/works?query.title=Laplace%20Asymptotics%20near%20Stratified%20Minimum%20Sets&rows=3",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "response_file": "output/ievlev_primary_20260913/crossref.body",
+      "response_sha256": "8fefeef68c7b1fee52a53e806f00b749477d27cc926ea5175b334e74d6ea33b6",
+      "response_bytes": 6263,
+      "stderr": ""
+    },
+    {
+      "endpoint": "export",
+      "http_status": "000",
+      "effective_url": "https://export.arxiv.org/api/query?id_list=2608.02626",
+      "content_type": "",
+      "curl_exit": 35,
+      "response_file": null,
+      "response_sha256": null,
+      "response_bytes": 0,
+      "stderr": "curl: (35) Recv failure: Connection reset by peer\n"
+    },
+    {
+      "endpoint": "export_pdf",
+      "http_status": "000",
+      "effective_url": "https://export.arxiv.org/pdf/2608.02626",
+      "content_type": "",
+      "curl_exit": 35,
+      "response_file": null,
+      "response_sha256": null,
+      "response_bytes": 0,
+      "stderr": "curl: (35) Recv failure: Connection reset by peer\n"
+    },
+    {
+      "endpoint": "html",
+      "http_status": "000",
+      "effective_url": "https://arxiv.org/html/2608.02626",
+      "content_type": "",
+      "curl_exit": 35,
+      "response_file": null,
+      "response_sha256": null,
+      "response_bytes": 0,
+      "stderr": "curl: (35) Recv failure: Connection reset by peer\n"
+    },
+    {
+      "endpoint": "jina",
+      "http_status": "000",
+      "effective_url": "https://r.jina.ai/https://arxiv.org/abs/2608.02626",
+      "content_type": "",
+      "curl_exit": 28,
+      "response_file": null,
+      "response_sha256": null,
+      "response_bytes": 0,
+      "stderr": "curl: (28) Connection timed out after 15001 milliseconds\n"
+    },
+    {
+      "endpoint": "openalex",
+      "http_status": "200",
+      "effective_url": "https://api.openalex.org/works?search=Laplace%20Asymptotics%20near%20Stratified%20Minimum%20Sets&per-page=3",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "response_file": "output/ievlev_primary_20260913/openalex.body",
+      "response_sha256": "659cb37ce7bdd0ed9325c2a7e555b09962a4a212b8a3d01e0bf881e1130adb1b",
+      "response_bytes": 53321,
+      "stderr": ""
+    },
+    {
+      "endpoint": "openalex_pdf",
+      "http_status": "401",
+      "effective_url": "https://content.openalex.org/works/W7197053760.pdf",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "response_file": "output/ievlev_primary_20260913/openalex_pdf.body",
+      "response_sha256": "a51a6fb41efa67bc3eaa6f96a1f8bbe74716087a26174490cb54bb1d4279c0a8",
+      "response_bytes": 121,
+      "stderr": ""
+    },
+    {
+      "endpoint": "openalex_xml",
+      "http_status": "401",
+      "effective_url": "https://content.openalex.org/works/W7197053760.grobid-xml",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "response_file": "output/ievlev_primary_20260913/openalex_xml.body",
+      "response_sha256": "a51a6fb41efa67bc3eaa6f96a1f8bbe74716087a26174490cb54bb1d4279c0a8",
+      "response_bytes": 121,
+      "stderr": ""
+    },
+    {
+      "endpoint": "pdf",
+      "http_status": "000",
+      "effective_url": "https://arxiv.org/pdf/2608.02626",
+      "content_type": "",
+      "curl_exit": 35,
+      "response_file": null,
+      "response_sha256": null,
+      "response_bytes": 0,
+      "stderr": "curl: (35) Recv failure: Connection reset by peer\n"
+    },
+    {
+      "endpoint": "semantic",
+      "http_status": "200",
+      "effective_url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2608.02626?fields=title,authors,url,openAccessPdf",
+      "content_type": "application/json",
+      "curl_exit": 0,
+      "response_file": "output/ievlev_primary_20260913/semantic.body",
+      "response_sha256": "1014f6e9cf9331fa8e9ea90069bbde40f287b9c5b3fbe0944753141959434588",
+      "response_bytes": 334,
+      "stderr": ""
+    }
+  ]
+}

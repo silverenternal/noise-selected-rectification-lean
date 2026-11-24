@@ -1,0 +1,7 @@
+# Exact two-branch criterion for original canonical nonescape
+
+`N2PeriodicCanonicalTwoBranchNonescapeCriterion20260927.lean` gives an if-and-only-if criterion for the **actual periodic original least-grid canonical** `HasCanonicalNearLevelNonescape`: (i) the original sheet source union contains a uniform positive-width strip along the zero sheet, and (ii) the actual chosen least-grid isolated-root source radii have a uniform positive lower bound. The sufficient direction embeds a uniform metric tube around the literal zero fibre into those two source branches and invokes the proved periodic compact-core gap. The necessary direction uses root-window source separation and the existing sheet-strip consequence of canonical nonescape.
+
+This is an equivalence, not an unconditional proof of either source condition. The actual strict-IFT certificates are selected via `Classical.choose`; pointwise open neighborhoods alone do not establish uniformity or two-shift equivariance of the chosen certificates. Focused Lean compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.
+
+The file also gives an equivalent discrete criterion: the same sheet strip together with a single natural-number ceiling on the **actual least-grid index** at every isolated root. A uniform root-radius floor and bounded reciprocal-grid indices are equivalent for this literal source construction. Neither bound follows from merely having one open `Classical.choose` neighborhood at each root.

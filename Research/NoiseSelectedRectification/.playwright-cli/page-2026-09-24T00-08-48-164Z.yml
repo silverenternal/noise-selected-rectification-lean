@@ -1,0 +1,584 @@
+- generic [ref=e1]:
+  - dialog [ref=e2]:
+    - generic [ref=e4]:
+      - heading "Your privacy, your choice" [level=2] [ref=e6]
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+        - paragraph [ref=e10]: By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+        - paragraph [ref=e11]:
+          - text: See our
+          - link "privacy policy" [ref=e12] [cursor=pointer]:
+            - /url: https://link.springer.com/privacystatement
+          - text: for more information on the use of your personal data.
+        - paragraph [ref=e13]:
+          - button "Manage preferences" [ref=e14] [cursor=pointer]
+          - text: for further information and to change your choices.
+      - generic [ref=e15]:
+        - button "Accept all cookies" [ref=e16] [cursor=pointer]
+        - button "Reject optional cookies" [ref=e17] [cursor=pointer]
+  - link "Skip to main content" [ref=e20] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e21]:
+    - generic [ref=e22]:
+      - link [ref=e24] [cursor=pointer]:
+        - /url: https://link.springer.com
+        - img "Springer Nature Link" [ref=e25]
+      - link "Log in" [ref=e26] [cursor=pointer]:
+        - /url: https://idp.springer.com/auth/personal/springernature?redirect_uri=https://link.springer.com/article/10.1007/s12346-026-01493-1
+    - navigation "Site" [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - link "Find a journal" [ref=e30] [cursor=pointer]:
+            - /url: https://link.springer.com/journals/
+          - link "Publish with us" [ref=e31] [cursor=pointer]:
+            - /url: https://www.springernature.com/gp/authors
+          - link "Track your research" [ref=e32] [cursor=pointer]:
+            - /url: https://link.springernature.com/home/
+        - generic [ref=e33]:
+          - button "Search" [ref=e35] [cursor=pointer]
+          - generic [ref=e38]:
+            - link "Saved research" [ref=e40] [cursor=pointer]:
+              - /url: /saved-research
+            - link "Cart" [ref=e44] [cursor=pointer]:
+              - /url: https://order.springer.com/public/cart
+  - article [ref=e47]:
+    - region "About this article" [ref=e48]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - navigation "breadcrumbs" [ref=e52]:
+            - list [ref=e53]:
+              - listitem [ref=e54]:
+                - link "Home" [ref=e55] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e58]:
+                - link "Qualitative Theory of Dynamical Systems" [ref=e59] [cursor=pointer]:
+                  - /url: /journal/12346
+              - listitem [ref=e62]: Article
+          - heading "Bowen’s Specification Property for Induced Dynamics on Spaces of Random Probability Measures" [level=1] [ref=e63]
+          - list [ref=e64]:
+            - listitem [ref=e65]:
+              - text: "Published:"
+              - time [ref=e66]: 30 March 2026
+          - list [ref=e67]:
+            - listitem [ref=e68]: Volume 25, article number 69 (2026)
+            - listitem [ref=e69]:
+              - link "Cite this article" [ref=e70] [cursor=pointer]:
+                - /url: "#citeas"
+          - link "Save article" [ref=e74] [cursor=pointer]:
+            - /url: /article/10.1007/s12346-026-01493-1/save-research?_csrf=chD6YiozcAOIH9a2O7qs4oBJzg9HDz1T
+        - generic [ref=e77]:
+          - link "Qualitative Theory of Dynamical Systems" [ref=e78] [cursor=pointer]:
+            - /url: /journal/12346
+          - link "Aims and scope" [ref=e81] [cursor=pointer]:
+            - /url: /journal/12346/aims-and-scope
+          - link "Submit manuscript" [ref=e84] [cursor=pointer]:
+            - /url: https://submission.nature.com/new-submission/12346/3
+    - generic [ref=e87]:
+      - main [ref=e88]:
+        - generic [ref=e90]:
+          - list [ref=e91]:
+            - listitem [ref=e92]:
+              - link "Xue Liu" [ref=e93] [cursor=pointer]:
+                - /url: "#auth-Xue-Liu-Aff1"
+              - text: "&"
+            - listitem [ref=e94]:
+              - link "Xiao Ma" [ref=e95] [cursor=pointer]:
+                - /url: "#auth-Xiao-Ma-Aff2"
+          - list [ref=e99]:
+            - listitem [ref=e100]:
+              - paragraph [ref=e101]: 98 Accesses
+            - listitem [ref=e104]:
+              - paragraph [ref=e105]:
+                - link "Explore all metrics" [ref=e106] [cursor=pointer]:
+                  - /url: /article/10.1007/s12346-026-01493-1/metrics
+        - generic [ref=e109]:
+          - region [ref=e110]:
+            - generic [ref=e111]:
+              - heading "Abstract" [level=2] [ref=e112]
+              - paragraph [ref=e114]: We study Bowen’s specification property (abbr. BSP) for induced systems on the space of random probability measures arising from skew product dynamics. We prove that if the skew product system satisfies the random BSP, then the induced system on the space of random probability measures with a given marginal measure possesses the BSP. This result can be applied to a broad class of partially hyperbolic systems, and the skew product system generated by random perturbations of topologically mixing Anosov diffeomorphisms.
+          - paragraph [ref=e116]:
+            - text: This is a preview of subscription content,
+            - link "log in via an institution" [ref=e119] [cursor=pointer]:
+              - /url: //wayf.springernature.com?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs12346-026-01493-1
+            - text: to check access.
+          - region [ref=e122]:
+            - heading "Similar content being viewed by others" [level=3] [ref=e123]
+            - generic [ref=e124]:
+              - article [ref=e126]:
+                - generic [ref=e128]:
+                  - heading [level=3] [ref=e129]:
+                    - link "Strong Proximality for Discontinuous Skew-Product Actions of Amenable Semigroups" [ref=e130] [cursor=pointer]:
+                      - /url: https://link.springer.com/article/10.1007/s00009-023-02404-3?fromPaywallRec=true
+                  - generic [ref=e131]: Article 16 May 2023
+              - article [ref=e133]:
+                - generic [ref=e135]:
+                  - heading [level=3] [ref=e136]:
+                    - 'link "Some \\(\\mathbb {H}\\)-Banach Modules and Fiber Bundles" [ref=e137] [cursor=pointer]':
+                      - /url: https://link.springer.com/article/10.1007/s00006-025-01384-9?fromPaywallRec=true
+                  - generic [ref=e138]: Article 08 May 2025
+              - article [ref=e140]:
+                - generic [ref=e142]:
+                  - heading [level=3] [ref=e143]:
+                    - link "General Theory" [ref=e144] [cursor=pointer]:
+                      - /url: https://link.springer.com/chapter/10.1007/978-1-4939-9579-0_1?fromPaywallRec=true
+                  - generic [ref=e145]: Chapter © 2019
+          - region [ref=e146]:
+            - heading "Explore related subjects" [level=3] [ref=e147]
+            - generic [ref=e148]: Discover the latest articles, books and news in related subjects, suggested using machine learning.
+            - list [ref=e149]:
+              - listitem [ref=e150]:
+                - link "Ergodic Theory" [ref=e151] [cursor=pointer]:
+                  - /url: /subjects/ergodic-theory
+              - listitem [ref=e152]:
+                - link "Stochastic Systems and Control" [ref=e153] [cursor=pointer]:
+                  - /url: /subjects/stochastic-systems-and-control
+              - listitem [ref=e154]:
+                - link "Stochastic Calculus" [ref=e155] [cursor=pointer]:
+                  - /url: /subjects/stochastic-calculus
+              - listitem [ref=e156]:
+                - link "Probabilistic Methods, Simulation and Stochastic Differential Equations" [ref=e157] [cursor=pointer]:
+                  - /url: /subjects/probabilistic-methods-simulation-and-stochastic-differential-equations
+              - listitem [ref=e158]:
+                - link "Dynamical Systems" [ref=e159] [cursor=pointer]:
+                  - /url: /subjects/dynamical-systems
+              - listitem [ref=e160]:
+                - link "Functional Analysis" [ref=e161] [cursor=pointer]:
+                  - /url: /subjects/functional-analysis
+              - listitem [ref=e162]:
+                - link "Dynamical Systems and Ergodic Theory" [ref=e163] [cursor=pointer]:
+                  - /url: /subjects/dynamical-systems-and-ergodic-theory
+          - generic [ref=e165]:
+            - heading "Data Availability" [level=2] [ref=e166]
+            - paragraph [ref=e168]: The authors of this work claim that the manuscript has no associated data. No datasets were generated or analysed during the current study.
+          - generic [ref=e170]:
+            - heading "Code Availability" [level=2] [ref=e171]
+            - paragraph [ref=e173]: Not applicable.
+          - region [ref=e175]:
+            - generic [ref=e176]:
+              - heading "References" [level=2] [ref=e177]
+              - generic [ref=e179]:
+                - list [ref=e180]:
+                  - listitem [ref=e181]:
+                    - text: "1."
+                    - paragraph [ref=e182]: "Alves, J.F., Bahsoun, W., Ruziboev, M.: Almost sure rates of mixing for partially hyperbolic attractors. J. Differential Equations 311, 98–157 (2022)"
+                    - paragraph [ref=e183]:
+                      - link "Article reference 1" [ref=e184] [cursor=pointer]:
+                        - /url: https://doi.org/10.1016%2Fj.jde.2021.12.008
+                        - text: Article
+                      - link "Google Scholar reference 1" [ref=e185] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Almost%20sure%20rates%20of%20mixing%20for%20partially%20hyperbolic%20attractors&journal=J.%20Differential%20Equations&doi=10.1016%2Fj.jde.2021.12.008&volume=311&pages=98-157&publication_year=2022&author=Alves%2CJF&author=Bahsoun%2CW&author=Ruziboev%2CM
+                        - text: Google Scholar
+                  - listitem [ref=e186]:
+                    - text: "2."
+                    - paragraph [ref=e187]: "Bowen, R.: Periodic points and measures for axiom a diffeomorphisms. Trans. Am. Math. Soc. 154, 377–397 (1971)"
+                    - paragraph [ref=e188]:
+                      - link "Google Scholar reference 2" [ref=e189] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Periodic%20points%20and%20measures%20for%20axiom%20a%20diffeomorphisms&journal=Trans.%20Am.%20Math.%20Soc.&volume=154&pages=377-397&publication_year=1971&author=Bowen%2CR
+                        - text: Google Scholar
+                  - listitem [ref=e190]:
+                    - text: "3."
+                    - paragraph [ref=e191]: "Bowen, R.: Equilibrium states and the ergodic theory of Anosov diffeomorphisms. Springer Lect. Notes Math. 470, 78–104 (1975)"
+                    - paragraph [ref=e192]:
+                      - link "Google Scholar reference 3" [ref=e193] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Equilibrium%20states%20and%20the%20ergodic%20theory%20of%20Anosov%20diffeomorphisms&journal=Springer%20Lect.%20Notes%20Math.&volume=470&pages=78-104&publication_year=1975&author=Bowen%2CR
+                        - text: Google Scholar
+                  - listitem [ref=e194]:
+                    - text: "4."
+                    - paragraph [ref=e195]: "Crauel, H.: Random probability measures on Polish spaces, vol. 11. CRC press, (2002)"
+                  - listitem [ref=e196]:
+                    - text: "5."
+                    - paragraph [ref=e197]: "Denker, M., Grillenberger, C., Sigmund, K.: Ergodic Theory on Compact Spaces. Lecture Notes in Mathematics, vol. 527. Springer-Verlag, Berlin-New York (1976)"
+                    - paragraph [ref=e198]:
+                      - link "Google Scholar reference 5" [ref=e199] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Ergodic%20Theory%20on%20Compact%20Spaces&publication_year=1976&author=Denker%2CM&author=Grillenberger%2CC&author=Sigmund%2CK
+                        - text: Google Scholar
+                  - listitem [ref=e200]:
+                    - text: "6."
+                    - paragraph [ref=e201]: "Eizenberg, A., Kifer, Y., Weiss, B.: Large deviations for \\({ Z}^d\\)-actions. Comm. Math. Phys. 164(3), 433–454 (1994)"
+                    - paragraph [ref=e202]:
+                      - link "Article reference 6" [ref=e203] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/BF02101485
+                        - text: Article
+                      - link "Google Scholar reference 6" [ref=e204] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Large%20deviations%20for%20%24%24%7B%20Z%7D%5Ed%24%24%20Z%20d%20-actions&journal=Comm.%20Math.%20Phys.&doi=10.1007%2FBF02101485&volume=164&issue=3&pages=433-454&publication_year=1994&author=Eizenberg%2CA&author=Kifer%2CY&author=Weiss%2CB
+                        - text: Google Scholar
+                  - listitem [ref=e205]:
+                    - text: "7."
+                    - paragraph [ref=e206]: "Huang, W., Lian, Z., Lu, K.: Dynamical complexity of Anosov systems driven by a quasi-periodic force. Sci China Math 68(1), 89–136 (2025)"
+                    - paragraph [ref=e207]:
+                      - link "Article reference 7" [ref=e208] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/s11425-023-2207-x
+                        - text: Article
+                      - link "Google Scholar reference 7" [ref=e209] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Dynamical%20complexity%20of%20Anosov%20systems%20driven%20by%20a%20quasi-periodic%20force&journal=Sci%20China%20Math&doi=10.1007%2Fs11425-023-2207-x&volume=68&issue=1&pages=89-136&publication_year=2025&author=Huang%2CW&author=Lian%2CZ&author=Lu%2CK
+                        - text: Google Scholar
+                  - listitem [ref=e210]:
+                    - text: "8."
+                    - paragraph [ref=e211]: "Huang, W., Ye, X.: A local variational relation and applications. Israel J. Math. 151, 237–279 (2006)"
+                    - paragraph [ref=e212]:
+                      - link "Article reference 8" [ref=e213] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/BF02777364
+                        - text: Article
+                      - link "Google Scholar reference 8" [ref=e214] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=A%20local%20variational%20relation%20and%20applications&journal=Israel%20J.%20Math.&doi=10.1007%2FBF02777364&volume=151&pages=237-279&publication_year=2006&author=Huang%2CW&author=Ye%2CX
+                        - text: Google Scholar
+                  - listitem [ref=e215]:
+                    - text: "9."
+                    - paragraph [ref=e216]: "Kallenberg, O.: Random Measures, 4th edn. Berlin; Academic Press Inc, London, Akademie-Verlag (1986)"
+                    - paragraph [ref=e217]:
+                      - link "Google Scholar reference 9" [ref=e218] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Random%20Measures&publication_year=1986&author=Kallenberg%2CO
+                        - text: Google Scholar
+                  - listitem [ref=e219]:
+                    - text: "10."
+                    - paragraph [ref=e220]: "Kulczycki, M., Kwietniak, D., Oprocha, P.: On almost specification and average shadowing properties. Fundam. Math. 224(3), 241–278 (2014)"
+                    - paragraph [ref=e221]:
+                      - link "Article reference 10" [ref=e222] [cursor=pointer]:
+                        - /url: https://doi.org/10.4064%2Ffm224-3-4
+                        - text: Article
+                      - link "Google Scholar reference 10" [ref=e223] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=On%20almost%20specification%20and%20average%20shadowing%20properties&journal=Fundam.%20Math.&doi=10.4064%2Ffm224-3-4&volume=224&issue=3&pages=241-278&publication_year=2014&author=Kulczycki%2CM&author=Kwietniak%2CD&author=Oprocha%2CP
+                        - text: Google Scholar
+                  - listitem [ref=e224]:
+                    - text: "11."
+                    - paragraph [ref=e225]: "Kwietniak, D., Lacka, M., Oprocha, P.: A panorama of specification-like properties and their consequences. In Dynamics and numbers, vol. 669 of Contemp. Math. Amer. Math. Soc., Providence, RI, pp. 155–186 (2016)"
+                  - listitem [ref=e226]:
+                    - text: "12."
+                    - paragraph [ref=e227]: "Lima, H., Varandas, P.: On the rotation sets of generic homeomorphisms on the torus \\({\\mathbb{ T} }^d\\). Ergodic Theory Dynam. Systems 41(10), 2983–3022 (2021)"
+                    - paragraph [ref=e228]:
+                      - link "Article reference 12" [ref=e229] [cursor=pointer]:
+                        - /url: https://doi.org/10.1017%2Fetds.2020.92
+                        - text: Article
+                      - link "Google Scholar reference 12" [ref=e230] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=On%20the%20rotation%20sets%20of%20generic%20homeomorphisms%20on%20the%20torus%20%24%24%7B%5Cmathbb%7B%20T%7D%20%7D%5Ed%24%24%20T%20d&journal=Ergodic%20Theory%20Dynam.%20Systems&doi=10.1017%2Fetds.2020.92&volume=41&issue=10&pages=2983-3022&publication_year=2021&author=Lima%2CH&author=Varandas%2CP
+                        - text: Google Scholar
+                  - listitem [ref=e231]:
+                    - text: "13."
+                    - paragraph [ref=e232]: "Liu, N., Liu, X.: On the variational principle for a class of skew product transformations. J. Differential Equations 442, Paper No. 113498, 70 (2025)"
+                  - listitem [ref=e233]:
+                    - text: "14."
+                    - paragraph [ref=e234]: "Liu, P.-D.: Random perturbations of Axiom A basic sets. J. Statist. Phys. 90(1–2), 467–490 (1998)"
+                    - paragraph [ref=e235]:
+                      - link "Article reference 14" [ref=e236] [cursor=pointer]:
+                        - /url: https://doi.org/10.1023%2FA%3A1023280407906
+                        - text: Article
+                      - link "Google Scholar reference 14" [ref=e237] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Random%20perturbations%20of%20Axiom%20A%20basic%20sets&journal=J.%20Statist.%20Phys.&doi=10.1023%2FA%3A1023280407906&volume=90&issue=1%E2%80%932&pages=467-490&publication_year=1998&author=Liu%2CP-D
+                        - text: Google Scholar
+                  - listitem [ref=e238]:
+                    - text: "15."
+                    - paragraph [ref=e239]: "Marcus, B.: A note on periodic points for ergodic toral automorphisms. Monatsh. Math. 89(2), 121–129 (1980)"
+                    - paragraph [ref=e240]:
+                      - link "Article reference 15" [ref=e241] [cursor=pointer]:
+                        - /url: https://link.springer.com/article/10.1007/BF01476590
+                        - text: Article
+                      - link "Google Scholar reference 15" [ref=e242] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=A%20note%20on%20periodic%20points%20for%20ergodic%20toral%20automorphisms&journal=Monatsh.%20Math.&doi=10.1007%2FBF01476590&volume=89&issue=2&pages=121-129&publication_year=1980&author=Marcus%2CB
+                        - text: Google Scholar
+                  - listitem [ref=e243]:
+                    - text: "16."
+                    - paragraph [ref=e244]: "Pfister, C.-E., Sullivan, W.G.: On the topological entropy of saturated sets. Ergodic Theory Dynam. Systems 27, 27, no. 3, 929–956 (2007)"
+                  - listitem [ref=e245]:
+                    - text: "17."
+                    - paragraph [ref=e246]: "Takens, F., Verbitskiy, E.: On the variational principle for the topological entropy of certain non-compact sets. Ergodic Theory Dynam. Systems 23(1), 317–348 (2003)"
+                    - paragraph [ref=e247]:
+                      - link "Article reference 17" [ref=e248] [cursor=pointer]:
+                        - /url: https://doi.org/10.1017%2FS0143385702000913
+                        - text: Article
+                      - link "Google Scholar reference 17" [ref=e249] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=On%20the%20variational%20principle%20for%20the%20topological%20entropy%20of%20certain%20non-compact%20sets&journal=Ergodic%20Theory%20Dynam.%20Systems&doi=10.1017%2FS0143385702000913&volume=23&issue=1&pages=317-348&publication_year=2003&author=Takens%2CF&author=Verbitskiy%2CE
+                        - text: Google Scholar
+                  - listitem [ref=e250]:
+                    - text: "18."
+                    - paragraph [ref=e251]: "Thompson, D.: Irregular sets, the \\(\\beta \\)-transformation and the almost specification property. Trans. Am. Math. Soc. 364(10), 5395–5414 (2012)"
+                    - paragraph [ref=e252]:
+                      - link "Article reference 18" [ref=e253] [cursor=pointer]:
+                        - /url: https://doi.org/10.1090%2FS0002-9947-2012-05540-1
+                        - text: Article
+                      - link "Google Scholar reference 18" [ref=e254] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Irregular%20sets%2C%20the%20%24%24%5Cbeta%20%24%24%20%CE%B2%20-transformation%20and%20the%20almost%20specification%20property&journal=Trans.%20Am.%20Math.%20Soc.&doi=10.1090%2FS0002-9947-2012-05540-1&volume=364&issue=10&pages=5395-5414&publication_year=2012&author=Thompson%2CD
+                        - text: Google Scholar
+                  - listitem [ref=e255]:
+                    - text: "19."
+                    - paragraph [ref=e256]: "Young, L.-S.: Large deviations in dynamical systems. Trans. Amer. Math. Soc. 318(2), 525–543 (1990)"
+                    - paragraph [ref=e257]:
+                      - link "Google Scholar reference 19" [ref=e258] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Large%20deviations%20in%20dynamical%20systems&journal=Trans.%20Amer.%20Math.%20Soc.&volume=318&issue=2&pages=525-543&publication_year=1990&author=Young%2CL-S
+                        - text: Google Scholar
+                - paragraph [ref=e259]:
+                  - link "Download references" [ref=e260] [cursor=pointer]:
+                    - /url: https://citation-needed.springer.com/v2/references/10.1007/s12346-026-01493-1?format=refman&flavour=references
+          - generic [ref=e264]:
+            - heading "Acknowledgements" [level=2] [ref=e265]
+            - paragraph [ref=e267]: The paper was partially supported by the National Key R&D Program of China (Nos. 2024YFA1013602, 2024YFA1013600), the National Natural Science Foundation of China (Nos. 12401230, 12471188, 12426201), and the Jiangsu Provincial Scientific Research Center of Applied Mathematics (No. BK20233002). The authors are very grateful to the referees for their valuable comments and suggestions.
+          - generic [ref=e269]:
+            - heading "Funding" [level=2] [ref=e270]
+            - paragraph [ref=e272]: This paper was partially supported by National Key R&D Program of China (Nos. 2024YFA1013602, 2024YFA1013600), and National Natural Science Foundation of China (Nos. 12401230, 12471188, 12426201).
+          - region [ref=e273]:
+            - generic [ref=e274]:
+              - heading "Author information" [level=2] [ref=e275]
+              - generic [ref=e276]:
+                - heading "Authors and Affiliations" [level=3] [ref=e277]
+                - list [ref=e278]:
+                  - listitem [ref=e279]:
+                    - paragraph [ref=e280]: School of Mathematics, Southeast University, Nanjing, 211189, People’s Republic of China
+                    - paragraph [ref=e281]: Xue Liu
+                  - listitem [ref=e282]:
+                    - paragraph [ref=e283]: School of Mathematical Sciences, University of Science and Technology of China, Hefei, Anhui, 230026, People’s Republic of China
+                    - paragraph [ref=e284]: Xiao Ma
+                - heading "Contributions" [level=3] [ref=e285]
+                - paragraph [ref=e286]: All authors contributed equally and have given their approval for both participation in the study and submission of this manuscript. The manuscript is original, has not been published, and is not currently under consideration elsewhere. Furthermore, the authors declare that there are no associated data with this work.
+                - heading "Corresponding author" [level=3] [ref=e287]
+                - paragraph [ref=e288]:
+                  - text: Correspondence to
+                  - link "email Xiao Ma" [ref=e289] [cursor=pointer]:
+                    - /url: mailto:xiaoma@ustc.edu.cn
+                    - text: Xiao Ma
+                  - text: .
+          - generic [ref=e291]:
+            - heading "Ethics declarations" [level=2] [ref=e292]
+            - generic [ref=e293]:
+              - heading "Conflicts of Interest" [level=3] [ref=e294]
+              - paragraph [ref=e295]: Not applicable.
+              - heading "Ethical Approval" [level=3] [ref=e296]
+              - paragraph [ref=e297]: The submitted work is original and has not been published elsewhere in any form or language (partially or in full).
+              - heading "Consent to Participate" [level=3] [ref=e298]
+              - paragraph [ref=e299]: All authors have approved the participation and this submission.
+              - heading "Consent for Publication" [level=3] [ref=e300]
+              - paragraph [ref=e301]: This manuscript has not been published and is not under consideration for publication elsewhere. All the authors have approved the manuscript and agree with this submission.
+          - generic [ref=e303]:
+            - heading "Additional information" [level=2] [ref=e304]
+            - generic [ref=e305]:
+              - heading "Publisher's Note" [level=3] [ref=e306]
+              - paragraph [ref=e307]: Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+          - generic [ref=e309]:
+            - heading "Rights and permissions" [level=2] [ref=e310]
+            - generic [ref=e311]:
+              - paragraph [ref=e312]: Springer Nature or its licensor (e.g. a society or other partner) holds exclusive rights to this article under a publishing agreement with the author(s) or other rightsholder(s); author self-archiving of the accepted manuscript version of this article is solely governed by the terms of such publishing agreement and applicable law.
+              - paragraph [ref=e313]:
+                - link "Reprints and permissions" [ref=e314] [cursor=pointer]:
+                  - /url: https://s100.copyright.com/AppDispatchServlet?title=Bowen%E2%80%99s%20Specification%20Property%20for%20Induced%20Dynamics%20on%20Spaces%20of%20Random%20Probability%20Measures&author=Xue%20Liu%20et%20al&contentID=10.1007%2Fs12346-026-01493-1&copyright=The%20Author%28s%29%2C%20under%20exclusive%20licence%20to%20Springer%20Nature%20Switzerland%20AG&publication=1575-5460&publicationDate=2026-03-30&publisherName=SpringerNature&orderBeanReset=true
+          - region [ref=e315]:
+            - generic [ref=e316]:
+              - heading "About this article" [level=2] [ref=e317]
+              - generic [ref=e319]:
+                - link [ref=e321] [cursor=pointer]:
+                  - /url: https://crossmark.crossref.org/dialog/?doi=10.1007/s12346-026-01493-1
+                  - img "Check for updates. Verify currency and authenticity via CrossMark" [ref=e322]
+                - generic [ref=e323]:
+                  - heading "Cite this article" [level=3] [ref=e324]
+                  - paragraph [ref=e325]: Liu, X., Ma, X. Bowen’s Specification Property for Induced Dynamics on Spaces of Random Probability Measures. Qual. Theory Dyn. Syst. 25, 69 (2026). https://doi.org/10.1007/s12346-026-01493-1
+                  - paragraph [ref=e326]:
+                    - link "Download citation" [ref=e327] [cursor=pointer]:
+                      - /url: https://citation-needed.springer.com/v2/references/10.1007/s12346-026-01493-1?format=refman&flavour=citation
+                  - list [ref=e330]:
+                    - listitem [ref=e331]:
+                      - paragraph [ref=e332]:
+                        - text: Received
+                        - time [ref=e334]: 04 January 2026
+                    - listitem [ref=e335]:
+                      - paragraph [ref=e336]:
+                        - text: Accepted
+                        - time [ref=e338]: 22 March 2026
+                    - listitem [ref=e339]:
+                      - paragraph [ref=e340]:
+                        - text: Published
+                        - time [ref=e342]: 30 March 2026
+                    - listitem [ref=e343]:
+                      - paragraph [ref=e344]:
+                        - text: Version of record
+                        - time [ref=e346]: 30 March 2026
+                    - listitem [ref=e347]:
+                      - paragraph [ref=e348]:
+                        - text: DOI
+                        - generic [ref=e349]: https://doi.org/10.1007/s12346-026-01493-1
+                  - heading "Keywords" [level=3] [ref=e350]
+                  - list [ref=e351]:
+                    - listitem [ref=e352]:
+                      - link "Bowen’s specification property" [ref=e354] [cursor=pointer]:
+                        - /url: /search?query=Bowen%E2%80%99s%20specification%20property&facet-discipline="Mathematics"
+                    - listitem [ref=e355]:
+                      - link "Random probability measures" [ref=e357] [cursor=pointer]:
+                        - /url: /search?query=Random%20probability%20measures&facet-discipline="Mathematics"
+                    - listitem [ref=e358]:
+                      - link "Skew product systems" [ref=e360] [cursor=pointer]:
+                        - /url: /search?query=Skew%20product%20systems&facet-discipline="Mathematics"
+                  - heading "Mathematics Subject Classification" [level=3] [ref=e361]
+                  - list [ref=e362]:
+                    - listitem [ref=e363]:
+                      - link "Primary 37B65" [ref=e365] [cursor=pointer]:
+                        - /url: /search?query=Primary%2037B65&facet-discipline="Mathematics"
+                    - listitem [ref=e366]:
+                      - link "Secondary 37H05" [ref=e368] [cursor=pointer]:
+                        - /url: /search?query=Secondary%2037H05&facet-discipline="Mathematics"
+      - complementary "reading companion" [ref=e370]:
+        - generic [ref=e372]:
+          - generic [ref=e373]:
+            - heading "Access this article" [level=2] [ref=e374]
+            - link "Log in via an institution" [ref=e376] [cursor=pointer]:
+              - /url: //wayf.springernature.com?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs12346-026-01493-1
+            - generic [ref=e380]:
+              - generic [ref=e382]:
+                - generic [ref=e383]:
+                  - heading "Subscribe and save" [level=2] [ref=e384]
+                  - generic [ref=e385]:
+                    - generic [ref=e386]:
+                      - generic [ref=e387]: Springer+
+                      - generic [ref=e391]: from €37.37 /Month
+                    - list [ref=e392]:
+                      - listitem [ref=e393]: Starting from 10 chapters or articles per month
+                      - listitem [ref=e394]: Access and download chapters and articles from more than 300k books and 2,500 journals
+                      - listitem [ref=e395]: Cancel anytime
+                    - link "View plans" [ref=e396] [cursor=pointer]:
+                      - /url: https://link.springer.com/product/springer-plus
+                  - heading "Buy Now" [level=2] [ref=e399]
+                - generic [ref=e400]:
+                  - button "Buy article PDF 39,95 €" [ref=e403] [cursor=pointer]
+                  - paragraph [ref=e404]: Price includes VAT (China (P.R.))
+                  - paragraph [ref=e405]: Instant access to the full article PDF.
+              - paragraph [ref=e407]:
+                - link "Institutional subscriptions" [ref=e408] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/librarians/licensing/agc/journals
+          - tablist [ref=e411]:
+            - tab "Sections" [selected] [ref=e412] [cursor=pointer]
+            - tab "References" [ref=e413] [cursor=pointer]
+          - tabpanel "Sections" [ref=e414]:
+            - list [ref=e416]:
+              - listitem [ref=e417]:
+                - link "Abstract" [ref=e418] [cursor=pointer]:
+                  - /url: "#Abs1"
+              - listitem [ref=e419]:
+                - link "Data Availability" [ref=e420] [cursor=pointer]:
+                  - /url: "#data-availability"
+              - listitem [ref=e421]:
+                - link "Code Availability" [ref=e422] [cursor=pointer]:
+                  - /url: "#code-availability"
+              - listitem [ref=e423]:
+                - link "References" [ref=e424] [cursor=pointer]:
+                  - /url: "#Bib1"
+              - listitem [ref=e425]:
+                - link "Acknowledgements" [ref=e426] [cursor=pointer]:
+                  - /url: "#Ack1"
+              - listitem [ref=e427]:
+                - link "Funding" [ref=e428] [cursor=pointer]:
+                  - /url: "#Fun"
+              - listitem [ref=e429]:
+                - link "Author information" [ref=e430] [cursor=pointer]:
+                  - /url: "#author-information"
+              - listitem [ref=e431]:
+                - link "Ethics declarations" [ref=e432] [cursor=pointer]:
+                  - /url: "#ethics"
+              - listitem [ref=e433]:
+                - link "Additional information" [ref=e434] [cursor=pointer]:
+                  - /url: "#additional-information"
+              - listitem [ref=e435]:
+                - link "Rights and permissions" [ref=e436] [cursor=pointer]:
+                  - /url: "#rightslink"
+              - listitem [ref=e437]:
+                - link "About this article" [ref=e438] [cursor=pointer]:
+                  - /url: "#article-info"
+            - paragraph [ref=e442]: Advertisement
+  - generic [ref=e443]:
+    - navigation
+    - contentinfo [ref=e444]:
+      - generic [ref=e445]:
+        - heading "Footer Navigation" [level=2] [ref=e446]
+        - navigation "Footer" [ref=e447]:
+          - generic [ref=e449]:
+            - generic [ref=e450]:
+              - heading "Discover content" [level=3] [ref=e451]
+              - list [ref=e452]:
+                - listitem [ref=e453]:
+                  - link "Journals A-Z" [ref=e454] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals/a/1
+                - listitem [ref=e455]:
+                  - link "Books A-Z" [ref=e456] [cursor=pointer]:
+                    - /url: https://link.springer.com/books/a/1
+                - listitem [ref=e457]:
+                  - link "Subjects A-Z" [ref=e458] [cursor=pointer]:
+                    - /url: https://link.springer.com/subjects
+            - generic [ref=e459]:
+              - heading "Publish with us" [level=3] [ref=e460]
+              - list [ref=e461]:
+                - listitem [ref=e462]:
+                  - link "Journal finder" [ref=e463] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals
+                - listitem [ref=e464]:
+                  - link "Publish your research" [ref=e465] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/authors
+                - listitem [ref=e466]:
+                  - link "Language editing" [ref=e467] [cursor=pointer]:
+                    - /url: https://authorservices.springernature.com/go/sn/?utm_source=SNLinkfooter&utm_medium=Web&utm_campaign=SNReferral
+                - listitem [ref=e468]:
+                  - link "Open access publishing" [ref=e469] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+            - generic [ref=e470]:
+              - heading "Products and services" [level=3] [ref=e471]
+              - list [ref=e472]:
+                - listitem [ref=e473]:
+                  - link "Our products" [ref=e474] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/products
+                - listitem [ref=e475]:
+                  - link "Librarians" [ref=e476] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/librarians
+                - listitem [ref=e477]:
+                  - link "Societies" [ref=e478] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/societies
+                - listitem [ref=e479]:
+                  - link "Partners and advertisers" [ref=e480] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/partners
+            - generic [ref=e481]:
+              - heading "Our brands" [level=3] [ref=e482]
+              - list [ref=e483]:
+                - listitem [ref=e484]:
+                  - link "Springer" [ref=e485] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/springer
+                - listitem [ref=e486]:
+                  - link "Nature Portfolio" [ref=e487] [cursor=pointer]:
+                    - /url: https://www.nature.com/
+                - listitem [ref=e488]:
+                  - link "BMC" [ref=e489] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/bmc
+                - listitem [ref=e490]:
+                  - link "Palgrave Macmillan" [ref=e491] [cursor=pointer]:
+                    - /url: /brands/palgrave
+                - listitem [ref=e492]:
+                  - link "Apress" [ref=e493] [cursor=pointer]:
+                    - /url: /brands/apress
+                - listitem [ref=e494]:
+                  - link "Discover" [ref=e495] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/discover
+          - generic [ref=e496]:
+            - heading "Corporate Navigation" [level=3] [ref=e497]
+            - list [ref=e498]:
+              - listitem [ref=e499]:
+                - button "Your privacy choices/Manage cookies" [ref=e500] [cursor=pointer]
+              - listitem [ref=e501]:
+                - link "Your US state privacy rights" [ref=e502] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/legal/ccpa
+              - listitem [ref=e503]:
+                - link "Accessibility statement" [ref=e504] [cursor=pointer]:
+                  - /url: https://link.springer.com/accessibility
+              - listitem [ref=e505]:
+                - link "Terms and conditions" [ref=e506] [cursor=pointer]:
+                  - /url: https://link.springer.com/termsandconditions
+              - listitem [ref=e507]:
+                - link "Privacy policy" [ref=e508] [cursor=pointer]:
+                  - /url: https://link.springer.com/privacystatement
+              - listitem [ref=e509]:
+                - link "Help and support" [ref=e510] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/home
+              - listitem [ref=e511]:
+                - link "Legal notice" [ref=e512] [cursor=pointer]:
+                  - /url: https://link.springer.com/legal-notice
+              - listitem [ref=e513]:
+                - link "Cancel contracts here" [ref=e514] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/solutions/articles/6000255911-subscription-cancellations
+        - generic [ref=e515]:
+          - generic [ref=e516]:
+            - paragraph [ref=e517]: 120.199.57.184
+            - paragraph [ref=e518]: China Jiliang University (3000117958) - SLCC East China eJournals Consortium 2015-2017 19709 (3991462790) - China Institute of Science & Technology acting through National Science and (3000202650) - 10846 SLCC East China Consortium (3000805169) - Springer East China Regional ejournal consortium (3902333203)
+          - link [ref=e519] [cursor=pointer]:
+            - /url: https://www.springernature.com/
+            - img "Springer Nature" [ref=e520]
+          - paragraph [ref=e521]: © 2026 Springer Nature

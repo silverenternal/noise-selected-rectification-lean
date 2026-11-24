@@ -1,0 +1,7 @@
+# Abstract normal small-ball independence evidence (2026-09-27)
+
+`N2GenericNormalSmallBallAtomObstruction20260927.lean` checks a necessary distinction between source geometry and physical measure. On the universal source in `ℝ × ℝ`, projection `p ↦ (0, p.2)` lands in the zero section, remains in the source, and has exact metric error `dist p (0, p.2) ≤ dist p.1 0`. At the same time, the physical normal marginal `Measure.dirac 0` admits **no** finite nonnegative coefficient `D` satisfying the rank-one estimate `normal (Metric.ball 0 radius) ≤ ENNReal.ofReal (D * radius)` for every positive radius. Taking `radius = 1 / (D + 1)` proves the contradiction. The file also verifies integrability of the zero real field under this measure.
+
+This is an abstract independence example: source retraction facts and integrability of an arbitrary field do not themselves control the physical normal marginal. The zero field is **not** asserted to equal the project's geometric `G_q` integrand, and the universal source is not an instance of the original canonical NSR-S allocation. Consequently the result neither disproves a theorem from the full geometric `G_q` definition nor obstructs the separate standard Gaussian producer in `N2GenericStandardGaussianNormalSmallBall20260927.lean`.
+
+Focused check: `lake env lean Research/NoiseSelectedRectification/N2GenericNormalSmallBallAtomObstruction20260927.lean` passes. All three printed declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.

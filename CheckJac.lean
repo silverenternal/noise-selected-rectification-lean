@@ -1,0 +1,8 @@
+import Mathlib.MeasureTheory.Function.Jacobian
+open MeasureTheory Set
+#check MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar
+#check MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul
+#check ContinuousLinearMap.hasFDerivAt
+#check ContinuousLinearEquiv.continuousLinearMap
+#check ContinuousLinearEquiv.toContinuousLinearMap
+#check ContinuousLinearMap.hasFDerivAt

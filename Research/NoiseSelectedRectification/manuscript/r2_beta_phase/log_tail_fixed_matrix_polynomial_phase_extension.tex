@@ -1,0 +1,93 @@
+\section{A static matrix polynomial phase law}
+\label{sec:fixed-matrix-polynomial-phase}
+
+The preceding polynomial phase theorem permits a nontrivial fixed normal
+geometry without changing its phase boundary.
+
+\begin{theorem}[Static matrix polynomial phase law]
+\label{thm:fixed-matrix-polynomial-phase}
+Fix an integer $d\geq1$, $\beta\in\R$, and $A\in GL_d(\R)$. Let $X\in\R$
+and $Y\in\R^d$ be independent standard Gaussians, and put
+\[
+ F(x,y)=e^{-x^2/(2d)}(1+x^2)^\beta Ay,\qquad q=d\beta.
+\]
+Under the normalized Gaussian-product tilt by
+$\exp\{-|F(X,Y)|^2/(2\varepsilon^2)\}$, let $Z_A(\varepsilon)$ denote the
+normalizer. The three conclusions of
+Theorem~\ref{thm:fixed-codimension-polynomial-phase} remain true after
+replacing each displayed normalizer limit by $|\det A|^{-1}$ times that
+limit. The limiting normal coordinate is still $N_d(0,I_d)$.
+\end{theorem}
+
+\begin{proof}
+Use the notation $L,S_L,w_q$ of
+Theorem~\ref{thm:fixed-codimension-polynomial-phase}, set $C=A^TA$, and put
+\[
+ D_A(s)=\det(I_d+e^sC^{-1})^{-1/2}.
+\]
+Integration in $Y$, followed by factoring $e^{-S_L(t)}C$ from its
+determinant and using $t=x^2$, gives exactly
+\[
+ Z_A(\varepsilon)=\frac{\varepsilon^d}{\sqrt{2\pi}|\det A|}K_{A,L},
+ \qquad K_{A,L}=\int_0^\infty w_q(t)D_A(S_L(t))\,dt.          \tag{49}
+\]
+There is no further determinant factor: indeed
+\[
+ \det(I_d+e^{-S}C)^{-1/2}
+ =e^{dS/2}|\det A|^{-1}D_A(S),
+\]
+and $e^{dS_L(t)/2}=\varepsilon^de^{t/2}(1+t)^{-q}$ cancels the
+one-dimensional Gaussian density.
+
+For $s\leq0$ and $s\geq0$, respectively, determinant monotonicity yields
+\[
+ 0\leq1-D_A(s)\leq\frac{e^s}2\operatorname{tr}(C^{-1}),
+ \qquad D_A(s)\leq|\det A|e^{-ds/2}.                           \tag{50}
+\]
+Thus the proof of the normalizer trichotomy in the preceding theorem applies
+without changing its cutoff scale.  More explicitly, dominated convergence
+gives $K_{A,L}\to B(1/2,q-1/2)$ when $q>1/2$.  When $q=1/2$, use
+$S_L(t)=(r(t)-r(T_L))/d$ with $r(t)=t-\log(1+t)$; (50) bounds both the
+inner deficit and outer tail by $O_{A,d}(1)$, so
+\[
+ K_{A,L}=\log(1+T_L)+O_{A,d}(1).                                \tag{51}
+\]
+For $q<1/2$, the same relative cutoff strip and (50) give
+\[
+ K_{A,L}\sim T_L^{1/2-q}/(1/2-q).                               \tag{52}
+\]
+Equations (49)--(52) prove all the stated normalizer constants.
+
+It remains to check the normal-coordinate law. With $W=F(X,Y)/\varepsilon$,
+the fibre Jacobian is
+\[
+ dy=\varepsilon^de^{x^2/2}(1+x^2)^{-q}|\det A|^{-1}\,dw.
+\]
+Hence the exact normalized $(x,w)$ density is
+\[
+ K_{A,L}^{-1}(1+x^2)^{-q}\varphi_d(w)
+ \exp\{-e^{S_L(x^2)}|A^{-1}w|^2/2\}.                           \tag{53}
+\]
+In the integrable regime this converges almost everywhere to the product
+density in Theorem~\ref{thm:fixed-codimension-polynomial-phase}. At
+criticality, the signed coordinate
+$u=\log(1+x^2)/\log(1+T_L)$ changes (53), on each sign branch, into
+\[
+ \frac{\log(1+T_L)}{2K_{A,L}\sqrt{1-e^{-u\log(1+T_L)}}}
+ \varphi_d(w)e^{-e^{S_L(e^{u\log(1+T_L)}-1)}|A^{-1}w|^2/2},     \tag{54}
+\]
+which converges almost everywhere to
+$\tfrac12\mathbf1_{(0,1)}(u)\varphi_d(w)$. In the subcritical regime,
+$z=x/\sqrt{T_L}$ changes (53) into a density converging almost everywhere to
+\[
+ (1/2-q)|z|^{-2q}\mathbf1_{\{|z|<1\}}\varphi_d(w).
+\]
+Each limiting density has unit mass, and every prelimit is a probability
+density. Scheffe's lemma proves all the total-variation statements.
+\end{proof}
+
+At $A=I_d$ this is exactly
+Theorem~\ref{thm:fixed-codimension-polynomial-phase}; at $\beta=0$ it is the
+equal-branch constant-matrix fixed-codimension law. The statement requires a
+fixed invertible matrix. Singular matrices, matrix fields, varying
+codimension, and general noncompact fibres are outside its scope.

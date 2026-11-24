@@ -1,0 +1,112 @@
+- generic:
+  - generic:
+    - list [ref=f1e1]:
+      - listitem [ref=f1e2]:
+        - link "MSC2010 database" [ref=f1e5] [cursor=pointer]:
+          - /url: msc2010.html
+      - listitem [ref=f1e6]:
+        - link "MSC2020 database" [ref=f1e9] [cursor=pointer]:
+          - /url: msc2020.html
+      - listitem [ref=f1e10]:
+        - link "How to use the MSC" [ref=f1e13] [cursor=pointer]:
+          - /url: useMSC.html
+    - generic [ref=f1e14]:
+      - generic [ref=f1e19]:
+        - generic [ref=f1e20]:
+          - heading "2020 Mathematics Subject Classification" [level=2] [ref=f1e21]
+          - text: The current 2020 Mathematics Subject Classification (MSC2020) is a revision of the MSC2010 that has been used by MR and Zbl since 2010. MSC2020 is the result of a collaborative effort by the editors of MR and Zbl to update their shared classification. These editors acknowledge the many helpful suggestions from the mathematical community during the revision process over more than two years.
+          - generic [ref=f1e22]:
+            - text: "|"
+            - link "Entire MSC in PDF" [ref=f1e23] [cursor=pointer]:
+              - /url: pdfs/classifications2020.pdf
+            - text: "|"
+            - link "2010 to 2020 Conversion" [ref=f1e24] [cursor=pointer]:
+              - /url: conv.html?from=2010
+            - text: "|"
+            - link "2020 to 2010 Conversion" [ref=f1e25] [cursor=pointer]:
+              - /url: conv.html?from=2020
+            - text: "|"
+        - generic:
+          - generic [ref=f1e26]:
+            - heading "Browse Classification" [level=3] [ref=f1e27]
+            - generic [ref=f1e28]: Select a 2 digit classification
+            - combobox [ref=f1e29]:
+              - option "Select a Mathematics subject classification" [selected]
+              - option "00 General and overarching topics; collections"
+              - option "01 History and biography"
+              - option "03 Mathematical logic and foundations"
+              - option "05 Combinatorics"
+              - option "06 Order, lattices, ordered algebraic structures"
+              - option "08 General algebraic systems"
+              - option "11 Number theory"
+              - option "12 Field theory and polynomials"
+              - option "13 Commutative algebra"
+              - option "14 Algebraic geometry"
+              - option "15 Linear and multilinear algebra; matrix theory"
+              - option "16 Associative rings and algebras"
+              - option "17 Nonassociative rings and algebras"
+              - option "18 Category theory; homological algebra"
+              - option "19 $K$-theory"
+              - option "20 Group theory and generalizations"
+              - option "22 Topological groups, Lie groups"
+              - option "26 Real functions"
+              - option "28 Measure and integration"
+              - option "30 Functions of a complex variable"
+              - option "31 Potential theory"
+              - option "32 Several complex variables and analytic spaces"
+              - option "33 Special functions (33-XX deals with the properties of functions as functions)"
+              - option "34 Ordinary differential equations"
+              - option "35 Partial differential equations"
+              - option "37 Dynamical systems and ergodic theory"
+              - option "39 Difference and functional equations"
+              - option "40 Sequences, series, summability"
+              - option "41 Approximations and expansions"
+              - option "42 Harmonic analysis on Euclidean spaces"
+              - option "43 Abstract harmonic analysis"
+              - option "44 Integral transforms, operational calculus"
+              - option "45 Integral equations"
+              - option "46 Functional analysis"
+              - option "47 Operator theory"
+              - option "49 Calculus of variations and optimal control; optimization"
+              - option "51 Geometry"
+              - option "52 Convex and discrete geometry"
+              - option "53 Differential geometry"
+              - option "54 General topology"
+              - option "55 Algebraic topology"
+              - option "57 Manifolds and cell complexes"
+              - option "58 Global analysis, analysis on manifolds"
+              - option "60 Probability theory and stochastic processes"
+              - option "62 Statistics"
+              - option "65 Numerical analysis"
+              - option "68 Computer science"
+              - option "70 Mechanics of particles and systems"
+              - option "74 Mechanics of deformable solids"
+              - option "76 Fluid mechanics"
+              - option "78 Optics, electromagnetic theory"
+              - option "80 Classical thermodynamics, heat transfer"
+              - option "81 Quantum theory"
+              - option "82 Statistical mechanics, structure of matter"
+              - option "83 Relativity and gravitational theory"
+              - option "85 Astronomy and astrophysics"
+              - option "86 Geophysics"
+              - option "90 Operations research, mathematical programming"
+              - option "91 Game theory, economics, finance, and other social and behavioral sciences"
+              - option "92 Biology and other natural sciences"
+              - option "93 Systems theory; control"
+              - option "94 Information and communication theory, circuits"
+              - option "97 Mathematics education"
+          - generic [ref=f1e30]:
+            - heading "Search Classifications" [level=3] [ref=f1e31]
+            - generic [ref=f1e32]: Enter a keyword, phrase or a 2-, 3-, or 5-digit classification
+            - textbox [active] [ref=f1e33]
+            - button "Search" [ref=f1e35]
+        - table [ref=f1e37]
+      - generic [ref=f1e41]:
+        - link "© Copyright 2026, American Mathematical Society" [ref=f1e42] [cursor=pointer]:
+          - /url: http://www.ams.org/ams/copyright.html
+        - link "Privacy Statement" [ref=f1e43] [cursor=pointer]:
+          - /url: http://www.ams.org/ams/privacy.html
+      - generic [ref=f1e44]:
+        - link "American Mathematical Society":
+          - /url: http://www.ams.org
+          - img "American Mathematical Society" [ref=f1e45] [cursor=pointer]

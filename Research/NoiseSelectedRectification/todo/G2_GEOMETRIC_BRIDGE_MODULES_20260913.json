@@ -1,0 +1,62 @@
+[
+  [
+    "G2 actual canonical source rank bound",
+    "Bound each complete reciprocal-grid source and its unchanged allocated cell by K epsilon^rank with K derived from its actual COV certificate",
+    "P2NSRSCanonicalSourceRankBound",
+    "G2_2_CANONICAL_SOURCE_RANK_BOUND"
+  ],
+  [
+    "G2 actual finite-head rank suppression",
+    "Reassemble the original finite allocation head, derive its common rank-power bound and prove higher-rank rescaled mass vanishing",
+    "P2NSRSFiniteHeadRankSuppression",
+    "G2_2_FINITE_CANONICAL_HEAD_RANK"
+  ],
+  [
+    "G2 moving-kernel full-output-rank Gram",
+    "Identify the actual normal Gram with sqrt(det(A A*)) and prove continuity on the submersion locus without fixed kernels",
+    "P2SurjectiveNormalGramContinuity",
+    "G2_SURJECTIVE_NORMAL_GRAM_CONTINUITY"
+  ],
+  [
+    "G2 fixed-pivot intrinsic Gram continuity",
+    "Derive continuous actual Gram-Schmidt frames and live Gram on each pivot cell, including rank-deficient cells",
+    "P2FixedPivotNormalGramContinuity",
+    "G2_FIXED_PIVOT_NORMAL_GRAM_CONTINUITY"
+  ],
+  [
+    "G2 actual inverse normal DCT",
+    "Integrate the actual Xi normal rescaling with live Jacobian, moving prior and actual likelihood on a fixed compact normal ball",
+    "P2ActualInverseNormalDCT",
+    "G2_ACTUAL_INVERSE_NORMAL_DCT"
+  ],
+  [
+    "G2 actual inverse residual upper bound",
+    "Derive normal-coordinate control of actual inverse residual and its lower Gaussian likelihood from clean geometry and ownership",
+    "P2NSRSInverseResidualUpper",
+    "G2_INVERSE_RESIDUAL_UPPER"
+  ],
+  [
+    "G2 actual inverse density floor",
+    "Prove the base ambientized inverse derivative is identity and derive a positive neighborhood floor for live Jacobian times prior",
+    "P2NSRSInverseDensityFloor",
+    "G2_INVERSE_DENSITY_FLOOR"
+  ],
+  [
+    "G2 rectangle Gaussian lower integration",
+    "Derive positive rank-power Gaussian mass on an actual linear-coordinate rectangle via positive Haar factor and ball volumes",
+    "P2RectangleGaussianLower",
+    "G2_RECTANGLE_GAUSSIAN_LOWER"
+  ],
+  [
+    "G2 minimum derivative-rank evidence floor",
+    "Derive an actual local and full likelihood lower bound at the attained minimum fibre derivative rank, with no supplied mass or evidence floor",
+    "P2NSRSLocalEvidenceLower",
+    "G2_ACTUAL_LOCAL_EVIDENCE_LOWER"
+  ],
+  [
+    "G2 actual finite-head posterior suppression",
+    "Prove the actual normalized posterior mass of any finite canonical head above an actual stratum point rank tends to zero",
+    "P2NSRSFiniteHeadPosteriorSuppression",
+    "G2_3_ACTUAL_FINITE_HEAD_POSTERIOR_SUPPRESSION"
+  ]
+]

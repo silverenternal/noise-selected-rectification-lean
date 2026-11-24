@@ -1,0 +1,1265 @@
+Global One-Step Preimage Selection in Skew-Product Maps
+YuGuo Li
+China Jiliang University, 258 Xueyuan St, Xiasha Higher Education Park, China
+ORCID: 0009-0000-5206-9403
+
+Abstract
+We study global component selection in the one-step preimage of a fixed point of the
+two-dimensional skew-product map
+
+Fg (x, y) = yg(x), y(y − 1) ,
+where the base map p(y) = y(y − 1) has the fixed point 0 with one-step preimages 0 and 1.
+For a C 3 profile g with uniformly separated zeros, uniform local coercivity, and a positive
+gap away from fixed root neighbourhoods, the resulting preimage contains a noncompact
+codimension-one branch and a finite or countable codimension-two family; no periodicity
+hypothesis is imposed. A normalized small-noise Gaussian residual measure quantifies the
+relative selection of these dynamically defined branches. The main theorem identifies the
+limiting ambient-space probability measure: it is supported on the one-step hitting set of the
+base fixed p
+point, its noncompact branch is globally selected, and it has density proportional
+2
+to e−x /2 / 1 + g(x)2 , whereas the isolated preimages contribute only O(ε) after normalization. Consequently, for each fixed positive integer time, the deterministic forward image
+of the selected finite-noise law converges to the Dirac law at that fixed point. The proof
+derives the physical preimage allocation, a Gaussian packing bound for the root family, and
+an explicit low-energy complement estimate from the profile conditions. Its noncompact
+content is the global assembly of the continuous sheet tail and the discrete root-family tail
+before normalization. A smooth escaping example shows that local regularity alone cannot
+prevent loss of global tightness.
+
+Keywords:
+skew-product dynamical systems; noncompact preimage fibres; global preimage selection; smallnoise asymptotics; mixed codimension; weak convergence.
+2020 Mathematics Subject Classification: 37C05; 60B10; 41A60.
+
+1
+
+Introduction
+
+We consider the finite-dimensional skew-product discrete dynamical system
+
+Fg (x, y) = yg(x), y(y − 1) .
+Its base coordinate evolves as yn+1 = p(yn ) with p(y) = y(y − 1). The base fixed point 0 has the
+two one-step preimages 0 and 1; this backward branching produces the exact decomposition of
+Fg−1 (0, 0) into a noncompact branch at y = 0 and a root-indexed family at y = 1. The dynamical question addressed here is therefore global one-step preimage geometry: how a vanishing
+perturbation selects among these components of a fixed-point preimage of a concrete discrete
+map.
+This is a global problem because one component of the fibre is noncompact and the isolated
+component may be finite or countably infinite. A local normal calculation does not determine
+the contribution of the entire noncompact preimage, the summability needed when the isolated
+family is infinite, or the tightness of the selected law. We use a Gaussian residual measure as
+1
+
+(a) Base map and one-step preimage fibre
+
+1
+
+p(y)
+
+base coordinate y
+
+p(y) = y(y − 1)
+
+(b) Codimension-driven evidence scales
+pε = φ2exp[−|Fg|2/(2ε 2)]
+(z, 1) ∈ Pg
+
+Pg = {(z, 1) : z ∈ Zg}
+Iz
+
+2
+
+each root cell: O(e −z /4ε 2)
+
+p −1(0) = {0, 1}
+
+0
+
+all root cells: O(ε 2)
+0
+
+y
+
+1
+
+O(ε)×O(ε)
+
+S = ℝ × {0}
+
+normalised root mass: O(ε)
+
+noncompact sheet
+
+0
+
+O(ε) normal width
+
+T = {|y| ≤ 1/2}
+
+physical exterior: o(ε)
+
+sheet evidence ≍ ε
+−2π
+
+−π
+
+π
+0
+fibre coordinate x
+
+2π
+
+Fig. 1 Skew-product preimage geometry and evidence-scale separation. (a) The inset gives
+p(y) = y(y − 1) and p−1 (0) = {0, 1}; the main panel shows Fg−1 (0, 0) = S ∪ Pg , the noncompact
+sheet S, isolated preimages Pg , representative root cells Iz , and the strip T . The exact forward
+identity Fg (S ∪ Pg ) = {(0, 0)} underlies the finite-time selection corollary. (b) The normal
+directions have one scale at the sheet and two at a root cell, giving the proved sheet, root-cell,
+and physical-exterior evidence orders. The figure is a schematic of exact identities and estimates
+in the text, not numerical evidence
+a perturbative selection mechanism for this preimage geometry; in Bayesian inverse-problem
+terminology, it is the likelihood-weighted law associated with the residual [1]. It probes how
+the deterministic finite-time geometry of the map is selected, and geometric Laplace expansions
+provide a local benchmark [2]. The issue resolved here is the global assembly of all dynamically
+defined components.
+We isolate a nonlinear skew-product family in which this inverse-dynamical question has a
+checkable sharp answer. The two base preimages created by y(y − 1) produce a noncompact
+branch at y = 0 and a root-indexed isolated branch at y = 1, making the family an analyzable
+testbed for selection between preimage components of different normal codimension. Fig. 1 links
+the base-map preimages to the exact geometry and records the evidence-scale separation used
+in the theorem. It is an analytical schematic of the identities and estimates proved below, not
+numerical evidence. Let g : R → R be C 3 , let Zg = g −1 (0) be nonempty, and, for x ∈ R, write
+dist(x, Zg ) := inf r∈Zg |x − r|. Suppose that there are d, c, ρ, η > 0 with ρ < d/4 and ρ ≤ 1/4,
+such that
+|r − s| ≥ d
+
+(r, s ∈ Zg , r ̸= s),
+
+|g(r + u)| ≥ c|u|
+
+(r ∈ Zg , |u| ≤ ρ),
+
+dist(x, Zg ) ≥ ρ
+
+=⇒
+
+|g(x)| ≥ η
+
+(x ∈ R).
+
+These are map-side hypotheses: they mention neither a chart atlas nor a measure estimate.
+The map Fg has the exact one-step preimage
+Fg−1 (0, 0) = {(x, 0) : x ∈ R} ∪ {(z, 1) : z ∈ Zg }.
+The displayed fibre and the physical allocation in the figure are the objects used throughout
+the proof below. Thus a codimension-one preimage branch competes with a finite or countable
+family of codimension-two preimages. The standard Gaussian prior makes this a genuinely
+noncompact selection problem. The theorem applies to a periodicity-free, uniformly controlled
+class: periodic profiles with finitely many regular roots per period are included, but neither root
+locations nor profiles need repeat. Every global estimate is traceable to uniform root separation,
+2
+
+map-side coercivity, and Gaussian decay. The analytic packing, integration, and probability-law
+argument are all given in the text.
+The contribution is therefore global rather than a codimension-counting heuristic. The proof
+gives a literal allocation of the entire source space, derives rather than assumes the summable
+weight of the countable family, and controls both continuous and discrete tails before dividing by
+the common normalizer. These are the steps that turn the local ε-versus-ε2 comparison into an
+ambient probability-law statement on a noncompact preimage. In particular, noncompactness
+enters in two genuinely different ways: the selected sheet requires a Gaussian tail estimate on
+a continuum, whereas an infinite isolated family requires a prior-weighted packing sum. The
+proof chooses the spatial truncations for both tails before taking the small-noise limit, thereby
+obtaining a fixed compact-containment certificate rather than an ε-dependent localization.
+The resulting law has a direct finite-time dynamical interpretation. Every point of the
+exact fibre Fg−1 (0, 0) reaches the fixed point (0, 0) after one forward iterate. The selected law
+is concentrated on this one-step hitting set, and Theorem 1 yields convergence of every fixed
+finite-time forward image of the finite-noise law to the point mass at (0, 0); the precise statement
+appears in Corollary 1.
+
+2
+
+Skew-product dynamics and one-step preimage geometry
+
+Use y as the base coordinate and x as the fibre coordinate. After the coordinate reordering
+(x, y) 7→ (y, x), the map has the skew-product form
+
+Feg (y, x) = p(y), yg(x) ,
+p(y) = y(y − 1).
+Equivalently, for the projection π(x, y) = y one has π ◦ Fg = p ◦ π. Thus the base evolves
+independently and the profile-dependent fibre map is x 7→ yg(x). For standard base–fibre
+viewpoints in discrete dynamics, see Katok–Hasselblatt [3] and Stark [4]. The base fixed point
+y = 0 has the one-step preimages 0 and 1. The factor y in the first coordinate then gives the
+exact decomposition
+Fg−1 (0, 0) = S ∪ Pg ,
+
+S = R × {0},
+
+Pg = {(z, 1) : z ∈ Zg }.
+
+The relevant dynamical object is the full one-step preimage of a base fixed point. The perturbative question is whether the small-noise selection mechanism chooses one component of this
+preimage over the others after ambient normalization.
+This places the result alongside other skew-product questions at a different time scale. For
+example, Rabiee–Ghane–Zaj study attracting invariant multigraphs and related long-time structures for a different class of skew products [5]. Here the base map supplies a fixed-point preimage
+with mixed codimension, and the theorem resolves its global finite-time component-selection
+law. Thus one-step names a dynamically distinguished hitting-time layer, while Corollary 1
+records the induced forward-image selection at every fixed time.
+The paper is organized to keep the local and global issues separate. The next two sections
+formulate the verifiable profile conditions and give a nonperiodic admissible family. Section 5
+states the selection law, and the following sections derive the physical geometry, evidence-scale
+comparison, and noncompact assembly estimates. The remaining sections explain the necessity
+of the hypotheses, compare the result with adjacent regular and stratified settings, and delimit
+the dynamical-systems scope of the conclusion.
+
+3
+
+Verifiable profile hypotheses and their role
+
+The hypotheses are imposed on the map profile itself, rather than on a chosen atlas or on a
+prospective limiting law. They have three distinct roles. Separation bounds the number of
+3
+
+roots per unit interval and hence controls the Gaussian root sum. Uniform simplicity provides
+a common quadratic normal-energy bound in every isolated cell. The exterior gap rules out
+mass away from the sheet and the selected root cells at an exponential small-noise scale. None
+of these three conclusions is assumed separately.
+The inherited C 3 profile class is retained throughout in order to state one uniform theorem
+and verification lemma. We do not claim it to be a sharp regularity threshold. Once the
+three displayed map-side conditions have been verified, the global selection estimates invoke no
+unrecorded derivative bound: they use the physical cells, their common coercivity constant, the
+exterior gap, and Gaussian domination. Identifying a minimal regularity class is outside the
+scope of this fixed theorem.
+Lemma 1 (Periodic profiles are admissible). Let g ∈ C 3 (R) be L-periodic. If g has a finite
+nonempty set of zeros in [0, L) and every such zero is simple, then g satisfies the three map-side
+hypotheses for some d, c, ρ, η > 0.
+Proof. Put Z0 = Zg ∩ [0, L) and write x̄ for the class of x in R/LZ. For this finite set, its circle
+distance is
+distR/LZ (x̄, Z0 ) :=
+
+min
+
+r∈Z0 , k∈Z
+
+|x − r − kL| = dist(x, Zg ),
+
+Zg = Z0 + LZ.
+
+Choose d > 0 smaller than L and than every nonzero circle distance between elements of Z0
+(when there is more than one element). Thus the periodic lift is uniformly separated on the
+real line. Since g ′ is nonzero at every point of Z0 , continuity and the mean value theorem give
+a common radius r0 > 0 and a constant c > 0 such that
+|g(r + u)| ≥ c|u|
+
+(r ∈ Z0 , |u| ≤ r0 ).
+
+By periodicity the same inequality holds at every zero in Zg . Choose 0 < ρ < min{r0 , d/4, 1/4}.
+On the circle, remove the open ρ-neighbourhoods of the points of Z0 . The remaining compact
+set is disjoint from the zero set, so |g| has a positive minimum η there. The displayed identity
+of distances says that its periodic lift is exactly the set appearing in
+dist(x, Zg ) ≥ ρ
+
+|g(x)| ≥ η
+
+=⇒
+
+(x ∈ R),
+
+which is the required exterior gap. The use of the circle (rather than a closed interval with two
+separately represented endpoints) includes the periodic translate of every endpoint zero.
+Remark 1 (Why periodicity is absent from the theorem). The preceding lemma is only a
+convenient verification device. The proof below uses neither a period nor a fundamental domain:
+it uses only the three displayed map-side conditions. Thus any nonperiodic profile for which those
+literal conditions can be checked belongs to the same theorem class.
+
+4
+
+Concrete nonperiodic profiles and the scope of the hypotheses
+
+The periodic verification lemma is useful, but it does not describe the whole class in the theorem.
+The following elementary family makes the periodicity-free content explicit and also records
+why the three map-side conditions are natural global hypotheses rather than notation for a
+local implicit-function argument.
+Proposition 1 (A nonperiodic admissible family). Let a ∈ C 3 (R) satisfy 0 < m ≤ a(x) ≤ M <
+∞ for every x, and set
+ga (x) = a(x) sin x.
+Then ga satisfies the map-side hypotheses. In particular,
+a(x) = 1 + 41 tanh x
+produces an admissible nonperiodic profile.
+4
+
+Proof. The zero set is Zga = πZ, hence it is separated by d = π. Choose 0 < ρ < min{π/4, 1/4}.
+For r ∈ πZ and |u| ≤ ρ, the elementary inequality | sin u| ≥ (2/π)|u| gives
+|ga (r + u)| = a(r + u)| sin(r + u)| ≥
+
+2m
+|u|.
+π
+
+If dist(x, πZ) ≥ ρ, periodicity of the sine factor gives | sin x| ≥ sin ρ, and hence
+|ga (x)| ≥ m sin ρ.
+Thus c = 2m/π and η = m sin ρ work. The displayed choice of a is smooth, bounded above
+and below by positive constants, and is not periodic because it has distinct limits at −∞ and
++∞.
+This example is deliberately simple. It proves nonperiodicity of the profile, although its zero
+set is the lattice πZ; it is not offered as a separate nonlattice-root construction. The theorem
+itself assumes only the displayed uniform conditions, not periodic root placement. The example
+isolates the genuinely relevant information: one physical radius which works at every root, plus
+a residual gap away from all of those root neighbourhoods. Neither condition follows from
+the statement that each root is individually regular. For example, a sequence of regular roots
+can have slopes tending to zero, leaving no shared coercivity constant; the escaping example
+in Appendix A exhibits exactly this phenomenon. Likewise, a nonzero residual may become
+arbitrarily small far from its zero set, so a local chart calculation does not by itself control the
+normalized residual measure of the physical complement.
+There are two useful readings of the theorem class. Dynamically, it is a class of noncompact fixed-point preimages with one globally selected codimension-one component and a finite or
+countable family of competing codimension-two components. Analytically, its map-side assumptions can be verified before any normalized measure is formed and contain neither a summable
+atlas weight, an enumeration of roots, nor a tightness conclusion. The standard Gaussian prior
+derives the summable weight for the isolated branches; replacing it by a different tail profile
+would require rechecking that derived summability step.
+
+5
+
+Global selection on a fixed-point hitting layer
+
+Let φ2 (x, y) = (2π)−1 exp[−(x2 + y 2 )/2]. For ε > 0, define the normalized small-noise Gaussian
+perturbation measure on the phase space (equivalently, the induced residual posterior)
+
+
+Z
+Z
+|Fg (z)|2
+1
+2
+2
+µg,ε (A) =
+φ2 (z) exp −
+dz,
+Zg,ε =
+φ2 (z)e−|Fg (z)| /(2ε ) dz.
+Zg,ε A
+2ε2
+2
+R
+No branch label or surrogate measure occurs in this definition.
+The perturbation in this definition is an ambient weighting of source points. It selects
+deterministic one-step hitting geometry; its finite-time forward-image consequence is stated
+below without introducing a separate transition kernel.
+Set
+Z
+2
+e−x /2
+p
+qg (x) =
+,
+Qg =
+qg (x) dx,
+1 + g(x)2
+R
+and define νg by
+Z
+
+ϕ dνg = Q−1
+g
+
+Z
+ϕ(x, 0)qg (x) dx.
+R
+
+The integral is finite and positive because 0 < (1 + g 2 )−1/2 ≤ 1.
+Let ρ be the common physical radius in the hypotheses and write Iz = (z − ρ, z + ρ) × (1 −
+ρ, 1 + ρ) for z ∈ Zg . Write throughout
+pε (z) = φ2 (z) exp[−|Fg (z)|2 /(2ε2 )].
+5
+
+Theorem 1 (Global selection on a noncompact one-step hitting layer). For every C 3 profile
+g satisfying the map-side hypotheses above (with no periodicity assumption), the normalized
+small-noise measures globally select the noncompact branch: the associated cells can be chosen
+so that
+BL
+µg,ε −−→ νg ,
+ε↓0
+
+and
+
+
+µg,ε 
+
+
+[
+
+(ε ↓ 0).
+
+Iz  = O(ε)
+
+z∈Zg
+
+Here the implicit constant and the small-noise threshold depend only on g. In particular, the
+finite or countable codimension-two part of the fibre receives vanishing mass. Equivalently, for
+every bounded Lipschitz ϕ,
+Z
+
+ϕ dµg,ε −→ Q−1
+g
+
+2
+
+e−x /2
+
+Z
+R
+
+ϕ(x, 0) p
+dx.
+1 + g(x)2
+
+Corollary 1 (Finite-time forward-image selection). Let p = (0, 0) and write
+
+H1 (p) := Fg−1 ({p}) = R × {0} ∪ {(z, 1) : z ∈ Zg }.
+Then νg (H1 (p) \ {p}) = 1 and
+(Fg )# νg = δp .
+Moreover, for every fixed integer n ≥ 1,
+weak
+
+(Fgn )# µg,ε −−−→ δp .
+ε↓0
+
+Equivalently, if V is any open neighbourhood of p, then
+
+µg,ε Fg−n (V ) −→ 1
+(ε ↓ 0).
+Proof. The displayed description of H1 (p) is the exact fibre identity. The law νg is carried by
+R × {0} and gives its single point p zero mass, so its first assertion and (Fg )# νg = δp follow from
+Fg (x, 0) = p. Since every iterate Fgn is continuous, Theorem 1 and the continuous-mapping
+theorem give
+(Fgn )# µg,ε =⇒ (Fgn )# νg = δp .
+The neighbourhood statement follows from the portmanteau theorem.
+
+5.1
+
+Proof architecture
+
+The proof separates into four estimates, each at the natural evidence scale ε. First, the sheet
+tube has a rescaled ambient integral converging to the coarea-weighted line integral in (4).
+2
+Second, every root cell has mass O(e−z /4 ε2 ), uniformly in z, and Gaussian packing makes
+their sum O(ε2 ). Third, the literal exterior gap makes the remaining physical complement
+exponentially small. Fourth, the positive sheet limit normalizes the preceding estimates and
+yields both tightness and bounded-Lipschitz convergence. The next two sections prove these
+statements in this order; recording the scale separation explicitly is essential because the fibre
+contains strata of different normal codimension.
+The four components are stated separately below so that the normalisation argument does
+not conceal a local or countable-family assumption.
+
+6
+
+Lemma 2 (Sheet-tube scaling). For every bounded continuous ϕ and T = {|y| ≤ 1/2},
+ε
+
+−1
+
+Z
+
+−1/2
+
+2
+
+e−s /2
+ϕ(s, 0) p
+ds.
+1 + g(s)2
+R
+
+Z
+
+ϕ pε −→ (2π)
+T
+
+Lemma 3 (Countable root-cell contribution). There is a constant Cg > 0 such that, for every
+z ∈ Zg and every ε > 0,
+Z
+2
+
+pε ≤ Cg e−z /4 ε2 .
+
+Iz
+
+Consequently
+
+R
+
+S
+
+z∈Zg Iz
+
+pε
+
+= O(ε2 ).
+
+Lemma 4 (Physical-complement suppression). With T = {|y| ≤ 1/2},
+Z
+2
+pε ≤ e−eρ /(2ε ) = o(ε).
+S
+T c\
+
+z∈Zg Iz
+
+The same estimate, up to multiplication by ∥ϕ∥∞ , holds with a bounded test function in the
+integrand.
+Proposition 2 (Normalization, tightness, and measure assembly). The three preceding estimates imply
+Z
+2
+e−s /2
+−1
+−1/2
+p
+ε Zg,ε −→ Ag = (2π)
+ds > 0,
+1 + g(s)2
+R
+and µg,ε → νg weakly, hence in bounded-Lipschitz distance. Moreover {µg,ε : 0 < ε ≤ ε0 } is
+uniformly tight for every sufficiently small ε0 , and
+
+
+[
+µg,ε 
+Iz  = O(ε).
+z∈Zg
+
+6
+
+Geometry supplied by literal profile hypotheses
+
+The exact identities underlying the proof are
+
+|Fg (s, h)|2 = h2 g(s)2 + (h − 1)2 ,
+2
+
+2
+
+2
+
+(1)
+2
+
+
+
+|Fg (z + u, 1 + v)| = (1 + v) g(z + u) + v ,
+
+z ∈ Zg .
+
+(2)
+
+For |h| ≤ 1/2, (1) is at least h2 /4. Hence the sheet has a uniform physical normal scale even
+though its Jacobian weight is not constant.
+The following lemma records all global information used later. It is the point at which physical root separation and the literal exterior condition replace a separately assumed countableatlas majorant. Set
+eρ = min{ρ4 , (1 − ρ)2 η 2 } > 0.
+Lemma 5 (Uniform cells, Gaussian packing, and physical exterior gap). The shared radius ρ
+makes the cells Iz pairwise disjoint, disjoint from S = R × (−ρ, ρ), and
+|g(z + u)| ≥ c|u|
+
+(z ∈ Zg , |u| ≤ ρ).
+
+Moreover,
+|Fg (x, y)|2 ≥ eρ
+
+for (x, y) ∈
+/S∪
+
+[
+z∈Zg
+
+In addition,
+
+P
+
+z∈Zg e
+
+−z 2 /4
+
+< ∞.
+7
+
+Iz .
+
+Proof. The shared radius satisfies ρ < d/4, so the cells are disjoint, and the uniform coercivity
+is exactly the second map-side hypothesis. Each interval [k, k + 1] contains at most ⌈1/d⌉ + 1
+roots. Comparing root locations in that interval with |k| yields
+X
+X
+2
+2
+e−z /4 ≤ (⌈1/d⌉ + 1)
+e−((|k|−1)+ ) /4 < ∞.
+z∈Zg
+
+k∈Z
+
+This derives, Srather than
+c assumes, the only countable-family summability used below. For
+(x, y) ∈ S ∪ z∈Zg Iz , either |y − 1| ≥ ρ, in which case |y| ≥ ρ because the point lies outside
+S, and hence |y(y − 1)|2 ≥ ρ4 , or |y − 1| < ρ. In the latter case |y| ≥ 1 − ρ, and membership in
+the displayed complement gives |x − z| ≥ ρ for every z ∈ Zg ; hence |yg(x)|2 ≥ (1 − ρ)2 η 2 . This
+proves the displayed exterior bound explicitly and produces a literal physical partition rather
+than a sum over overlapping charts.
+Role of uniform separation.
+Uniform separation is the geometric input that yields the
+P
+2
+−z
+Gaussian packing bound z∈Zg e /4 < ∞. It is not sufficient by itself: the uniform local
+coercivity and the exterior residual gap are the other two ingredients used above. Proposition 4
+shows how global posterior tightness can fail when this uniform residual control is lost, even
+though its integer zero set remains separated.
+
+7
+
+Mixed-codimension preimage geometry and selection mechanism
+
+The limiting density in Theorem 1 is not inserted by a heuristic coarea prescription. Its normal
+factor can be read directly from the residual. The derivative is
+ ′
+
+yg (x) g(x)
+.
+DFg (x, y) =
+0
+2y − 1
+At a point (s, 0) of the sheet, this has rank one and its nonzero singular value is
+p
+JS (s) = 1 + g(s)2 .
+Thus the standard normal-coordinate calculation would suggest the density “prior divided by
+JS ”. The sheet-tube lemma below proves precisely this suggestion for the actual ambient
+normalized measure, including its normalizing constant and the treatment of all competing
+regions. In particular, the factor JS−1 is a conclusion of the rescaled integral and not an additional
+weighting rule.
+At an isolated fibre point (z, 1), z ∈ Zg , the derivative instead has rank two and
+det DFg (z, 1) = g ′ (z).
+Under the map-side coercivity condition this full-rank local geometry yields a two-dimensional
+normal Gaussian integral, hence evidence of order ε2 . The sheet has only one normal direction
+and has evidence of order ε. This difference of normal dimension is the selection mechanism:
+after common normalization, the entire isolated family can survive only if its countable accumulation defeats the extra factor of ε. The Gaussian packing estimate rules that out in the
+present class.
+Remark 2 (A scale comparison, not a pointwise comparison). It would be incorrect to decide
+selection by comparing the energy at points of the two fibre components, since both energies
+vanish. The relevant quantities are the integrals over physical normal neighbourhoods. The
+sheet-tube substitution has one Jacobian factor ε, whereas an isolated cell has two. The proof
+below additionally shows that these local scales can be summed over the entire noncompact fibre
+without a hidden overlap or enumeration convention.
+8
+
+For later reference, set
+Bg :=
+
+X
+
+−z 2 /4
+
+e
+
+< ∞,
+
+−1/2
+
+2
+
+e−s /2
+
+Z
+
+Ag := (2π)
+
+R
+
+z∈Zg
+
+p
+ds.
+1 + g(s)2
+
+The first constant is derived in Lemma 5; the second is strictly positive because its integrand
+is strictly positive. They separate the global countable geometry from the selected sheet contribution.
+Corollary 2 (Quantitative allocation after normalization). For sufficiently small ε, there are
+constants C1 , C2 , C3 > 0, depending only on g, such that
+
+
+[
+Zg,ε ≥ C1 ε,
+µg,ε 
+Iz  ≤ C2 ε,
+z∈Zg
+
+and
+
+
+
+
+
+µg,ε T c \
+
+[
+
+2
+
+Iz  ≤ C3 ε−1 e−eρ /(2ε ) .
+
+z∈Zg
+
+Proof. The first assertion follows from the positive limit in Proposition 2. The root-cell estimate
+and the definition of Bg give unnormalised mass at most Cg Bg ε2 ; division by C1 ε gives the
+second assertion. The exterior estimate is handled in exactly the same way. This corollary
+records a posterior-level result; it is not used to prove the earlier unnormalised estimates.
+
+8
+
+Global selection proof and theorem assembly
+
+The map-side separation, coercivity and exterior-gap hypotheses have already supplied the
+constants and literal physical allocation in Lemma 5; the Gaussian root sum in that lemma is
+derived by packing, not assumed.
+Proof of Lemma 2. On T = {|y| ≤ 1/2} use x = s, y = εu. The exact change of variables gives,
+for a bounded continuous ϕ,
+Z
+Z
+2
+2 2
+2
+2
+2
+−1
+−1
+ε
+ϕ pε = (2π)
+ϕ(s, εu)e−(s +ε u )/2 e−u [g(s) +(εu−1) ]/2 ds du.
+(3)
+T
+
+{|εu|≤1/2}
+
+The integrand converges pointwise to
+2
+
+2
+
+2
+
+ϕ(s, 0)e−s /2 e−u [1+g(s) ]/2
+2
+
+2
+
+and, after multiplying by ∥ϕ∥∞ , is dominated by ∥ϕ∥∞ e−s /2 e−u /8 . Dominated convergence
+therefore yields
+Z
+Z
+2
+e−s /2
+−1
+−1/2
+ε
+ϕ pε −→ (2π)
+ϕ(s, 0) p
+ds.
+(4)
+1 + g(s)2
+T
+R
+For clarity, the domination is uniform in the moving domain: on |εu| ≤ 1/2 one has (εu − 1)2 ≥
+2 2
+1/4 and e−ε u /2 ≤ 1, while outside that domain the integrand is defined to be zero. The
+displayed majorant is integrable on R2 . Thus (4) is an ambient Lebesgue-integral limit, rather
+than a formal integration along the sheet.
+Proof of Lemma 3. For a root z, write (x, y) = (z + u, 1 + v). Put a = (1 − ρ)2 min{c2 , 1} > 0.
+The second identity in (2) gives
+|Fg (z + u, 1 + v)|2 ≥ a(u2 + v 2 ).
+9
+
+Moreover (z +u)2 ≥ z 2 /2−u2 . For every ε > 0, the resulting Gaussian integral on Iz is bounded
+2
+by a constant Cg , independent of z and ε, times e−z /4 ε2 :
+Z
+2
+pε ≤ Cg e−z /4 ε2 .
+(5)
+Iz
+
+Indeed, |u|, |v| ≤ ρ and (z + u)2 ≥ z 2 /2 − u2 give
+Z
+Z
+2
+eρ /2 −z 2 /4 2
+−a(u2 +v 2 )/(2ε2 )
+−1 −z 2 /4 ρ2 /2
+e
+du dv ≤
+pε ≤ (2π) e
+e
+e
+ε .
+a
+[−ρ,ρ]2
+Iz
+2
+
+Thus one may take Cg = eρ /2 /a, which is independent of the physical root z and of ε. Lemma 5
+P
+2
+gives z∈Zg e−z /4 < ∞, and the full isolated contribution is O(ε2 ).
+Proof of Lemma 4. Since T c ⊂ S c , Lemma 5 applies on the remaining physical complement and
+gives
+Z
+2
+pε ≤ e−eρ /(2ε ) = o(ε).
+S
+T c \ z∈Zg Iz
+
+(6)
+
+The same bounds hold after multiplication by a bounded ϕ.
+Proof of Proposition 2 and Theorem 1. Taking ϕ ≡ 1 in (4)–(6) gives
+Z
+2
+e−s /2
+p
+ds > 0.
+ε−1 Zg,ε −→ Ag := (2π)−1/2
+1 + g(s)2
+R
+
+(7)
+
+Divide the corresponding numerator limit by (7). This proves weak convergence against every
+bounded continuous ϕ; the bounded-Lipschitz metric metrizes weak convergence on the Polish
+space R2 (the same estimates also give uniform tightness: after truncating |x| and retaining
+finitely many Iz , the complement is uniformly controlled by Gaussian-tail bounds or an exponentially small physical-complement bound). Finally (5), summed over z and divided by the
+positive linear lower bound from (7), gives the asserted O(ε) isolated posterior mass.
+To spell out the tightness step, fix δ > 0. First choose R so that the Gaussian tail in the
+sheet integral outside [−R, R] is below a fixed multiple of δ. The packing bound then leaves
+only finitely
+many cells Iz with |z| ≤ R + 1; the remaining cell contribution is bounded by the
+P −z
+2
+tail of z e /4 times O(ε2 ). After division by the positive linear evidence lower bound in
+(7), this tail is uniformly small for small ε. The physical complement is uniformly small by
+(6). Enlarging a compact rectangle to contain the finite sheet segment and the finitely many
+remaining cells gives a compact set of posterior mass at least 1 − δ. This proves the proposition,
+and its convergence and isolated-mass conclusions are exactly those of Theorem 1.
+
+9
+
+Noncompact assembly: tails, tests, and constants
+
+This section makes explicit the two places at which noncompactness enters the proof. They are
+sometimes compressed into the phrase “apply Laplace’s method and normalize”, but that compression would be insufficient here: there is both an unbounded selected sheet and a countable
+collection of unselected cells. The required controls come from different sources.
+First consider the sheet tail. The same rescaling used in the proof of Lemma 2 gives, for
+every R > 0,
+Z
+Z
+Z
+2
+2
+pε ≤ (2π)−1 ε
+e−s /2 ds e−u /8 du
+T ∩{|x|>R}
+|s|>R
+R
+Z
+2
+=: CS ε
+e−s /2 ds.
+(8)
+|s|>R
+
+10
+
+Indeed, extend the rescaled window by zero outside |εu| ≤ 1/2 and use the same normal majorant as before. This is a uniform estimate rather than a consequence of pointwise convergence.
+It shows that the physical x-tail of the selected sheet is controlled directly by the Gaussian
+prior, independently of the behaviour of g at infinity.
+The second control is the tail of the root family. Let
+X
+2
+Bg (N ) :=
+e−z /4 .
+z∈Zg
+|z|>N
+
+The packing argument proves Bg (N ) ↓ 0 as N → ∞, and the root-cell estimate gives
+Z
+pε ≤ Cg Bg (N )ε2 .
+S
+
+(9)
+
+z∈Zg Iz
+|z|>N
+
+These estimates are genuinely different. Equation (8) is an ambient Gaussian tail on a continuum; (9) is a Gaussian-weighted packing estimate on a discrete family. Neither can replace the
+other.
+Proposition 3 (Explicit compact containment). For every δ > 0 there are R, N < ∞ and
+εδ > 0 such that the compact set
+[
+KR,N := ([−R, R] × [−1/2, 1/2]) ∪
+Iz
+z∈Zg
+|z|≤N
+
+satisfies
+µg,ε (KR,N ) ≥ 1 − δ
+
+(0 < ε ≤ εδ ).
+
+Proof. By the positive limit for ε−1 Zg,ε , decrease εδ if necessary so that
+Zg,ε ≥ 12 Ag ε
+
+(0 < ε ≤ εδ ).
+
+(10)
+
+Choose R so that the right-hand side of (8), divided by 12 Ag ε, is below δ/3. Next choose
+N with 2Cg Bg (N )/Ag < δ/3. The finitely many retained cells are contained in a compact
+rectangle because uniform separation makes Zg ∩ [−N, N ] finite. Equations (9) and (10) bound
+the posterior mass of all other root cells by δ/3. Finally the exterior estimate divided by (10)
+tends to zero, so a further decrease of εδ bounds the remainder by δ/3. The three regions cover
+c
+KR,N
+, proving the claim.
+The order in this proof matters. One first chooses spatial truncations R, N from quantities
+which do not depend on ε, and only then takes the small-noise threshold. Reversing that order
+would permit an ε-dependent compact set and would not prove tightness. This explicit order is
+also why a summable envelope cannot simply be inserted as a hidden assumption: the envelope
+must be derived in a form that is uniform in the relevant noise range.
+For completeness, let ϕ be bounded and continuous. Split its unnormalised numerator into
+the sheet tube, the root cells, and the physical complement. Lemma 2 supplies the first-order
+sheet limit; the other two pieces are bounded by ∥ϕ∥∞ times Lemmas 3 and 4. Therefore
+Z
+Z
+2
+e−s /2
+−1
+−1/2
+ε
+ds.
+(11)
+ϕ pε −→ (2π)
+ϕ(s, 0) p
+1 + g(s)2
+R2
+R
+The same formula with ϕ ≡ 1 gives the strictly positive denominator limit. Taking their
+quotient identifies the limiting functional with νg . Since the ambient state space is Polish,
+convergence against every bounded continuous test is weak convergence, and hence convergence
+in the bounded-Lipschitz metric. Proposition 3 is a separate quantitative certificate of the
+required noncompact tail control; it is included to make the probability-law step auditable
+without relying on an unnamed compactness theorem.
+11
+
+10
+
+Global hypotheses for the skew-product preimage
+
+The theorem uses three profile conditions because they exclude three distinct ways in which
+a local calculation can fail to globalize. We discuss these global roles in turn. First, uniform
+separation does not merely make root labels convenient: it converts the root set into a uniformly
+locally finite physical set and produces the Gaussian packing sum. If roots are allowed to
+accumulate in a bounded interval, a family of disjoint root-centred cells with a common radius
+is impossible; if their number grows too quickly in the tails, the root-cell contributions need not
+be summable under a specified prior.
+Second, uniform local coercivity is equally indispensable. A simple zero at each individual
+root supplies a root-dependent linear lower bound, but the proof requires one constant c for all
+cells. Without it, a sequence of flatter and flatter roots can have cell widths which compensate
+for the nominal codimension-two penalty. The escaping residual in Proposition 4 is a concrete
+warning: its integer zeros remain separated and regular, but its slopes decay with the root
+index, so its normalized posterior can leave every compact set along a suitable noise sequence.
+Third, the exterior gap is a residual statement, not a posterior-tail statement. It says that
+after the physically declared sheet strip and root cells have been removed, no low-energy channel
+remains. This is what turns the complement into the exponential term in Lemma 4. A weak
+condition such as “the zero set is closed” would not prevent a nonzero residual from becoming
+arbitrarily small far from the fibre, and could leave an additional competing near-minimizer
+family invisible to a local fibre description.
+These boundaries also explain the scope of the result. The theorem is not a claim for
+arbitrary noncompact or stratified fibres, arbitrary priors, or arbitrary dimensions. It is a
+complete selection theorem for a broad explicit residual class in which the physical allocation
+and all global tails can be derived. The sharpness example shows that this is not a cosmetic
+restriction, while Proposition 1 shows that it is not restricted to periodic models or to a single
+trigonometric witness.
+
+11
+
+Preimage-selection coefficient and proof architecture
+
+It is useful to isolate the calculation behind the coefficient in the limit, both as a check on
+constants and as an audit of the global proof architecture. In the sheet tube, the exact normal
+substitution y = εu gives
+
+|Fg (s, εu)|2 = ε2 u2 g(s)2 + (εu − 1)2 .
+For a fixed s, the small-noise normal energy therefore converges to u2 (1 + g(s)2 ). The Gaussian
+integral in that normal coordinate is
+√
+Z
+2π
+−u2 (1+g(s)2 )/2
+e
+du = p
+.
+1 + g(s)2
+R
+The two-dimensional prior contributes (2π)−1 . After the normal integration the coefficient in
+(4) is therefore
+(2π)−1/2
+p
+.
+1 + g(s)2
+Its constant factor cancels under normalization, leaving the selected marginal density qg /Qg .
+The same calculation can be expressed geometrically. The sheet tangent
+p is the x-direction,
+and the image of a unit normal under DFg (s, 0) has norm JS (s) = 1 + g(s)2 . Thus the
+coefficient is the ordinary Gaussian normal mass divided by the normal Jacobian. The direct
+rescaling proof is still needed: it justifies this geometric reading for an ambient noncompact
+normalized measure, fixes the prefactor, and proves a domination estimate that is uniform in s.
+For the present residual, the proof separates into the following five obligations:
+12
+
+(P1) identify a literal partition of the physical source space into selected tubes, competing cells,
+and a complement;
+(P2) compute the normal rescaling and an integrable domination on each selected component;
+(P3) obtain a uniform normal lower bound in every competing cell and derive a summable
+prior-weighted cell bound;
+(P4) prove a positive energy gap on the complement; and
+(P5) compare the resulting evidence orders before dividing by the actual common normalization.
+The present theorem realizes all five steps without introducing a separate atlas measure. In
+particular, the countable sum occurs only after the physical root cells have been fixed, and its
+summand is dictated by the prior and the root-centred coordinate estimate.
+There are two common but invalid shortcuts that this order avoids. The first is to calculate a local coarea weight on each stratum and then silently add the answers over an infinite
+family. Such a calculation provides no summability or tightness statement. The second is to
+normalize a selected component before verifying that the rest of the physical space is negligible.
+That produces a surrogate conditional law, not necessarily the limit of the ambient normalized
+measure. Equations (8), (9), and the exterior estimate show why the two shortcuts happen to
+be valid in this model only after the required global estimates have been established.
+No higher-dimensional theorem is asserted here. The following bookkeeping only explains
+why the present argument cannot be invoked from codimension alone: a selected stratum of
+codimension k normally produces an evidence factor εk after a k-dimensional normal substitution. A competing stratum of larger codimension is suppressed only when its local coefficients
+can be summed and the complement has no comparable low-energy region. This statement is a
+guide rather than a claimed general theorem: the present paper proves it only for the explicit
+planar residual, where the normal forms, partition, and estimates are all available directly.
+
+12
+
+Relation to existing results
+
+The contribution is a complete selection theorem for a periodicity-free, uniformly separated
+skew-product profile class with mixed normal codimensions. Stuart gives the Bayesian inverseproblem baseline [1]; Léger–Vialard give a regular geometric-Laplace benchmark [2]; Minea–
+Păltănea show that countably many extrema require a genuine tail analysis [6]; and manifold
+lifting studies regular constrained posterior geometry [7].
+Theorem 1 instead treats a fibre with a noncompact sheet, a finite or countably infinite
+competing family, and two normal codimensions. The physical allocation, Gaussian-tail control,
+and exterior gap are all derived from verifiable map-side separation and preimage geometry. The
+result is established for this explicit, periodicity-free model class; it is not a theorem for every
+noncompact stratified preimage.
+The scalar counterexample which calibrates the sharpness boundary is placed separately
+in Appendix A. It records why local regularity and root separation do not replace the global
+controls used here; it is not a second dynamical model.
+
+13
+
+Finite-time dynamics and analytical position
+
+The theorem gives a finite-time dynamical selection statement for a finite-dimensional skewproduct. The exact one-step hitting layer of the base fixed point has two dynamically different
+geometric pieces, and the small-noise law selects its noncompact piece globally. Corollary 1 then
+identifies the selected limit as a one-step precursor of the fixed-point Dirac law and transports
+this conclusion through every fixed number of deterministic forward iterates. This lies at the
+13
+
+intersection of three familiar lines of analysis, but none alone supplies the displayed theorem.
+The skew-product structure fixes the two base preimage levels and their mixed-codimension
+lift. Bayesian inverse-problem theory provides the finite-noise perturbation measure and its
+small-noise behaviour [1]; geometric Laplace and coarea calculations explain the local normalJacobian factor at a regular component [2, 7]; and results on countably many extrema show
+that infinite local contributions require a separate global tail argument [6].
+For a compact regular constraint manifold, a finite atlas and a uniform normal neighbourhood are often available from compactness. In that setting local coarea coefficients can be
+patched by finitely many charts. Here the sheet is noncompact and the other component may
+have infinitely many physical pieces, so compactness cannot supply the root-cell summation or
+tail control needed in that case for a probability law. The standard Gaussian prior is not a
+decorative choice: its x-tail is used twice, once for the continuous sheet tail and once as the
+derived weight in the discrete packing estimate.
+The theorem should also be distinguished from a result about one unique graph of constraint
+solutions. A unique-graph hypothesis produces one local normal structure, whereas the skewproduct preimage Fg−1 (0, 0) contains both a sheet and isolated points. The two components
+cannot be combined by a single fixed-rank Jacobian determinant. Their relative contribution is
+determined only after their normal Gaussian integrals are compared at the evidence scale. This
+is why the conclusion is a selection law rather than merely a formula for an unnormalized local
+coefficient.
+The precise transfer lesson is therefore only a diagnostic. If a new residual admits (i) an exact
+sheet-tube rescaling with an integrable majorant, (ii) physical competing cells with a uniform
+normal lower bound, (iii) a prior-weighted sum of their local coefficients, and (iv) a literal lowenergy exclusion on the remaining complement, those are the inputs that a separately proved
+analogue would have to control. Their verification is model-specific. It cannot be replaced by
+saying that all roots are “regular”, or that a formal atlas has been named.
+
+13.1
+
+Ambient selection law and forward images
+
+Another boundary concerns the object that converges. The limiting measure νg is supported
+on a one-dimensional set, while every µg,ε is an absolutely continuous probability measure on
+R2 . The convergence is therefore not equality of densities on a fixed reference measure; it
+is weak convergence of ambient probability measures. The rescaling in Lemma 2 retains the
+ambient normal variable long enough to prove the limit against ϕ(s, εu). After integration and
+normalization, the limit becomes a measure carried by the sheet, and the continuous-mapping
+argument in Corollary 1 turns this ambient law into the fixed-time forward-image statement.
+This distinction prevents two further ambiguities. First, a change in a symbolic branch
+allocation is irrelevant unless it changes the actual ambient integral. Second, an unnormalised
+asymptotic coefficient is not itself a selection-law claim: the competing evidence and the denominator must be controlled on the same noise scale. The explicit use of Zg,ε and the compactcontainment proposition ensure that both points are resolved in the theorem rather than delegated to informal Laplace terminology.
+
+14
+
+Conclusion
+
+We have analyzed the one-step preimage of the fixed point (0, 0) for the skew-product map
+
+Fg (x, y) = yg(x), y(y − 1) .
+Under uniform separation of the roots, uniform local coercivity, and an exterior residual gap,
+this preimage contains a globally selected noncompact codimension-one branch together with a
+finite or countable family of codimension-two preimages whose normalized contribution is O(ε).
+14
+
+The limiting law is therefore supported on the noncompact branch and is determined by the
+normal Jacobian factor produced by ambient rescaling.
+The Gaussian residual measure is the quantitative perturbation mechanism for comparing
+the preimage components. The essential work is global: root-cell contributions must be summed,
+the physical complement must be excluded, and the normalized measures must be shown to be
+tight. The escaping example shows that separation and pointwise regularity alone do not supply
+these controls.
+This is a finite-time dynamical selection theorem for the one-step hitting geometry of a skewproduct fixed point. In addition to identifying the selected ambient law, it proves that every
+fixed deterministic forward image of the finite-noise law converges to the fixed-point Dirac law.
+The explicit profile hypotheses provide the global noncompact controls behind both claims.
+
+A
+
+Scalar sharpness calibration for global preimage selection
+
+This auxiliary scalar calculation is not a second dynamical model. It is included only to separate
+the theorem’s global assumptions from the weaker assertion that every root is locally regular.
+At the integer root n of
+2
+H(x) = e−x /2 sin(πx),
+2
+
+one has |H ′ (n)| = πe−n /2 . The standard local Laplace coefficient for the one-dimensional
+Gaussian prior is therefore
+2
+(2π)−1/2 e−n /2
+(2π)−1/2
+=
+,
+|H ′ (n)|
+π
+which does not decay with |n|. This cancellation is the mechanism behind escape: the prior
+penalizes distant roots, but their increasingly small local slope cancels that penalty at the local
+evidence scale.
+2
+For εN = e−N /2 /N 2 , the window radius εN /|H ′ (n)| is at most a constant multiple of N −2
+for 1 ≤ n ≤ N . In particular, the windows used in Proposition 4 can be chosen disjoint. On
+each such window Taylor’s theorem keeps |H| at noise scale while the Gaussian prior changes by
+a uniformly bounded factor: the relative displacement from n is controlled by nεN /|H ′ (n)| ≤
+(πN )−1 . Hence every one of the N windows contributes a common multiple of εN to the
+unnormalised evidence. In contrast, a fixed compact set intersects only finitely many regularroot neighbourhoods, and its total evidence is at most a fixed multiple of εN .
+After normalization, the fixed compact set has mass O(N −1 ). This is a posterior-level
+failure, not merely a failure of a formal series: the measures are actual normalized finite-noise
+Gaussian residual posteriors. It also pinpoints the failed map-side assumptions. Their roots
+remain uniformly separated, but neither a common local coercivity constant nor a positive
+2
+exterior residual gap can persist because the amplitude e−x /2 tends to zero. The example
+therefore does not contradict Theorem 1; it demonstrates why the theorem cannot be deduced
+from local regularity plus separation alone.
+2
+
+Proposition 4 (Local regularity does not imply posterior tightness). Let H(x) = e−x /2 sin(πx)
+2
+and, for N ≥ 1, set εN = e−N /2 /N 2 . For ε > 0, set
+Z
+2
+2
+2
+H
+Zε := (2π)−1/2 e−x /2 e−H(x) /(2ε ) dx.
+R
+
+For a measurable set A, define
+H −1
+µH
+N (A) := (ZεN )
+
+Z
+
+2
+
+2
+
+2
+
+(2π)−1/2 e−x /2 e−H(x) /(2εN ) dx.
+
+A
+
+15
+
+Then µH
+N is the normalized Gaussian residual posterior on R with residual H and noise εN .
+The function H is smooth, every n ∈ Z is a regular zero, and
+lim µH
+N (K) = 0
+
+for every compact K ⊂ R.
+
+N →∞
+
+Consequently {µH
+N : N ≥ 1} is not tight and cannot have a bounded-Lipschitz probability-law
+limit along N → ∞.
+2
+
+Proof. The derivative formula gives H ′ (n) = π(−1)n e−n /2 ̸= 0. Thus each integer root is
+locally regular, while its local Gaussian coefficient is independent of n:
+2
+
+(2π)−1/2
+(2π)−1/2 e−n /2
+=
+.
+|H ′ (n)|
+π
+Fix a > 0 small and, for 1 ≤ n ≤ N , use the disjoint windows [n−aεN /|H ′ (n)|, n+aεN /|H ′ (n)|].
+Taylor’s theorem gives |H(x)| ≤ 2aεN on those windows for all sufficiently large N ; the Gaussian
+prior changes by a bounded factor there because nεN /|H ′ (n)| ≤ (πN )−1 . In the unnormalised
+convention used in this paper, every window contributes at least cεN , so ZεHN ≥ cN εN . On the
+other hand, for a fixed compact K, a finite nearest-integer cell cover and the lower slope of H
+on each cell give
+Z
+2
+
+2
+
+2
+
+(2π)−1/2 e−x /2 e−H(x) /(2εN ) dx ≤ CK εN .
+
+K
+
+Thus µH
+N (K) ≤ CK /(cN ) → 0. The example lies outside the uniformly-separated profile class,
+so it is a sharpness boundary rather than a false counterexample to Theorem 1.
+
+References
+[1] A. M. Stuart, Inverse problems: a Bayesian perspective, Acta Numerica 19 (2010), 451–
+559. https://doi.org/10.1017/S0962492910000061.
+[2] F. Léger and F.-X. Vialard, A geometric Laplace method, Pure and Applied Analysis 5
+(2023), no. 4, 1041–1080. https://doi.org/10.2140/paa.2023.5.1041.
+[3] A. Katok and B. Hasselblatt, Introduction to the Modern Theory of Dynamical Systems,
+Encyclopedia of Mathematics and its Applications 54, Cambridge University Press, Cambridge, 1995.
+[4] J. Stark, Invariant graphs for forced systems, Physica D: Nonlinear Phenomena 109 (1997),
+163–179. https://doi.org/10.1016/S0167-2789(97)00167-X.
+[5] M. Rabiee, F. H. Ghane, and M. Zaj, An open set of skew products with invariant multigraphs and bony multi-graphs, Qualitative Theory of Dynamical Systems 21 (2022), Article
+147. https://doi.org/10.1007/s12346-022-00670-2.
+[6] B. Minea and E. Păltănea, Laplace’s method for the case of a countably infinite set of
+global maximum points, Bulletin mathématique de la Société des Sciences Mathématiques
+de Roumanie 58(106) (2015), no. 1, 81–94. https://rms.unibuc.ro/bulletin/volumes/
+58-1/node8.html.
+[7] K. X. Au, M. M. Graham, and A. H. Thiery, Manifold lifting: scaling Markov chain
+Monte Carlo to the vanishing noise regime, J. R. Stat. Soc. Ser. B 85 (2023), 757–784.
+https://doi.org/10.1093/jrsssb/qkad023.
+
+16
+
+

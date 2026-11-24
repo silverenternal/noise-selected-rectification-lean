@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Two-term Gaussian evidence and posterior selection on noncompact periodic mixed-codimension fibres}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the residual map \(F_g(s,y)=(yg(s),y(y-1))\), assume that \(g\) is a
+\(C^3\) periodic profile with finitely many simple roots modulo its
+period and a uniform lower bound on \(|g'|\) at those roots. Its zero
+fibre contains the noncompact sheet \(y=0\) and countably many isolated
+rank-two points \((r+nP,1)\). Under the standard Gaussian prior, we
+prove for the full, untruncated residual-likelihood evidence
+\[
+ E_g(\varepsilon)=L_g\varepsilon+A_g\varepsilon^2+o(\varepsilon^2),
+\]
+where \(L_g\) is an explicit sheet integral and \(A_g\) is a positive,
+summable Gaussian-weighted root series with factors \(|g'(r)|^{-1}\).
+A fixed physical partition controls the moving sheet, the summable
+root union, and the complement. On the same root-box union, the true
+posterior mass is \((A_g/L_g)\varepsilon+o(\varepsilon)\); conditioned
+there, root-label probabilities converge in \(\ell^1\) to the
+coefficient weights, despite maximal physical total-variation
+separation from the atomic limit. The full
+posterior converges to an explicit law on the sheet. We also prove a
+first posterior correction for a specified class of observables and an
+exact linear order for the ambient bounded-Lipschitz distance. Direct quadrature of two profiles agrees with both predicted
+coefficients to below 2\% at the two smallest tested noise levels; a
+cubic-degenerate profile shows that the isolated-box
+\(O(\varepsilon^2)\) scale can fail. The results concern this stated
+profile class and physical allocation, not arbitrary noncompact fibres
+or the original canonical selected cells.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Laplace asymptotics; Gaussian evidence;
+noncompact zero fibre; mixed codimension; periodic roots; posterior
+rare events.
+
+\section{Introduction}
+
+Consider a residual likelihood
+\(\exp[-|F(z)|^2/(2\varepsilon^2)]\) integrated against a Gaussian
+prior on \(\mathbb R^2\). When the zero set of \(F\) has components of
+different codimensions, the powers of \(\varepsilon\) contributed by
+their normal directions differ. For
+\[
+ F_g(s,y)=\bigl(yg(s),y(y-1)\bigr),
+\]
+the component \(y=0\) extends across the whole real line. The other
+components are \((r+nP,1)\), where \(r\) runs through finitely many
+simple roots in one period of \(g\), and \(n\in\mathbb Z\).
+Thus a first-order sheet contribution and a second-order
+countable-root contribution occur in one genuine noncompact
+likelihood integral.
+
+Our main result gives both coefficients for every profile satisfying
+the directly checkable conditions in Section~\ref{sec:profile-class-core}.
+The first is
+\[
+ L_g=\frac1{\sqrt{2\pi}}\int_{\mathbb R}
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds;
+\]
+the second is
+\[
+ A_g=\sum_{r\in\mathcal R}\sum_{n\in\mathbb Z}
+ \frac{e^{-((r+nP)^2+1)/2}}{|g'(r)|}.
+\]
+The separate root-union estimate and the complete evidence
+expansion also give the first-order probability of visiting that
+physical root region under the full posterior. The same physical
+allocation yields a bounded-continuous, hence bounded-Lipschitz,
+ambient posterior limit for the entire profile class. Conditioning on
+the rare physical root union instead yields a countable atomic law
+with weights \(a_{r,n}/A_g\).
+The same physical decomposition gives a signed first correction for
+the tangential posterior marginal: the rare-root atomic measure is
+balanced by the loss of sheet mass required by normalization.
+The finite-noise tangential marginal has a density, whereas the first
+correction charges the countable root set. Evaluating their scaled
+difference on that set gives the fixed positive total-variation
+obstruction in Proposition~\ref{prop:profile-tangential-no-tv}.
+
+The contribution is a class theorem with posterior refinements, not
+merely a pair of model calculations. Under the same explicit physical
+allocation, we prove the full evidence expansion and matched rare-root
+posterior coefficient for every profile in the stated class; a common
+Gaussian majorant assembles the countable root family, while the
+profile geometry controls the noncompact complement. We also identify
+the full posterior's sheet limit, the conditioned root-label law and
+its \(\ell^1\) convergence, the first correction for a specified
+observable class, and sharp boundaries where physical total-variation
+convergence fails despite weaker convergence. The exact ambient
+bounded-Lipschitz distance order is \(\Theta(\varepsilon)\). These
+claims are formalized in the accompanying Lean development and are
+scoped to the stated periodic class and physical allocation; they do
+not assert the separate canonical selected-cell conclusion without its
+nonescape hypothesis.
+
+The proof keeps one disjoint, noise-independent physical allocation
+throughout. A sheet rescaling produces a first variation odd in its
+normal coordinate; a moving-window difference quotient and an
+integrable Gaussian dominator justify its cancellation. At a root,
+the local Jacobian is \(\varepsilon^2\). Uniform simple-root
+coercivity supplies a common normal Gaussian bound, while the prior
+supplies a summable lattice bound. Finally a profile-derived
+exterior energy gap suppresses the literal complement faster than
+any fixed power of \(\varepsilon\). These steps make the countable
+series a coefficient of the \emph{full} evidence, rather than a sum
+of unrelated local approximations.
+
+\subsection*{Relation to existing asymptotic results}
+
+Higher-order evidence and Laplace expansions are well established.
+Lin's zeta-based result treats compact semianalytic domains with
+nearly analytic amplitudes \cite[Theorem 2.10]{Lin2010};
+our \(C^3\) periodic profile and infinitely repeated noncompact
+zero set do not directly meet those hypotheses. The geometric
+Laplace theorem of L\'eger and Vialard
+\cite[Theorem 3.1]{LegerVialard2023} treats a smooth graph of
+minima with a uniform tube, exterior gap, and stronger regularity.
+Its local normal Gaussian factors are a comparator for ours, though
+its stated global setup does not include the off-sheet countable
+root family.
+
+Minea and P\u alt\u anea
+\cite[Theorems 1--3]{MineaPaltanea2015} analyze countably many
+maxima on a compact one-dimensional interval. Their summable
+majorant and possible endpoint remainder show why neither
+fixed-cell limits nor formal summation alone settle a full
+integral. Ievlev's stratified-minimum result
+\cite[Assumptions 2.1 and 2.3; Theorem 3.23]{Ievlev2026}
+works with a compact minimum set and finite supplied normal-cell
+decomposition, then assembles piecewise expansions. Katsevich's
+expansion on $\mathbb R^d$ also makes noncompact-domain tail control
+explicit, but assumes a unique global minimizer and global growth
+conditions \cite[Theorem 2.8 and Assumptions 2.1--2.3]{Katsevich2024};
+it does not directly handle this multiple-component zero fibre.
+A compact truncation is a possible reduction, not an automatic one:
+at a fixed cutoff the omitted sheet tail is generally of order
+$\varepsilon$ times a Gaussian tail, which is not by itself
+$o(\varepsilon^2)$. A truncation proof would need a moving cutoff
+or uniform estimates that control its artificial boundary and the
+omitted sheet and root-cell tails at the required scale. Our proof
+instead uses a global physical partition and a summable Gaussian
+majorant; this comparison does not rule out a separate reduction.
+For normalized measures, De Bortoli and Desolneux obtain quantitative
+convergence under coercive assumptions
+\cite[Theorems 1 and 3]{DeBortoliDesolneux2021}; posterior
+convergence as a type of conclusion is therefore established
+prior methodology. For a quadratic residual likelihood, their
+\(W_1=O(\varepsilon)\) bound under those assumptions also shows that
+the linear rate alone is not a new phenomenon. Our explicit lower
+witness and first correction concern this noncompact periodic class,
+which does not satisfy their compact/coercive zero-set hypotheses.
+
+Posterior-moment Laplace approximations also have a classical
+single-dominant-mode theory. Tierney and Kadane
+\cite[Section 2, equations (2.3)--(2.4)]{TierneyKadane1986}
+approximate the posterior mean of a positive smooth observable by
+applying Laplace's method to its numerator and denominator; the
+leading relative integral errors cancel, giving a relative
+\(O(n^{-2})\) approximation under regularity conditions. They identify
+unimodality of likelihood times prior as the principal regularity
+condition and explicitly omit a full list of technical conditions.
+Thus neither ratio-Laplace algebra nor accurate scalar posterior
+moments are claimed as new here. That regular single-mode setup does
+not directly yield the present expansion: the small-noise posterior
+concentrates on a noncompact rank-one sheet together with countably
+many isolated rank-two zeros, and the second coefficient is an
+explicit Gaussian-prior root sum. The uniform test-class corrections
+proved below are likewise not supplied by that scalar approximation.
+
+Hwang's classical treatment of normalized Laplace tilts
+\cite[Theorems 2.1 and 3.1]{Hwang1980} is another direct precedent for
+weak posterior limits. The finite-minimum theorem and the compact
+smooth-component theorem give ordinary weak convergence on their
+respective stated sets; the latter uses finitely many compact
+components and a uniform normal nondegeneracy bound. These hypotheses
+do not directly cover the noncompact sheet together with the countable
+off-sheet root family studied here, and Hwang does not state the
+second-order full-evidence coefficient or rare-root posterior rate
+proved below. This comparison limits the present claim to the explicit
+periodic-profile theorem; it is not a priority claim against all
+noncompact Laplace results.
+
+These comparisons concern the hypotheses and conclusions of the
+cited results. They neither establish historical priority nor rule
+out a reduction to other noncompact Laplace theorems. The
+present contribution is the explicit two-term result and the
+matched physical posterior coefficient for the stated periodic
+profile class.
+
+\paragraph{Organization.}
+Section~\ref{sec:profile-class-core} gives the class theorem,
+its physical proof, and the posterior root-union rate.
+Sections~\ref{sec:periodic-core} and
+\ref{sec:periodic-perturbation} calculate the sine and
+non-sine examples and test the transverse simple-root hypothesis.
+The sine-model section also gives a separate conditional theorem for
+the original canonical selected allocation.
+The crosswalks following the proofs identify the corresponding
+Lean declarations; a final section reports finite-range direct
+quadrature checks and states the scope limitations.
+
+\input{profile_class_core.tex}
+\input{periodic_core.tex}
+
+\section{Direct numerical checks}
+\label{sec:numerical-checks}
+
+We independently integrated the original Gaussian-prior evidence and
+the physical root-union mass on the fixed explicit atlas $I$ of
+\eqref{eq:explicit-atlas}, for the sine profile and
+$g(s)=\sin(\pi s)+\sin^3(\pi s)$ in the original $(s,y)$
+coordinates. Tensor Gauss--Legendre quadrature used the bounded domains
+$s\in[-10,10]$, $y\in[-8,8]$, root labels $-9,\ldots,9$, peak
+splits within $8\varepsilon$ of the sheet and isolated roots, and
+orders 48, 64, and 96. The coefficients $L_g$ were evaluated by an
+independent one-dimensional adaptive quadrature, and $A_g$ by its
+Gaussian root series. The omitted standard-Gaussian prior mass is
+bounded by $1.25\times10^{-15}$ for the evidence domain and
+$1.85\times10^{-22}$ for the root-box union. Order-64 to order-96
+changes in the reported direct integrals were below $9.1\times10^{-14}$;
+this refinement comparison is a stability diagnostic, not a certified
+quadrature error bound.
+
+Table~\ref{tab:numerical-checks} reports relative errors in the scaled
+second evidence coefficient $(E_g-L_g\varepsilon)/\varepsilon^2$
+and the scaled rare-event probability
+$\Pi_{g,\varepsilon}(I)/\varepsilon$, against $A_g$ and
+$A_g/L_g$, respectively. The earlier, broader-noise run did not meet
+its separate 5\% evidence-coefficient threshold; this separately
+preregistered smaller-noise extension was designed to check the
+asymptotic regime. Its two smallest noise levels meet the 2\%
+criterion for both diagnostics and both profiles. These calculations
+are numerical corroboration only: all asymptotic claims are established
+by the analytic proofs above, not inferred from finite-noise agreement.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Relative errors (percent) against $A_g$ for the scaled second
+evidence coefficient and against $A_g/L_g$ for the scaled rare-event
+probability.}
+\label{tab:numerical-checks}
+\begin{tabular}{lrrr}
+\hline
+Profile & $\varepsilon$ & Evidence coefficient & Rare-event mass \\
+\hline
+$\sin(\pi s)$ & 0.00625 & 2.441 & 0.313 \\
+                 & 0.003125 & 1.206 & 0.169 \\
+                 & 0.0015625 & 0.599 & 0.088 \\
+$\sin(\pi s)+\sin^3(\pi s)$ & 0.00625 & 1.830 & 0.389 \\
+                              & 0.003125 & 0.903 & 0.204 \\
+                              & 0.0015625 & 0.449 & 0.104 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Scope and limitations}
+
+The profile class requires a finite root catalogue modulo one
+period and a positive lower bound for \(|g'|\) at its roots. The
+\(\sin^3(\pi s)\) example shows that retaining the same zero-set
+description without transverse simplicity does not preserve an
+isolated-box \(O(\varepsilon^2)\) bound. The theorem does not assert
+an expansion for an arbitrary noncompact clean zero fibre or for
+other prior tails. The separate canonical near-level selected-cell
+allocation has the numerical isolated coefficient only for the sine
+model under the explicit nonescape hypothesis
+\eqref{eq:canonical-nonescape}. The pointwise construction of the actual
+chosen sources does not itself establish that hypothesis. Its posterior
+conclusions are a full
+bounded-continuous limit on the physical plane and a first rare-event
+probability on a fixed physical union, together with the conditional
+atomic limit on that union. The first posterior correction is proved
+for the stated test class and, on the tangential marginal, against
+every bounded continuous test; it is not an ambient total-variation
+expansion of the posterior measure.
+
+The coefficient proof is based on established local Laplace
+integration, parity, and dominated convergence. A broader
+theorem-level comparison with noncompact stratified Laplace
+results remains needed before any historical originality claim.
+The result here is stated at its proved mathematical scope.
+
+\begin{thebibliography}{9}
+
+\bibitem{Lin2010}
+S.~Lin, \emph{Ideal-theoretic strategies for asymptotic approximation
+of marginal likelihood integrals}, arXiv:1003.5338 (2010).
+\url{https://arxiv.org/abs/1003.5338}.
+
+\bibitem{LegerVialard2023}
+F.~L\'eger and F.-X.~Vialard, \emph{A geometric Laplace method},
+Pure Appl. Anal. (2023), DOI:10.2140/paa.2023.5.1041.
+\url{https://doi.org/10.2140/paa.2023.5.1041}.
+
+\bibitem{MineaPaltanea2015}
+B.~Minea and E.~P\u alt\u anea,
+\emph{Laplace's method for the case of a countably infinite set of
+global maximum points},
+Bull. Math. Soc. Sci. Math. Roumanie \textbf{58(106)} (2015),
+81--94.
+\url{https://rms.unibuc.ro/bulletin/pdf/58-1/articol_7.pdf}.
+
+\bibitem{Ievlev2026}
+P.~Ievlev, \emph{Laplace asymptotics near stratified minimum sets},
+arXiv:2608.02626v1 (2026).
+\url{https://arxiv.org/abs/2608.02626}.
+
+\bibitem{Katsevich2024}
+A.~Katsevich, \emph{The Laplace asymptotic expansion in high dimensions:
+a nonasymptotic analysis}, arXiv:2406.12706v1 (2024).
+\url{https://arxiv.org/abs/2406.12706}.
+
+\bibitem{DeBortoliDesolneux2021}
+V.~De Bortoli and A.~Desolneux,
+\emph{On quantitative Laplace-type convergence results for some
+exponential probability measures}, arXiv:2110.12922v2 (2021).
+\url{https://arxiv.org/abs/2110.12922}.
+
+\bibitem{TierneyKadane1986}
+L.~Tierney and J.~B.~Kadane, \emph{Accurate approximations for
+posterior moments and marginal densities}, J. Amer. Statist. Assoc.
+\textbf{81}(393) (1986), 82--86.
+DOI:10.1080/01621459.1986.10478240.
+\url{https://doi.org/10.1080/01621459.1986.10478240}.
+
+\bibitem{Hwang1980}
+C.-R.~Hwang, \emph{Laplace's method revisited: Weak convergence of
+probability measures}, Ann. Probab. \textbf{8}(6) (1980), 1177--1182.
+DOI:10.1214/aop/1176994579.
+\url{https://doi.org/10.1214/aop/1176994579}.
+
+\end{thebibliography}
+\end{document}

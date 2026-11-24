@@ -1,0 +1,151 @@
+{
+  "schema": "qtds_dynamical_strengthening_plan_v7",
+  "status": "implemented_internal_external_pending",
+  "last_updated": "2026-09-27",
+  "source_of_truth": "../en/main.tex",
+  "purpose": "Track the selective, proof-first strengthening of the QTDS paper as a dynamical-systems article. The v7 arguments are written and internally checked, but this record is not an independent human proof review, author approval, or submission claim.",
+  "baseline_v6_completed": {
+    "source": "The frozen 31-page v6 manuscript proved global noncompact preimage selection, the joint selected normal law H_g, exact bounded-profile basin and sharp parity asymptotics, finite-window even/odd parabolic-flow convergence, a direct one-time supercritical diagonal law, and a shrinking-target first-entrance law.",
+    "location": "In the compiled v6 PDF, global selection first appears on page 16, the selected path theorem on page 18, and the direct supercritical theorem on page 19. The abstract is 188 words, there are six keywords and nine cited references.",
+    "completed_plan": "The v6 TR0-TR5 internal work was completed; TR6 passed internal compilation and proof preflight but independent mathematical review and author-only submission fields remain pending. The v6 trajectory audit is ../QTDS/QTDS_TRAJECTORY_PROOF_AUDIT.md.",
+    "editorial_diagnosis": "At the v6 baseline, QTDS fit was weakened by late presentation of the main theorem chain. The v7 mathematical strengthening and subsequent structure pass moved the main results forward, but a referee may still view the forward results as consequences of a specially chosen base map. The noncompact selection-to-orbit coupling must remain the precise novelty claim.",
+    "official_aims": "https://link.springer.com/journal/12346/aims-and-scope",
+    "official_guidelines": "https://link.springer.com/journal/12346/submission-guidelines"
+  },
+  "scope_and_ownership": {
+    "first_stage_only": "Use only the pre-2026-08-24 first-stage manuscript mathematics and direct elementary deductions proved self-contained in the QTDS paper. Do not read, import, cite, or consume proofs reserved for the second paper.",
+    "lean_policy": "Do not edit Lean, Lean scripts, configuration, or formal proof records; another Codex owns that workstream.",
+    "shared_workspace": "Before each edit, inspect git status and the exact target region. Preserve changes by other contributors; limit edits to the QTDS manuscript, its analytical figure, and associated QTDS/submission records.",
+    "truthfulness": "Do not claim a stochastic process, invariant measure, random dynamical system, general parabolic normal-form theorem, or 98-percent acceptance probability. A random initial condition evolved by a deterministic map remains the precise object.",
+    "external_gates": "Independent human mathematical review and author-confirmed declarations, data availability, corresponding email, accurate AI-use disclosure, and final upload approval cannot be marked complete by internal checks."
+  },
+  "work_packages": [
+    {
+      "id": "DY0",
+      "priority": "critical",
+      "status": "implemented_internal_external_pending",
+      "title": "Lock a theorem-dependency map and independent-review questions",
+      "actions": [
+        "Map each proposed v7 claim to exact existing labels: thm:global-selection, thm:normal-coordinate-law, thm:parabolic-crossover, thm:selected-flow-paths, and thm:supercritical-diagonal. Record each new argument separately from inherited first-stage inputs.",
+        "Check the global normalization, half-tube normal law, compact truncation in path space, and the all-diagonals reciprocal-square estimate before using them as black boxes.",
+        "Prepare a short human-review packet with the exact theorem statements, assumptions, parity conventions, proof dependencies, and three highest-risk steps. Request an independent mathematician's review; record the result only when it actually occurs."
+      ],
+      "pass_gate": "A complete dependency map exists, no second-stage proof is used, and the external review request is documented without implying that review has occurred."
+    },
+    {
+      "id": "DY1",
+      "priority": "critical",
+      "status": "implemented",
+      "title": "Test and, if valid, prove a supercritical two-parity functional orbit law",
+      "candidate_statement": "For any integer N_epsilon with N_epsilon*epsilon^2 -> infinity and every 0<a<b<infinity, linearly interpolate the even and odd vectors sqrt(N_epsilon)*F_g^(2j)(X_0,Y_0) and sqrt(N_epsilon)*F_g^(2j+1)(X_0,Y_0) on the grid t_j=2j/N_epsilon restricted to [a,b]. Jointly with (X_0,Y_0/epsilon), seek convergence in R^2 x C([a,b],R^2)^2 to (S,U,(sgn(U)*v_g/sqrt(t))_t,(-sgn(U)*v_g/sqrt(t))_t), where (S,U) has law H_g and v_g=(-g(0),1)/sqrt(2). State the exact interpolation and endpoint convention before proving anything.",
+      "proof_route": [
+        "Restrict initially to delta<=|u|<=R and t in [a,b]. The reciprocal-square identity in the existing direct diagonal proof gives z_j^(-2)=epsilon^(-2)u^(-2)+4j+O_R(j*epsilon), uniformly for j of order N_epsilon.",
+        "After division by N_epsilon, bound the initial term by 1/(N_epsilon*epsilon^2*delta^2), the accumulated error by O_R(epsilon), and the grid error by O(1/N_epsilon). Obtain the scalar limit uniformly on [a,b], not only at each fixed t.",
+        "Use the exact odd-step identity, the bounded-profile fibre ratio, and interpolation to identify the two vector curves; establish a uniform bound on adjacent mesh increments. Do not attempt t=0, where 1/sqrt(t) is singular.",
+        "Remove the annulus restriction using H_g's continuous even normal density and tightness. Distinguish the signed joint law, which uses separate even/odd paths, from the parity-free one-time marginal. Check whether vanishing basin-exterior mass permits the same simultaneous small-noise limit without conditioning."
+      ],
+      "pass_gate": "A complete proof establishes tightness and convergence in the stated path topology for every supercritical diagonal, with correct constants, signs, endpoints, and conditioning. The result must add a genuine time-dependent orbit object beyond the v6 one-time atoms.",
+      "fallback": "If uniformity, interpolation, or a measure-theoretic step fails, retain the v6 one-time theorem and record the exact obstruction; do not place the functional claim in the abstract, figure, or cover letter."
+    },
+    {
+      "id": "DY2",
+      "priority": "medium",
+      "status": "implemented",
+      "title": "Test one complementary dynamical consequence, with a strict value-versus-length gate",
+      "candidate_statement": "For a shrinking base target radius h_epsilon>0 satisfying h_epsilon/epsilon -> 0, test whether the first-entrance time T_epsilon(h_epsilon)=inf{n>=0: |y_n|<=h_epsilon} obeys h_epsilon^2*T_epsilon(h_epsilon) -> 1/2 in probability under the selected initial law, conditional on the exact basin and, in the simultaneous small-noise limit, unconditionally.",
+      "proof_route": [
+        "On delta<=|Y_0|/epsilon<=R, use the same reciprocal-square estimate up to the first threshold crossing. Control the even/odd discrepancy and the one-step overshoot uniformly; do not infer the result merely from pointwise n*y_n^2 -> 1/2.",
+        "Show that the initial inverse-square contribution is negligible after multiplication by h_epsilon^2 because h_epsilon/epsilon -> 0. Truncate the small-|U| and large-|U| sets using H_g and check finite-capture null sets.",
+        "Compare the theorem's scientific value with the existing O(epsilon) target first-passage law and DY1. Include it only if it clarifies a distinct sub-noise dynamical regime without materially inflating the paper."
+      ],
+      "pass_gate": "Either a fully proved, nonredundant new target-scale statement with a concise proof is accepted into the manuscript, or the candidate is rejected with a documented reason. A routine occupation-measure or finite-dimensional-distribution corollary alone does not count as a major new theorem.",
+      "fallback": "If the assertion fails or reads as theorem padding, omit it and preserve the verified v6 first-entrance result."
+    },
+    {
+      "id": "DY3",
+      "priority": "critical",
+      "status": "implemented",
+      "title": "Rebuild the manuscript around a compact dynamical theorem hierarchy",
+      "actions": [
+        "Put a precise main-result roadmap and the strongest proved dynamical statement within the opening pages. Move lengthy preliminary orbit estimates or repeated explanatory sections after the principal theorem statements or into an appendix without deleting their mathematics.",
+        "Present one causal chain: noncompact preimage selection gives H_g; H_g initializes the finite parabolic-time path flow; the direct supercritical estimate gives the distant-time path law if DY1 passes; first-passage statements are consequences with distinct target scales.",
+        "Make the three normalizations visibly different: unscaled fixed-time images, epsilon^(-1) on finite n*epsilon^2 windows, and sqrt(N_epsilon) on supercritical windows. Give a small regime table only if it reduces ambiguity.",
+        "Audit the current sections on dynamics, proof architecture, global hypotheses, analytical position, and conclusion for repetition. Aim for a shorter and earlier theorem-led narrative, but do not impose an arbitrary page limit or weaken proof completeness."
+      ],
+      "pass_gate": "A QTDS editor can identify the map, the main orbit-space result, the noncompact contribution, and the limits of scope from the first few pages. No unproved candidate is advertised."
+    },
+    {
+      "id": "DY4",
+      "priority": "high",
+      "status": "implemented_internal_external_pending",
+      "title": "Validate dynamical novelty against theorem-level literature",
+      "actions": [
+        "Search QTDS and adjacent rigorous dynamics journals for discrete neutral or parabolic fixed-point orbit scaling, functional time rescaling, reciprocal-square asymptotics, and first-passage limits. Read the closest sources beyond abstract level where accessible.",
+        "For each close paper, compare map hypotheses, initial-data mechanism, process topology, time/noise quantifiers, and conclusion. Determine whether the new value lies in the orbit limit, the global noncompact selection that initializes it, or their coupling.",
+        "Retain the verified Yang--Deng, Rabiee--Ghane--Zaj, and relevant selection comparisons only where mathematically informative. Add citations only after metadata and exact comparison are verified; avoid a priority claim that the search cannot support."
+      ],
+      "pass_gate": "A concise source-by-source record supports every novelty sentence and explains the manuscript's actual relation to QTDS dynamical work."
+    },
+    {
+      "id": "DY5",
+      "priority": "high",
+      "status": "implemented",
+      "title": "Synchronize the figure and submission-facing documents after proof gates",
+      "actions": [
+        "If DY1 passes, update the analytical figure to distinguish finite-window parabolic curves from supercritical t^(-1/2) curves and show the noncompact selection law feeding both. If it fails, keep the verified v6 diagram.",
+        "Only after accepted proofs and DY4 comparison, update title if needed, abstract, introduction, related-work section, conclusion, cover letter, reviewer-risk matrix, scope audit, upload manifest, and this todo's actual statuses.",
+        "Keep 150-250 abstract words and 4-6 keywords; compile editable LaTeX and figure source into a clean minimal staging package. Preserve the no-Lean-supplement decision unless authors explicitly change it."
+      ],
+      "pass_gate": "Every prominent figure arrow and submission claim points to an exact proved statement; source, PDF, cover letter, and audit records agree."
+    },
+    {
+      "id": "DY6",
+      "priority": "critical",
+      "status": "implemented_internal_external_pending",
+      "title": "Final mathematical, visual, compliance, and author gates",
+      "checks": [
+        "Independently rederive any new constants and quantifiers; test u near zero, exact finite capture, arbitrary N_epsilon, path interpolation, and the conditioning-to-unconditioning step. Preserve a written proof audit separate from editorial claims.",
+        "Run two-pass source and clean-staging compilation, check references, abstract, figure rendering, mathematical symbols, and git diff --check. Confirm no Lean or second-stage material changed in this work.",
+        "Obtain a real independent human mathematical reading of the final manuscript, including the earlier noncompact normalization. Resolve comments before marking this gate complete.",
+        "Leave corresponding email, author order, funding, competing interests, data availability, accurate AI-use disclosure, final archive approval, and permission to submit for the authors to confirm. Recheck live QTDS rules on the actual submission day."
+      ],
+      "pass_gate": "Internal mathematical and technical checks pass, and every outstanding external or author-only requirement remains visibly pending until it is genuinely completed."
+    }
+  ],
+  "execution_order": ["DY0", "DY1", "DY2", "DY4", "DY3", "DY5", "DY6"],
+  "implementation_record_v7": {
+    "date": "2026-09-26",
+    "mathematics": "The exact source now proves supercritical even/odd orbit-path convergence in C([a,b],R^2)^2 for every N_epsilon*epsilon^2 -> infinity and 0<a<b, jointly with the selected initial coordinates. It also proves h_epsilon^2 times the first entrance into |y|<=h_epsilon tends to 1/2 in probability when h_epsilon/epsilon -> 0. Both are direct first-stage deductions; neither asserts a stochastic or invariant process.",
+    "proof_record": "../QTDS/QTDS_V7_DYNAMICAL_PROOF_AUDIT.md contains the dependency map, constants, parity and interpolation checks, first-crossing bracket, and questions for a real external reader. The packet is prepared but has not been sent or independently reviewed.",
+    "editorial_record": "The first three pages now present the noncompact selection-to-orbit chain and a three-regime table. Repeated late analytical positioning was compressed without removing proof steps. The abstract, conclusion, related-work text, cover letter, reviewer matrix, and vector figure reflect the two new proved dynamical claims.",
+    "literature_record": "../QTDS/QTDS_LITERATURE_SCREEN.md records Springer page rechecks and noisy Crossref/OpenAlex searches. No new source was cited merely for a lexical match. Full-text theorem-level priority assessment by a subject expert remains pending.",
+    "technical_record": "The v7 source and clean two-file staging initially compiled to 32 A4 pages. A later presentation-only pass moved the complete secondary basin-entry and neighbourhood material to Appendix A and trimmed repeated discussion without changing proofs or results. The revised source compiles to 31 A4 pages; its global-selection, finite-window path, and supercritical path theorems now start on pages 9, 11, and 13 rather than 16, 18, and 20. Final clean staging and visual checks are recorded in the submission checklist. The abstract has 203 words and all nine bibliography entries are cited.",
+    "external_pending": "Independent human mathematical and priority review; author-confirmed declarations, data availability, corresponding email, accurate AI-use disclosure, and approval of the exact final upload bundle."
+  },
+  "internal_recheck_2026_09_27": {
+    "status": "completed_internal_external_pending",
+    "proof": "Rechecked unnormalised noncompact allocation, reciprocal-square estimates for both signs, path interpolation, and every-earlier-step control in sub-noise first entrance. The latter argument and the scalar sharpness proof wording were made explicit in the manuscript; the targeted audit is in ../QTDS/QTDS_V7_DYNAMICAL_PROOF_AUDIT.md.",
+    "literature": "DOI metadata was checked for the seven cited DOI-bearing references. The three nearest cited QTDS comparison papers are closed-access in OpenAlex and the Springer route for Yang--Deng is a preview; theorem-level priority comparison remains an external/full-text-access gate. See ../QTDS/QTDS_LITERATURE_SCREEN.md.",
+    "package": "The source and Fig1.pdf compiled twice in a clean two-file staging directory to 31 A4 pages with no second-pass citation, reference, or box warnings; all pages were screened, with the opening, figure, proof, and reference pages inspected at higher resolution. Repeat after author approval of the exact archive.",
+    "consistency": "PDF metadata keywords now match the six printed keywords; the stale unproved-purpose sentence was replaced. The first-stage and no-Lean boundaries remain unchanged."
+  },
+  "full_manuscript_consistency_2026_09_27": {
+    "status": "completed_internal_external_pending",
+    "record": "../QTDS/QTDS_FULL_MANUSCRIPT_CONSISTENCY_AUDIT.md",
+    "completed": "Formal-statement assumption, parameter-domain, notation, figure/table, related-work, conclusion, reference-key, bibliographic-metadata, and PDF-layout checks. The Au--Graham--Thiery page range was corrected against Crossref and OpenAlex, the invalid uniform-in-time implication was clarified, and the minimal package remains 31 A4 pages.",
+    "external_pending": "User has no full-text copies of the three closest QTDS comparators and has not yet confirmed author metadata or declarations. Theorem-level priority review, independent human proof review, and final author-approved package checks remain open."
+  },
+  "decision_rules": {
+    "proof_before_promotion": "No candidate theorem enters the title, abstract, introduction, figure, related-work novelty claim, or cover letter before its exact proof passes and is internally audited.",
+    "priority": "The supercritical functional path law is the only proposed major theorem. DY2 is optional and may be dropped if it adds length without a distinct dynamical insight.",
+    "external_review": "An independent human read is a submission gate, not an internal status checkbox. If it discovers a genuine mathematical gap, correct the theorem or withdraw the claim before finalizing the package.",
+    "no_acceptance_target": "Success means a rigorous, well-positioned dynamical paper and a compliant author-approved package, not a numerical acceptance-rate guarantee."
+  },
+  "status_legend": {
+    "planned": "Proposal only; no v7 theorem or editorial change has been implemented.",
+    "in_progress": "The exact candidate or manuscript change is under active verification.",
+    "implemented": "The exact proof or editorial task is integrated and internally verified.",
+    "implemented_internal_external_pending": "Internal work passes, but independent human or author-only requirements remain pending.",
+    "rejected": "The candidate was not promoted; a concrete proof failure, redundancy, or scope conflict is recorded."
+  }
+}

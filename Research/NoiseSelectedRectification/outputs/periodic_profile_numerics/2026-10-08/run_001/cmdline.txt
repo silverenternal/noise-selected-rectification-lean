@@ -1,0 +1,1 @@
+python3 /home/hugo/codes/noise-selected-rectification-lean/Research/NoiseSelectedRectification/outputs/periodic_profile_numerics/2026-10-08/run_001/numerical_check.py

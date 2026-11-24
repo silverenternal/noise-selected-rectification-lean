@@ -1,5 +1,10 @@
 # N0 comparator matrix: NSR-S implication tests
 
+> **Second-stage scope.** This matrix supports only the active N1/G2 theorem
+> boundary. QTDS, the rejected original JMAA submission, R4, and R7 are
+> preceding-stage archives and contribute zero to current novelty, completion,
+> and submission-readiness accounting.
+
 ## Rule
 
 Each row is an implication test for the exact NSR-S target in
@@ -15,7 +20,7 @@ firstness.
 | Ievlev, stratified minimum-set Laplace | **No:** NSR-S permits noncompact countably many strata; Ievlev assumes compact finite stratification. | **No:** supplied adapted disintegration is not an F-derived physical allocation or posterior nonescape statement. | **No:** a rescaled Laplace integral theorem is not the stated genuine posterior BL theorem. | **No:** NSR-S does not promise compactness, finite stratification, or Ievlev's supplied cells. | Closest structural comparator; proof must derive what it receives as input. |
 | Minea--Păltănea, countably many maxima | **No:** NSR-S includes positive-dimensional, noncompact strata, not ordered compact isolated maxima. | **No:** the source's local coefficient/tail assumptions do not give Gram/Hausdorff geometry or variable codimension. | **No:** endpoint-mass asymptotics are not a posterior BL law. | **No:** NSR-S does not reduce to the source's compact ordered maximum model. | Sharpness comparator: the complement must play the source's endpoint-mass role. |
 | Barbe, asymptotic sets | **No:** fixed-fibre small residual noise is not automatically a moving far-away set. | **No:** moving-set normal-flow conditions do not provide NSR-S fibre allocation. | **No:** its conditional rescaled law has a different premise and object. | **No:** NSR-S contains no moving-set regime. | Analytic technique comparator only. |
-| Watanabe singular learning | **No:** fixed-observation small noise is not a large-sample empirical Hamiltonian regime. | **No:** resolution/RLCT hypotheses do not give NSR-S nonproper physical allocation. | **No:** free-energy/RLCT conclusions do not imply an ambient posterior BL law of the displayed form. | **No:** NSR-S does not state a learning-theoretic RLCT conclusion. | Must cite and distinguish, never claim generic singular-posterior priority. |
+| Watanabe 2022 singular learning, named Hironaka Resolution Theorem (printed pp. 9--10) and (38), (44)--(45), (48)--(50), (52)--(53) | **No in general:** NSR-S permits noncompact countable mixed-codimension allocation and does not imply a compact analytic parameter set, compact proper resolution, finite chart family, iid empirical process, or (38). | **No:** compact proper resolution/RLCT hypotheses do not give the literal F-derived nonproper physical allocation, ownership, cell budget, or `G_q`. | **No:** renormalized-posterior and free-energy/RLCT conclusions do not imply the displayed ambient posterior BL mixture. | **No:** NSR-S does not state the normal-crossing empirical representation or RLCT/free-energy formulae. | `passed_scoped`; exact primary audit: `todo/G1_WATANABE_2022_SINGULAR_LEARNING_PRIMARY_AUDIT_20260924.md`. Never infer priority. |
 
 ## Consequence for proof selection
 
@@ -45,14 +50,18 @@ were checked against the stated theorem targets before retaining the rows.
 - Ievlev's stated framework starts from a **compact finite C2
   stratification** and an **adapted normal-cell disintegration supplied as a
   hypothesis**. It is the closest structural comparator, and therefore
-  sharpens rather than weakens the NSR-S derivation requirement.
+  sharpens rather than weakens the NSR-S derivation requirement. The table's
+  conclusion comparison is to its stated scalar Theorem 3.23; the paper also
+  discusses normalized posterior limits and a mixed continuous/atomic
+  example. See `todo/N3_AFFINE_PERIODIC_SECOND_ORDER_EXACT_COMPARATOR_AUDIT_20260927.md`.
 - Minea--Păltănea work on a compact interval with a countable ordered family
   of isolated maxima accumulating at an endpoint and impose explicit tail
   conditions for their scalar integral asymptotics. This is not the
   positive-dimensional ambient-posterior setting here.
-- Watanabe's review concerns nonidentifiable statistical models, resolution,
-  posterior/free-energy asymptotics, and RLCT; it is not a fixed-observation
-  small-residual posterior selection theorem.
+- Watanabe's versioned review is locally archived and audited at its named
+  Hironaka theorem and equations (38), (44)--(45), (48)--(50), and (52)--(53).
+  Its compact proper-resolution/RLCT framework does not state the NSR-S
+  fixed-observation noncompact physical-allocation BL theorem.
 - Léger--Vialard's geometric Laplace analysis supplies the local geometric
   Laplace benchmark (including quantified local expansion) but not the
   required F-derived noncompact countable allocation.

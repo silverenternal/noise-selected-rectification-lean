@@ -1,0 +1,1002 @@
+- generic [ref=e1]:
+  - dialog [ref=e2]:
+    - generic [ref=e4]:
+      - heading "Your privacy, your choice" [level=2] [ref=e6]
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+        - paragraph [ref=e10]: By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+        - paragraph [ref=e11]:
+          - text: See our
+          - link "privacy policy" [ref=e12] [cursor=pointer]:
+            - /url: https://link.springer.com/privacystatement
+          - text: for more information on the use of your personal data.
+        - paragraph [ref=e13]:
+          - button "Manage preferences" [ref=e14] [cursor=pointer]
+          - text: for further information and to change your choices.
+      - generic [ref=e15]:
+        - button "Accept all cookies" [ref=e16] [cursor=pointer]
+        - button "Reject optional cookies" [ref=e17] [cursor=pointer]
+  - link "Skip to main content" [ref=e20] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e21]:
+    - generic [ref=e22]:
+      - link [ref=e24] [cursor=pointer]:
+        - /url: https://link.springer.com
+        - img "Springer Nature Link" [ref=e25]
+      - link "Log in" [ref=e26] [cursor=pointer]:
+        - /url: https://idp.springer.com/auth/personal/springernature?redirect_uri=https://link.springer.com/article/10.1007/s12346-022-00670-2
+    - navigation "Site" [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - link "Find a journal" [ref=e30] [cursor=pointer]:
+            - /url: https://link.springer.com/journals/
+          - link "Publish with us" [ref=e31] [cursor=pointer]:
+            - /url: https://www.springernature.com/gp/authors
+          - link "Track your research" [ref=e32] [cursor=pointer]:
+            - /url: https://link.springernature.com/home/
+        - generic [ref=e33]:
+          - button "Search" [ref=e35] [cursor=pointer]
+          - generic [ref=e38]:
+            - link "Saved research" [ref=e40] [cursor=pointer]:
+              - /url: /saved-research
+            - link "Cart" [ref=e44] [cursor=pointer]:
+              - /url: https://order.springer.com/public/cart
+  - article [ref=e47]:
+    - region "About this article" [ref=e48]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - navigation "breadcrumbs" [ref=e52]:
+            - list [ref=e53]:
+              - listitem [ref=e54]:
+                - link "Home" [ref=e55] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e58]:
+                - link "Qualitative Theory of Dynamical Systems" [ref=e59] [cursor=pointer]:
+                  - /url: /journal/12346
+              - listitem [ref=e62]: Article
+          - heading "An Open Set of Skew Products with Invariant Multi-graphs and Bony Multi-graphs" [level=1] [ref=e63]
+          - list [ref=e64]:
+            - listitem [ref=e65]:
+              - text: "Published:"
+              - time [ref=e66]: 15 October 2022
+          - list [ref=e67]:
+            - listitem [ref=e68]: Volume 21, article number 147 (2022)
+            - listitem [ref=e69]:
+              - link "Cite this article" [ref=e70] [cursor=pointer]:
+                - /url: "#citeas"
+          - link "Save article" [ref=e74] [cursor=pointer]:
+            - /url: /article/10.1007/s12346-022-00670-2/save-research?_csrf=oSH-gMsWHDHeUdMamPUPCpPeL_YyCfqZ
+        - generic [ref=e77]:
+          - link "Qualitative Theory of Dynamical Systems" [ref=e78] [cursor=pointer]:
+            - /url: /journal/12346
+          - link "Aims and scope" [ref=e81] [cursor=pointer]:
+            - /url: /journal/12346/aims-and-scope
+          - link "Submit manuscript" [ref=e84] [cursor=pointer]:
+            - /url: https://submission.nature.com/new-submission/12346/3
+    - generic [ref=e87]:
+      - main [ref=e88]:
+        - generic [ref=e90]:
+          - list [ref=e91]:
+            - listitem [ref=e92]:
+              - link "M. Rabiee" [ref=e93] [cursor=pointer]:
+                - /url: "#auth-M_-Rabiee-Aff1"
+              - text: ","
+            - listitem [ref=e94]:
+              - link "F. H. Ghane" [ref=e95] [cursor=pointer]:
+                - /url: "#auth-F__H_-Ghane-Aff1"
+              - text: "&"
+            - listitem [ref=e98]:
+              - link "M. Zaj" [ref=e99] [cursor=pointer]:
+                - /url: "#auth-M_-Zaj-Aff1"
+          - list [ref=e101]:
+            - listitem [ref=e102]:
+              - paragraph [ref=e103]: 185 Accesses
+            - listitem [ref=e106]:
+              - paragraph [ref=e107]:
+                - link "Explore all metrics" [ref=e108] [cursor=pointer]:
+                  - /url: /article/10.1007/s12346-022-00670-2/metrics
+        - generic [ref=e111]:
+          - region [ref=e112]:
+            - generic [ref=e113]:
+              - heading "Abstract" [level=2] [ref=e114]
+              - paragraph [ref=e116]: The main goal in this paper is to study attracting invariant multi-graphs for a certain class of skew products. An invariant multi-graph is an invariant compact set which is a finite union of invariant graphs, and thus consists of a finite number of points on each fiber. We introduce invariant bony multi-graphs and construct an open set of skew products over an invertible base map (solenoid map) having attracting invariant multi-graphs and bony multi-graphs. These multi-graphs are the support of finitely many ergodic SRB measures. In this study some thermodynamic properties are investigated for these systems. We will provide some sufficient conditions ensuring the existence of equilibrium states supported on invariant multi-graphs. Finally, we extend our results to a family of skew products over a generalized baker map.
+          - paragraph [ref=e118]:
+            - text: This is a preview of subscription content,
+            - link "log in via an institution" [ref=e121] [cursor=pointer]:
+              - /url: //wayf.springernature.com?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs12346-022-00670-2
+            - text: to check access.
+          - region [ref=e124]:
+            - heading "Similar content being viewed by others" [level=3] [ref=e125]
+            - generic [ref=e126]:
+              - article [ref=e128]:
+                - generic [ref=e130]:
+                  - heading [level=3] [ref=e131]:
+                    - link "Attracting graphs of skew products with non-contracting fiber maps" [ref=e132] [cursor=pointer]:
+                      - /url: https://link.springer.com/article/10.1007/s00209-018-2113-2?fromPaywallRec=true
+                  - generic [ref=e133]: Article 01 August 2018
+              - article [ref=e135]:
+                - generic [ref=e137]:
+                  - heading [level=3] [ref=e138]:
+                    - link "Model order reduction of piecewise linear mechanical systems using invariant cones" [ref=e139] [cursor=pointer]:
+                      - /url: https://link.springer.com/article/10.1007/s11071-026-12522-8?fromPaywallRec=true
+                  - generic [ref=e140]:
+                    - text: Article Open access
+                    - generic [ref=e141]: 07 May 2026
+              - article [ref=e143]:
+                - generic [ref=e145]:
+                  - heading [level=3] [ref=e146]:
+                    - 'link "Reciprocity and invariance: a fundamental perspective on the MFS for 2D potential problems" [ref=e147] [cursor=pointer]':
+                      - /url: https://link.springer.com/article/10.1007/s13160-026-00790-1?fromPaywallRec=true
+                  - generic [ref=e148]: Article 05 April 2026
+          - region [ref=e149]:
+            - heading "Explore related subjects" [level=3] [ref=e150]
+            - generic [ref=e151]: Discover the latest articles, books and news in related subjects, suggested using machine learning.
+            - list [ref=e152]:
+              - listitem [ref=e153]:
+                - link "Combinatorial Geometry" [ref=e154] [cursor=pointer]:
+                  - /url: /subjects/combinatorial-geometry
+              - listitem [ref=e155]:
+                - link "Multistability" [ref=e156] [cursor=pointer]:
+                  - /url: /subjects/multistability
+              - listitem [ref=e157]:
+                - link "Multilinear Algebra" [ref=e158] [cursor=pointer]:
+                  - /url: /subjects/multilinear-algebra
+              - listitem [ref=e159]:
+                - link "Polytopes" [ref=e160] [cursor=pointer]:
+                  - /url: /subjects/polytopes
+              - listitem [ref=e161]:
+                - link "Sphragistics" [ref=e162] [cursor=pointer]:
+                  - /url: /subjects/sphragistics
+              - listitem [ref=e163]:
+                - link "Graph Theory" [ref=e164] [cursor=pointer]:
+                  - /url: /subjects/graph-theory
+              - listitem [ref=e165]:
+                - link "Dynamical Systems and Ergodic Theory" [ref=e166] [cursor=pointer]:
+                  - /url: /subjects/dynamical-systems-and-ergodic-theory
+          - region [ref=e168]:
+            - generic [ref=e169]:
+              - heading "References" [level=2] [ref=e170]
+              - generic [ref=e172]:
+                - list [ref=e173]:
+                  - listitem [ref=e174]:
+                    - text: "1."
+                    - paragraph [ref=e175]: "Hirsch, M., Pugh, C.: Stable manifolds and hyperbolic sets. Bull. Am. Math. Soc. 75, 149–152 (1969)"
+                    - paragraph [ref=e176]:
+                      - link "MathSciNet reference 1" [ref=e177] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=254865
+                        - text: MathSciNet
+                      - link "MATH reference 1" [ref=e178] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0199.27103
+                        - text: MATH
+                      - link "Google Scholar reference 1" [ref=e179] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Stable%20manifolds%20and%20hyperbolic%20sets&journal=Bull.%20Am.%20Math.%20Soc.&volume=75&pages=149-152&publication_year=1969&author=Hirsch%2CM&author=Pugh%2CC
+                        - text: Google Scholar
+                  - listitem [ref=e180]:
+                    - text: "2."
+                    - paragraph [ref=e181]: "Hirsch, M., Pugh, C., Shub, M.: Invariant Manifolds. In: Lect. Notes Math., pp. 12–32. Springer, Berlin (1977)"
+                    - paragraph [ref=e182]:
+                      - link "Google Scholar reference 2" [ref=e183] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Invariant%20Manifolds&pages=12-32&publication_year=1977&author=Hirsch%2CM&author=Pugh%2CC&author=Shub%2CM
+                        - text: Google Scholar
+                  - listitem [ref=e184]:
+                    - text: "3."
+                    - paragraph [ref=e185]: "Stark, J.: Invariant graphs for forced systems. Phys. D. 109, 163–179 (1997)"
+                    - paragraph [ref=e186]:
+                      - link "MathSciNet reference 3" [ref=e187] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1605989
+                        - text: MathSciNet
+                      - link "MATH reference 3" [ref=e188] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0925.58047
+                        - text: MATH
+                      - link "Google Scholar reference 3" [ref=e189] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Invariant%20graphs%20for%20forced%20systems&journal=Phys.%20D.&volume=109&pages=163-179&publication_year=1997&author=Stark%2CJ
+                        - text: Google Scholar
+                  - listitem [ref=e190]:
+                    - text: "4."
+                    - paragraph [ref=e191]: "Stark, J.: Regularity of invariant graphs for forced systems. Ergod. Theory Dyn. Syst. 9, 155–199 (1999)"
+                    - paragraph [ref=e192]:
+                      - link "MathSciNet reference 4" [ref=e193] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1677161
+                        - text: MathSciNet
+                      - link "MATH reference 4" [ref=e194] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1004.37018
+                        - text: MATH
+                      - link "Google Scholar reference 4" [ref=e195] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Regularity%20of%20invariant%20graphs%20for%20forced%20systems&journal=Ergod.%20Theory%20Dyn.%20Syst.&volume=9&pages=155-199&publication_year=1999&author=Stark%2CJ
+                        - text: Google Scholar
+                  - listitem [ref=e196]:
+                    - text: "5."
+                    - paragraph [ref=e197]: "Zaj, M., Fakhari, A., Ghane, F.H., Ehsani, A.: Physical measures for certain class of non-uniformly hyperbolic endomorphisms on the solid torus. Discrete Contin. Dyn. Syst. Ser A. 38(4), 1777 (2018)"
+                    - paragraph [ref=e198]:
+                      - link "MathSciNet reference 5" [ref=e199] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3809015
+                        - text: MathSciNet
+                      - link "MATH reference 5" [ref=e200] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1394.37052
+                        - text: MATH
+                      - link "Google Scholar reference 5" [ref=e201] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Physical%20measures%20for%20certain%20class%20of%20non-uniformly%20hyperbolic%20endomorphisms%20on%20the%20solid%20torus&journal=Discrete%20Contin.%20Dyn.%20Syst.%20Ser%20A.&volume=38&issue=4&publication_year=2018&author=Zaj%2CM&author=Fakhari%2CA&author=Ghane%2CFH&author=Ehsani%2CA
+                        - text: Google Scholar
+                  - listitem [ref=e202]:
+                    - text: "6."
+                    - paragraph [ref=e203]: "Zaj, M., Ghane, F.H.: Non hyperbolic Solenoidal thick bony attractors. Qual. Theory Dyn. Syst. 18(1), 35–55 (2019)"
+                    - paragraph [ref=e204]:
+                      - link "MathSciNet reference 6" [ref=e205] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3927295
+                        - text: MathSciNet
+                      - link "MATH reference 6" [ref=e206] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1415.37030
+                        - text: MATH
+                      - link "Google Scholar reference 6" [ref=e207] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Non%20hyperbolic%20Solenoidal%20thick%20bony%20attractors&journal=Qual.%20Theory%20Dyn.%20Syst.&volume=18&issue=1&pages=35-55&publication_year=2019&author=Zaj%2CM&author=Ghane%2CFH
+                        - text: Google Scholar
+                  - listitem [ref=e208]:
+                    - text: "7."
+                    - paragraph [ref=e209]: "Campbell, K.M., Davies, M.E.: The existence of inertial functions in skew product systems. Nonlinearity 9, 801–817 (1996)"
+                    - paragraph [ref=e210]:
+                      - link "MathSciNet reference 7" [ref=e211] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1393158
+                        - text: MathSciNet
+                      - link "MATH reference 7" [ref=e212] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0887.58028
+                        - text: MATH
+                      - link "Google Scholar reference 7" [ref=e213] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=The%20existence%20of%20inertial%20functions%20in%20skew%20product%20systems&journal=Nonlinearity&volume=9&pages=801-817&publication_year=1996&author=Campbell%2CKM&author=Davies%2CME
+                        - text: Google Scholar
+                  - listitem [ref=e214]:
+                    - text: "8."
+                    - paragraph [ref=e215]: "Campbell, K.M.: Observational noise in skew product systems. Phys. D. 107, 43–56 (1997)"
+                    - paragraph [ref=e216]:
+                      - link "MathSciNet reference 8" [ref=e217] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1467903
+                        - text: MathSciNet
+                      - link "MATH reference 8" [ref=e218] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0933.37014
+                        - text: MATH
+                      - link "Google Scholar reference 8" [ref=e219] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Observational%20noise%20in%20skew%20product%20systems&journal=Phys.%20D.&volume=107&pages=43-56&publication_year=1997&author=Campbell%2CKM
+                        - text: Google Scholar
+                  - listitem [ref=e220]:
+                    - text: "9."
+                    - paragraph [ref=e221]: "Stark, J., Sturman, R.: Semi-uniform ergodic theorems and applications to forced systems. Nonlinearity. 13(1), 113–143 (2000)"
+                    - paragraph [ref=e222]:
+                      - link "MathSciNet reference 9" [ref=e223] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1734626
+                        - text: MathSciNet
+                      - link "MATH reference 9" [ref=e224] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1005.37016
+                        - text: MATH
+                      - link "Google Scholar reference 9" [ref=e225] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Semi-uniform%20ergodic%20theorems%20and%20applications%20to%20forced%20systems&journal=Nonlinearity.&volume=13&issue=1&pages=113-143&publication_year=2000&author=Stark%2CJ&author=Sturman%2CR
+                        - text: Google Scholar
+                  - listitem [ref=e226]:
+                    - text: "10."
+                    - paragraph [ref=e227]: "Pikovsky, A., Rosenblum, M., Kurths, J.: Synchronization. A universal concept in nonlinear sciences, Cambridge University Press (2001)"
+                    - paragraph [ref=e228]:
+                      - link "MATH reference 10" [ref=e229] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0993.37002
+                        - text: MATH
+                      - link "Google Scholar reference 10" [ref=e230] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Synchronization&publication_year=2001&author=Pikovsky%2CA&author=Rosenblum%2CM&author=Kurths%2CJ
+                        - text: Google Scholar
+                  - listitem [ref=e231]:
+                    - text: "11."
+                    - paragraph [ref=e232]: "Rulkov, N.F., Sushchik, M.M., Tsimring, L.S., Abarbanel, H.D.I.: Generalized synchronization of chaos in directionally coupled chaotic systems. Phys. Rev. E. 51, 980–994 (1995)"
+                    - paragraph [ref=e233]:
+                      - link "Google Scholar reference 11" [ref=e234] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Generalized%20synchronization%20of%20chaos%20in%20directionally%20coupled%20chaotic%20systems&journal=Phys.%20Rev.%20E.&volume=51&pages=980-994&publication_year=1995&author=Rulkov%2CNF&author=Sushchik%2CMM&author=Tsimring%2CLS&author=Abarbanel%2CHDI
+                        - text: Google Scholar
+                  - listitem [ref=e235]:
+                    - text: "12."
+                    - paragraph [ref=e236]: "Homburg, A.J.: Synchronization in Minimal Iterated Function Systems on Compact Manifolds. Bullet. Brazil. Math. Soc. 49(3), 615–635 (2018)"
+                    - paragraph [ref=e237]:
+                      - link "MathSciNet reference 12" [ref=e238] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3862799
+                        - text: MathSciNet
+                      - link "MATH reference 12" [ref=e239] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1408.37038
+                        - text: MATH
+                      - link "Google Scholar reference 12" [ref=e240] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Synchronization%20in%20Minimal%20Iterated%20Function%20Systems%20on%20Compact%20Manifolds&journal=Bullet.%20Brazil.%20Math.%20Soc.&volume=49&issue=3&pages=615-635&publication_year=2018&author=Homburg%2CAJ
+                        - text: Google Scholar
+                  - listitem [ref=e241]:
+                    - text: "13."
+                    - paragraph [ref=e242]: "Broomhead, D., Hadjiloucas, D., Nicol, M.: Random and deterministic perturbation of a class of skew-product systems. Dyn. Stab. Syst. 14, 115–128 (1999)"
+                    - paragraph [ref=e243]:
+                      - link "MathSciNet reference 13" [ref=e244] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1698358
+                        - text: MathSciNet
+                      - link "MATH reference 13" [ref=e245] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0941.37037
+                        - text: MATH
+                      - link "Google Scholar reference 13" [ref=e246] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Random%20and%20deterministic%20perturbation%20of%20a%20class%20of%20skew-product%20systems&journal=Dyn.%20Stab.%20Syst.&volume=14&pages=115-128&publication_year=1999&author=Broomhead%2CD&author=Hadjiloucas%2CD&author=Nicol%2CM
+                        - text: Google Scholar
+                  - listitem [ref=e247]:
+                    - text: "14."
+                    - paragraph [ref=e248]: "Davies, M.E., Campbell, K.M.: Linear recursive filters and nonlinear dynamics. Nonlinearity 9, 487–499 (1996)"
+                    - paragraph [ref=e249]:
+                      - link "MathSciNet reference 14" [ref=e250] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1384488
+                        - text: MathSciNet
+                      - link "MATH reference 14" [ref=e251] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0888.34043
+                        - text: MATH
+                      - link "Google Scholar reference 14" [ref=e252] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Linear%20recursive%20filters%20and%20nonlinear%20dynamics&journal=Nonlinearity&volume=9&pages=487-499&publication_year=1996&author=Davies%2CME&author=Campbell%2CKM
+                        - text: Google Scholar
+                  - listitem [ref=e253]:
+                    - text: "15."
+                    - paragraph [ref=e254]: "Hunt, B.R., Ott, E., Yorke, J.A.: Differentiable generalized synchronization of chaos. Phys. Rev. E 55, 4029 (1997)"
+                    - paragraph [ref=e255]:
+                      - link "MathSciNet reference 15" [ref=e256] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1449377
+                        - text: MathSciNet
+                      - link "Google Scholar reference 15" [ref=e257] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Differentiable%20generalized%20synchronization%20of%20chaos&journal=Phys.%20Rev.%20E&volume=55&publication_year=1997&author=Hunt%2CBR&author=Ott%2CE&author=Yorke%2CJA
+                        - text: Google Scholar
+                  - listitem [ref=e258]:
+                    - text: "16."
+                    - paragraph [ref=e259]: "Pecora, L.M., Carroll, T.L.: Discontinuous and nondifferentiable functions and dimension increase induced by filtering chaotic data. Chaos 6, 432–439 (1996)"
+                    - paragraph [ref=e260]:
+                      - link "MathSciNet reference 16" [ref=e261] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1413136
+                        - text: MathSciNet
+                      - link "MATH reference 16" [ref=e262] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1055.37544
+                        - text: MATH
+                      - link "Google Scholar reference 16" [ref=e263] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Discontinuous%20and%20nondifferentiable%20functions%20and%20dimension%20increase%20induced%20by%20filtering%20chaotic%20data&journal=Chaos&volume=6&pages=432-439&publication_year=1996&author=Pecora%2CLM&author=Carroll%2CTL
+                        - text: Google Scholar
+                  - listitem [ref=e264]:
+                    - text: "17."
+                    - paragraph [ref=e265]: "Stark, J., Davies, M.E.: Recursive filters driven by chaotic signals. IEE Colloq. Exploit. Chaos in Signal Proce. IEE Digest. 143, 1–516 (1994)"
+                    - paragraph [ref=e266]:
+                      - link "Google Scholar reference 17" [ref=e267] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Recursive%20filters%20driven%20by%20chaotic%20signals&journal=IEE%20Colloq.%20Exploit.%20Chaos%20in%20Signal%20Proce.%20IEE%20Digest.&volume=143&pages=1-516&publication_year=1994&author=Stark%2CJ&author=Davies%2CME
+                        - text: Google Scholar
+                  - listitem [ref=e268]:
+                    - text: "18."
+                    - paragraph [ref=e269]: "Jäger, T.: Skew product systems with one-dimensional fibres. Lecture notes for a course given at several summer schools (2013)"
+                  - listitem [ref=e270]:
+                    - text: "19."
+                    - paragraph [ref=e271]: "Jäger, T.: Quasiperiodically forced interval maps with negative Schwarzian derivative. Nonlinearity 16(4), 1239–1255 (2003)"
+                    - paragraph [ref=e272]:
+                      - link "MathSciNet reference 19" [ref=e273] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1986293
+                        - text: MathSciNet
+                      - link "MATH reference 19" [ref=e274] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1030.37024
+                        - text: MATH
+                      - link "Google Scholar reference 19" [ref=e275] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Quasiperiodically%20forced%20interval%20maps%20with%20negative%20Schwarzian%20derivative&journal=Nonlinearity&volume=16&issue=4&pages=1239-1255&publication_year=2003&author=J%C3%A4ger%2CT
+                        - text: Google Scholar
+                  - listitem [ref=e276]:
+                    - text: "20."
+                    - paragraph [ref=e277]: "Fadaei, S., Keller, G., Ghane, F.H.: Invariant graphs for chaotically driven maps. Nonlinearity. 31(11), 5329–5349 (2018)"
+                    - paragraph [ref=e278]:
+                      - link "MathSciNet reference 20" [ref=e279] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3867237
+                        - text: MathSciNet
+                      - link "Google Scholar reference 20" [ref=e280] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Invariant%20graphs%20for%20chaotically%20driven%20maps&journal=Nonlinearity.&volume=31&issue=11&pages=5329-5349&publication_year=2018&author=Fadaei%2CS&author=Keller%2CG&author=Ghane%2CFH
+                        - text: Google Scholar
+                  - listitem [ref=e281]:
+                    - text: "21."
+                    - paragraph [ref=e282]: "Kleptsyn, V., Volk, D.: Physical measures for random walks on interval. Mosc. Math. J. 14(2), 339–365 (2014)"
+                    - paragraph [ref=e283]:
+                      - link "MathSciNet reference 21" [ref=e284] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3236497
+                        - text: MathSciNet
+                      - link "MATH reference 21" [ref=e285] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1295.82011
+                        - text: MATH
+                      - link "Google Scholar reference 21" [ref=e286] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Physical%20measures%20for%20random%20walks%20on%20interval&journal=Mosc.%20Math.%20J.&volume=14&issue=2&pages=339-365&publication_year=2014&author=Kleptsyn%2CV&author=Volk%2CD
+                        - text: Google Scholar
+                  - listitem [ref=e287]:
+                    - text: "22."
+                    - paragraph [ref=e288]: "Kudryashov, Y.G.: Bony attractors. Funkts. Anal. Prilozhen. 44(3), 219–222 (2010)"
+                    - paragraph [ref=e289]:
+                      - link "Google Scholar reference 22" [ref=e290] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=&journal=Bony%20attractors.%20Funkts.%20Anal.%20Prilozhen.&volume=44&issue=3&pages=219-222&publication_year=2010&author=Kudryashov%2CYG
+                        - text: Google Scholar
+                  - listitem [ref=e291]:
+                    - text: "23."
+                    - paragraph [ref=e292]: "Jäger, T., Keller, G.: Random minimality and continuity of invariant graphs in random dynamical systems. Trans. Amer. Math. Soc. 368, 6643–6662 (2016)"
+                    - paragraph [ref=e293]:
+                      - link "MathSciNet reference 23" [ref=e294] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3461046
+                        - text: MathSciNet
+                      - link "MATH reference 23" [ref=e295] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1354.37007
+                        - text: MATH
+                      - link "Google Scholar reference 23" [ref=e296] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Random%20minimality%20and%20continuity%20of%20invariant%20graphs%20in%20random%20dynamical%20systems&journal=Trans.%20Amer.%20Math.%20Soc.&volume=368&pages=6643-6662&publication_year=2016&author=J%C3%A4ger%2CT&author=Keller%2CG
+                        - text: Google Scholar
+                  - listitem [ref=e297]:
+                    - text: "24."
+                    - paragraph [ref=e298]: "Gelfert, K., Oliveira, D.: Invariant multi-graphs in step skew products. Dyn. Syst. 39, 1–28 (2019)"
+                    - paragraph [ref=e299]:
+                      - link "MathSciNet reference 24" [ref=e300] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=4064731
+                        - text: MathSciNet
+                      - link "MATH reference 24" [ref=e301] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1441.37047
+                        - text: MATH
+                      - link "Google Scholar reference 24" [ref=e302] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Invariant%20multi-graphs%20in%20step%20skew%20products&journal=Dyn.%20Syst.&volume=39&pages=1-28&publication_year=2019&author=Gelfert%2CK&author=Oliveira%2CD
+                        - text: Google Scholar
+                  - listitem [ref=e303]:
+                    - text: "25."
+                    - paragraph [ref=e304]: "Viana, M., Yang, J.: (2013) Physical measures and absolute continuity for one-dimensional center direction. Ann. de Inst. Henri Poincare (C) Non Linear Anal. 30(5): 845-877"
+                  - listitem [ref=e305]:
+                    - text: "26."
+                    - paragraph [ref=e306]: "Bowen, R.: Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms. Lect. Notes in Math. 470, 78–104 (1975)"
+                    - paragraph [ref=e307]:
+                      - link "MathSciNet reference 26" [ref=e308] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=442989
+                        - text: MathSciNet
+                      - link "MATH reference 26" [ref=e309] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0308.28010
+                        - text: MATH
+                      - link "Google Scholar reference 26" [ref=e310] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Equilibrium%20States%20and%20the%20Ergodic%20Theory%20of%20Anosov%20Diffeomorphisms&journal=Lect.%20Notes%20in%20Math.&volume=470&pages=78-104&publication_year=1975&author=Bowen%2CR
+                        - text: Google Scholar
+                  - listitem [ref=e311]:
+                    - text: "27."
+                    - paragraph [ref=e312]: "Ruelle, D., Sinai, Y.G.: From dynamical systems to statistical mechanics and back. Phys. A: Statist. Mechan. Appl. 140(1–2), 1–8 (1986)"
+                    - paragraph [ref=e313]:
+                      - link "MathSciNet reference 27" [ref=e314] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=873961
+                        - text: MathSciNet
+                      - link "MATH reference 27" [ref=e315] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0668.58050
+                        - text: MATH
+                      - link "Google Scholar reference 27" [ref=e316] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=From%20dynamical%20systems%20to%20statistical%20mechanics%20and%20back&journal=Phys.%20A%3A%20Statist.%20Mechan.%20Appl.&volume=140&issue=1%E2%80%932&pages=1-8&publication_year=1986&author=Ruelle%2CD&author=Sinai%2CYG
+                        - text: Google Scholar
+                  - listitem [ref=e317]:
+                    - text: "28."
+                    - paragraph [ref=e318]: "Sinai, Y.G.: Gibbs measures in ergodic theory. Russian Math. Surveys. 27, 21–69 (1972)"
+                    - paragraph [ref=e319]:
+                      - link "MathSciNet reference 28" [ref=e320] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=399421
+                        - text: MathSciNet
+                      - link "MATH reference 28" [ref=e321] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0246.28008
+                        - text: MATH
+                      - link "Google Scholar reference 28" [ref=e322] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Gibbs%20measures%20in%20ergodic%20theory&journal=Russian%20Math.%20Surveys.&volume=27&pages=21-69&publication_year=1972&author=Sinai%2CYG
+                        - text: Google Scholar
+                  - listitem [ref=e323]:
+                    - text: "29."
+                    - paragraph [ref=e324]: "Ramos, V., Viana, M.: Equilibrium states for hyperbolic potentials. Nonlinearity 30, 825–847 (2017)"
+                    - paragraph [ref=e325]:
+                      - link "MathSciNet reference 29" [ref=e326] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3604364
+                        - text: MathSciNet
+                      - link "MATH reference 29" [ref=e327] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1361.37035
+                        - text: MATH
+                      - link "Google Scholar reference 29" [ref=e328] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Equilibrium%20states%20for%20hyperbolic%20potentials&journal=Nonlinearity&volume=30&pages=825-847&publication_year=2017&author=Ramos%2CV&author=Viana%2CM
+                        - text: Google Scholar
+                  - listitem [ref=e329]:
+                    - text: "30."
+                    - paragraph [ref=e330]: "Rauch, M.: Variational principles for the topological pressure of measurable potentials. Discrete Contin. Dyn. Syst. Series S. 10(2), 367–394 (2017)"
+                    - paragraph [ref=e331]:
+                      - link "MathSciNet reference 30" [ref=e332] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3600651
+                        - text: MathSciNet
+                      - link "MATH reference 30" [ref=e333] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1418.37056
+                        - text: MATH
+                      - link "Google Scholar reference 30" [ref=e334] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Variational%20principles%20for%20the%20topological%20pressure%20of%20measurable%20potentials&journal=Discrete%20Contin.%20Dyn.%20Syst.%20Series%20S.&volume=10&issue=2&pages=367-394&publication_year=2017&author=Rauch%2CM
+                        - text: Google Scholar
+                  - listitem [ref=e335]:
+                    - text: "31."
+                    - paragraph [ref=e336]: "Williams, R.F.: Expanding attractors. Inst. Hautes Etudes Sci. Publ. Math. 43, 169–203 (1974)"
+                    - paragraph [ref=e337]:
+                      - link "MathSciNet reference 31" [ref=e338] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=348794
+                        - text: MathSciNet
+                      - link "MATH reference 31" [ref=e339] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0279.58013
+                        - text: MATH
+                      - link "Google Scholar reference 31" [ref=e340] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Expanding%20attractors&journal=Inst.%20Hautes%20Etudes%20Sci.%20Publ.%20Math.&volume=43&pages=169-203&publication_year=1974&author=Williams%2CRF
+                        - text: Google Scholar
+                  - listitem [ref=e341]:
+                    - text: "32."
+                    - paragraph [ref=e342]: "Mane, R.: Ergodic Theory and Differentiable Dynamics of Ergebnisse der Mathematik und ihrer Grenzgebiete Results in Mathematics and Related Areas, pp. 33–41. Springer, Berlin (1987)"
+                    - paragraph [ref=e343]:
+                      - link "Google Scholar reference 32" [ref=e344] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Ergodic%20Theory%20and%20Differentiable%20Dynamics%20of%20Ergebnisse%20der%20Mathematik%20und%20ihrer%20Grenzgebiete%20Results%20in%20Mathematics%20and%20Related%20Areas&pages=33-41&publication_year=1987&author=Mane%2CR
+                        - text: Google Scholar
+                  - listitem [ref=e345]:
+                    - text: "33."
+                    - paragraph [ref=e346]: "Arnold, L.: Random Dynamical Systems. In: Springer Monographs in Mathematics, pp. 11–22. Springer, Berlin and Heidelberg (2002)"
+                    - paragraph [ref=e347]:
+                      - link "Google Scholar reference 33" [ref=e348] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Random%20Dynamical%20Systems&pages=11-22&publication_year=2002&author=Arnold%2CL
+                        - text: Google Scholar
+                  - listitem [ref=e349]:
+                    - text: "34."
+                    - paragraph [ref=e350]: "Furstenberg, H.: Strict ergodicity and transformation of the torus. Am. J. Math. 83, 573–601 (1961)"
+                    - paragraph [ref=e351]:
+                      - link "MathSciNet reference 34" [ref=e352] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=133429
+                        - text: MathSciNet
+                      - link "MATH reference 34" [ref=e353] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0178.38404
+                        - text: MATH
+                      - link "Google Scholar reference 34" [ref=e354] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Strict%20ergodicity%20and%20transformation%20of%20the%20torus&journal=Am.%20J.%20Math.&volume=83&pages=573-601&publication_year=1961&author=Furstenberg%2CH
+                        - text: Google Scholar
+                  - listitem [ref=e355]:
+                    - text: "35."
+                    - paragraph [ref=e356]: "Milnor, J.: On the concept of attractor. Commun. Math. Phys. 99, 177–195 (1985)"
+                    - paragraph [ref=e357]:
+                      - link "MathSciNet reference 35" [ref=e358] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=790735
+                        - text: MathSciNet
+                      - link "MATH reference 35" [ref=e359] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0595.58028
+                        - text: MATH
+                      - link "Google Scholar reference 35" [ref=e360] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=On%20the%20concept%20of%20attractor&journal=Commun.%20Math.%20Phys.&volume=99&pages=177-195&publication_year=1985&author=Milnor%2CJ
+                        - text: Google Scholar
+                  - listitem [ref=e361]:
+                    - text: "36."
+                    - paragraph [ref=e362]: "Jachymski, J.R.: An fixed point criterion for continuous self mappings on a complete metric space. Aequations Math. 48, 163–170 (1994)"
+                    - paragraph [ref=e363]:
+                      - link "MathSciNet reference 36" [ref=e364] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1295089
+                        - text: MathSciNet
+                      - link "MATH reference 36" [ref=e365] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0805.47051
+                        - text: MATH
+                      - link "Google Scholar reference 36" [ref=e366] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=An%20fixed%20point%20criterion%20for%20continuous%20self%20mappings%20on%20a%20complete%20metric%20space&journal=Aequations%20Math.&volume=48&pages=163-170&publication_year=1994&author=Jachymski%2CJR
+                        - text: Google Scholar
+                  - listitem [ref=e367]:
+                    - text: "37."
+                    - paragraph [ref=e368]: "Bielecki, A.: Iterated function systems analogues on compact metric spaces and their attractors. Univ. Iagel. Acta Math. 32, 187–192 (1995)"
+                    - paragraph [ref=e369]:
+                      - link "MathSciNet reference 37" [ref=e370] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1345134
+                        - text: MathSciNet
+                      - link "MATH reference 37" [ref=e371] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0831.58030
+                        - text: MATH
+                      - link "Google Scholar reference 37" [ref=e372] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Iterated%20function%20systems%20analogues%20on%20compact%20metric%20spaces%20and%20their%20attractors&journal=Univ.%20Iagel.%20Acta%20Math.&volume=32&pages=187-192&publication_year=1995&author=Bielecki%2CA
+                        - text: Google Scholar
+                  - listitem [ref=e373]:
+                    - text: "38."
+                    - paragraph [ref=e374]: "Edalat, A.: Power Domains and Iterated Function Systems. Inform. and Comput. 124, 182–197 (1996)"
+                    - paragraph [ref=e375]:
+                      - link "MathSciNet reference 38" [ref=e376] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=1373974
+                        - text: MathSciNet
+                      - link "MATH reference 38" [ref=e377] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0916.54014
+                        - text: MATH
+                      - link "Google Scholar reference 38" [ref=e378] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Power%20Domains%20and%20Iterated%20Function%20Systems&journal=Inform.%20and%20Comput.&volume=124&pages=182-197&publication_year=1996&author=Edalat%2CA
+                        - text: Google Scholar
+                  - listitem [ref=e379]:
+                    - text: "39."
+                    - paragraph [ref=e380]: "Nassiri, M., Pujals, E.R.: Robust transitivity in hamiltonian dynamics. Annales Scient. de l’École Normale Supérieure, Série, Tome 45(2), 191–239 (2012)"
+                    - paragraph [ref=e381]:
+                      - link "MathSciNet reference 39" [ref=e382] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=2977619
+                        - text: MathSciNet
+                      - link "MATH reference 39" [ref=e383] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1333.37090
+                        - text: MATH
+                      - link "Google Scholar reference 39" [ref=e384] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Robust%20transitivity%20in%20hamiltonian%20dynamics&journal=Annales%20Scient.%20de%20l%E2%80%99%C3%89cole%20Normale%20Sup%C3%A9rieure%2C%20S%C3%A9rie%2C%20Tome&volume=45&issue=2&pages=191-239&publication_year=2012&author=Nassiri%2CM&author=Pujals%2CER
+                        - text: Google Scholar
+                  - listitem [ref=e385]:
+                    - text: "40."
+                    - paragraph [ref=e386]: "Krengel, U.: Ergodic Theorems, pp. 103–121. de Gruyter Studies in Mathematics. Walter de Gruyter, Berlin (1985)"
+                    - paragraph [ref=e387]:
+                      - link "MATH reference 40" [ref=e388] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0575.28009
+                        - text: MATH
+                      - link "Google Scholar reference 40" [ref=e389] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Ergodic%20Theorems&pages=103-121&publication_year=1985&author=Krengel%2CU
+                        - text: Google Scholar
+                  - listitem [ref=e390]:
+                    - text: "41."
+                    - paragraph [ref=e391]: "Bugeaud, Y.: Distribution modulo one and Diophantine approximation. In: Cambridge Tracts in Mathematics, pp. 117–128. Cambridge University Press, Cambridge (2012)"
+                    - paragraph [ref=e392]:
+                      - link "Google Scholar reference 41" [ref=e393] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Distribution%20modulo%20one%20and%20Diophantine%20approximation&pages=117-128&publication_year=2012&author=Bugeaud%2CY
+                        - text: Google Scholar
+                  - listitem [ref=e394]:
+                    - text: "42."
+                    - paragraph [ref=e395]: "Walter, P.: An Introduction to Ergodic Theory. Springer-Verlag, New York, Heidelberg, Berlin (1982)"
+                    - paragraph [ref=e396]:
+                      - link "Google Scholar reference 42" [ref=e397] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=An%20Introduction%20to%20Ergodic%20Theory&publication_year=1982&author=Walter%2CP
+                        - text: Google Scholar
+                  - listitem [ref=e398]:
+                    - text: "43."
+                    - paragraph [ref=e399]: "Viana, M., Oliveira, K.: Foundationa of Ergodic Theory. Cambridge Studies in Advanced Mathematics, Cambridge (2016)"
+                    - paragraph [ref=e400]:
+                      - link "MATH reference 43" [ref=e401] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1369.37001
+                        - text: MATH
+                      - link "Google Scholar reference 43" [ref=e402] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Foundationa%20of%20Ergodic%20Theory&publication_year=2016&author=Viana%2CM&author=Oliveira%2CK
+                        - text: Google Scholar
+                  - listitem [ref=e403]:
+                    - text: "44."
+                    - paragraph [ref=e404]: "Ledrappier, F., Walters, P.: A relativised variational principle for continuous transformations. J. Lond. Math. Soc. 16, 568–579 (1977)"
+                    - paragraph [ref=e405]:
+                      - link "MathSciNet reference 44" [ref=e406] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=476995
+                        - text: MathSciNet
+                      - link "MATH reference 44" [ref=e407] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0388.28020
+                        - text: MATH
+                      - link "Google Scholar reference 44" [ref=e408] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=A%20relativised%20variational%20principle%20for%20continuous%20transformations&journal=J.%20Lond.%20Math.%20Soc.&volume=16&pages=568-579&publication_year=1977&author=Ledrappier%2CF&author=Walters%2CP
+                        - text: Google Scholar
+                  - listitem [ref=e409]:
+                    - text: "45."
+                    - paragraph [ref=e410]: "Bowen, R.: Topological entropy for noncompact sets. Trans. Amer. Math. Soc. 184, 125–136 (1973)"
+                    - paragraph [ref=e411]:
+                      - link "MathSciNet reference 45" [ref=e412] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=338317
+                        - text: MathSciNet
+                      - link "MATH reference 45" [ref=e413] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?0274.54030
+                        - text: MATH
+                      - link "Google Scholar reference 45" [ref=e414] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Topological%20entropy%20for%20noncompact%20sets&journal=Trans.%20Amer.%20Math.%20Soc.&volume=184&pages=125-136&publication_year=1973&author=Bowen%2CR
+                        - text: Google Scholar
+                  - listitem [ref=e415]:
+                    - text: "46."
+                    - paragraph [ref=e416]: "Feng, D.J., Huang, W.: Variational principles for topological entropies of subsets. J. Funct. Anal. 263(8), 2228–54 (2012)"
+                    - paragraph [ref=e417]:
+                      - link "MathSciNet reference 46" [ref=e418] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=2964682
+                        - text: MathSciNet
+                      - link "MATH reference 46" [ref=e419] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1267.37015
+                        - text: MATH
+                      - link "Google Scholar reference 46" [ref=e420] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Variational%20principles%20for%20topological%20entropies%20of%20subsets&journal=J.%20Funct.%20Anal.&volume=263&issue=8&pages=2228-54&publication_year=2012&author=Feng%2CDJ&author=Huang%2CW
+                        - text: Google Scholar
+                  - listitem [ref=e421]:
+                    - text: "47."
+                    - paragraph [ref=e422]: "Cao, Y.L., Feng, D.J., Huang, W.: The thermodynamic formalism for sub-additive potentials. Discrete Contin. Dyn. Syst. 20, 639–657 (2008)"
+                    - paragraph [ref=e423]:
+                      - link "MathSciNet reference 47" [ref=e424] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=2373208
+                        - text: MathSciNet
+                      - link "MATH reference 47" [ref=e425] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1140.37319
+                        - text: MATH
+                      - link "Google Scholar reference 47" [ref=e426] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=The%20thermodynamic%20formalism%20for%20sub-additive%20potentials&journal=Discrete%20Contin.%20Dyn.%20Syst.&volume=20&pages=639-657&publication_year=2008&author=Cao%2CYL&author=Feng%2CDJ&author=Huang%2CW
+                        - text: Google Scholar
+                  - listitem [ref=e427]:
+                    - text: "48."
+                    - paragraph [ref=e428]: "Barral, J., Feng, D.-J.: Weighted thermodynamic formalism on subshifts and applications. Asian J. Math. 16, 319–352 (2012)"
+                    - paragraph [ref=e429]:
+                      - link "MathSciNet reference 48" [ref=e430] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=2916367
+                        - text: MathSciNet
+                      - link "MATH reference 48" [ref=e431] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1261.37016
+                        - text: MATH
+                      - link "Google Scholar reference 48" [ref=e432] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Weighted%20thermodynamic%20formalism%20on%20subshifts%20and%20applications&journal=Asian%20J.%20Math.&volume=16&pages=319-352&publication_year=2012&author=Barral%2CJ&author=Feng%2CD-J
+                        - text: Google Scholar
+                  - listitem [ref=e433]:
+                    - text: "49."
+                    - paragraph [ref=e434]: "Feng, D.J., Huang, W.: Variational principle for weighted topological pressure. Journal de Mathématiques Pures et Appliquées. 106(3), 411–452 (2016)"
+                    - paragraph [ref=e435]:
+                      - link "MathSciNet reference 49" [ref=e436] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3520443
+                        - text: MathSciNet
+                      - link "MATH reference 49" [ref=e437] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1360.37080
+                        - text: MATH
+                      - link "Google Scholar reference 49" [ref=e438] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Variational%20principle%20for%20weighted%20topological%20pressure&journal=Journal%20de%20Math%C3%A9matiques%20Pures%20et%20Appliqu%C3%A9es.&volume=106&issue=3&pages=411-452&publication_year=2016&author=Feng%2CDJ&author=Huang%2CW
+                        - text: Google Scholar
+                  - listitem [ref=e439]:
+                    - text: "50."
+                    - paragraph [ref=e440]: "Aliprantis, C., Border, K.: Infinite Dimensional Analysis, 3rd edn. Springer-Verlag, Berlin (2006)"
+                    - paragraph [ref=e441]:
+                      - link "MATH reference 50" [ref=e442] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1156.46001
+                        - text: MATH
+                      - link "Google Scholar reference 50" [ref=e443] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Infinite%20Dimensional%20Analysis&publication_year=2006&author=Aliprantis%2CC&author=Border%2CK
+                        - text: Google Scholar
+                - paragraph [ref=e444]:
+                  - link "Download references" [ref=e445] [cursor=pointer]:
+                    - /url: https://citation-needed.springer.com/v2/references/10.1007/s12346-022-00670-2?format=refman&flavour=references
+          - generic [ref=e449]:
+            - heading "Acknowledgements" [level=2] [ref=e450]
+            - paragraph [ref=e452]: We would like to thank anonymous reviewer whose remarks improved the presentation of the paper.
+          - region [ref=e453]:
+            - generic [ref=e454]:
+              - heading "Author information" [level=2] [ref=e455]
+              - generic [ref=e456]:
+                - heading "Authors and Affiliations" [level=3] [ref=e457]
+                - list [ref=e458]:
+                  - listitem [ref=e459]:
+                    - paragraph [ref=e460]: Department of Mathematics, Ferdowsi University of Mashhad, Mashhad, Iran
+                    - paragraph [ref=e461]: M. Rabiee, F. H. Ghane & M. Zaj
+                - heading "Corresponding author" [level=3] [ref=e462]
+                - paragraph [ref=e463]:
+                  - text: Correspondence to
+                  - link "email F. H. Ghane" [ref=e464] [cursor=pointer]:
+                    - /url: mailto:ghane@math.um.ac.ir
+                    - text: F. H. Ghane
+                  - text: .
+          - generic [ref=e466]:
+            - heading "Ethics declarations" [level=2] [ref=e467]
+            - generic [ref=e468]:
+              - heading "Data Availability" [level=3] [ref=e469]
+              - paragraph [ref=e470]: Data sharing not applicable to this article as no datasets were generated or analysed during the current study.
+              - heading "Conflict of interest" [level=3] [ref=e471]
+              - paragraph [ref=e472]: The authors declare that they have no conflict of interest.
+          - generic [ref=e474]:
+            - heading "Additional information" [level=2] [ref=e475]
+            - generic [ref=e476]:
+              - heading "Publisher's Note" [level=3] [ref=e477]
+              - paragraph [ref=e478]: Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+          - generic [ref=e480]:
+            - heading "Rights and permissions" [level=2] [ref=e481]
+            - generic [ref=e482]:
+              - paragraph [ref=e483]: Springer Nature or its licensor holds exclusive rights to this article under a publishing agreement with the author(s) or other rightsholder(s); author self-archiving of the accepted manuscript version of this article is solely governed by the terms of such publishing agreement and applicable law.
+              - paragraph [ref=e484]:
+                - link "Reprints and permissions" [ref=e485] [cursor=pointer]:
+                  - /url: https://s100.copyright.com/AppDispatchServlet?title=An%20Open%20Set%20of%20Skew%20Products%20with%20Invariant%20Multi-graphs%20and%20Bony%20Multi-graphs&author=M.%20Rabiee%20et%20al&contentID=10.1007%2Fs12346-022-00670-2&copyright=The%20Author%28s%29%2C%20under%20exclusive%20licence%20to%20Springer%20Nature%20Switzerland%20AG&publication=1575-5460&publicationDate=2022-10-15&publisherName=SpringerNature&orderBeanReset=true
+          - region [ref=e486]:
+            - generic [ref=e487]:
+              - heading "About this article" [level=2] [ref=e488]
+              - generic [ref=e490]:
+                - link [ref=e492] [cursor=pointer]:
+                  - /url: https://crossmark.crossref.org/dialog/?doi=10.1007/s12346-022-00670-2
+                  - img "Check for updates. Verify currency and authenticity via CrossMark" [ref=e493]
+                - generic [ref=e494]:
+                  - heading "Cite this article" [level=3] [ref=e495]
+                  - paragraph [ref=e496]: Rabiee, M., Ghane, F.H. & Zaj, M. An Open Set of Skew Products with Invariant Multi-graphs and Bony Multi-graphs. Qual. Theory Dyn. Syst. 21, 147 (2022). https://doi.org/10.1007/s12346-022-00670-2
+                  - paragraph [ref=e497]:
+                    - link "Download citation" [ref=e498] [cursor=pointer]:
+                      - /url: https://citation-needed.springer.com/v2/references/10.1007/s12346-022-00670-2?format=refman&flavour=citation
+                  - list [ref=e501]:
+                    - listitem [ref=e502]:
+                      - paragraph [ref=e503]:
+                        - text: Received
+                        - time [ref=e505]: 24 June 2021
+                    - listitem [ref=e506]:
+                      - paragraph [ref=e507]:
+                        - text: Accepted
+                        - time [ref=e509]: 17 September 2022
+                    - listitem [ref=e510]:
+                      - paragraph [ref=e511]:
+                        - text: Published
+                        - time [ref=e513]: 15 October 2022
+                    - listitem [ref=e514]:
+                      - paragraph [ref=e515]:
+                        - text: Version of record
+                        - time [ref=e517]: 15 October 2022
+                    - listitem [ref=e518]:
+                      - paragraph [ref=e519]:
+                        - text: DOI
+                        - generic [ref=e520]: https://doi.org/10.1007/s12346-022-00670-2
+                  - heading "Keywords" [level=3] [ref=e521]
+                  - list [ref=e522]:
+                    - listitem [ref=e523]:
+                      - link "Skew product" [ref=e525] [cursor=pointer]:
+                        - /url: /search?query=Skew%20product&facet-discipline="Mathematics"
+                    - listitem [ref=e526]:
+                      - link "Invariant graph" [ref=e528] [cursor=pointer]:
+                        - /url: /search?query=Invariant%20graph&facet-discipline="Mathematics"
+                    - listitem [ref=e529]:
+                      - link "Bony multi-graph" [ref=e531] [cursor=pointer]:
+                        - /url: /search?query=Bony%20multi-graph&facet-discipline="Mathematics"
+                    - listitem [ref=e532]:
+                      - link "Lyapunov exponent" [ref=e534] [cursor=pointer]:
+                        - /url: /search?query=Lyapunov%20exponent&facet-discipline="Mathematics"
+                    - listitem [ref=e535]:
+                      - link "SRB measure" [ref=e537] [cursor=pointer]:
+                        - /url: /search?query=SRB%20measure&facet-discipline="Mathematics"
+                    - listitem [ref=e538]:
+                      - link "Topological pressure" [ref=e540] [cursor=pointer]:
+                        - /url: /search?query=Topological%20pressure&facet-discipline="Mathematics"
+                    - listitem [ref=e541]:
+                      - link "Equilibrium state." [ref=e543] [cursor=pointer]:
+                        - /url: /search?query=Equilibrium%20state.&facet-discipline="Mathematics"
+                  - heading "Mathematics Subject Classification" [level=3] [ref=e544]
+                  - list [ref=e545]:
+                    - listitem [ref=e546]:
+                      - link "37D25" [ref=e548] [cursor=pointer]:
+                        - /url: /search?query=37D25&facet-discipline="Mathematics"
+                    - listitem [ref=e549]:
+                      - link "37D35" [ref=e551] [cursor=pointer]:
+                        - /url: /search?query=37D35&facet-discipline="Mathematics"
+                    - listitem [ref=e552]:
+                      - link "37C40" [ref=e554] [cursor=pointer]:
+                        - /url: /search?query=37C40&facet-discipline="Mathematics"
+                    - listitem [ref=e555]:
+                      - link "37C70" [ref=e557] [cursor=pointer]:
+                        - /url: /search?query=37C70&facet-discipline="Mathematics"
+                    - listitem [ref=e558]:
+                      - link "37H12" [ref=e560] [cursor=pointer]:
+                        - /url: /search?query=37H12&facet-discipline="Mathematics"
+      - complementary "reading companion" [ref=e562]:
+        - generic [ref=e564]:
+          - generic [ref=e565]:
+            - heading "Access this article" [level=2] [ref=e566]
+            - link "Log in via an institution" [ref=e568] [cursor=pointer]:
+              - /url: //wayf.springernature.com?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs12346-022-00670-2
+            - generic [ref=e572]:
+              - generic [ref=e574]:
+                - generic [ref=e575]:
+                  - heading "Subscribe and save" [level=2] [ref=e576]
+                  - generic [ref=e577]:
+                    - generic [ref=e578]:
+                      - generic [ref=e579]: Springer+
+                      - generic [ref=e583]: from €37.37 /Month
+                    - list [ref=e584]:
+                      - listitem [ref=e585]: Starting from 10 chapters or articles per month
+                      - listitem [ref=e586]: Access and download chapters and articles from more than 300k books and 2,500 journals
+                      - listitem [ref=e587]: Cancel anytime
+                    - link "View plans" [ref=e588] [cursor=pointer]:
+                      - /url: https://link.springer.com/product/springer-plus
+                  - heading "Buy Now" [level=2] [ref=e591]
+                - generic [ref=e592]:
+                  - button "Buy article PDF 39,95 €" [ref=e595] [cursor=pointer]
+                  - paragraph [ref=e596]: Price includes VAT (China (P.R.))
+                  - paragraph [ref=e597]: Instant access to the full article PDF.
+              - paragraph [ref=e599]:
+                - link "Institutional subscriptions" [ref=e600] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/librarians/licensing/agc/journals
+          - tablist [ref=e603]:
+            - tab "Sections" [selected] [ref=e604] [cursor=pointer]
+            - tab "Figures" [ref=e605] [cursor=pointer]
+            - tab "References" [ref=e606] [cursor=pointer]
+          - tabpanel "Sections" [ref=e607]:
+            - list [ref=e609]:
+              - listitem [ref=e610]:
+                - link "Abstract" [ref=e611] [cursor=pointer]:
+                  - /url: "#Abs1"
+              - listitem [ref=e612]:
+                - link "References" [ref=e613] [cursor=pointer]:
+                  - /url: "#Bib1"
+              - listitem [ref=e614]:
+                - link "Acknowledgements" [ref=e615] [cursor=pointer]:
+                  - /url: "#Ack1"
+              - listitem [ref=e616]:
+                - link "Author information" [ref=e617] [cursor=pointer]:
+                  - /url: "#author-information"
+              - listitem [ref=e618]:
+                - link "Ethics declarations" [ref=e619] [cursor=pointer]:
+                  - /url: "#ethics"
+              - listitem [ref=e620]:
+                - link "Additional information" [ref=e621] [cursor=pointer]:
+                  - /url: "#additional-information"
+              - listitem [ref=e622]:
+                - link "Rights and permissions" [ref=e623] [cursor=pointer]:
+                  - /url: "#rightslink"
+              - listitem [ref=e624]:
+                - link "About this article" [ref=e625] [cursor=pointer]:
+                  - /url: "#article-info"
+            - paragraph [ref=e629]: Advertisement
+  - generic [ref=e630]:
+    - navigation
+    - contentinfo [ref=e631]:
+      - generic [ref=e632]:
+        - heading "Footer Navigation" [level=2] [ref=e633]
+        - navigation "Footer" [ref=e634]:
+          - generic [ref=e636]:
+            - generic [ref=e637]:
+              - heading "Discover content" [level=3] [ref=e638]
+              - list [ref=e639]:
+                - listitem [ref=e640]:
+                  - link "Journals A-Z" [ref=e641] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals/a/1
+                - listitem [ref=e642]:
+                  - link "Books A-Z" [ref=e643] [cursor=pointer]:
+                    - /url: https://link.springer.com/books/a/1
+                - listitem [ref=e644]:
+                  - link "Subjects A-Z" [ref=e645] [cursor=pointer]:
+                    - /url: https://link.springer.com/subjects
+            - generic [ref=e646]:
+              - heading "Publish with us" [level=3] [ref=e647]
+              - list [ref=e648]:
+                - listitem [ref=e649]:
+                  - link "Journal finder" [ref=e650] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals
+                - listitem [ref=e651]:
+                  - link "Publish your research" [ref=e652] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/authors
+                - listitem [ref=e653]:
+                  - link "Language editing" [ref=e654] [cursor=pointer]:
+                    - /url: https://authorservices.springernature.com/go/sn/?utm_source=SNLinkfooter&utm_medium=Web&utm_campaign=SNReferral
+                - listitem [ref=e655]:
+                  - link "Open access publishing" [ref=e656] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+            - generic [ref=e657]:
+              - heading "Products and services" [level=3] [ref=e658]
+              - list [ref=e659]:
+                - listitem [ref=e660]:
+                  - link "Our products" [ref=e661] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/products
+                - listitem [ref=e662]:
+                  - link "Librarians" [ref=e663] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/librarians
+                - listitem [ref=e664]:
+                  - link "Societies" [ref=e665] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/societies
+                - listitem [ref=e666]:
+                  - link "Partners and advertisers" [ref=e667] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/partners
+            - generic [ref=e668]:
+              - heading "Our brands" [level=3] [ref=e669]
+              - list [ref=e670]:
+                - listitem [ref=e671]:
+                  - link "Springer" [ref=e672] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/springer
+                - listitem [ref=e673]:
+                  - link "Nature Portfolio" [ref=e674] [cursor=pointer]:
+                    - /url: https://www.nature.com/
+                - listitem [ref=e675]:
+                  - link "BMC" [ref=e676] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/bmc
+                - listitem [ref=e677]:
+                  - link "Palgrave Macmillan" [ref=e678] [cursor=pointer]:
+                    - /url: /brands/palgrave
+                - listitem [ref=e679]:
+                  - link "Apress" [ref=e680] [cursor=pointer]:
+                    - /url: /brands/apress
+                - listitem [ref=e681]:
+                  - link "Discover" [ref=e682] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/discover
+          - generic [ref=e683]:
+            - heading "Corporate Navigation" [level=3] [ref=e684]
+            - list [ref=e685]:
+              - listitem [ref=e686]:
+                - button "Your privacy choices/Manage cookies" [ref=e687] [cursor=pointer]
+              - listitem [ref=e688]:
+                - link "Your US state privacy rights" [ref=e689] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/legal/ccpa
+              - listitem [ref=e690]:
+                - link "Accessibility statement" [ref=e691] [cursor=pointer]:
+                  - /url: https://link.springer.com/accessibility
+              - listitem [ref=e692]:
+                - link "Terms and conditions" [ref=e693] [cursor=pointer]:
+                  - /url: https://link.springer.com/termsandconditions
+              - listitem [ref=e694]:
+                - link "Privacy policy" [ref=e695] [cursor=pointer]:
+                  - /url: https://link.springer.com/privacystatement
+              - listitem [ref=e696]:
+                - link "Help and support" [ref=e697] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/home
+              - listitem [ref=e698]:
+                - link "Legal notice" [ref=e699] [cursor=pointer]:
+                  - /url: https://link.springer.com/legal-notice
+              - listitem [ref=e700]:
+                - link "Cancel contracts here" [ref=e701] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/solutions/articles/6000255911-subscription-cancellations
+        - generic [ref=e702]:
+          - generic [ref=e703]:
+            - paragraph [ref=e704]: 120.199.57.184
+            - paragraph [ref=e705]: China Jiliang University (3000117958) - SLCC East China eJournals Consortium 2015-2017 19709 (3991462790) - China Institute of Science & Technology acting through National Science and (3000202650) - 10846 SLCC East China Consortium (3000805169) - Springer East China Regional ejournal consortium (3902333203)
+          - link [ref=e706] [cursor=pointer]:
+            - /url: https://www.springernature.com/
+            - img "Springer Nature" [ref=e707]
+          - paragraph [ref=e708]: © 2026 Springer Nature

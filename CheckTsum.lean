@@ -1,0 +1,5 @@
+import Research.NoiseSelectedRectification.G1_2FiniteDirectionalAreaBound20260919
+open MeasureTheory Set
+open scoped ENNReal BigOperators
+#check ENNReal.tsum_le_of_sum_range_le
+#check Filter.Tendsto

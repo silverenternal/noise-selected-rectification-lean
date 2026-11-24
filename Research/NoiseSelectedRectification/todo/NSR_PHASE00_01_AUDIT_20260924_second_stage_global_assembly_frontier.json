@@ -1,0 +1,143 @@
+{
+  "scope": "local phase-00/01 evidence replay; not a priority search or journal-portal query",
+  "frozen_commit": {
+    "expected": "2825f90077feeaa2dc9e02c40b3291dd60ff588a",
+    "present": true,
+    "head": "2825f90077feeaa2dc9e02c40b3291dd60ff588a"
+  },
+  "baseline_package": {
+    "worktree_files": {
+      "JMAA_REFERENCE_EXPANSION_25.md": {
+        "exists": true,
+        "expected_sha256": "04f4c5ad3bb4d19309101dff677620e6d6b81e731e5d5b00f3ccb0268f24c3c3",
+        "actual_sha256": "04f4c5ad3bb4d19309101dff677620e6d6b81e731e5d5b00f3ccb0268f24c3c3",
+        "matches": true
+      },
+      "NoiseSelectedRectification_EN.md": {
+        "exists": true,
+        "expected_sha256": "0a0ad6d9c1f5330f8dbb77789d21e4ac082a3ae2de6946cd84f0765c06eb7c8c",
+        "actual_sha256": "0a0ad6d9c1f5330f8dbb77789d21e4ac082a3ae2de6946cd84f0765c06eb7c8c",
+        "matches": true
+      },
+      "NoiseSelectedRectification_EN.pdf": {
+        "exists": true,
+        "expected_sha256": "1253b36a6dd52ca1f889bc2eea997a3ddc7f9b171e375b2337300ef1d045e9d5",
+        "actual_sha256": "1253b36a6dd52ca1f889bc2eea997a3ddc7f9b171e375b2337300ef1d045e9d5",
+        "matches": true
+      },
+      "NoiseSelectedRectification_ZH.md": {
+        "exists": true,
+        "expected_sha256": "649947953e52a4cec671ad45ae9b56a279f64cbd752b0695201e56b3f890af31",
+        "actual_sha256": "649947953e52a4cec671ad45ae9b56a279f64cbd752b0695201e56b3f890af31",
+        "matches": true
+      },
+      "NoiseSelectedRectification_ZH.pdf": {
+        "exists": true,
+        "expected_sha256": "b97dd9a3d4affb4cbcd71c95a6d78706a359bdb8b4f5f9d13bfed6f8488214f1",
+        "actual_sha256": "b97dd9a3d4affb4cbcd71c95a6d78706a359bdb8b4f5f9d13bfed6f8488214f1",
+        "matches": true
+      }
+    },
+    "commit_blobs": {
+      "JMAA_REFERENCE_EXPANSION_25.md": {
+        "sha256": "04f4c5ad3bb4d19309101dff677620e6d6b81e731e5d5b00f3ccb0268f24c3c3",
+        "matches_expected": true
+      },
+      "NoiseSelectedRectification_EN.md": {
+        "sha256": "0a0ad6d9c1f5330f8dbb77789d21e4ac082a3ae2de6946cd84f0765c06eb7c8c",
+        "matches_expected": true
+      },
+      "NoiseSelectedRectification_EN.pdf": {
+        "sha256": "1253b36a6dd52ca1f889bc2eea997a3ddc7f9b171e375b2337300ef1d045e9d5",
+        "matches_expected": true
+      },
+      "NoiseSelectedRectification_ZH.md": {
+        "sha256": "649947953e52a4cec671ad45ae9b56a279f64cbd752b0695201e56b3f890af31",
+        "matches_expected": true
+      },
+      "NoiseSelectedRectification_ZH.pdf": {
+        "sha256": "b97dd9a3d4affb4cbcd71c95a6d78706a359bdb8b4f5f9d13bfed6f8488214f1",
+        "matches_expected": true
+      }
+    },
+    "verdict": "passed"
+  },
+  "comparator_records": {
+    "xu_cocos": {
+      "path": "todo/G1_XU_APPENDIX_AUDIT_20260912.md",
+      "exists": true
+    },
+    "cottom_olsson": {
+      "path": "todo/G1_COTTOM_OLSSON_SOURCE_AUDIT_20260912.md",
+      "exists": true
+    },
+    "ievlev": {
+      "path": "todo/G1_IEVLEV_PRIMARY_RECOVERY_20260914.md",
+      "exists": true
+    },
+    "barbe": {
+      "path": "todo/G1_BARBE_SOURCE_AUDIT_20260912.md",
+      "exists": true
+    },
+    "leger_vialard": {
+      "path": "todo/G1_LEGER_VIALARD_SOURCE_AUDIT_20260912.md",
+      "exists": true
+    },
+    "minea_paltanea": {
+      "path": "todo/G1_MINEA_PALTANEA_PRIMARY_RECOVERY_20260913.md",
+      "exists": true
+    }
+  },
+  "declared_phase01_scope_gaps": {
+    "singular_learning_laplace": {
+      "verdict": "passed_scoped",
+      "reason": "Watanabe arXiv:2211.10049v1 is archived locally. The exact compact analytic setup on printed p. 9, the unnumbered named Hironaka Resolution Theorem and equations (28)-(29) on printed p. 10, and equations (38), (44)-(45), (48)-(50), and (52)-(53) on printed pp. 15, 16, 17, and 18 are audited against all four NSR-S implication directions. This is a bounded scope result, not priority."
+    }
+  },
+  "local_primary_artifacts": {
+    "output/pdf/minea_paltanea_2015.pdf": {
+      "exists": true,
+      "expected_sha256": "2bce802a24c2a5846c574aa0d09080495867fe99b60f24091428b45660dcf785",
+      "actual_sha256": "2bce802a24c2a5846c574aa0d09080495867fe99b60f24091428b45660dcf785",
+      "matches": true
+    },
+    "output/pdf/minea_paltanea_2015.txt": {
+      "exists": true,
+      "expected_sha256": "51c68e5eaee4e56530097276b0c046715540591ad5d0531dff946dfe1665c049",
+      "actual_sha256": "51c68e5eaee4e56530097276b0c046715540591ad5d0531dff946dfe1665c049",
+      "matches": true
+    },
+    "output/pdf/minea_paltanea_2015_archive_cdx.json": {
+      "exists": true,
+      "expected_sha256": "98d88f9c71fb76833761ac254fe90d51e720bc8c1db151e680938d49cbf99194",
+      "actual_sha256": "98d88f9c71fb76833761ac254fe90d51e720bc8c1db151e680938d49cbf99194",
+      "matches": true
+    },
+    "output/pdf/watanabe_2211.10049.pdf": {
+      "exists": true,
+      "expected_sha256": "73c74fce901c346f3d910b395de8e31701ebef9155df1d444b18b1ede5b62a47",
+      "actual_sha256": "73c74fce901c346f3d910b395de8e31701ebef9155df1d444b18b1ede5b62a47",
+      "matches": true
+    },
+    "output/pdf/watanabe_2211.10049.txt": {
+      "exists": true,
+      "expected_sha256": "1669a9994088bd3011e0eb32b99b0771c03231b89a1120ecf50a7992f4bf6431",
+      "actual_sha256": "1669a9994088bd3011e0eb32b99b0771c03231b89a1120ecf50a7992f4bf6431",
+      "matches": true
+    }
+  },
+  "source_replay_boundary": {
+    "verdict": "source_limited",
+    "reason": "All six scoped audit records exist, but only the Minea-Paltanea and Watanabe primary bytes/extractions are locally hash-replayable at their recorded paths. Minea paths are project-root-relative; Watanabe paths are repository-root-relative. Recorded hashes without archived bytes do not permit a local primary-source replay."
+  },
+  "priority": {
+    "verdict": "priority_unverified",
+    "reason": "A bounded six-source theorem comparison is not an exhaustive, date-bounded historical-priority search."
+  },
+  "submission": {
+    "verdict": "submission_unverified",
+    "receipt_filename_candidates": [],
+    "current_checklist_unchecked_items": 21,
+    "reason": "The frozen package is archived, but no journal receipt, manuscript identifier, confirmation page, or confirmation email is identified by the local evidence convention. Absence here does not prove that no external submission occurred."
+  }
+}

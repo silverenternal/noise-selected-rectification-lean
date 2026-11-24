@@ -1,0 +1,812 @@
+% Second-stage class theorem draft. The full evidence and physical
+% root-union rare posterior rate are both Lean-certified.
+\section{A finite-root periodic profile class}
+\label{sec:profile-class-core}
+
+We record the exact class of maps to which the preceding examples point.
+Let \(g:\mathbb R\to\mathbb R\) be \(C^3\) and periodic with period
+\(P>0\). Assume a finite, nonempty set \(\mathcal R\subset[0,P)\)
+is a complete root catalogue:
+\[
+ g(s)=0\quad\Longleftrightarrow\quad
+ s=r+nP\quad\text{for some }r\in\mathcal R,\ n\in\mathbb Z.
+\]
+Finally assume that one \(\gamma>0\) satisfies
+\(|g'(s)|\geq\gamma\) at every root \(s\). These are exactly the
+fields of \texttt{PeriodicSimpleRootProfile}; they concern \(g\) itself.
+In particular, no chart atlas, posterior limit, summable sequence,
+or cemetery estimate is included among the assumptions.
+Set
+\[
+\begin{aligned}
+ F_g(s,y)&=\bigl(yg(s),y(y-1)\bigr),\\
+ V_g(s,y)&=|F_g(s,y)|^2,\\
+ E_g(\varepsilon)&=\frac1{2\pi}\int_{\mathbb R^2}
+ e^{-(s^2+y^2)/2}e^{-V_g(s,y)/(2\varepsilon^2)}\,ds\,dy .
+\end{aligned}
+\]
+The zero fibre is the noncompact sheet \(y=0\) together with the
+countable, rank-two simple roots \((r+nP,1)\).
+
+For a radius \(\rho>0\), define the \emph{same fixed physical
+allocation} at every noise level by
+\[
+ S=\{(s,y):|y|<1/2\},\quad
+ C_{r,n}(\rho)=
+ \{(s,y):|s-(r+nP)|<\rho,\ |y-1|<\rho\},
+\]
+\[
+ I_\rho=\bigcup_{r\in\mathcal R}\bigcup_{n\in\mathbb Z}
+ C_{r,n}(\rho),\qquad
+ Z_\rho=\mathbb R^2\setminus(S\cup I_\rho).
+\]
+The open sheet strip differs from the closed strip used for the
+concrete sine model only on a zero-prior-mass boundary. In this class
+proof it is the literal set appearing in the Lean partition.
+
+The coefficients are
+\begin{equation}\label{eq:profile-class-coefficients}
+ \begin{aligned}
+ L_g&=\frac1{\sqrt{2\pi}}\int_{\mathbb R}
+      \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds,\\
+ a_{r,n}&=
+ \frac{\exp[-((r+nP)^2+1)/2]}{|g'(r)|},\qquad
+ A_g=\sum_{r\in\mathcal R}\sum_{n\in\mathbb Z}a_{r,n}.
+ \end{aligned}
+\end{equation}
+Both are finite and strictly positive: \(L_g\) is a positive
+Gaussian integral, while periodicity gives \(g'(r+nP)=g'(r)\) and
+the finite root catalogue makes the Gaussian lattice sum finite.
+
+\paragraph{The physical root-union theorem.}
+The following limit is proved for a radius \(\rho\) constructed
+from \(g\), using the literal disjoint root-box union above:
+\begin{equation}\label{eq:profile-root-union-limit}
+ \boxed{\quad
+ \lim_{\varepsilon\downarrow0}
+ \varepsilon^{-2}\int_{I_\rho}
+ e^{-V_g/(2\varepsilon^2)}\,d\mu=A_g.\quad}
+\end{equation}
+\begingroup\small\raggedright
+\textbf{Formal status (2026-09-27): producer and same-radius bridge proved.}
+\texttt{exists\_physicalRootUnion\_\allowbreak secondOrder\_limit} in
+\texttt{N2ProfileClassIsolatedSeries20260927.lean} constructs a
+\(0<\rho<1/4\) and proves the true physical union integral divided
+by \(\varepsilon^2\) tends to \(A_g\). Its union is indexed by
+\(\mathcal R\times\mathbb Z\) using \texttt{rootBoxFamily}, and its
+integrand is the producer density from
+\texttt{N2ProfileClassIsolatedPhysicalCOV20260927.lean}.
+The full-evidence consumer names the same geometric boxes
+\texttt{profileClassRootBox} and uses the consumer density from
+\texttt{N2ProfileClassPhysicalCemetery20260927.lean}, with its
+normalizer outside the integral. Their exact pointwise identity is
+\[
+\begin{aligned}
+ \texttt{profilePhysicalDensity}
+   &=c_2\,\texttt{profileClassDensity},\\
+ c_2&=\texttt{standardGaussianNormalizingConstant 2}.
+\end{aligned}
+\]
+\texttt{N2ProfileClassFullEvidenceFromGeometry20260927.lean}
+proves their exact equality at this same \(\rho\), and the
+unconditional class theorem is assembled in
+\texttt{N2ProfileClassTwoTermPositivity20260927.lean}.
+\par\endgroup
+
+\begin{theorem}[Two-term evidence for the periodic simple-root class]
+\label{thm:profile-class-two-term}
+Under the profile assumptions above, there is a radius
+\(0<\rho<1/4\), determined from \(g\), for which the root boxes are
+pairwise disjoint and are disjoint from \(S\). The \emph{full}
+Gaussian-prior evidence satisfies
+\[
+ E_g(\varepsilon)
+ =L_g\varepsilon+A_g\varepsilon^2+o(\varepsilon^2).
+\]
+Both coefficients in \eqref{eq:profile-class-coefficients} are finite
+and strictly positive. The proof uses the physical
+\(S,C_{r,n}(\rho),Z_\rho\) allocation and makes no identification
+with canonical near-level selected cells.
+\end{theorem}
+
+\begin{proof}
+We detail which geometric facts come from the profile assumptions.
+At each root \(a=r+nP\), differentiability and
+\(|g'(a)|\geq\gamma\) give a local radius \(\delta_a>0\) on which
+\(|g(a+u)|\geq c_a|u|\). Periodicity reduces the radii to finitely
+many root representatives; choose common \(\delta,c>0\) so that
+\[
+ |u|<\delta\quad\Longrightarrow\quad
+ |g(r+nP+u)|\geq c|u|
+ \quad(r\in\mathcal R,\ n\in\mathbb Z).
+\]
+Distinct roots in the complete periodic catalogue have a uniform
+positive separation \(\sigma\): distinct roots within two adjacent
+periods form a finite set, and roots farther apart have at least
+one full-period gap after accounting for their representatives.
+Choose \(\rho\) with
+\(0<\rho<\min\{\delta,\sigma/3,1/4\}\) and
+\(2\rho\leq\sigma\). Then the root boxes are disjoint, and their
+vertical coordinates satisfy \(y>3/4\), so they do not meet \(S\).
+All of these choices are consequences of \(g\), not independent
+allocation hypotheses.
+
+On \(S\), set \(y=\varepsilon u\). The exact rescaled kernel,
+including the Gaussian prior, is
+\[
+ K_{\varepsilon,g}(s,u)=
+ e^{-[s^2+(\varepsilon u)^2]/2}
+ e^{-u^2\{g(s)^2+(\varepsilon u-1)^2\}/2}
+ \quad\text{on }|\varepsilon u|<1/2.
+\]
+Its limit is \(K_{0,g}(s,u)
+ =e^{-s^2/2}e^{-u^2(1+g(s)^2)/2}\), and the exact identity
+\[
+ K_{\varepsilon,g}=K_{0,g}
+ \exp\!\left[\varepsilon u^3-
+        \frac{\varepsilon^2}{2}(u^2+u^4)\right]
+\]
+has the same perturbation as the sine example. On the moving strip,
+both kernels are bounded by \(e^{-s^2/2-u^2/8}\), independently of
+\(g\). The complete difference quotient, extended by the missing
+\(K_{0,g}\) outside the window, is bounded by
+\[
+ e^{-s^2/2}
+ (2|u|^3+u^2+|u|^4+2|u|)e^{-u^2/8}.
+\]
+The last term handles the moving-window tail because
+\(|\varepsilon u|\geq1/2\) implies
+\(\varepsilon^{-1}\leq2|u|\). Dominated convergence gives the
+first variation \(u^3K_{0,g}\), whose integral is zero by oddness
+in \(u\). Thus, with \(S_g(\varepsilon)\) denoting the genuine
+Gaussian likelihood integral over \(S\),
+\[
+ S_g(\varepsilon)=L_g\varepsilon+o(\varepsilon^2).
+\]
+Integrating \(K_{0,g}\) in \(u\) gives the first line of
+\eqref{eq:profile-class-coefficients}.
+
+For the cemetery, periodicity and the complete root catalogue imply
+that \(|g(s)|\) has a strictly positive minimum \(\eta\) on the
+compact portion of one period outside all \(\rho\)-root intervals.
+Translate this minimum to the real line. If \((s,y)\notin
+S\cup I_\rho\) and \(|y-1|\geq\rho\), then
+\(V_g(s,y)\geq\rho^2/4\), since \(|y|\geq1/2\). If instead
+\(|y-1|<\rho\), the point lies outside every horizontal root
+interval and \(V_g(s,y)\geq\eta^2/4\). Hence
+\[
+ V_g(s,y)\geq
+ \kappa_\rho:=\tfrac14\min\{\rho^2,\eta^2\}>0
+ \quad\text{on }Z_\rho.
+\]
+As \(\mu\) is a probability measure, its genuine cemetery mass
+satisfies
+\[
+ 0\leq
+ \int_{Z_\rho}e^{-V_g/(2\varepsilon^2)}\,d\mu
+ \leq e^{-\kappa_\rho/(2\varepsilon^2)}
+ =o(\varepsilon^q)
+ \quad\text{for every fixed }q\geq0.
+\]
+
+The density is integrable because the likelihood is bounded by one.
+The disjoint physical sheet and isolated union, together with the
+complement, give the exact finite-noise identity
+\[
+ E_g(\varepsilon)=S_g(\varepsilon)
+ +\int_{I_\rho}e^{-V_g/(2\varepsilon^2)}\,d\mu
+ +\int_{Z_\rho}e^{-V_g/(2\varepsilon^2)}\,d\mu.
+\]
+Insert the sheet and cemetery estimates and the proved
+root-union limit \eqref{eq:profile-root-union-limit}; the evidence
+expansion follows. The strict positivity and finiteness of both
+coefficients follow from the Gaussian integral and the summable,
+positive root-coefficient series.
+\end{proof}
+
+\begin{corollary}[Rare posterior mass on the same physical root allocation]
+\label{cor:profile-class-rare-mass}
+There is a common radius satisfying Theorem~\ref{thm:profile-class-two-term};
+let
+\(\Pi_{g,\varepsilon}(B)
+ =E_g(\varepsilon)^{-1}\int_B
+ e^{-V_g/(2\varepsilon^2)}\,d\mu\).
+Then
+\[
+ \frac{\Pi_{g,\varepsilon}(I_\rho)}{\varepsilon}
+ \longrightarrow\frac{A_g}{L_g}>0,
+ \qquad
+ \frac{\Pi_{g,\varepsilon}(C_{r,n}(\rho))}{\varepsilon}
+ \longrightarrow\frac{a_{r,n}}{L_g}>0
+ \quad\text{for each fixed }(r,n).
+\]
+\end{corollary}
+\begin{proof}
+Choose the common radius in the root-box geometric construction.
+It gives both the root-union limit \eqref{eq:profile-root-union-limit}
+and, for every fixed \((r,n)\), the single-box Gaussian mass limit
+\(\varepsilon^{-2}\int_{C_{r,n}(\rho)}\ell_\varepsilon\,d\mu
+\to a_{r,n}\), by the physical rescaling and dominated convergence
+proved below. The event identity is the defining Bayes ratio for the
+genuine posterior. For the union, rewrite it exactly as
+\[
+ \frac{\Pi_{g,\varepsilon}(I_\rho)}{\varepsilon}
+ =
+ \frac{\varepsilon^{-2}\int_{I_\rho}
+                  e^{-V_g/(2\varepsilon^2)}\,d\mu}
+      {\varepsilon^{-1}E_g(\varepsilon)}.
+\]
+The numerator tends to \(A_g\) by the proved physical root-union
+limit at this radius, and the denominator tends to \(L_g>0\) by
+Theorem~\ref{thm:profile-class-two-term}. The identical quotient
+with the single-box numerator gives \(a_{r,n}/L_g\).
+\end{proof}
+\noindent
+This Bayes quotient deduction is formalized for the same physical
+root-union radius in
+\texttt{N2ProfileClassRarePosteriorRate20260927.lean}, including
+eventual positivity of the complete evidence. The single-box limits
+and the joint common-radius statement are formalized in
+\texttt{N2ProfileClassSingleRootRarePosterior20260927.lean}.
+
+\begin{corollary}[Conditional atomic law on the root union]
+\label{cor:profile-class-conditional-root-law}
+For a common radius from the same geometric construction, condition
+\(\Pi_{g,\varepsilon}\) on \(I_\rho\). For every bounded-Lipschitz
+test \(f\),
+\[
+ \int f\,d\Pi_{g,\varepsilon}(\,\cdot\mid I_\rho)
+ \longrightarrow
+ \sum_{r\in\mathcal R}\sum_{n\in\mathbb Z}
+ \frac{a_{r,n}}{A_g}\,f(r+nP,1).
+\]
+The positive weights sum to one. Thus the conditional law converges
+to a countable atomic probability measure, while the unconditioned
+posterior probability of \(I_\rho\) is only of order \(\varepsilon\).
+More strongly, for the discrete root label
+\(p_{\varepsilon,r,n}=
+\Pi_{g,\varepsilon}(C_{r,n}(\rho)\mid I_\rho)\),
+\[
+ \sum_{r\in\mathcal R}\sum_{n\in\mathbb Z}
+ \left|p_{\varepsilon,r,n}-\frac{a_{r,n}}{A_g}\right|
+ \longrightarrow0.
+\]
+This last claim concerns the discrete label distribution, not total
+variation convergence of the continuous physical posterior to atoms.
+\end{corollary}
+\begin{proof}
+For a fixed root box, the rescaling used below inserts
+\(f(a+\varepsilon v,1+\varepsilon w)\), which tends to \(f(a,1)\).
+The existing Gaussian cell majorant dominates this weighted integrand
+uniformly in \(\varepsilon\). The same summable lattice majorant then
+permits countable exchange, yielding
+\[
+ \varepsilon^{-2}\int_{I_\rho}f\ell_\varepsilon\,d\mu
+ \longrightarrow\sum_{r,n}a_{r,n}f(r+nP,1).
+\]
+Divide by the root-union mass limit
+\(\varepsilon^{-2}\int_{I_\rho}\ell_\varepsilon\,d\mu\to A_g>0\).
+The full-evidence normalizer cancels exactly in conditioning.
+For every \(\varepsilon>0\), the root-box union is nonempty and open,
+and the Gaussian likelihood density is strictly positive everywhere;
+hence its conditioning mass is strictly positive, not merely
+eventually positive.
+The formal bounded-Lipschitz limit is stated first for tests with
+supremum norm and Lipschitz constant at most one. Multiplying an
+arbitrary bounded-Lipschitz test by a sufficiently small positive
+constant gives the displayed generality, and constant tests are
+covered as well.
+Normalization of the weights follows from their defining sum \(A_g\).
+For the label statement, use the same summable Gaussian cell majorant
+and the positive union-mass limit to dominate the absolute difference
+between each normalized cell mass and \(a_{r,n}/A_g\); countable
+dominated convergence gives the displayed \(\ell^1\) limit.
+\end{proof}
+\noindent
+The weighted physical change of variables, dominated countable
+exchange, Bayes cancellation, and unit bounded-Lipschitz conclusion
+are formalized in
+\texttt{N3\allowbreak Profile\allowbreak Root\allowbreak Union\allowbreak
+Conditional\allowbreak Atomic\allowbreak Law\allowbreak 20260927.lean}.
+The joint common-radius label \(\ell^1\) result is formalized in
+\texttt{N3\allowbreak Profile\allowbreak Root\allowbreak Label\allowbreak
+Total\allowbreak Variation\allowbreak 20260927.lean}.
+
+\begin{proposition}[Conditional physical and label total variation differ]
+\label{prop:profile-root-conditional-physical-tv}
+Let \(\rho>0\) be the common radius above and define the atomic
+physical limit
+\(Q_g=\sum_{r,n}(a_{r,n}/A_g)\delta_{(r+nP,1)}\). For every
+\(\varepsilon>0\),
+\[
+ \sup_{B\in\mathcal B(\mathbb R^2)}
+ \left|\Pi_{g,\varepsilon}(B\mid I_\rho)-Q_g(B)\right|=1.
+\]
+Thus the label \(\ell^1\) limit and conditional bounded-Lipschitz
+limit above coexist with maximal physical total-variation separation.
+\end{proposition}
+\begin{proof}
+The true full posterior has a planar density. Conditioning it on the
+positive-mass open union \(I_\rho\) preserves absolute continuity, so
+its conditional measure assigns zero mass to the line \(y=1\).
+The positive weights \(a_{r,n}/A_g\) sum to one, and \(Q_g\) assigns
+that line mass one. The two conditional and atomic probability laws are
+mutually singular; evaluation on the line gives the maximal
+probability total-variation distance. These are the same conditional
+physical measure and root coefficients constructed in
+\texttt{N3ProfileRootConditionalTVBoundary20260927.lean}, where the
+full variation mass is proved to equal two.
+\end{proof}
+
+\begin{corollary}[Physical posterior law for the profile class]
+\label{cor:profile-class-posterior-law}
+For every bounded continuous \(f:\mathbb R^2\to\mathbb R\), the full
+posterior converges on \(f\) to the probability measure supported on
+\(y=0\) with sheet-coordinate density
+\[
+ \rho_g(s)=\frac{e^{-s^2/2}}
+ {\sqrt{2\pi}\,L_g\sqrt{1+g(s)^2}}:
+ \qquad
+ \int_{\mathbb R^2} f\,d\Pi_{g,\varepsilon}
+ \longrightarrow\int_{\mathbb R}f(s,0)\rho_g(s)\,ds.
+\]
+In particular, this holds for every bounded-Lipschitz test.
+\end{corollary}
+\begin{proof}
+For \(|f|\leq1\), insert \(f(s,\varepsilon u)\) in the sheet
+rescaling used above. It tends pointwise to \(f(s,0)\), while the
+rescaled density times the test is dominated by the same integrable
+Gaussian envelope. Dominated convergence and the exact physical
+change of variables give
+\[
+ \varepsilon^{-1}\int_S f\ell_\varepsilon\,d\mu
+ \longrightarrow\frac1{2\pi}\int_{\mathbb R^2}
+ f(s,0)e^{-s^2/2}e^{-u^2(1+g(s)^2)/2}\,ds\,du.
+\]
+The absolute root-union and cemetery numerators are bounded by
+their positive masses, respectively \(O(\varepsilon^2)\) and
+\(o(\varepsilon^2)\). Their contributions therefore vanish after
+division by \(\varepsilon\). The denominator
+\(E_g(\varepsilon)/\varepsilon\to L_g>0\) follows from the theorem.
+Taking the quotient and evaluating the normal Gaussian integral
+gives the displayed density; its integral is one by the definition
+of \(L_g\). A finite uniform bound on \(f\) is handled by scaling.
+\end{proof}
+\noindent
+The genuine whole-plane expectation quotient, weighted sheet DCT,
+physical change of variables, three-piece numerator split, and
+bounded-Lipschitz conclusion are formalized in
+\texttt{N3ProfileClassPhysicalPosteriorBL20260927.lean}. Its
+declaration-level result treats unit-bounded continuous tests and
+therefore every unit bounded-Lipschitz test; scaling gives the
+mathematical bounded-continuous statement above. The same module
+evaluates the normal Gaussian integral, identifies the explicit
+zero-sheet density, and proves its integral is one.
+
+\begin{theorem}[First variation of smooth posterior observables]
+\label{thm:profile-class-weighted-first-variation}
+Let \(f:\mathbb R^2\to\mathbb R\) be continuous with \(|f|\leq1\).
+Suppose a continuous bounded function \(d:\mathbb R\to\mathbb R\)
+is the normal derivative of \(f\) at the sheet, in the sense that
+\(\partial_y f(s,0)=d(s)\) for every \(s\). Assume also that for some
+finite \(D\geq0\),
+\[
+ |d(s)|\leq D,\qquad
+ |f(s,y)-f(s,0)|\leq D|y|\quad(s,y\in\mathbb R).
+\]
+Define
+\[
+ N_f=\frac1{2\pi}\int_{\mathbb R^2}
+ f(s,0)e^{-s^2/2}e^{-u^2(1+g(s)^2)/2}\,ds\,du,
+ \qquad
+ B_f=\sum_{r\in\mathcal R}\sum_{n\in\mathbb Z}
+ a_{r,n}f(r+nP,1).
+\]
+Then the genuine full-plane Gaussian weighted numerator satisfies
+\[
+ \int_{\mathbb R^2}f\,e^{-V_g/(2\varepsilon^2)}\,d\mu
+ =\varepsilon N_f+\varepsilon^2 B_f+o(\varepsilon^2),
+\]
+and the actual posterior expectation has the first-order correction
+\[
+ \int f\,d\Pi_{g,\varepsilon}
+ =\frac{N_f}{L_g}
+ +\varepsilon\left(\frac{B_f}{L_g}
+       -\frac{A_gN_f}{L_g^2}\right)+o(\varepsilon).
+\]
+\end{theorem}
+\begin{proof}
+Use the same physical sheet, root-box union and cemetery allocation.
+After \(y=\varepsilon u\), the sheet difference quotient has pointwise
+first variation
+\(K_{0,g}(s,u)[u^3f(s,0)+u d(s)]\). Both terms are odd in \(u\).
+The global normal Lipschitz bound, bounded derivative trace and the
+moving-window Gaussian estimate provide an integrable dominator for
+the weighted quotient, so the sheet contribution is
+\(\varepsilon N_f+o(\varepsilon^2)\). On each root box, physical
+rescaling inserts \(f(a+\varepsilon v,1+\varepsilon w)\); continuity
+gives the coefficient \(a_{r,n}f(a,1)\), and the same summable
+Gaussian-lattice bound permits passage through the countable union.
+The weighted cemetery integral is bounded in absolute value by its
+unweighted exponentially small mass. This proves the numerator
+expansion. Divide it by the positive full evidence from
+Theorem~\ref{thm:profile-class-two-term} and expand the quotient.
+\end{proof}
+\noindent
+The true physical numerator expansion and posterior quotient are
+formalized in the accompanying Lean source. Its checked dependencies
+include the weighted sheet difference quotient and its integrability,
+root-box countable exchange, and the cemetery bound.
+% Exact source: N3ProfileWeightedPhysicalTwoTerm20260927.lean.
+
+\begin{proposition}[Uniform ambient first variation with a common normal Taylor bound]
+\label{prop:profile-ambient-common-taylor-uniform}
+Fix \(K\geq0\). Let \(\mathcal F_K\) consist of ambient unit
+bounded-Lipschitz functions \(f:\mathbb R^2\to\mathbb R\) for which a
+continuous trace \(d_f:\mathbb R\to\mathbb R\) satisfies
+\( |d_f(s)|\leq1\) and
+\[
+ |f(s,y)-f(s,0)-y d_f(s)|\leq K y^2
+ \qquad(s,y\in\mathbb R).
+\]
+With \(N_f,B_f\) as in Theorem~\ref{thm:profile-class-weighted-first-variation},
+the genuine whole-plane posterior obeys
+\[
+ \lim_{\varepsilon\downarrow0}\sup_{f\in\mathcal F_K}
+ \left|\frac{\int f\,d\Pi_{g,\varepsilon}-N_f/L_g}{\varepsilon}
+       -\left(\frac{B_f}{L_g}-\frac{A_gN_f}{L_g^2}\right)\right|=0.
+\]
+\end{proposition}
+\begin{proof}
+On the actual moving sheet, the quotient error is bounded uniformly by
+the unweighted sheet-kernel \(L^1\) error plus
+\(\varepsilon\int |u|Q\) and \(K\varepsilon\int Q\), where both
+Gaussian-polynomial majorants are integrable. The common normal Taylor
+bound controls the derivative-trace remainder; the unit BL bound controls
+the moving-kernel test displacement. The root-box \(\ell^1\) mass and
+displacement estimates, and the cemetery mass bound, already hold
+uniformly over ambient unit BL tests. Thus the actual weighted numerator
+has one uniform second-order remainder over \(\mathcal F_K\). Its sheet
+and root coefficients have common bounds, so the scalar evidence
+expansion gives the displayed normalized limit. The full quantifiers
+are checked in
+\texttt{N3ProfileAmbientUniformPosteriorFirstVariation20260927.lean},
+which imports the separately checked moving-sheet bound.
+\end{proof}
+
+\begin{proposition}[Failure of unrestricted ambient \(C^1\) uniformity]
+\label{prop:profile-ambient-c1-uniform-obstruction}
+For every admitted profile, the first-order posterior correction in
+Theorem~\ref{thm:profile-class-weighted-first-variation} is not uniform
+over all ambient unit bounded-Lipschitz tests that are \(C^1\) in the
+normal coordinate at the sheet. More precisely, for all sufficiently
+small positive \(\varepsilon\), set
+\[
+ f_\varepsilon(s,y)=\frac{\varepsilon}{2}
+                 \bigl(1-\cos(y/\varepsilon)\bigr).
+\]
+Each \(f_\varepsilon\) belongs to that test class and has zero normal
+derivative at \(y=0\). There is \(\eta_g>0\), independent of
+\(\varepsilon\), such that its scaled actual-posterior discrepancy from
+the pointwise first-correction coefficient is at least \(\eta_g\).
+\end{proposition}
+\begin{proof}
+The sheet coefficient is zero because \(f_\varepsilon(s,0)=0\), and
+the root coefficient is \(O(\varepsilon)\). On the moving physical sheet,
+the weighted numerator is \(\varepsilon^2\) times a positive Gaussian
+integral of \(1-\cos u\). Dominated convergence makes that integral tend
+to a strictly positive limit. The observable and likelihood are
+nonnegative, so the whole-plane numerator dominates its sheet part.
+The full evidence divided by \(\varepsilon\) tends to \(L_g>0\);
+therefore the posterior expectation divided by \(\varepsilon\) stays
+bounded below by a positive constant while the proposed first-correction
+coefficient tends to zero. These claims and the resulting failure of one
+common threshold are proved in
+\texttt{N3ProfileAmbientC1NoCommonModulusObstruction20260927.lean}.
+\end{proof}
+
+\begin{corollary}[Signed first correction of the tangential marginal]
+\label{cor:profile-class-tangential-first-correction}
+For every bounded continuous \(\varphi:\mathbb R\to\mathbb R\),
+\begin{align*}
+ &\lim_{\varepsilon\downarrow0}\frac1\varepsilon
+ \left[\int_{\mathbb R^2}\varphi(s)\,d\Pi_{g,\varepsilon}(s,y)
+       -\int_{\mathbb R}\varphi(s)\rho_g(s)\,ds\right]\\
+ &\qquad=\frac1{L_g}\left[\sum_{r,n}a_{r,n}\varphi(r+nP)
+       -A_g\int_{\mathbb R}\varphi(s)\rho_g(s)\,ds\right].
+\end{align*}
+Equivalently, the first correction tested on bounded continuous
+tangential observables is the finite signed measure
+\(L_g^{-1}(\sum_{r,n}a_{r,n}\delta_{r+nP}
+       -A_g\rho_g(s)\,ds)\). Its total mass is zero.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:profile-class-weighted-first-variation} to
+\(f(s,y)=\varphi(s)\), whose normal derivative and normal Lipschitz
+constant are both zero. Scale a bounded \(\varphi\) to the unit bound
+used in the formal theorem. The explicit sheet-density formula
+identifies \(N_f/L_g=\int\varphi\rho_g\); substituting this and the
+root coefficient gives the result. Taking \(\varphi=1\) proves the
+zero-mass assertion. This specialization is also checked directly by
+\texttt{profileClassPhysicalPosterior\_tangential\_firstVariation}.
+\end{proof}
+
+\begin{proposition}[Uniform bounded-Lipschitz tangential first correction]
+\label{prop:profile-tangential-uniform-first-correction}
+Let \(\mathcal B_s\) consist of continuous \(\varphi:\mathbb R\to\mathbb R\)
+for which \((s,y)\mapsto\varphi(s)\) is bounded by one and
+one-Lipschitz on \(\mathbb R^2\). Then
+\begin{align*}
+\lim_{\varepsilon\downarrow0}\sup_{\varphi\in\mathcal B_s}
+\bigg|&\frac{1}{\varepsilon}
+ \left(\int\varphi(s)\,d\Pi_{g,\varepsilon}(s,y)
+       -\int\varphi(s)\rho_g(s)\,ds\right)\\
+&-\frac1{L_g}\left(\sum_{r,n}a_{r,n}\varphi(r+nP)
+       -A_g\int\varphi(s)\rho_g(s)\,ds\right)\bigg|=0.
+\end{align*}
+\end{proposition}
+\begin{proof}
+The moving sheet difference quotient converges in full-plane
+\(L^1\) to an odd normal kernel, whose integral against every
+tangential test vanishes. Its \(L^1\) error controls all tests in
+\(\mathcal B_s\) simultaneously. On the root boxes, the scaled cell
+masses converge in \(\ell^1\), while the sum of their bounded
+root-to-point displacement moments vanishes. The Lipschitz bound gives
+a single error estimate for every root-box weighted numerator.
+The cemetery term is uniformly bounded by its unweighted
+\(o(\varepsilon^2)\) mass. Thus the genuine whole-plane weighted
+numerator has a uniform two-term expansion. Its two coefficients have
+common test-independent bounds; dividing by the positive scalar
+evidence expansion proves the assertion. These steps and the final
+uniform quantifiers are formalized in
+\texttt{N3ProfileTangentialUniformPosterior20260927.lean}.
+\end{proof}
+
+\begin{corollary}[Exact tangential bounded-Lipschitz first-order constant]
+\label{cor:profile-tangential-exact-bl-constant}
+Define the tangential dual bounded-Lipschitz distance using the test class
+\(\mathcal B_s\) above. Then the genuine physical posterior satisfies
+\[
+ \lim_{\varepsilon\downarrow0}
+ \frac{d_{\mathrm{BL},s}(\Pi_{g,\varepsilon},\Pi_{g,0})}
+      {\varepsilon}
+ =\frac1{L_g}\sup_{\varphi\in\mathcal B_s}
+  \left|\sum_{r,n}a_{r,n}\varphi(r+nP)
+       -A_g\int_{\mathbb R}\varphi(s)\rho_g(s)\,ds\right|.
+\]
+The supremum on the right is finite and strictly positive.
+\end{corollary}
+\begin{proof}
+The preceding uniform first variation bounds, for every
+\(\varphi\in\mathcal B_s\), the difference between the scaled
+finite-noise discrepancy and its signed first-correction value by one
+common quantity tending to zero. The inequality
+\(\bigl||a|-|b|\bigr|\leq|a-b|\) transfers that bound to the absolute
+values; taking suprema preserves it. The coefficient is finite by the
+sheet and root mass bounds. For strict positivity, let
+\(\mathcal Z_g=\{r+nP:r\in\mathcal R,n\in\mathbb Z\}\) and test with
+\(\varphi(s)=\min\{\operatorname{dist}(s,\mathcal Z_g),1\}\). This is a unit
+bounded-Lipschitz function and vanishes at every root. The root set is a
+proper closed countable set, while \(\rho_g\) is everywhere positive, so
+\(\int\varphi\rho_g>0\). Its signed first correction is therefore
+strictly negative. The supremum argument, literal posterior, and strict
+positivity witness are checked in
+\texttt{N3ProfileTangentialExactBLAsymptotic20260927.lean} and
+\texttt{N3ProfileTangentialBLNormPositive20260927.lean}.
+\end{proof}
+
+\begin{proposition}[The tangential correction is not a total-variation limit]
+\label{prop:profile-tangential-no-tv}
+Let \(\Pi^s_{g,\varepsilon}\) be the tangential marginal of the genuine
+posterior and let \(\Pi^s_{g,0}=\rho_g(s)\,ds\). Write \(\nu_g\) for the
+signed correction in Corollary~\ref{cor:profile-class-tangential-first-correction}.
+Let \(\mathcal Z_g=\{r+nP:r\in\mathcal R,\ n\in\mathbb Z\}\).
+For every positive \(\varepsilon\),
+\[
+ \left|\left[\varepsilon^{-1}(\Pi^s_{g,\varepsilon}
+       -\Pi^s_{g,0})-\nu_g\right](\mathcal Z_g)\right|
+ =\frac{A_g}{L_g}>0.
+\]
+In particular, for every fixed root \(a=r+nP\),
+\[
+ \left|\left[\varepsilon^{-1}(\Pi^s_{g,\varepsilon}
+       -\Pi^s_{g,0})-\nu_g\right](\{a\})\right|
+ =\frac{a_{r,n}}{L_g}>0.
+\]
+Consequently the corollary's first correction cannot converge in
+total variation, even though it converges against every bounded
+continuous tangential test.
+\end{proposition}
+\begin{proof}
+The positive-noise posterior has a density with respect to planar
+Lebesgue measure. The preimage \(\mathcal Z_g\times\mathbb R\) of the
+countable root set has zero planar measure, so the tangential marginal
+assigns it zero mass. The sheet marginal \(\rho_g(s)\,ds\) also assigns
+zero mass to every countable set.
+In the signed correction, distinct physical roots have distinct
+tangential locations, and the absolutely continuous negative term
+assigns zero mass to \(\mathcal Z_g\). Hence
+\(\nu_g(\mathcal Z_g)=A_g/L_g\) and
+\(\nu_g(\{a\})=a_{r,n}/L_g\), proving both identities.
+The supremum of a signed measure's absolute value over measurable
+sets is at least its value on the root set, so it cannot tend to
+zero. The same normalized physical posterior, the countable-root
+nullity, and the displayed root-set evaluation of the signed error are
+also checked in the accompanying Lean sources. The constructed
+\texttt{SignedMeasure} is identified with the correction coefficient
+against bounded continuous tangential tests, and its integral is the
+limit of the scaled difference of integrals against the actual
+posterior's tangential pushforward and the sheet marginal. A separate
+Lean declaration also proves that the full Mathlib variation mass of
+this scaled signed error is at least \(A_g/L_g\), matching the
+set-evaluation step in this paper proof.
+\end{proof}
+
+\begin{proposition}[Maximal ambient total-variation separation]
+\label{prop:profile-ambient-tv}
+Let \(\Pi_{g,0}\) be the zero-sheet probability law in
+Corollary~\ref{cor:profile-class-posterior-law}. For every
+\(\varepsilon>0\), the genuine full-plane posterior
+\(\Pi_{g,\varepsilon}\) and \(\Pi_{g,0}\) are mutually singular. In the
+full-variation convention,
+\[
+ \bigl|\Pi_{g,\varepsilon}-\Pi_{g,0}\bigr|(\mathbb R^2)=2;
+ \qquad
+ \sup_{B\in\mathcal B(\mathbb R^2)}
+ \bigl|\Pi_{g,\varepsilon}(B)-\Pi_{g,0}(B)\bigr|=1.
+\]
+These identities hold alongside the bounded-Lipschitz convergence
+in Corollary~\ref{cor:profile-class-posterior-law}.
+\end{proposition}
+\begin{proof}
+The finite-noise posterior has a density with respect to planar
+Lebesgue measure, so it assigns zero mass to the sheet
+\(H=\mathbb R\times\{0\}\). The limiting probability law is supported
+on \(H\). The measures are therefore mutually singular. Their
+Jordan difference has variation measure
+\(\Pi_{g,\varepsilon}+\Pi_{g,0}\), whose total mass is two. Taking
+\(B=H\) gives probability total-variation distance one, the largest
+possible value for two probability measures. The exact variation
+identity and the bounded-Lipschitz limit for these same two measure
+objects are also proved in
+\texttt{N3ProfileAmbientTVBoundary20260927.lean}.
+\end{proof}
+
+\begin{corollary}[Exact linear bounded-Lipschitz rate]
+\label{cor:profile-class-bl-linear-witness}
+The function \(f_*(s,y)=\tfrac12\arctan y\) has supremum norm and
+Lipschitz constant at most one. Its sheet-limit expectation is zero,
+while the genuine posterior satisfies
+\[
+ \lim_{\varepsilon\downarrow0}
+ \frac1\varepsilon\int f_*\,d\Pi_{g,\varepsilon}
+ =\frac{\pi A_g}{8L_g}>0.
+\]
+Let \(\Pi_{g,0}\) be the limiting sheet law, and set
+\(d_\infty((s,y),(s',y'))=
+\max\{|s-s'|,|y-y'|\}\). With Lipschitz constants taken relative
+to this product metric, set
+\[
+ d_{\mathrm{BL},\infty}(\nu,\eta)
+ =\sup_{\substack{\|f\|_\infty\leq1\\
+                     \operatorname{Lip}_{d_\infty}(f)\leq1}}
+  \left|\int f\,d\nu-\int f\,d\eta\right|.
+\]
+There is a finite \(C_g>0\) and a sufficiently small noise range on
+which
+\[
+ \frac{\pi A_g}{16L_g}\,\varepsilon
+ \leq d_{\mathrm{BL},\infty}(\Pi_{g,\varepsilon},\Pi_{g,0})
+ \leq C_g\varepsilon.
+\]
+The Euclidean-metric version has the same order, since
+\(d_\infty\leq d_2\leq\sqrt2\,d_\infty\).
+\end{corollary}
+\begin{proof}
+The derivative of \(\arctan y\) lies in \([0,1]\), and
+\(|\arctan y|\leq\pi/2\); hence \(f_*\) is unit bounded-Lipschitz.
+It has normal derivative \(1/2\) at the sheet and obeys the global
+normal Lipschitz bound required by
+Theorem~\ref{thm:profile-class-weighted-first-variation}. Since
+\(f_*(s,0)=0\), its sheet coefficient is zero, and every root value
+is \(f_*(r+nP,1)=\pi/8\). The theorem gives the displayed positive
+limit. Its half-value is an eventual lower bound for the absolute
+discrepancy of this one unit bounded-Lipschitz test, hence for any
+uniform bound over the whole test class. For the upper bound, the
+unit Lipschitz property controls the normal test difference on the
+sheet by \(\varepsilon|u|\), uniformly over the test class. The
+moving-window sheet kernel difference has a common integrable
+Gaussian quotient bound. Thus the weighted sheet numerator differs
+from its first coefficient by at most a constant times
+\(\varepsilon^2\), simultaneously for all unit bounded-Lipschitz
+tests. The root union is bounded by its positive mass
+\(O(\varepsilon^2)\), and the cemetery is exponentially small.
+The complete evidence differs from \(L_g\varepsilon\) by
+\(O(\varepsilon^2)\) and is at least \(L_g\varepsilon/2\) for small
+positive \(\varepsilon\). The Bayes quotient gives one finite
+\(C_g\) independent of the test.
+The max-product inequality implies
+\(d_{\mathrm{BL},\infty}\leq d_{\mathrm{BL},2}
+ \leq\sqrt2\,d_{\mathrm{BL},\infty}\), giving the Euclidean assertion.
+\end{proof}
+% Lean sources: N3ProfilePhysicalSharpBLWitness20260927.lean;
+% N3ProfilePhysicalUniformBLRate20260927.lean.
+
+\paragraph{Proof of the physical root-union limit.}
+For a fixed \(a=r+nP\), make the exact physical substitution
+\((s,y)=(a+\varepsilon v,1+\varepsilon w)\) in \(C_{r,n}(\rho)\).
+The Jacobian is \(\varepsilon^2\), the window is
+\(|\varepsilon v|,|\varepsilon w|<\rho\), and the root condition
+allows the continuous divided slope
+\(g(a+\varepsilon v)/\varepsilon\to g'(a)v\).
+The limiting rescaled integrand is
+\[
+ e^{-(a^2+1)/2}
+ e^{-[g'(a)^2v^2+w^2]/2}.
+\]
+The uniform coercivity proved above gives, on the physical box,
+\[
+ V_g(a+\varepsilon v,1+\varepsilon w)
+ \geq\varepsilon^2(1-\rho)^2
+       (c^2v^2+w^2).
+\]
+The prior obeys
+\(e^{-[(a+\varepsilon v)^2+(1+\varepsilon w)^2]/2}
+\leq e^{\rho^2/2-a^2/4}\). Thus the rescaled integrand is bounded
+by
+\[
+ e^{\rho^2/2-a^2/4}
+ e^{-(1-\rho)^2(c^2v^2+w^2)/2}.
+\]
+Its integral in \((v,w)\) is finite and its root-index amplitudes
+are summable: \(\mathcal R\) is finite and
+\(|r+nP|\) grows linearly with \(|n|\). Fixed-cell dominated
+convergence gives
+\[
+ \varepsilon^{-2}\int_{C_{r,n}(\rho)}
+ e^{-V_g/(2\varepsilon^2)}\,d\mu
+ \longrightarrow
+ \frac{e^{-(a^2+1)/2}}{|g'(a)|}
+ =a_{r,n}.
+\]
+The physical-union producer identifies the integral over the
+\emph{literal same} \(I_\rho\) with the sum of these cell integrals
+and applies the summable majorant to interchange the limit and sum.
+The bridge then identifies the producer's box-family and normalized
+density with those used by the full-evidence consumer at the
+\emph{same radius}. This proves \eqref{eq:profile-root-union-limit}.
+
+\begingroup\small\raggedright
+\paragraph{Formal proof crosswalk and boundary.}
+\texttt{P1PeriodicCleanFibreClass.lean} defines the exact profile
+assumptions and zero fibre.
+\texttt{N2ProfileClassFGeometry20260927.lean} proves common local
+coercivity; \texttt{N2ProfileClassIsolatedAtoms20260927.lean}
+proves the fixed-root limit, derivative coefficient, root
+separation, and Gaussian lattice summability.
+\texttt{N2ProfileRootBoxCountableReassembly20260927.lean}
+proves a common admissible radius, disjoint boxes, and countable
+integral reassembly.
+\texttt{N2ProfileClassIsolatedPhysicalCOV20260927.lean}
+proves the exact physical single-box Jacobian identity;
+\texttt{N2ProfileClassIsolatedSeries20260927.lean}
+proves summable cell domination, exact physical-union reassembly,
+and \texttt{exists\_physicalRootUnion\_secondOrder\_limit}.
+\texttt{N2ProfileClassFullEvidenceFromGeometry20260927.lean}
+proves exact equality of the producer's union and normalized density
+with the consumer's root-union mass at the same radius.
+\texttt{N2ProfileClassSheetSecondOrder20260927.lean}
+proves the actual sheet \(o(\varepsilon^2)\) remainder.
+\texttt{N2ProfileClassPhysicalCemetery20260927.lean}
+proves the exterior energy gap, cemetery estimate, and exact
+physical three-piece partition.
+\texttt{N2ProfileClassFullEvidenceConsumer20260927.lean}
+proves the full evidence conclusion conditional on
+\eqref{eq:profile-root-union-limit};
+\texttt{N2ProfileClassTwoTermPositivity20260927.lean}
+discharges that condition for every profile and proves both
+coefficients strictly positive.
+\texttt{N2ProfileClassRarePosteriorRate20260927.lean}
+proves the same-radius actual posterior Bayes identity and rare
+root-union probability coefficient \(A_g/L_g>0\).
+\par\endgroup

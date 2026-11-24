@@ -1,0 +1,31 @@
+QTDS Lean companion module map
+
+Frozen source revision: 690d2458396f120725b139c5a317c2731fa7aecf
+Lean toolchain: leanprover/lean4:v4.32.1
+
+Direct manuscript-facing entry points (the archive additionally contains their 95-module project-local import closure):
+
+- P1UniformlySeparatedCleanFibreClass.lean
+  Exact residual/fibre identities, normal forms, local coercivity interfaces, and sheet/root separation claims.
+- P2StrictProfileTubeGeometry.lean
+  Physical sheet/root tube measurability and disjointness interfaces.
+- P2ProfileRootCountability.lean
+  Root-set countability/separation and Gaussian root-packing summability.
+- P2ProfileLiteralComplementGap.lean
+  Positive residual gap outside the Lean-defined strict tube union; the displayed manuscript constant and strip are not identical.
+- P2ProfileSheetDerivative.lean
+  Sheet/isolated-point derivative identities and sheet normal Gram square.
+- P2ProfileGaussianDensity.lean
+  Gaussian density and a root-uniform majorant interface.
+- P2ProfileIsolatedTubeMass.lean
+  Per-root tube mass bound and summable isolated-union estimate.
+- P2ProfileSheetEvidence.lean
+  Rescaled sheet density and integral-limit interfaces.
+- P2ProfileFullEvidence.lean
+  Scaled full-profile evidence limit, under the Lean unnormalized Gaussian convention.
+- P2ProfilePosteriorMeasure.lean
+  Probability posterior and bounded-Lipschitz convergence to the sheet law.
+- P2ProfileRootPosteriorRemainder.lean
+  Vanishing posterior mass of the isolated-root union.
+
+Coverage boundaries: see COVERAGE_AND_LIMITS.md. This selected companion does not formalize the paper's global analytic dominated-convergence/integration proofs or any basin, parabolic orbit, crossover, or entrance-time theorem. Exact constants and Gaussian normalization conventions must be read from the Lean statements; do not claim that every displayed manuscript constant is formalized verbatim.

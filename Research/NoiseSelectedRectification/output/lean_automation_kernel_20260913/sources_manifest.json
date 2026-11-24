@@ -1,0 +1,42 @@
+[
+  {
+    "name": "lean_tactics",
+    "status": [
+      "200",
+      "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/"
+    ],
+    "file": "output/lean_automation_kernel_20260913/lean_tactics.source",
+    "sha256": "c58937bcec50e9fe482f61fc39a5103c069c0e5c94fba262fe9b98c3c93b4ca5",
+    "bytes": 1613763
+  },
+  {
+    "name": "mathlib_funprop",
+    "status": [
+      "200",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/master/Mathlib/Tactic/FunProp.lean"
+    ],
+    "file": "output/lean_automation_kernel_20260913/mathlib_funprop.source",
+    "sha256": "8913738bcf16901e2de78c0e393fcb7dd55089dbde70faf866be4b34d337d30a",
+    "bytes": 14612
+  },
+  {
+    "name": "mathlib_search",
+    "status": [
+      "404",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/master/Mathlib/Tactic/LibrarySearch.lean"
+    ],
+    "file": "output/lean_automation_kernel_20260913/mathlib_search.source",
+    "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+    "bytes": 14
+  },
+  {
+    "name": "tao",
+    "status": [
+      "200",
+      "https://terrytao.wordpress.com/2023/12/05/a-slightly-longer-lean-4-proof-tour/"
+    ],
+    "file": "output/lean_automation_kernel_20260913/tao.source",
+    "sha256": "baf574de7882a9995821462913618ca0a2a3e6bb19182bbdd854dc45380c8dca",
+    "bytes": 417526
+  }
+]

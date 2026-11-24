@@ -1,0 +1,186 @@
+% Self-contained exact-family proof for inclusion by log_tail_main.tex.
+\section{A critical logarithmic-tail family}\label{sec:log-tail}
+
+Let \(X,Y\) be independent standard normal random variables, let
+\(\alpha\in\R\) be fixed, and set
+\[
+ a_\alpha(x)=e^{-x^2/2}(1+x^2)^\alpha,\qquad
+ F_\alpha(x,y)=a_\alpha(x)y,\qquad L=\log(1/\varepsilon).
+\]
+Let \(P_{\alpha,\varepsilon}\) be the probability law obtained by weighting
+the joint Gaussian law by the likelihood
+\[
+ \exp\!\left\{-\frac{F_\alpha(X,Y)^2}{2\varepsilon^2}\right\}.
+\]
+Let \(Z_\alpha(\varepsilon)\) be its normalizer.
+
+\begin{theorem}[Exact logarithmic-tail classification]\label{thm:log-tail}
+As \(\varepsilon\downarrow0\), the following statements hold.
+\begin{enumerate}
+\item If \(\alpha>1/2\), then
+\[
+ \frac{Z_\alpha(\varepsilon)}{\varepsilon}\longrightarrow
+ \frac{B(1/2,\alpha-1/2)}{\sqrt{2\pi}},
+\]
+and the \(X\) marginal of \(P_{\alpha,\varepsilon}\) converges in total
+variation to the density
+\[
+ p_\alpha(x)=\frac{(1+x^2)^{-\alpha}}{B(1/2,\alpha-1/2)}.
+\]
+\item If \(\alpha=1/2\), let \(T_L>0\) solve
+\(T_L-\log(1+T_L)=2L\). Then
+\[
+ T_L=2L+\log(2L)+o(1),\qquad
+ \frac{Z_{1/2}(\varepsilon)}
+ {\varepsilon\log(1+T_L)}\longrightarrow\frac1{\sqrt{2\pi}},
+\]
+and
+\[
+ \left(\operatorname{sgn}X,
+ \frac{\log(1+X^2)}{\log(1+T_L)}\right)
+ \longrightarrow_{\rm TV}
+ \operatorname{Unif}\{-1,+1\}\otimes\operatorname{Unif}(0,1).
+\]
+\item If \(\alpha<1/2\), set \(\kappa=1/2-\alpha\) and let \(T_L>0\)
+solve \(T_L-2\alpha\log(1+T_L)=2L\). Then
+\[
+ T_L=2L+2\alpha\log(2L)+o(1),\qquad
+ \frac{Z_\alpha(\varepsilon)}{\varepsilon T_L^\kappa}
+ \longrightarrow\frac1{\kappa\sqrt{2\pi}},
+\]
+and the law of \(X/\sqrt{T_L}\) converges in total variation to
+\[
+ \rho_\alpha(y)=\kappa |y|^{-2\alpha}\boldsymbol{1}_{\{|y|<1\}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Conditioning on \(X=x\), then using the Gaussian integral in \(Y\), gives
+\[
+ Z_\alpha(\varepsilon)
+ =\frac{\varepsilon}{\sqrt{2\pi}}K_L,\qquad
+ K_L=\int_0^\infty f_\alpha(t)D_L(t)\,dt,                                      \tag{1}
+\]
+where
+\[
+ f_\alpha(t)=t^{-1/2}(1+t)^{-\alpha},\quad
+ S_L(t)=t-2L-2\alpha\log(1+t),\quad
+ D_L(t)=(1+e^{S_L(t)})^{-1/2}.                                                   \tag{2}
+\]
+Under the tilted law \(T=X^2\) has density
+\(f_\alpha(t)D_L(t)/K_L\), and its sign is an independent fair sign.
+We use
+\[
+ D(s)\leq\min(1,e^{-s/2}),\qquad
+ 0\leq1-D(s)\leq e^s\quad(s\leq0).                                               \tag{3}
+\]
+
+If \(\alpha>1/2\), \(f_\alpha\) is integrable and \(D_L(t)\to1\) pointwise.
+Dominated convergence gives
+\(K_L\to\int_0^\infty f_\alpha(t)\,dt=B(1/2,\alpha-1/2)\).
+The normalized \(X\)-densities converge almost everywhere to \(p_\alpha\).
+Since both are probability densities, Scheffe's lemma gives the asserted
+total-variation convergence.
+
+Suppose \(\alpha<1/2\). The derivative
+\[
+ S_L'(t)=1-\frac{2\alpha}{1+t}\geq
+ m_\alpha:=\min(1,1-2\alpha)>0                                                   \tag{4}
+\]
+gives a unique positive root \(T=T_L\). Its defining equation first gives
+\(T/(2L)\to1\), and then
+\(T=2L+2\alpha\log(2L)+o(1)\). For fixed \(0<\delta<1/2\), the inner interval
+\(0\leq t\leq(1-\delta)T\) satisfies
+\[
+ 0\leq\int_0^{(1-\delta)T}f_\alpha(t)(1-D_L(t))\,dt
+ \leq e^{-m_\alpha\delta T}
+       \int_0^{(1-\delta)T}f_\alpha(t)\,dt=o(T^\kappa).                         \tag{5}
+\]
+For every fixed \(b>0\), the substitution \(t=Tv\) yields
+\[
+ T^{-\kappa}\int_0^{bT}f_\alpha(t)\,dt\longrightarrow\frac{b^\kappa}{\kappa}.
+                                                                                \tag{6}
+\]
+The origin singularity is integrable because \(\kappa>0\). On the relative
+transition strip, (6) and \(D_L\leq1\) give
+\[
+ \limsup_{L\to\infty}T^{-\kappa}
+ \int_{(1-\delta)T}^{(1+\delta)T}f_\alpha(t)D_L(t)\,dt
+ \leq\frac{(1+\delta)^\kappa-(1-\delta)^\kappa}{\kappa}.                        \tag{7}
+\]
+This is \(O_\alpha(\delta)\). On \(t\geq(1+\delta)T\), (3)--(4) and a
+polynomial bound on \(f_\alpha\) give
+\[
+ \int_{(1+\delta)T}^{\infty}f_\alpha(t)D_L(t)\,dt
+ \leq C_\alpha e^{-m_\alpha\delta T/4}(1+T)^{|\alpha|+1}=o(T^\kappa).            \tag{8}
+\]
+Equations (5)--(8), followed by \(L\to\infty\) and then
+\(\delta\downarrow0\), prove
+\[
+ K_L/T_L^\kappa\longrightarrow1/\kappa.                                         \tag{9}
+\]
+The density of \(V_L=X^2/T_L\) is
+\[
+ p_L(v)=\frac{T_Lf_\alpha(T_Lv)D_L(T_Lv)}{K_L},\qquad v>0.                       \tag{10}
+\]
+For fixed \(v>0\), \(v\ne1\),
+\[
+ S_L(T_Lv)=T_L(v-1)-2\alpha
+ \log\!\frac{1+T_Lv}{1+T_L},                                                      \tag{11}
+\]
+so (9) gives the almost-everywhere density limit
+\[
+ p_L(v)\longrightarrow\kappa v^{\kappa-1}\boldsymbol{1}_{(0,1)}(v).             \tag{12}
+\]
+Scheffe's lemma applies to these probability densities. The fair-sign
+square-root pushforward has density \(|y|p_L(y^2)\); applying Scheffe again
+gives the third assertion.
+
+It remains to treat \(\alpha=1/2\). Put
+\(T=T_L\), \(A=\log(1+T)\), \(u=\log(1+t)\), and
+\[
+ h(u)=(1-e^{-u})^{-1/2},\qquad g(u)=e^u-1-u.
+\]
+Then exactly
+\[
+ f_{1/2}(t)\,dt=h(u)\,du,\quad S_L(t)=g(u)-g(A),\quad
+ K_L=\int_0^\infty h(u)D(g(u)-g(A))\,du.                                        \tag{13}
+\]
+The function \(h-1\) is integrable: it is \(O(u^{-1/2})\) at zero and
+\(O(e^{-u})\) at infinity. Thus
+\[
+ \int_0^T f_{1/2}(t)\,dt=A+O(1).                                                  \tag{14}
+\]
+Writing \(q(t)=t-\log(1+t)\), one has \(q'(t)=t/(1+t)\). Splitting at \(t=1\)
+and using (3) shows
+\[
+ \int_0^T f_{1/2}(t)(1-D_L(t))\,dt=O(1),\qquad
+ \int_T^\infty f_{1/2}(t)D_L(t)\,dt=O(1).                                       \tag{15}
+\]
+Indeed, on \(1\leq t\leq T\), \(q(T)-q(t)\geq(T-t)/2\); on \(t\geq T\),
+\(q(t)-q(T)\geq(t-T)/2\). Hence
+\[
+ K_L=A+O(1).                                                                      \tag{16}
+\]
+The defining equation gives \(T=2L+\log(2L)+o(1)\).
+
+Under the coordinate \(R_L=\log(1+X^2)/A\), the exact density is
+\[
+ q_L(r)=\frac{A\,h(Ar)D(g(Ar)-g(A))}{K_L},\qquad r>0.                            \tag{17}
+\]
+For fixed \(0<r<1\) it tends to one, and for \(r>1\) it tends to zero.
+Both sides are probability densities, so Scheffe gives TV convergence to
+\(\operatorname{Unif}(0,1)\). Quantitatively, a fixed \(t\)-window
+\([T-M,T+M]\) has mass \(O(M/T)\), while the relative \(r\)-window
+\((1-\eta,1+\eta)\) has limiting upper mass at most \(2\eta\); the region
+\(r>1\) has normalized mass \(O(1/A)\) by (15). The fair independent sign
+proves the second asserted TV limit. Finally, (1) and (16) give its evidence
+constant and \(Z_{1/2}(\varepsilon)\sim
+\varepsilon\log\log(1/\varepsilon)/\sqrt{2\pi}\).
+\end{proof}
+
+\paragraph{Scope.}
+The theorem concerns a fixed even two-dimensional Gaussian family. It does
+not prove perturbation stability, general logarithmic tails or noncompact
+fibres, a joint \((X,Y)\) limit, an NSR-S theorem, or a priority claim.

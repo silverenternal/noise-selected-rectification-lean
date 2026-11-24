@@ -1,0 +1,3 @@
+200
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:2608.02626?fields=title,authors,url,openAccessPdf
+application/json

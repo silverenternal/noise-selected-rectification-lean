@@ -334,6 +334,38 @@ theorem promotedComplement_posteriorWeight_tendsto_zero_of_evidence_floor
       data hclean howner hnonescape hne hx)
     hevidence
 
+/- A local rescaled cell limit supplies exactly the eventual evidence floor
+needed by the posterior tail theorem.  This adapter keeps the limit
+hypothesis local and does not promote it to a global-in-noise estimate. -/
+theorem promotedComplement_posteriorWeight_tendsto_zero_of_rescaled_limit
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (n q : ℕ) (L : ℝ) (hL : 0 < L)
+    (hlimit : Tendsto (fun epsilon : ℝ =>
+      (∫ x in nearLevelCanonicalAllocatedCell data hclean howner hnonescape hne n,
+        residualGaussianLikelihood data epsilon x ∂mu) / epsilon ^ q)
+      (𝓝[>] (0 : ℝ)) (𝓝 L)) :
+    Tendsto
+      (fun epsilon : ℝ => energyGapPosteriorRegionWeight mu (residualEnergy data) epsilon
+        (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ)
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  apply energyGapPosteriorRegionWeight_tendsto_zero_of_eventual_evidence
+    mu (measurable_residualEnergy data hclean) (residualEnergy_nonneg data)
+    (delta := Classical.choose hnonescape ^ 2)
+    (sq_pos_of_pos (Classical.choose_spec hnonescape).1)
+    (evidenceFloor := L / 2) (by linarith) q
+    (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ
+    (measurableSet_nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne).compl
+    (fun x hx => residual_sq_lower_bound_outside_nearLevelCanonicalAllocatedRegion
+      data hclean howner hnonescape hne hx)
+    (eventually_residualEvidence_ge_selectedCell_floor_of_rescaled_limit
+      data hclean howner hnonescape hne mu n q L hL hlimit)
+
 /-- The normalized complement contribution of every bounded scalar test
 vanishes under the same evidence floor.  This is precisely the tail transfer
 needed by bounded-Lipschitz convergence; it keeps the physical region and the
@@ -397,6 +429,94 @@ theorem normalized_test_promotedComplement_tendsto_zero_of_evidence_floor
       rw [← residualGaussianLikelihood_eq_energyGapLikelihood]
       ring
 
+
+
+/-- A reusable off-fibre remainder envelope.  Any measurable remainder contained
+in the promoted complement inherits the same Gaussian gap, with the sharper
+factor given by its actual prior mass.  This is the caller-facing form for a
+single physical cell remainder: the geometry only has to prove the subset
+inclusion and the measure estimate. -/
+theorem setIntegral_residualGaussianLikelihood_le_remainder_gap_mul_measure
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (remainder : Set (NSRSAmbient d))
+    (hmeas : MeasurableSet remainder)
+    (hsub : remainder ⊆
+      (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    (∫ x in remainder, residualGaussianLikelihood data epsilon x ∂mu) ≤
+      Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2))) *
+        (mu remainder).toReal := by
+  let C : ℝ := Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2)))
+  have hInt : Integrable (residualGaussianLikelihood data epsilon) mu := by
+    rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+    exact integrable_energyGapLikelihood mu (measurable_residualEnergy data hclean)
+      (residualEnergy_nonneg data) hepsilon
+  have hmono :
+      (∫ x in remainder, residualGaussianLikelihood data epsilon x ∂mu) ≤
+        ∫ _x in remainder, C ∂mu := by
+    apply setIntegral_mono_on hInt.integrableOn integrableOn_const hmeas
+    intro x hx
+    dsimp [C]
+    exact residualGaussianLikelihood_le_outside_nearLevelCanonicalAllocatedRegion
+      data hclean howner hnonescape hne hepsilon (hsub hx)
+  calc
+    (∫ x in remainder, residualGaussianLikelihood data epsilon x ∂mu) ≤
+        ∫ _x in remainder, C ∂mu := hmono
+    _ = C * (mu remainder).toReal := by
+      rw [setIntegral_const]
+      simp [Measure.real, mul_comm]
+    _ = Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2))) *
+        (mu remainder).toReal := by rfl
+
+/-- The same off-fibre envelope after multiplication by a bounded observable.
+The absolute numerator is controlled by the remainder mass and the Gaussian
+gap, so a physical caller can supply its own off-fibre measure estimate. -/
+theorem norm_setIntegral_test_mul_residualGaussianLikelihood_le_remainder_gap_mul_measure
+    {d m : ℕ} {ι : Type*} [Countable ι]
+    (data : NSRSFibreSkeleton d m ι)
+    (hclean : HasCleanStratumCompatibility data)
+    (howner : HasLocalStratumOwnership data)
+    (hnonescape : HasCanonicalNearLevelNonescape data hclean howner)
+    (hne : data.zeroFibre.Nonempty)
+    (mu : Measure (NSRSAmbient d)) [IsProbabilityMeasure mu]
+    (remainder : Set (NSRSAmbient d))
+    (hmeas : MeasurableSet remainder)
+    (hsub : remainder ⊆
+      (nearLevelCanonicalAllocatedRegion data hclean howner hnonescape hne)ᶜ)
+    (test : NSRSAmbient d → ℝ) (bound : ℝ)
+    (hbound : ∀ x, ‖test x‖ ≤ bound)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    ‖∫ x in remainder,
+        test x * residualGaussianLikelihood data epsilon x ∂mu‖ ≤
+      bound * (Real.exp (-(Classical.choose hnonescape ^ 2 / (2 * epsilon ^ 2))) *
+        (mu remainder).toReal) := by
+  have hbound_nonneg : 0 ≤ bound := by
+    rcases hne with ⟨x, _⟩
+    exact (norm_nonneg _).trans (hbound x)
+  have hlike_nonneg : ∀ x, 0 ≤ residualGaussianLikelihood data epsilon x :=
+    fun x => Real.exp_nonneg _
+  have hlike_integrable : Integrable (residualGaussianLikelihood data epsilon) mu := by
+    rw [residualGaussianLikelihood_eq_energyGapLikelihood]
+    exact integrable_energyGapLikelihood mu (measurable_residualEnergy data hclean)
+      (residualEnergy_nonneg data) hepsilon
+  have hnum := VPSP.P1ActualPosteriorAssembly.norm_setIntegral_test_mul_le_scalarComplement
+    mu remainder test (residualGaussianLikelihood data epsilon) bound hbound
+    hlike_nonneg hlike_integrable.integrableOn
+  have hscalar := setIntegral_residualGaussianLikelihood_le_remainder_gap_mul_measure
+    data hclean howner hnonescape hne mu remainder hmeas hsub hepsilon
+  calc
+    ‖∫ x in remainder, test x * residualGaussianLikelihood data epsilon x ∂mu‖ ≤
+        bound * (∫ x in remainder, residualGaussianLikelihood data epsilon x ∂mu) := hnum
+    _ ≤ bound * (Real.exp (-(Classical.choose hnonescape ^ 2 /
+          (2 * epsilon ^ 2))) * (mu remainder).toReal) :=
+      mul_le_mul_of_nonneg_left hscalar hbound_nonneg
+
 end
 
 end VPSP.P2NSRSPromotedComplementTail
@@ -409,3 +529,5 @@ end VPSP.P2NSRSPromotedComplementTail
 #print axioms VPSP.P2NSRSPromotedComplementTail.norm_setIntegral_test_mul_residualGaussianLikelihood_le_promoted_gap
 #print axioms VPSP.P2NSRSPromotedComplementTail.promotedComplement_posteriorWeight_tendsto_zero_of_evidence_floor
 #print axioms VPSP.P2NSRSPromotedComplementTail.normalized_test_promotedComplement_tendsto_zero_of_evidence_floor
+#print axioms VPSP.P2NSRSPromotedComplementTail.setIntegral_residualGaussianLikelihood_le_remainder_gap_mul_measure
+#print axioms VPSP.P2NSRSPromotedComplementTail.norm_setIntegral_test_mul_residualGaussianLikelihood_le_remainder_gap_mul_measure

@@ -1,0 +1,5 @@
+# Genuine owner-tagged replacement chart-image measure
+
+`N2PeriodicReplacementTaggedImageMeasure20260927.lean` constructs a countably owner-tagged chart-image measure from the actual periodic full posterior restricted to each deterministic matched replacement cell. Each tag retains its own explicit chart and inverse, so overlapping chart images are never counted as the same owner. Decoding the raw tagged measure gives **exactly** the full physical posterior restricted to the matched union; decoding its normalized measure gives exactly `matchedReplacementConditionalPosterior`. The tagged law is eventually a probability measure, and integrals of physical tests through the tagged decoder equal those under the matched conditional physical posterior.
+
+This is an unconditional replacement-allocation result, not a proof of original least-grid canonical nonescape. The exact measure identity concerns the **decoded physical** law and does not erase owner tags in coordinate space. Focused Lean compilation passed; five printed theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`.

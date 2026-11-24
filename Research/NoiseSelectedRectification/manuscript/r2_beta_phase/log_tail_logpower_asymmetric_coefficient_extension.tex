@@ -1,0 +1,100 @@
+\section{Log-power phases with asymmetric bounded normal coefficients}
+
+Let $b(t)=\log(e+t)$ and
+\[
+ F_{\eta,c}(x,y)=e^{-x^2/2}(1+x^2)^{1/2}b(x^2)^\eta c(x)y.
+\]
+Fix $\eta\in\R$. Suppose $c:\R\to(0,\infty)$ is Borel, satisfies
+\[
+ 0<c_0\leq c(x)\leq c_1<\infty,
+ \qquad c(x)\longrightarrow c_s>0\quad(x\to s\infty),\quad s\in\{-1,+1\},
+\]
+and write $L=\log(1/\varepsilon)$. Let $T_L$ and $H_\eta$ be the
+unperturbed log-power cutoff and cumulative mass from the preceding section.
+
+\begin{proposition}[Asymmetric bounded-coefficient log-power phases]
+Put $C=(c_+^{-1}+c_-^{-1})/2$. If $\eta<1$, then
+\[
+ Z_{\eta,c}(\varepsilon)\sim
+ \frac{\varepsilon C}{\sqrt{2\pi}(1-\eta)}(\log T_L)^{1-\eta};
+\]
+if $\eta=1$, then
+\[
+ Z_{1,c}(\varepsilon)\sim \frac{\varepsilon C\log\log T_L}{\sqrt{2\pi}}.
+\]
+For both $\eta\leq1$, with
+\[
+ U_L=H_\eta(X^2)/H_\eta(T_L),\qquad
+ W_\varepsilon=F_{\eta,c}(X,Y)/\varepsilon,
+\]
+one has
+\[
+ (\operatorname{sgn}X,U_L,W_\varepsilon)\ 
+ \mathop{\longrightarrow}\limits^{\rm TV}\
+ \pi\otimes\operatorname{Unif}(0,1)\otimes\mathcal N(0,1),
+ \qquad \pi(\{s\})=\frac{c_s^{-1}}{c_+^{-1}+c_-^{-1}}.
+\]
+If $\eta>1$, then
+\[
+ \frac{Z_{\eta,c}(\varepsilon)}\varepsilon\longrightarrow
+ \frac{B_{\eta,c}}{\sqrt{2\pi}},\qquad
+ (X,W_\varepsilon)\ 
+ \mathop{\longrightarrow}\limits^{\rm TV}\ p_{\eta,c}(x)\,dx\otimes\mathcal N(0,1),
+\]
+where
+\[
+ B_{\eta,c}=\int_\R\frac{dx}{\sqrt{1+x^2}b(x^2)^\eta c(x)},\qquad
+ p_{\eta,c}(x)=\frac{1}{B_{\eta,c}\sqrt{1+x^2}b(x^2)^\eta c(x)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $S_L(t)=t-2L-\log(1+t)-2\eta\log b(t)$ and
+\[
+ w_\eta(t)=\frac{1}{\sqrt{t(1+t)}b(t)^\eta}.
+\]
+Gaussian integration in $Y$, followed by the signed change $t=x^2$, gives
+\[
+ Z_{\eta,c}(\varepsilon)=\frac{\varepsilon}{\sqrt{2\pi}}K_L^c,
+ \qquad K_L^c=\sum_s\frac12\int_0^\infty
+ \frac{w_\eta(t)}{\sqrt{c(s\sqrt t)^2+e^{S_L(t)}}}\,dt. \tag{18}
+\]
+For a constant $d>0$, this integral is $d^{-1}$ times the unperturbed one at
+$L+\log d$. Its shifted cutoff differs from $T_L$ by $O_d(1)$, so the
+preceding log-power transition estimate yields
+\[
+ \int_0^\infty\frac{w_\eta(t)}{\sqrt{d^2+e^{S_L(t)}}}\,dt
+ =d^{-1}H_\eta(T_L)(1+o(1))\quad(\eta\leq1). \tag{19}
+\]
+After deleting a fixed $t$-head, which costs $O(1)$ uniformly by the lower
+bound on $c$, squeeze each sign branch between $c_s-\delta$ and $c_s+\delta$.
+Equation (19), followed by $\delta\downarrow0$, gives
+\[
+ K_L^c/H_\eta(T_L)\longrightarrow C\quad(\eta\leq1). \tag{20}
+\]
+The preceding asymptotics for $H_\eta$ give the normalizer formulas.
+
+With $t_L(r)=H_\eta^{-1}(rH_\eta(T_L))$, the exact normalized signed density
+is
+\[
+ \frac{H_\eta(T_L)}{2K_L^c c(s\sqrt{t_L(r)})}\varphi(z)
+ \exp\!\left[-\frac{e^{S_L(t_L(r))}z^2}
+ {2c(s\sqrt{t_L(r)})^2}\right]. \tag{21}
+\]
+For $0<r<1$ it converges almost everywhere to
+$\pi(\{s\})\varphi(z)$, and for $r>1$ to zero away from $z=0$. Equation
+(20) and Scheffe's lemma prove the joint-TV limit.
+
+For $\eta>1$, $p_{\eta,c}$ is integrable by the lower bound on $c$. In
+$(x,z=F_{\eta,c}/\varepsilon)$ coordinates the remaining factor is
+\[
+ \exp\!\left[-\frac{\varepsilon^2z^2}
+ {2e^{-x^2}(1+x^2)b(x^2)^{2\eta}c(x)^2}\right],
+\]
+which lies in $(0,1]$ and converges pointwise to one. Bounded convergence
+normalizes the density and Scheffe's lemma proves the tight-TV conclusion.
+\end{proof}
+
+Unequal $c_+$ and $c_-$ force unequal limiting sign weights, so a fair-sign
+conclusion is false in general. The global lower bound is material because it
+controls the fixed-head reciprocal integral used in the squeeze argument.

@@ -1,0 +1,973 @@
+- generic [ref=e1]:
+  - dialog [ref=e2]:
+    - generic [ref=e4]:
+      - heading "Your privacy, your choice" [level=2] [ref=e6]
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+        - paragraph [ref=e10]: By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+        - paragraph [ref=e11]:
+          - text: See our
+          - link "privacy policy" [ref=e12] [cursor=pointer]:
+            - /url: https://link.springer.com/privacystatement
+          - text: for more information on the use of your personal data.
+        - paragraph [ref=e13]:
+          - button "Manage preferences" [ref=e14] [cursor=pointer]
+          - text: for further information and to change your choices.
+      - generic [ref=e15]:
+        - button "Accept all cookies" [ref=e16] [cursor=pointer]
+        - button "Reject optional cookies" [ref=e17] [cursor=pointer]
+  - link "Skip to main content" [ref=e20] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e21]:
+    - generic [ref=e22]:
+      - link [ref=e24] [cursor=pointer]:
+        - /url: https://link.springer.com
+        - img "Springer Nature Link" [ref=e25]
+      - link "Log in" [ref=e26] [cursor=pointer]:
+        - /url: https://idp.springer.com/auth/personal/springernature?redirect_uri=https://link.springer.com/journal/12346/submission-guidelines
+    - navigation "Site" [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - link "Find a journal" [ref=e30] [cursor=pointer]:
+            - /url: https://link.springer.com/journals/
+          - link "Publish with us" [ref=e31] [cursor=pointer]:
+            - /url: https://www.springernature.com/gp/authors
+          - link "Track your research" [ref=e32] [cursor=pointer]:
+            - /url: https://link.springernature.com/home/
+        - generic [ref=e33]:
+          - button "Search" [ref=e35] [cursor=pointer]
+          - generic [ref=e38]:
+            - link "Saved research" [ref=e40] [cursor=pointer]:
+              - /url: /saved-research
+            - link "Cart" [ref=e44] [cursor=pointer]:
+              - /url: https://order.springer.com/public/cart
+  - generic [ref=e47]:
+    - region "About this journal" [ref=e48]:
+      - generic [ref=e50]:
+        - navigation "breadcrumbs" [ref=e52]:
+          - list [ref=e53]:
+            - listitem [ref=e54]:
+              - link "Home" [ref=e55] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e58]:
+              - link "Qualitative Theory of Dynamical Systems" [ref=e59] [cursor=pointer]:
+                - /url: /journal/12346
+            - listitem [ref=e62]: Submission guidelines
+        - link [ref=e64] [cursor=pointer]:
+          - /url: /brands/springer
+          - img "Springer" [ref=e65]
+        - link "Qualitative Theory of Dynamical Systems" [ref=e67] [cursor=pointer]:
+          - /url: /journal/12346
+        - generic [ref=e72]:
+          - generic [ref=e73]:
+            - link "Qualitative Theory of Dynamical Systems" [ref=e75] [cursor=pointer]:
+              - /url: /journal/12346
+            - generic [ref=e77]:
+              - term [ref=e78]: Publishing model
+              - definition [ref=e79]: Hybrid
+          - generic [ref=e81]:
+            - link "Submit your manuscript" [ref=e82] [cursor=pointer]:
+              - /url: https://submission.nature.com/new-submission/12346/3
+            - button "Save journal" [ref=e87] [cursor=pointer]
+    - complementary [ref=e90]:
+      - generic [ref=e94]:
+        - generic [ref=e97]: China Jiliang University
+        - navigation "Funding options" [ref=e99]:
+          - list [ref=e100]:
+            - listitem [ref=e101]:
+              - link "Explore open access funding" [ref=e102] [cursor=pointer]:
+                - /url: /journal/12346/funding-eligibility?bpid=3000117958
+            - listitem [ref=e103]:
+              - link "Change institution" [ref=e104] [cursor=pointer]:
+                - /url: /journal/12346/funding-eligibility?resetInstitution=true
+  - navigation "journal navigation menu" [ref=e107]:
+    - list [ref=e108]:
+      - listitem [ref=e109]:
+        - button "About this journal" [ref=e110] [cursor=pointer]
+      - listitem [ref=e113]:
+        - button "Articles" [ref=e114] [cursor=pointer]
+      - listitem [ref=e117]:
+        - button "For authors" [ref=e118] [cursor=pointer]
+      - listitem [ref=e121]:
+        - link "Journal updates" [ref=e122] [cursor=pointer]:
+          - /url: /journal/12346/updates
+  - main [ref=e125]:
+    - generic [ref=e126]:
+      - heading "Submission guidelines" [level=1] [ref=e127]
+      - generic [ref=e129]:
+        - generic [ref=e130]:
+          - heading "Contents" [level=2] [ref=e131]
+          - list [ref=e132]:
+            - listitem [ref=e133]:
+              - link "Instructions for Authors" [ref=e134] [cursor=pointer]:
+                - /url: "#Instructions for Authors"
+              - list [ref=e135]:
+                - listitem [ref=e136]:
+                  - link "Manuscript Submission" [ref=e137] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Manuscript Submission"
+                - listitem [ref=e138]:
+                  - link "Title Page" [ref=e139] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Title Page"
+                - listitem [ref=e140]:
+                  - link "Text" [ref=e141] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Text"
+                - listitem [ref=e142]:
+                  - link "References" [ref=e143] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_References"
+                - listitem [ref=e144]:
+                  - link "Tables" [ref=e145] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Tables"
+                - listitem [ref=e146]:
+                  - link "Artwork and Illustrations Guidelines" [ref=e147] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Artwork and Illustrations Guidelines"
+                - listitem [ref=e148]:
+                  - link "Supplementary Information (SI)" [ref=e149] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Supplementary Information (SI)"
+                - listitem [ref=e150]:
+                  - link "Ethical Responsibilities of Authors" [ref=e151] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Ethical Responsibilities of Authors"
+                - listitem [ref=e152]:
+                  - link "Competing Interests" [ref=e153] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Competing Interests"
+                - listitem [ref=e154]:
+                  - link "Authorship principles" [ref=e155] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Authorship principles"
+                - listitem [ref=e156]:
+                  - link "After acceptance" [ref=e157] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_After acceptance"
+                - listitem [ref=e158]:
+                  - link "Open Choice" [ref=e159] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Open Choice"
+                - listitem [ref=e160]:
+                  - link "Research Data Policy and Data Availability Statements" [ref=e161] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Research Data Policy and Data Availability Statements"
+                - listitem [ref=e162]:
+                  - link "Editing Services" [ref=e163] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Editing Services"
+                - listitem [ref=e164]:
+                  - link "Classification code" [ref=e165] [cursor=pointer]:
+                    - /url: "#Instructions for Authors_Classification code"
+            - listitem [ref=e166]:
+              - link "Open access publishing" [ref=e167] [cursor=pointer]:
+                - /url: "#openAccessPublishing"
+            - listitem [ref=e168]:
+              - link "Mistakes to avoid during manuscript preparation" [ref=e169] [cursor=pointer]:
+                - /url: /pre-submission?journalId=12346
+        - generic [ref=e170]:
+          - heading "Instructions for Authors" [level=2] [ref=e171]
+          - generic [ref=e172]:
+            - heading "Manuscript Submission" [level=3] [ref=e173]
+            - heading "Manuscript Submission" [level=4] [ref=e174]
+            - paragraph [ref=e175]: "Submission of a manuscript implies: that the work described has not been published before; that it is not under consideration for publication anywhere else; that its publication has been approved by all co-authors, if any, as well as by the responsible authorities – tacitly or explicitly – at the institute where the work has been carried out. The publisher will not be held legally responsible should there be any claims for compensation."
+            - heading "Permissions" [level=4] [ref=e176]
+            - paragraph [ref=e177]: Authors wishing to include figures, tables, or text passages that have already been published elsewhere are required to obtain permission from the copyright owner(s) for both the print and online format and to include evidence that such permission has been granted when submitting their papers. Any material received without such evidence will be assumed to originate from the authors.
+            - heading "Online Submission" [level=4] [ref=e178]
+            - paragraph [ref=e179]: Please follow the hyperlink “Submit manuscript” and upload all of your manuscript files following the instructions given on the screen.
+            - heading "Source Files" [level=4] [ref=e180]
+            - paragraph [ref=e181]: Please ensure you provide all relevant editable source files at every submission and revision. Failing to submit a complete set of editable source files will result in your article not being considered for review. For your manuscript text please always submit in common word processing formats such as .docx or LaTeX.
+            - heading "Submitting Declarations" [level=4] [ref=e182]
+            - paragraph [ref=e183]:
+              - text: Please note that
+              - link "Author Contribution information" [ref=e184] [cursor=pointer]:
+                - /url: https://www.springer.com/gp/editorial-policies/authorship-principles#toc-49265
+              - text: and
+              - link "Competing Interest information" [ref=e185] [cursor=pointer]:
+                - /url: https://www.springer.com/gp/editorial-policies/competing-interests-policy
+              - text: must be provided at submission via the submission interface. Only the information submitted via the interface will be used in the final published version. Please make sure that if you are an editorial board member and also a listed author that you also declare this information in the Competing Interest section of the interface.
+            - paragraph [ref=e186]: Please see the relevant sections in the submission guidelines for further information on these statements as well as possible other mandatory statements.
+            - link "Back to top" [ref=e189] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e192]:
+            - heading "Title Page" [level=3] [ref=e193]
+            - paragraph [ref=e194]: Please make sure your title page contains the following information.
+            - paragraph [ref=e195]:
+              - strong [ref=e196]: Title
+            - paragraph [ref=e197]: The title should be concise and informative.
+            - paragraph [ref=e198]:
+              - strong [ref=e199]: Author information
+            - list [ref=e200]:
+              - listitem [ref=e201]: The name(s) of the author(s)
+              - listitem [ref=e202]: The affiliation(s) of the author(s), i.e. institution, (department), city, (state), country
+              - listitem [ref=e203]: A clear indication and an active e-mail address of the corresponding author
+              - listitem [ref=e204]:
+                - text: If available, the 16-digit
+                - link "ORCID" [ref=e205] [cursor=pointer]:
+                  - /url: https://orcid.org/
+                - text: of the author(s)
+            - paragraph [ref=e206]: If address information is provided with the affiliation(s) it will also be published.
+            - paragraph [ref=e207]: For authors that are (temporarily) unaffiliated we will only capture their city and country of residence, not their e-mail address unless specifically requested.
+            - paragraph [ref=e208]:
+              - text: Large Language Models (LLMs), such as
+              - link "ChatGPT" [ref=e209] [cursor=pointer]:
+                - /url: https://openai.com/blog/chatgpt/
+              - text: ", do not currently satisfy our"
+              - link "authorship criteria" [ref=e210] [cursor=pointer]:
+                - /url: https://www.springer.com/us/editorial-policies/authorship-principles
+              - text: . Notably an attribution of authorship carries with it accountability for the work, which cannot be effectively applied to LLMs. Use of an LLM should be properly documented in the Methods section (and if a Methods section is not available, in a suitable alternative part) of the manuscript. The use of an LLM (or other AI-tool) for "AI assisted copy editing" purposes does not need to be declared. In this context, we define the term "AI assisted copy editing" as AI-assisted improvements to human-generated texts for readability and style, and to ensure that the texts are free of errors in grammar, spelling, punctuation and tone. These AI-assisted improvements may include wording and formatting changes to the texts, but do not include generative editorial work and autonomous content creation. In all cases, there must be human accountability for the final version of the text and agreement from the authors that the edits reflect their original work.
+            - heading "Abstract" [level=4] [ref=e211]
+            - paragraph [ref=e212]: Please provide an abstract of 150 to 250 words. The abstract should not contain any undefined abbreviations or unspecified references.
+            - paragraph [ref=e213]:
+              - emphasis [ref=e214]: For life science journals only (when applicable)
+            - list [ref=e215]:
+              - listitem [ref=e216]: Trial registration number and date of registration for prospectively registered trials
+              - listitem [ref=e217]: Trial registration number and date of registration, followed by “retrospectively registered”, for retrospectively registered trials
+            - heading "Keywords" [level=4] [ref=e218]
+            - paragraph [ref=e219]: Please provide 4 to 6 keywords which can be used for indexing purposes.
+            - heading "Statements and Declarations" [level=4] [ref=e220]
+            - paragraph [ref=e221]: The following statements should be included under the heading "Statements and Declarations" for inclusion in the published paper. Please note that submissions that do not include relevant declarations will be returned as incomplete.
+            - list [ref=e222]:
+              - listitem [ref=e223]:
+                - strong [ref=e224]: "Competing Interests:"
+                - text: Authors are required to disclose financial or non-financial interests that are directly or indirectly related to the work submitted for publication. Please refer to “Competing Interests and Funding” below for more information on how to complete this section.
+            - paragraph [ref=e225]: Please see the relevant sections in the submission guidelines for further information as well as various examples of wording. Please revise/customize the sample statements according to your own needs.
+            - link "Back to top" [ref=e228] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e231]:
+            - heading "Text" [level=3] [ref=e232]
+            - heading "Text Formatting" [level=4] [ref=e233]
+            - paragraph [ref=e234]: Manuscripts should be submitted in Word.
+            - list [ref=e235]:
+              - listitem [ref=e236]: Use a normal, plain font (e.g., 10-point Times Roman) for text.
+              - listitem [ref=e237]: Use italics for emphasis.
+              - listitem [ref=e238]: Use the automatic page numbering function to number the pages.
+              - listitem [ref=e239]: Do not use field functions.
+              - listitem [ref=e240]: Use tab stops or other commands for indents, not the space bar.
+              - listitem [ref=e241]: Use the table function, not spreadsheets, to make tables.
+              - listitem [ref=e242]: Use the equation editor or MathType for equations.
+              - listitem [ref=e243]: Save your file in docx format (Word 2007 or higher) or doc format (older Word versions).
+            - paragraph [ref=e244]:
+              - text: Manuscripts with mathematical content can also be submitted in LaTeX. We recommend using
+              - link "Springer Nature’s LaTeX template" [ref=e245] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/campaigns/latex-author-support
+              - text: .
+            - heading "Headings" [level=4] [ref=e246]
+            - paragraph [ref=e247]:
+              - text: Please use no more than three levels of displayed
+              - strong [ref=e248]: headings
+              - text: .
+            - heading "Abbreviations" [level=4] [ref=e249]
+            - paragraph [ref=e250]: Abbreviations should be defined at first mention and used consistently thereafter.
+            - heading "Footnotes" [level=4] [ref=e251]
+            - paragraph [ref=e252]: Footnotes can be used to give additional information, which may include the citation of a reference included in the reference list. They should not consist solely of a reference citation, and they should never include the bibliographic details of a reference. They should also not contain any figures or tables.
+            - paragraph [ref=e253]: Footnotes to the text are numbered consecutively; those to tables should be indicated by superscript lower-case letters (or asterisks for significance values and other statistical data). Footnotes to the title or the authors of the article are not given reference symbols.
+            - paragraph [ref=e254]: Always use footnotes instead of endnotes.
+            - link "Back to top" [ref=e257] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e260]:
+            - heading "References" [level=3] [ref=e261]
+            - heading "Citation" [level=4] [ref=e262]
+            - paragraph [ref=e263]: "Reference citations in the text should be identified by numbers in square brackets. Some examples:"
+            - paragraph [ref=e264]: 1. Negotiation research spans many disciplines [3].
+            - paragraph [ref=e265]: 2. This result was later contradicted by Becker and Seligman [5].
+            - paragraph [ref=e266]: 3. This effect has been widely studied [1-3, 7].
+            - heading "Reference list" [level=4] [ref=e267]
+            - paragraph [ref=e268]: The list of references should only include works that are cited in the text and that have been published or accepted for publication. Personal communications and unpublished works should only be mentioned in the text.
+            - paragraph [ref=e269]: The entries in the list should be numbered consecutively.
+            - paragraph [ref=e270]: If available, please always include DOIs as full DOI links in your reference list (e.g. “https://doi.org/abc”).
+            - list [ref=e271]:
+              - listitem [ref=e272]:
+                - text: Journal article
+                - paragraph [ref=e273]: "Hamburger, C.: Quasimonotonicity, regularity and duality for nonlinear systems of partial differential equations. Ann. Mat. Pura Appl. 169, 321–354 (1995)"
+              - listitem [ref=e274]:
+                - text: Article by DOI
+                - paragraph [ref=e275]: "Sajti, C.L., Georgio, S., Khodorkovsky, V., Marine, W.: New nanohybrid materials for biophotonics. Appl. Phys. A (2007). https://doi.org/10.1007/s00339-007-4137-z"
+              - listitem [ref=e276]:
+                - text: Book
+                - paragraph [ref=e277]: "Geddes, K.O., Czapor, S.R., Labahn, G.: Algorithms for Computer Algebra. Kluwer, Boston (1992)"
+              - listitem [ref=e278]:
+                - text: Book chapter
+                - paragraph [ref=e279]: "Broy, M.: Software engineering — from auxiliary to key technologies. In: Broy, M., Denert, E. (eds.) Software Pioneers, pp. 10–13. Springer, Heidelberg (2002)"
+              - listitem [ref=e280]:
+                - text: Online document
+                - paragraph [ref=e281]: "Cartwright, J.: Big stars have weather too. IOP Publishing PhysicsWeb. http://physicsweb.org/articles/news/11/6/16/1 (2007). Accessed 26 June 2007"
+            - paragraph [ref=e282]: Always use the standard abbreviation of a journal’s name according to the ISSN List of Title Word Abbreviations, see
+            - paragraph [ref=e283]:
+              - link "ISSN.org LTWA" [ref=e284] [cursor=pointer]:
+                - /url: http://www.issn.org/services/online-services/access-to-the-ltwa/
+            - paragraph [ref=e285]: If you are unsure, please use the full journal title.
+            - link "Back to top" [ref=e288] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e291]:
+            - heading "Tables" [level=3] [ref=e292]
+            - list [ref=e293]:
+              - listitem [ref=e294]: All tables are to be numbered using Arabic numerals.
+              - listitem [ref=e295]: Tables should always be cited in text in consecutive numerical order.
+              - listitem [ref=e296]: For each table, please supply a table caption (title) explaining the components of the table.
+              - listitem [ref=e297]: Identify any previously published material by giving the original source in the form of a reference at the end of the table caption.
+              - listitem [ref=e298]: Footnotes to tables should be indicated by superscript lower-case letters (or asterisks for significance values and other statistical data) and included beneath the table body.
+            - link "Back to top" [ref=e301] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e304]:
+            - heading "Artwork and Illustrations Guidelines" [level=3] [ref=e305]
+            - heading "Electronic Figure Submission" [level=4] [ref=e306]
+            - list [ref=e307]:
+              - listitem [ref=e308]: Supply all figures electronically.
+              - listitem [ref=e309]: Indicate what graphics program was used to create the artwork.
+              - listitem [ref=e310]: For vector graphics, the preferred format is EPS; for halftones, please use TIFF format. MSOffice files are also acceptable.
+              - listitem [ref=e311]: Vector graphics containing fonts must have the fonts embedded in the files.
+              - listitem [ref=e312]: Name your figure files with "Fig" and the figure number, e.g., Fig1.eps.
+            - heading "Line Art" [level=4] [ref=e313]
+            - list [ref=e314]:
+              - listitem [ref=e315]: "Definition: Black and white graphic with no shading."
+              - listitem [ref=e316]: Do not use faint lines and/or lettering and check that all lines and lettering within the figures are legible at final size.
+              - listitem [ref=e317]: All lines should be at least 0.1 mm (0.3 pt) wide.
+              - listitem [ref=e318]: Scanned line drawings and line drawings in bitmap format should have a minimum resolution of 1200 dpi.
+              - listitem [ref=e319]: Vector graphics containing fonts must have the fonts embedded in the files.
+            - heading "Halftone Art" [level=4] [ref=e320]
+            - list [ref=e321]:
+              - listitem [ref=e322]: "Definition: Photographs, drawings, or paintings with fine shading, etc."
+              - listitem [ref=e323]: If any magnification is used in the photographs, indicate this by using scale bars within the figures themselves.
+              - listitem [ref=e324]: Halftones should have a minimum resolution of 300 dpi.
+            - heading "Combination Art" [level=4] [ref=e325]
+            - list [ref=e326]:
+              - listitem [ref=e327]: "Definition: a combination of halftone and line art, e.g., halftones containing line drawing, extensive lettering, color diagrams, etc."
+              - listitem [ref=e328]: Combination artwork should have a minimum resolution of 600 dpi.
+            - heading "Color Art" [level=4] [ref=e329]
+            - list [ref=e330]:
+              - listitem [ref=e331]: Color art is free of charge for online publication.
+              - listitem [ref=e332]: If black and white will be shown in the print version, make sure that the main information will still be visible. Many colors are not distinguishable from one another when converted to black and white. A simple way to check this is to make a xerographic copy to see if the necessary distinctions between the different colors are still apparent.
+              - listitem [ref=e333]: If the figures will be printed in black and white, do not refer to color in the captions.
+              - listitem [ref=e334]: Color illustrations should be submitted as RGB (8 bits per channel).
+            - heading "Figure Lettering" [level=4] [ref=e335]
+            - list [ref=e336]:
+              - listitem [ref=e337]: To add lettering, it is best to use Helvetica or Arial (sans serif fonts).
+              - listitem [ref=e338]: Keep lettering consistently sized throughout your final-sized artwork, usually about 2–3 mm (8–12 pt).
+              - listitem [ref=e339]: Variance of type size within an illustration should be minimal, e.g., do not use 8-pt type on an axis and 20-pt type for the axis label.
+              - listitem [ref=e340]: Avoid effects such as shading, outline letters, etc.
+              - listitem [ref=e341]: Do not include titles or captions within your illustrations.
+            - heading "Figure Numbering" [level=4] [ref=e342]
+            - list [ref=e343]:
+              - listitem [ref=e344]: All figures are to be numbered using Arabic numerals.
+              - listitem [ref=e345]: Figures should always be cited in text in consecutive numerical order.
+              - listitem [ref=e346]: Figure parts should be denoted by lowercase letters (a, b, c, etc.).
+              - listitem [ref=e347]: If an appendix appears in your article and it contains one or more figures, continue the consecutive numbering of the main text. Do not number the appendix figures,"A1, A2, A3, etc." Figures in online appendices [Supplementary Information (SI)] should, however, be numbered separately.
+            - heading "Figure Captions" [level=4] [ref=e348]
+            - list [ref=e349]:
+              - listitem [ref=e350]: Each figure should have a concise caption describing accurately what the figure depicts. Include the captions in the text file of the manuscript, not in the figure file.
+              - listitem [ref=e351]: Figure captions begin with the term Fig. in bold type, followed by the figure number, also in bold type.
+              - listitem [ref=e352]: No punctuation is to be included after the number, nor is any punctuation to be placed at the end of the caption.
+              - listitem [ref=e353]: Identify all elements found in the figure in the figure caption; and use boxes, circles, etc., as coordinate points in graphs.
+              - listitem [ref=e354]: Identify previously published material by giving the original source in the form of a reference citation at the end of the figure caption.
+            - heading "Figure Placement and Size" [level=4] [ref=e355]
+            - list [ref=e356]:
+              - listitem [ref=e357]: Figures should be submitted within the body of the text. Only if the file size of the manuscript causes problems in uploading it, the large figures should be submitted separately from the text.
+              - listitem [ref=e358]: When preparing your figures, size figures to fit in the column width.
+              - listitem [ref=e359]: For large-sized journals the figures should be 84 mm (for double-column text areas), or 174 mm (for single-column text areas) wide and not higher than 234 mm.
+              - listitem [ref=e360]: For small-sized journals, the figures should be 119 mm wide and not higher than 195 mm.
+            - heading "Permissions" [level=4] [ref=e361]
+            - paragraph [ref=e362]: If you include figures that have already been published elsewhere, you must obtain permission from the copyright owner(s) for both the print and online format. Please be aware that some publishers do not grant electronic rights for free and that Springer will not be able to refund any costs that may have occurred to receive these permissions. In such cases, material from other sources should be used.
+            - heading "Accessibility" [level=4] [ref=e363]
+            - paragraph [ref=e364]: In order to give people of all abilities and disabilities access to the content of your figures, please make sure that
+            - list [ref=e365]:
+              - listitem [ref=e366]: All figures have descriptive captions (blind users could then use a text-to-speech software or a text-to-Braille hardware)
+              - listitem [ref=e367]: Patterns are used instead of or in addition to colors for conveying information (colorblind users would then be able to distinguish the visual elements)
+              - listitem [ref=e368]: Any figure lettering has a contrast ratio of at least 4.5:1
+            - heading "Generative AI Images" [level=4] [ref=e369]
+            - paragraph [ref=e370]:
+              - text: Please check
+              - link "Springer’s policy on generative AI images" [ref=e371] [cursor=pointer]:
+                - /url: https://www.springer.com/us/editorial-policies/artificial-intelligence--ai-/25428500
+              - text: and make sure your work adheres to the principles described therein.
+            - link "Back to top" [ref=e374] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e377]:
+            - heading "Supplementary Information (SI)" [level=3] [ref=e378]
+            - paragraph [ref=e379]: Springer accepts electronic multimedia files (animations, movies, audio, etc.) and other supplementary files to be published online along with an article or a book chapter. This feature can add dimension to the author's article, as certain information cannot be printed or is more convenient in electronic form.
+            - paragraph [ref=e380]: Before submitting research datasets as Supplementary Information, authors should read the journal’s Research data policy. We encourage research data to be archived in data repositories wherever possible.
+            - heading "Submission" [level=4] [ref=e381]
+            - list [ref=e382]:
+              - listitem [ref=e383]: Supply all supplementary material in standard file formats.
+              - listitem [ref=e384]: "Please include in each file the following information: article title, journal name, author names; affiliation and e-mail address of the corresponding author."
+              - listitem [ref=e385]: To accommodate user downloads, please keep in mind that larger-sized files may require very long download times and that some users may experience other problems during downloading.
+            - heading "Audio, Video, and Animations" [level=4] [ref=e386]
+            - list [ref=e387]:
+              - listitem [ref=e388]: "Aspect ratio: 16:9 or 4:3"
+              - listitem [ref=e389]: "Maximum file size: 2 GB"
+              - listitem [ref=e390]: "Minimum video duration: 1 sec"
+              - listitem [ref=e391]: "Supported file formats: avi, wmv, mp4, mov, m2p, mp2, mpg, mpeg, flv, mxf, mts, m4v, 3gp"
+            - heading "Text and Presentations" [level=4] [ref=e392]
+            - list [ref=e393]:
+              - listitem [ref=e394]: Submit your material in PDF format; .doc or .ppt files are not suitable for long-term viability.
+              - listitem [ref=e395]: A collection of figures may also be combined in a PDF file.
+            - heading "Spreadsheets" [level=4] [ref=e396]
+            - list [ref=e397]:
+              - listitem [ref=e398]: Spreadsheets should be submitted as .csv or .xlsx files (MS Excel).
+            - heading "Specialized Formats" [level=4] [ref=e399]
+            - list [ref=e400]:
+              - listitem [ref=e401]: Specialized format such as .pdb (chemical), .wrl (VRML), .nb (Mathematica notebook), and .tex can also be supplied.
+            - heading "Collecting Multiple Files" [level=4] [ref=e402]
+            - list [ref=e403]:
+              - listitem [ref=e404]: It is possible to collect multiple files in a .zip or .gz file.
+            - heading "Numbering" [level=4] [ref=e405]
+            - list [ref=e406]:
+              - listitem [ref=e407]: If supplying any supplementary material, the text must make specific mention of the material as a citation, similar to that of figures and tables.
+              - listitem [ref=e408]: Refer to the supplementary files as “Online Resource”, e.g., "... as shown in the animation (Online Resource 3)", “... additional data are given in Online Resource 4”.
+              - listitem [ref=e409]: Name the files consecutively, e.g. “ESM_3.mpg”, “ESM_4.pdf”.
+            - heading "Captions" [level=4] [ref=e410]
+            - list [ref=e411]:
+              - listitem [ref=e412]: For each supplementary material, please supply a concise caption describing the content of the file.
+            - heading "Processing of supplementary files" [level=4] [ref=e413]
+            - list [ref=e414]:
+              - listitem [ref=e415]: Supplementary Information (SI) will be published as received from the author without any conversion, editing, or reformatting.
+            - heading "Accessibility" [level=4] [ref=e416]
+            - paragraph [ref=e417]: In order to give people of all abilities and disabilities access to the content of your supplementary files, please make sure that
+            - list [ref=e418]:
+              - listitem [ref=e419]: The manuscript contains a descriptive caption for each supplementary material
+              - listitem [ref=e420]: Video files do not contain anything that flashes more than three times per second (so that users prone to seizures caused by such effects are not put at risk)
+            - heading "Generative AI Images" [level=4] [ref=e421]
+            - paragraph [ref=e422]:
+              - text: Please check
+              - link "Springer’s policy on generative AI images" [ref=e423] [cursor=pointer]:
+                - /url: https://www.springer.com/us/editorial-policies/artificial-intelligence--ai-/25428500
+              - text: and make sure your work adheres to the principles described therein.
+            - link "Back to top" [ref=e426] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e429]:
+            - heading "Ethical Responsibilities of Authors" [level=3] [ref=e430]
+            - paragraph [ref=e431]:
+              - text: This journal is committed to upholding the integrity of the scientific record. As a member of the Committee on Publication Ethics (
+              - link "COPE" [ref=e432] [cursor=pointer]:
+                - /url: https://publicationethics.org/about/our-organisation
+              - text: ) the journal will follow the
+              - link "COPE" [ref=e433] [cursor=pointer]:
+                - /url: https://publicationethics.org/about/our-organisation
+              - text: guidelines on how to deal with potential acts of misconduct.
+            - paragraph [ref=e434]: "Authors should refrain from misrepresenting research results which could damage the trust in the journal, the professionalism of scientific authorship, and ultimately the entire scientific endeavour. Maintaining integrity of the research and its presentation is helped by following the rules of good scientific practice, which include*:"
+            - list [ref=e435]:
+              - paragraph
+              - listitem [ref=e436]: The manuscript should not be submitted to more than one journal for simultaneous consideration.
+              - paragraph
+              - listitem [ref=e437]: The submitted work should be original and should not have been published elsewhere in any form or language (partially or in full), unless the new work concerns an expansion of previous work. (Please provide transparency on the re-use of material to avoid the concerns about text-recycling (‘self-plagiarism’).
+              - paragraph
+              - listitem [ref=e438]: A single study should not be split up into several parts to increase the quantity of submissions and submitted to various journals or to one journal over time (i.e. ‘salami-slicing/publishing’).
+              - paragraph
+              - listitem [ref=e439]: "Concurrent or secondary publication is sometimes justifiable, provided certain conditions are met. Examples include: translations or a manuscript that is intended for a different group of readers."
+              - paragraph
+              - listitem [ref=e440]: Results should be presented clearly, honestly, and without fabrication, falsification or inappropriate data manipulation (including image based manipulation). Authors should adhere to discipline-specific rules for acquiring, selecting and processing data.
+              - paragraph
+              - listitem [ref=e441]: No data, text, or theories by others are presented as if they were the author’s own (‘plagiarism’). Proper acknowledgements to other works must be given (this includes material that is closely copied (near verbatim), summarized and/or paraphrased), quotation marks (to indicate words taken from another source) are used for verbatim copying of material, and permissions secured for material that is copyrighted.
+            - paragraph [ref=e442]:
+              - strong [ref=e443]: "Important note: the journal may use software to screen for plagiarism."
+            - paragraph
+            - list [ref=e444]:
+              - listitem [ref=e445]: Authors should make sure they have permissions for the use of software, questionnaires/(web) surveys and scales in their studies (if appropriate).
+              - paragraph
+              - listitem [ref=e446]: Research articles and non-research articles (e.g. Opinion, Review, and Commentary articles) must cite appropriate and relevant literature in support of the claims made. Excessive and inappropriate self-citation or coordinated efforts among several authors to collectively self-cite is strongly discouraged.
+              - paragraph
+              - listitem [ref=e447]: Authors should avoid untrue statements about an entity (who can be an individual person or a company) or descriptions of their behavior or actions that could potentially be seen as personal attacks or allegations about that person.
+              - paragraph
+              - listitem [ref=e448]: Research that may be misapplied to pose a threat to public health or national security should be clearly identified in the manuscript (e.g. dual use of research). Examples include creation of harmful consequences of biological agents or toxins, disruption of immunity of vaccines, unusual hazards in the use of chemicals, weaponization of research/technology (amongst others).
+              - paragraph
+              - listitem [ref=e449]: Authors are strongly advised to ensure the author group, the Corresponding Author, and the order of authors are all correct at submission. Adding and/or deleting authors during the revision stages is generally not permitted, but in some cases may be warranted. Reasons for changes in authorship should be explained in detail. Please note that changes to authorship cannot be made after acceptance of a manuscript.
+            - paragraph [ref=e450]: "*All of the above are guidelines and authors need to make sure to respect third parties rights such as copyright and/or moral rights."
+            - paragraph [ref=e451]: Upon request authors should be prepared to send relevant documentation or data in order to verify the validity of the results presented. This could be in the form of raw data, samples, records, etc. Sensitive information in the form of confidential or proprietary data is excluded.
+            - paragraph [ref=e452]:
+              - text: If there is suspicion of misbehavior or alleged fraud the Journal and/or Publisher will carry out an investigation following
+              - link "COPE" [ref=e453] [cursor=pointer]:
+                - /url: https://publicationethics.org/about/our-organisation
+              - text: "guidelines. If, after investigation, there are valid concerns, the author(s) concerned will be contacted under their given e-mail address and given an opportunity to address the issue. Depending on the situation, this may result in the Journal’s and/or Publisher’s implementation of the following measures, including, but not limited to:"
+            - list [ref=e454]:
+              - paragraph
+              - listitem [ref=e455]: If the manuscript is still under consideration, it may be rejected and returned to the author.
+              - paragraph
+              - listitem [ref=e456]:
+                - text: "If the article has already been published online, depending on the nature and severity of the infraction:"
+                - paragraph [ref=e457]: "- an erratum/correction may be placed with the article"
+                - paragraph [ref=e458]: "- an expression of concern may be placed with the article"
+                - paragraph [ref=e459]: "- or in severe cases retraction of the article may occur."
+            - paragraph [ref=e460]:
+              - text: The reason will be given in the published erratum/correction, expression of concern or retraction note. Please note that retraction means that the article is
+              - strong [ref=e461]: maintained on the platform
+              - text: ", watermarked “retracted” and the explanation for the retraction is provided in a note linked to the watermarked article."
+            - list [ref=e462]:
+              - paragraph
+              - listitem [ref=e463]: The author’s institution may be informed
+              - paragraph
+              - listitem [ref=e464]: A notice of suspected transgression of ethical standards in the peer review system may be included as part of the author’s and article’s bibliographic record.
+            - heading "Fundamental errors" [level=4] [ref=e465]
+            - paragraph [ref=e466]: Authors have an obligation to correct mistakes once they discover a significant error or inaccuracy in their published article. The author(s) is/are requested to contact the journal and explain in what sense the error is impacting the article. A decision on how to correct the literature will depend on the nature of the error. This may be a correction or retraction. The retraction note should provide transparency which parts of the article are impacted by the error.
+            - heading "Suggesting / excluding reviewers" [level=4] [ref=e467]
+            - paragraph [ref=e468]: Authors are welcome to suggest suitable reviewers and/or request the exclusion of certain individuals when they submit their manuscripts. When suggesting reviewers, authors should make sure they are totally independent and not connected to the work in any way. It is strongly recommended to suggest a mix of reviewers from different countries and different institutions. When suggesting reviewers, the Corresponding Author must provide an institutional email address for each suggested reviewer, or, if this is not possible to include other means of verifying the identity such as a link to a personal homepage, a link to the publication record or a researcher or author ID in the submission letter. Please note that the Journal may not use the suggestions, but suggestions are appreciated and may help facilitate the peer review process.
+            - link "Back to top" [ref=e471] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e474]:
+            - heading "Competing Interests" [level=3] [ref=e475]
+            - paragraph [ref=e476]:
+              - strong [ref=e477]: Authors
+              - text: are requested to disclose interests that are directly or indirectly related to the work submitted for publication. Interests within the last 3 years of beginning the work (conducting the research and preparing the work for submission) should be reported. Interests outside the 3-year time frame must be disclosed if they could reasonably be perceived as influencing the submitted work. Disclosure of interests provides a complete and transparent process and helps readers form their own judgments of potential bias. This is not meant to imply that a financial relationship with an organization that sponsored the research or compensation received for consultancy work is inappropriate.
+            - paragraph [ref=e478]:
+              - strong [ref=e479]: Editorial Board Members and Editors
+              - text: are required to declare any competing interests and may be excluded from the peer review process if a competing interest exists. In addition, they should exclude themselves from handling manuscripts in cases where there is a competing interest. This may include – but is not limited to – having previously published with one or more of the authors, and sharing the same institution as one or more of the authors. Where an Editor or Editorial Board Member is on the author list we recommend they declare this in the competing interests section on the submitted manuscript. If they are an author or have any other competing interest regarding a specific manuscript, another Editor or member of the Editorial Board will be assigned to assume responsibility for overseeing peer review. These submissions are subject to the exact same review process as any other manuscript. Editorial Board Members are welcome to submit papers to the journal. These submissions are not given any priority over other manuscripts, and Editorial Board Member status has no bearing on editorial consideration.
+            - paragraph [ref=e480]: "Interests that should be considered and disclosed but are not limited to the following:"
+            - paragraph [ref=e481]:
+              - strong [ref=e482]: "Funding:"
+              - text: Research grants from funding agencies (please give the research funder and the grant number) and/or research support (including salaries, equipment, supplies, reimbursement for attending symposia, and other expenses) by organizations that may gain or lose financially through publication of this manuscript.
+            - paragraph [ref=e483]:
+              - strong [ref=e484]: "Employment:"
+              - text: Recent (while engaged in the research project), present or anticipated employment by any organization that may gain or lose financially through publication of this manuscript. This includes multiple affiliations (if applicable).
+            - paragraph [ref=e485]:
+              - strong [ref=e486]: "Financial interests:"
+              - text: Stocks or shares in companies (including holdings of spouse and/or children) that may gain or lose financially through publication of this manuscript; consultation fees or other forms of remuneration from organizations that may gain or lose financially; patents or patent applications whose value may be affected by publication of this manuscript.
+            - paragraph [ref=e487]: "It is difficult to specify a threshold at which a financial interest becomes significant, any such figure is necessarily arbitrary, so one possible practical guideline is the following: \"Any undeclared financial interest that could embarrass the author were it to become publicly known after the work was published.\""
+            - paragraph [ref=e488]:
+              - strong [ref=e489]: "Non-financial interests:"
+              - text: "In addition, authors are requested to disclose interests that go beyond financial interests that could impart bias on the work submitted for publication such as professional interests, personal relationships or personal beliefs (amongst others). Examples include, but are not limited to: position on editorial board, advisory board or board of directors or other type of management relationships; writing and/or consulting for educational purposes; expert witness; mentoring relations; and so forth."
+            - paragraph [ref=e490]: Primary research articles require a disclosure statement. Review articles present an expert synthesis of evidence and may be treated as an authoritative work on a subject. Review articles therefore require a disclosure statement. Other article types such as editorials, book reviews, comments (amongst others) may, dependent on their content, require a disclosure statement. If you are unclear whether your article type requires a disclosure statement, please contact the Editor-in-Chief.
+            - paragraph [ref=e491]:
+              - text: Please note that, in addition to the above requirements, funding information (given that funding is a potential competing interest (as mentioned above)) needs to be disclosed upon submission of the manuscript in the peer review system. This information will automatically be added to the Record of CrossMark, however it is
+              - strong [ref=e492]: not added
+              - text: to the manuscript itself. Under ‘summary of requirements’ (see below) funding information should be included in the ‘
+              - strong [ref=e493]: Declarations
+              - text: ’ section.
+            - heading "Summary of requirements" [level=4] [ref=e494]
+            - paragraph [ref=e495]: The above should be summarized in a statement and placed in a ‘Declarations’ section before the reference list under a heading of ‘Funding’ and/or ‘Competing interests’. Other declarations include Ethics approval, Consent, Data, Material and/or Code availability and Authors’ contribution statements.
+            - paragraph [ref=e496]: Please see the various examples of wording below and revise/customize the sample statements according to your own needs.
+            - paragraph [ref=e497]: When all authors have the same (or no) conflicts and/or funding it is sufficient to use one blanket statement.
+            - paragraph [ref=e498]:
+              - strong [ref=e499]: "Examples of statements to be used when funding has been received:"
+            - list [ref=e500]:
+              - listitem [ref=e501]: Partial financial support was received from [...]
+              - listitem [ref=e502]: The research leading to these results received funding from […] under Grant Agreement No[…].
+              - listitem [ref=e503]: This study was funded by […]
+              - listitem [ref=e504]: This work was supported by […] (Grant numbers […] and […]
+            - paragraph [ref=e505]:
+              - strong [ref=e506]: "Examples of statements to be used when there is no funding:"
+            - list [ref=e507]:
+              - listitem [ref=e508]: The authors did not receive support from any organization for the submitted work.
+              - listitem [ref=e509]: No funding was received to assist with the preparation of this manuscript.
+              - listitem [ref=e510]: No funding was received for conducting this study.
+              - listitem [ref=e511]: No funds, grants, or other support was received.
+            - paragraph [ref=e512]:
+              - strong [ref=e513]: "Examples of statements to be used when there are interests to declare:"
+            - list [ref=e514]:
+              - listitem [ref=e515]:
+                - strong [ref=e516]: "Financial interests:"
+                - text: Author A has received research support from Company A. Author B has received a speaker honorarium from Company W and owns stock in Company X. Author C is consultant to company Y.
+                - paragraph [ref=e517]:
+                  - strong [ref=e518]: "Non-financial interests:"
+                  - text: Author C is an unpaid member of committee Z.
+              - listitem [ref=e519]:
+                - strong [ref=e520]: "Financial interests:"
+                - text: The authors declare they have no financial interests.
+                - paragraph [ref=e521]:
+                  - strong [ref=e522]: "Non-financial interests:"
+                  - text: Author A is on the board of directors of Y and receives no compensation as member of the board of directors.
+              - listitem [ref=e523]:
+                - strong [ref=e524]: "Financial interests:"
+                - text: Author A received a speaking fee from Y for Z. Author B receives a salary from association X. X where s/he is the Executive Director.
+                - paragraph [ref=e525]:
+                  - strong [ref=e526]: "Non-financial interests:"
+                  - text: none.
+              - listitem [ref=e527]:
+                - strong [ref=e528]: "Financial interests:"
+                - text: Author A and B declare they have no financial interests. Author C has received speaker and consultant honoraria from Company M and Company N. Dr. C has received speaker honorarium and research funding from Company M and Company O. Author D has received travel support from Company O.
+                - paragraph [ref=e529]:
+                  - strong [ref=e530]: "Non-financial interests:"
+                  - text: Author D has served on advisory boards for Company M, Company N and Company O.
+            - paragraph [ref=e531]:
+              - strong [ref=e532]: "Examples of statements to be used when authors have nothing to declare:"
+            - list [ref=e533]:
+              - listitem [ref=e534]: The authors have no relevant financial or non-financial interests to disclose.
+              - listitem [ref=e535]: The authors have no competing interests to declare that are relevant to the content of this article.
+              - listitem [ref=e536]: All authors certify that they have no affiliations with or involvement in any organization or entity with any financial interest or non-financial interest in the subject matter or materials discussed in this manuscript.
+              - listitem [ref=e537]: The authors have no financial or proprietary interests in any material discussed in this article.
+            - paragraph [ref=e538]: Authors are responsible for correctness of the statements provided in the manuscript. See also Authorship Principles. The Editor-in-Chief reserves the right to reject submissions that do not meet the guidelines described in this section.
+            - link "Back to top" [ref=e541] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e544]:
+            - heading "Authorship principles" [level=3] [ref=e545]
+            - paragraph [ref=e546]: These guidelines describe authorship principles and good authorship practices to which prospective authors should adhere to.
+            - heading "Authorship clarified" [level=4] [ref=e547]
+            - paragraph [ref=e548]:
+              - text: The Journal and Publisher assume all authors agreed with the content and that all gave explicit consent to submit and that they obtained consent from the responsible authorities at the institute/organization where the work has been carried out,
+              - strong [ref=e549]: before
+              - text: the work is submitted.
+            - paragraph [ref=e550]: "The Publisher does not prescribe the kinds of contributions that warrant authorship. It is recommended that authors adhere to the guidelines for authorship that are applicable in their specific research field. In absence of specific guidelines it is recommended to adhere to the following guidelines*:"
+            - paragraph [ref=e551]: All authors whose names appear on the submission
+            - paragraph [ref=e552]: 1) made substantial contributions to the conception or design of the work; or the acquisition, analysis, or interpretation of data; or the creation of new software used in the work;
+            - paragraph [ref=e553]: 2) drafted the work or revised it critically for important intellectual content;
+            - paragraph [ref=e554]: 3) approved the version to be published; and
+            - paragraph [ref=e555]: 4) agree to be accountable for all aspects of the work in ensuring that questions related to the accuracy or integrity of any part of the work are appropriately investigated and resolved.
+            - paragraph [ref=e556]: "* Based on/adapted from:"
+            - paragraph [ref=e557]:
+              - link "ICMJE, Defining the Role of Authors and Contributors," [ref=e558] [cursor=pointer]:
+                - /url: http://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html
+            - paragraph [ref=e559]:
+              - link "Transparency in authors’ contributions and responsibilities to promote integrity in scientific publication, McNutt at all, PNAS February 27, 2018" [ref=e560] [cursor=pointer]:
+                - /url: https://doi.org/10.1073/pnas.1715374115
+            - heading "Disclosures and declarations" [level=4] [ref=e561]
+            - paragraph [ref=e562]: All authors are requested to include information regarding sources of funding, financial or non-financial interests, study-specific approval by the appropriate ethics committee for research involving humans and/or animals, informed consent if the research involved human participants, and a statement on welfare of animals if the research involved animals (as appropriate).
+            - paragraph [ref=e563]: The decision whether such information should be included is not only dependent on the scope of the journal, but also the scope of the article. Work submitted for publication may have implications for public health or general welfare and in those cases it is the responsibility of all authors to include the appropriate disclosures and declarations.
+            - heading "Data transparency" [level=4] [ref=e564]
+            - paragraph [ref=e565]: All authors are requested to make sure that all data and materials as well as software application or custom code support their published claims and comply with field standards. Please note that journals may have individual policies on (sharing) research data in concordance with disciplinary norms and expectations.
+            - heading "Role of the Corresponding Author" [level=4] [ref=e566]
+            - paragraph [ref=e567]:
+              - strong [ref=e568]: One author
+              - text: is assigned as Corresponding Author and acts on behalf of all co-authors and ensures that questions related to the accuracy or integrity of any part of the work are appropriately addressed.
+            - paragraph [ref=e569]: "The Corresponding Author is responsible for the following requirements:"
+            - list [ref=e570]:
+              - paragraph
+              - listitem [ref=e571]: ensuring that all listed authors have approved the manuscript before submission, including the names and order of authors;
+              - paragraph
+              - listitem [ref=e572]: managing all communication between the Journal and all co-authors, before and after publication;*
+              - paragraph
+              - listitem [ref=e573]: providing transparency on re-use of material and mention any unpublished material (for example manuscripts in press) included in the manuscript in a cover letter to the Editor;
+              - paragraph
+              - listitem [ref=e574]: making sure disclosures, declarations and transparency on data statements from all authors are included in the manuscript as appropriate (see above).
+            - paragraph [ref=e575]: "* The requirement of managing all communication between the journal and all co-authors during submission and proofing may be delegated to a Contact or Submitting Author. In this case please make sure the Corresponding Author is clearly indicated in the manuscript."
+            - heading "Author contributions" [level=4] [ref=e576]
+            - paragraph [ref=e577]: In absence of specific instructions and in research fields where it is possible to describe discrete efforts, the Publisher recommends authors to include contribution statements in the work that specifies the contribution of every author in order to promote transparency. These contributions should be listed at the separate title page.
+            - paragraph [ref=e578]:
+              - strong [ref=e579]: "Examples of such statement(s) are shown below:"
+            - paragraph [ref=e580]: "• Free text:"
+            - paragraph [ref=e581]: All authors contributed to the study conception and design. Material preparation, data collection and analysis were performed by [full name], [full name] and [full name]. The first draft of the manuscript was written by [full name] and all authors commented on previous versions of the manuscript. All authors read and approved the final manuscript.
+            - paragraph [ref=e582]:
+              - 'link "Example: CRediT taxonomy:" [ref=e583] [cursor=pointer]':
+                - /url: http://credit.niso.org
+            - paragraph [ref=e584]: "• Conceptualization: [full name], …; Methodology: [full name], …; Formal analysis and investigation: [full name], …; Writing - original draft preparation: [full name, …]; Writing - review and editing: [full name], …; Funding acquisition: [full name], …; Resources: [full name], …; Supervision: [full name],…."
+            - paragraph [ref=e585]:
+              - text: For
+              - strong [ref=e586]: review articles
+              - text: where discrete statements are less applicable a statement should be included who had the idea for the article, who performed the literature search and data analysis, and who drafted and/or critically revised the work.
+            - paragraph [ref=e587]:
+              - text: For articles that are based primarily on the
+              - strong [ref=e588]: student’s dissertation or thesis
+              - text: ", it is recommended that the student is usually listed as principal author:"
+            - paragraph [ref=e589]:
+              - link "A Graduate Student’s Guide to Determining Authorship Credit and Authorship Order, APA Science Student Council 2006" [ref=e590] [cursor=pointer]:
+                - /url: https://psychology.nd.edu/assets/198758/ContractWorksheet.pdf
+            - heading "Affiliation" [level=4] [ref=e591]
+            - paragraph [ref=e592]: The primary affiliation for each author should be the institution where the majority of their work was done. If an author has subsequently moved, the current address may additionally be stated. Addresses will not be updated or changed after publication of the article.
+            - heading "Changes to authorship" [level=4] [ref=e593]
+            - paragraph [ref=e594]:
+              - text: Authors are strongly advised to ensure the correct author group, the Corresponding Author, and the order of authors at submission. Changes of authorship by adding or deleting authors, and/or changes in Corresponding Author, and/or changes in the sequence of authors are
+              - strong [ref=e595]: not
+              - text: accepted
+              - strong [ref=e596]: after acceptance
+              - text: of a manuscript.
+            - list [ref=e597]:
+              - paragraph
+              - listitem [ref=e598]:
+                - strong [ref=e599]: Please note that author names will be published exactly as they appear on the accepted submission!
+            - paragraph [ref=e600]: Please make sure that the names of all authors are present and correctly spelled, and that addresses and affiliations are current.
+            - paragraph [ref=e601]: Adding and/or deleting authors at revision stage are generally not permitted, but in some cases it may be warranted. Reasons for these changes in authorship should be explained. Approval of the change during revision is at the discretion of the Editor-in-Chief. Please note that journals may have individual policies on adding and/or deleting authors during revision stage.
+            - heading "Author identification" [level=4] [ref=e602]
+            - paragraph [ref=e603]:
+              - text: Authors are recommended to use their
+              - link "ORCID" [ref=e604] [cursor=pointer]:
+                - /url: https://orcid.org/
+              - text: ID when submitting an article for consideration or acquire an
+              - link "ORCID" [ref=e605] [cursor=pointer]:
+                - /url: https://orcid.org/
+              - text: ID via the submission process.
+            - heading "Deceased or incapacitated authors" [level=4] [ref=e606]
+            - paragraph [ref=e607]: For cases in which a co-author dies or is incapacitated during the writing, submission, or peer-review process, and the co-authors feel it is appropriate to include the author, co-authors should obtain approval from a (legal) representative which could be a direct relative.
+            - heading "Authorship issues or disputes" [level=4] [ref=e608]
+            - paragraph [ref=e609]: In the case of an authorship dispute during peer review or after acceptance and publication, the Journal will not be in a position to investigate or adjudicate. Authors will be asked to resolve the dispute themselves. If they are unable the Journal reserves the right to withdraw a manuscript from the editorial process or in case of a published paper raise the issue with the authors’ institution(s) and abide by its guidelines.
+            - heading "Confidentiality" [level=4] [ref=e610]
+            - paragraph [ref=e611]: Authors should treat all communication with the Journal as confidential which includes correspondence with direct representatives from the Journal such as Editors-in-Chief and/or Handling Editors and reviewers’ reports unless explicit consent has been received to share information.
+            - link "Back to top" [ref=e614] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e617]:
+            - heading "After acceptance" [level=3] [ref=e618]
+            - paragraph [ref=e619]: Upon acceptance, your article will be exported to Production to undergo typesetting. Shortly after this you will receive two e-mails. One contains a request to confirm your affiliation, choose the publishing model for your article, as well as to arrange rights and payment of any associated publication cost. A second e-mail containing a link to your article’s proofs will be sent once typesetting is completed.
+            - heading "Article publishing agreement" [level=4] [ref=e620]
+            - paragraph [ref=e621]: Depending on the ownership of the journal and its policies, you will either grant the Publisher an exclusive licence to publish the article or will be asked to transfer copyright of the article to the Publisher.
+            - heading "Offprints" [level=4] [ref=e622]
+            - paragraph [ref=e623]: Offprints can be ordered by the corresponding author.
+            - heading "Color illustrations" [level=4] [ref=e624]
+            - paragraph [ref=e625]: Online publication of color illustrations is free of charge. For color in the print version, authors will be expected to make a contribution towards the extra costs.
+            - heading "Proof reading" [level=4] [ref=e626]
+            - paragraph [ref=e627]: The purpose of the proof is to check for typesetting or conversion errors and the completeness and accuracy of the text, tables and figures. Substantial changes in content, e.g., new results, corrected values, title and authorship, are not allowed without the approval of the Editor.
+            - paragraph [ref=e628]: After online publication, further changes can only be made in the form of an Erratum, which will be hyperlinked to the article.
+            - heading "Online First" [level=4] [ref=e629]
+            - paragraph [ref=e630]: The article will be published online after receipt of the corrected proofs. This is the official first publication citable with the DOI. After release of the printed version, the paper can also be cited by issue and page numbers.
+            - link "Back to top" [ref=e633] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e636]:
+            - heading "Open Choice" [level=3] [ref=e637]
+            - paragraph [ref=e638]: Open Choice allows you to publish open access in more than 1850 Springer Nature journals, making your research more visible and accessible immediately on publication.
+            - paragraph [ref=e639]:
+              - text: Article processing charges (APCs) vary by journal –
+              - link "view the full list" [ref=e640] [cursor=pointer]:
+                - /url: https://www.springernature.com/de/open-research/journals-books/journals
+            - paragraph [ref=e641]: "Benefits:"
+            - list [ref=e642]:
+              - paragraph
+              - listitem [ref=e643]: "Increased researcher engagement: Open Choice enables access by anyone with an internet connection, immediately on publication."
+              - paragraph
+              - listitem [ref=e644]: "Higher visibility and impact: In Springer hybrid journals, OA articles are accessed 4 times more often on average, and cited 1.7 more times on average*."
+              - paragraph
+              - listitem [ref=e645]: "Easy compliance with funder and institutional mandates: Many funders require open access publishing, and some take compliance into account when assessing future grant applications."
+            - paragraph [ref=e646]: It is easy to find funding to support open access – please see our funding and support pages for more information.
+            - paragraph [ref=e647]: "*) Within the first three years of publication. Springer Nature hybrid journal OA impact analysis, 2018."
+            - paragraph [ref=e648]:
+              - link "Open Choice" [ref=e649] [cursor=pointer]:
+                - /url: https://www.springer.com/gp/open-access/springer-open-choice
+            - paragraph [ref=e650]:
+              - link "Funding and Support pages" [ref=e651] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/open-science/funding/articles
+            - heading "Copyright" [level=4] [ref=e652]
+            - paragraph [ref=e653]:
+              - text: Open Choice articles do not require transfer of copyright as the copyright remains with the author. In opting for open access, the author(s) agree to publish the article under a Creative Commons license. Details of the OA licences offered to authors can be found on the individual journal website, in the journal's
+              - strong [ref=e654]: How to publish with us
+              - text: guide.
+            - link "Back to top" [ref=e657] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e660]:
+            - heading "Research Data Policy and Data Availability Statements" [level=3] [ref=e661]
+            - paragraph [ref=e662]:
+              - text: This journal follows Springer Nature
+              - link "research data policy" [ref=e663] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data-policy
+              - text: . Sharing of all relevant research data is strongly encouraged and authors must add a Data Availability Statement to original research articles.
+            - paragraph [ref=e664]: Research data includes a wide range of types, including spreadsheets, images, textual extracts, archival documents, video or audio, interview notes or any specialist formats generated during research.
+            - heading "Data availability statements" [level=4] [ref=e665]
+            - paragraph [ref=e666]:
+              - text: All original research must include a data availability statement. This statement should explain how to access data supporting the results and analysis in the article, including links/citations to publicly archived datasets analysed or generated during the study. Please see our full policy
+              - link "here" [ref=e667] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data-policy
+              - text: .
+            - paragraph [ref=e668]:
+              - text: If it is not possible to share research data publicly, for instance when individual privacy could be compromised, this statement should describe how data can be accessed and any conditions for reuse. Participant consent should be obtained and documented prior to data collection. See our
+              - link "guidance on sensitive data" [ref=e669] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data-policy/sensitive-data
+              - text: for more information.
+            - paragraph [ref=e670]: When creating a data availability statement, authors are encouraged to consider the minimal dataset that would be necessary to interpret, replicate and build upon the findings reported in the article.
+            - paragraph [ref=e671]: "Further guidance on writing a data availability statement, including examples, is available at:"
+            - paragraph [ref=e672]:
+              - link "Data availability statements" [ref=e673] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data-policy/data-availability-statements
+            - heading "Data repositories" [level=4] [ref=e674]
+            - paragraph [ref=e675]: Authors are strongly encouraged to deposit their supporting data in a publicly available repository. Sharing your data in a repository promotes the integrity, discovery and reuse of your research, making it easier for the research community to build on and credit your work.
+            - paragraph [ref=e676]:
+              - text: See our
+              - link "data repository guidance" [ref=e677] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data-policy/recommended-repositories
+              - text: for information on finding a suitable repository.
+            - paragraph [ref=e678]: We recommend the use of discipline-specific repositories where available. For a number of data types, submission to specific public repositories is mandatory.
+            - paragraph [ref=e679]:
+              - text: See our
+              - link "list of mandated data types" [ref=e680] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data-policy/repositories-mandates/19540364
+              - text: .
+            - paragraph [ref=e681]: The journal encourages making research data available under open licences that permit reuse. The journal does not enforce use of particular licences in third party repositories. You should ensure you have necessary rights to share any data that you deposit in a repository.
+            - heading "Data citation" [level=4] [ref=e682]
+            - paragraph [ref=e683]:
+              - text: The journal recommends that authors cite any publicly available data on which the conclusions of the paper rely. This includes data the authors are sharing alongside their publication and any secondary data the authors have reused. Data citations should include a persistent identifier (such as a DOI), should be included in the reference list using the minimum information recommended by
+              - link "DataCite" [ref=e684] [cursor=pointer]:
+                - /url: https://datacite.org/cite-your-data.html
+              - text: (Dataset Creator, Dataset Title, Publisher [repository], Publication Year, Identifier [e.g. DOI, Handle, Accession or ARK]) and follow journal style.
+            - paragraph [ref=e685]:
+              - text: See our
+              - link "further guidance" [ref=e686] [cursor=pointer]:
+                - /url: https://communities.springernature.com/posts/the-basics-of-data-citation
+              - text: on citing datasets.
+            - heading "Research data and peer review" [level=4] [ref=e687]
+            - paragraph [ref=e688]:
+              - text: If the journal that you are submitting to uses double-anonymous peer review and you are providing reviewers with access to your data (for example via a repository link, supplementary information or data on request), it is strongly suggested that the authorship in the data is also anonymised. There are
+              - link "data repositories that can assist with this" [ref=e689] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data-policy/data-policy-faqs
+              - text: and/or will create a link to mask the authorship of your data.
+            - heading "Support with research data policy" [level=4] [ref=e690]
+            - paragraph [ref=e691]:
+              - text: Authors who need help understanding our data sharing policy, finding a suitable data repository, or organising and sharing research data can consult our
+              - link "Research Data Helpdesk" [ref=e692] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data/helpdesk
+              - text: for guidance.
+            - paragraph [ref=e693]:
+              - text: See our
+              - link "FAQ page" [ref=e694] [cursor=pointer]:
+                - /url: https://www.springernature.com/gp/authors/research-data-policy/data-policy-faqs
+              - text: for more information on Springer Nature's research data policy.
+            - link "Back to top" [ref=e697] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e700]:
+            - heading "Editing Services" [level=3] [ref=e701]
+            - heading "English" [level=4] [ref=e702]
+            - paragraph [ref=e703]: How can you help improve your manuscript for publication?
+            - paragraph [ref=e704]:
+              - text: Presenting your work in a well-structured manuscript and in well-written English gives it its best chance for editors and reviewers to understand it and evaluate it fairly. Many researchers find that getting some independent support helps them present their results in the best possible light. The experts at Springer Nature Author Services can help you with manuscript preparation—including
+              - strong [ref=e705]: English language editing, developmental comments, manuscript formatting, figure preparation, translation
+              - text: ", and more."
+            - paragraph [ref=e706]:
+              - link "Get started and save 15%" [ref=e707] [cursor=pointer]:
+                - /url: https://authorservices.springernature.com/go/sn/?utm_source=Website&utm_medium=Springer&utm_campaign=SNAS+Referrals+2022&utm_id=ref2022
+            - paragraph [ref=e708]:
+              - text: You can also use our free
+              - link "Grammar Check" [ref=e709] [cursor=pointer]:
+                - /url: https://www.aje.com/grammar-check/?utm_source=Website&utm_medium=Springer&utm_campaign=SNAS+Referrals+2022+GC&utm_id=Grammar+Check
+              - text: tool for an evaluation of your work.
+            - paragraph [ref=e710]: Please note that using these tools, or any other service, is not a requirement for publication, nor does it imply or guarantee that editors will accept the article, or even select it for peer review.
+            - heading "Chinese (中文)" [level=4] [ref=e711]
+            - paragraph [ref=e712]: 您怎么做才有助于改进您的稿件以便顺利发表？
+            - paragraph [ref=e713]:
+              - text: 如果在结构精巧的稿件中用精心组织的英语展示您的作品，就能最大限度地让编辑和审稿人理解并公正评估您的作品。许多研究人员发现，获得一些独立支持有助于他们以尽可能美好的方式展示他们的成果。Springer Nature Author Services 的专家可帮助您准备稿件，具体包括
+              - strong [ref=e714]: 润色英语表述、添加有见地的注释、为稿件排版、设计图表、翻译
+              - text: 等。
+            - paragraph [ref=e715]:
+              - link "开始使用即可节省 15% 的费用" [ref=e716] [cursor=pointer]:
+                - /url: https://authorservices.springernature.com/go/sn/?utm_source=Website&utm_medium=Springer&utm_campaign=SNAS+Referrals+2022&utm_id=ref2022
+            - paragraph [ref=e717]:
+              - text: 您还可以使用我们的
+              - link "免费语法检查工具" [ref=e718] [cursor=pointer]:
+                - /url: https://www.aje.com/grammar-check/?utm_source=Website&utm_medium=Springer&utm_campaign=SNAS+Referrals+2022+GC&utm_id=Grammar+Check
+              - text: 来评估您的作品。
+            - paragraph [ref=e719]: 请注意，使用这些工具或任何其他服务不是发表前必须满足的要求，也不暗示或保证相关文章定会被编辑接受（甚至未必会被选送同行评审）。
+            - heading "Japanese (日本語)" [level=4] [ref=e720]
+            - paragraph [ref=e721]: 発表に備えて、論文を改善するにはどうすればよいでしょうか？
+            - paragraph [ref=e722]:
+              - text: 内容が適切に組み立てられ、質の高い英語で書かれた論文を投稿すれば、編集者や査読者が論文を理解し、公正に評価するための最善の機会となります。多くの研究者は、個別のサポートを受けることで、研究結果を可能な限り最高の形で発表できると思っています。Springer Nature Author Servicesのエキスパートが、
+              - strong [ref=e723]: 英文の編集、建設的な提言、論文の書式、図の調整、翻訳
+              - text: など、論文の作成をサポートいたします。
+            - paragraph [ref=e724]:
+              - link "今なら15％割引でご利用いただけます" [ref=e725] [cursor=pointer]:
+                - /url: https://authorservices.springernature.com/go/sn/?utm_source=Website&utm_medium=Springer&utm_campaign=SNAS+Referrals+2022&utm_id=ref2022
+            - paragraph [ref=e726]:
+              - text: 原稿の評価に、無料
+              - link "の文法チェック" [ref=e727] [cursor=pointer]:
+                - /url: https://www.aje.com/grammar-check/?utm_source=Website&utm_medium=Springer&utm_campaign=SNAS+Referrals+2022+GC&utm_id=Grammar+Check
+              - text: ツールもご利用いただけます。
+            - paragraph [ref=e728]: これらのツールや他のサービスをご利用いただくことは、論文を掲載するための要件ではありません。また、編集者が論文を受理したり、査読に選定したりすることを示唆または保証するものではないことにご注意ください。
+            - heading "Korean (한국어)" [level=4] [ref=e729]
+            - paragraph [ref=e730]: 게재를 위해 원고를 개선하려면 어떻게 해야 할까요?
+            - paragraph [ref=e731]:
+              - text: 여러분의 작품을 체계적인 원고로 발표하는 것은 편집자와 심사자가 여러분의 연구를 이해하고 공정하게 평가할 수 있는 최선의 기회를 제공합니다. 많은 연구자들은 어느 정도 독립적인 지원을 받는 것이 가능한 한 최선의 방법으로 자신의 결과를 발표하는 데 도움이 된다고 합니다. Springer Nature Author Services 전문가들은
+              - strong [ref=e732]: 영어 편집, 발전적인 논평, 원고 서식 지정, 그림 준비, 번역
+              - text: 등과 같은 원고 준비를 도와드릴 수 있습니다.
+            - paragraph [ref=e733]:
+              - link "지금 시작하면 15% 할인됩니다." [ref=e734] [cursor=pointer]:
+                - /url: https://authorservices.springernature.com/go/sn/?utm_source=Website&utm_medium=Springer&utm_campaign=SNAS+Referrals+2022&utm_id=ref2022
+            - paragraph [ref=e735]:
+              - text: 또한 당사의 무료
+              - link "문법 검사" [ref=e736] [cursor=pointer]:
+                - /url: https://www.aje.com/grammar-check/?utm_source=Website&utm_medium=Springer&utm_campaign=SNAS+Referrals+2022+GC&utm_id=Grammar+Check
+              - text: 도구를 사용하여 여러분의 연구를 평가할 수 있습니다.
+            - paragraph [ref=e737]: 이러한 도구 또는 기타 서비스를 사용하는 것은 게재를 위한 필수 요구사항이 아니며, 편집자가 해당 논문을 수락하거나 피어 리뷰에 해당 논문을 선택한다는 것을 암시하거나 보장하지는 않습니다.
+            - link "Back to top" [ref=e740] [cursor=pointer]:
+              - /url: "#top"
+          - generic [ref=e743]:
+            - heading "Classification code" [level=3] [ref=e744]
+            - heading "MSC" [level=4] [ref=e745]
+            - paragraph [ref=e746]: An appropriate number of MSC codes should be provided. The Mathematics Subject Classification (MSC) is used to categorize items covered by the two reviewing databases, Mathematical Reviews and Zentralblatt MATH, see
+            - paragraph [ref=e747]:
+              - link "www.ams.org/msc" [ref=e748] [cursor=pointer]:
+                - /url: http://www.ams.org/msc/
+            - link "Back to top" [ref=e751] [cursor=pointer]:
+              - /url: "#top"
+        - generic [ref=e754]:
+          - heading "Open access publishing" [level=2] [ref=e755]
+          - generic [ref=e756]:
+            - paragraph [ref=e757]:
+              - text: To find out more about publishing your work Open Access in
+              - emphasis [ref=e758]: Qualitative Theory of Dynamical Systems
+              - text: ", including information on fees, funding and licences, visit our"
+              - link "Open access publishing page" [ref=e759] [cursor=pointer]:
+                - /url: /journal/12346/how-to-publish-with-us
+              - text: .
+            - link "Back to top" [ref=e761] [cursor=pointer]:
+              - /url: "#top"
+  - generic [ref=e764]:
+    - navigation
+    - contentinfo [ref=e765]:
+      - generic [ref=e766]:
+        - heading "Footer Navigation" [level=2] [ref=e767]
+        - navigation "Footer" [ref=e768]:
+          - generic [ref=e770]:
+            - generic [ref=e771]:
+              - heading "Discover content" [level=3] [ref=e772]
+              - list [ref=e773]:
+                - listitem [ref=e774]:
+                  - link "Journals A-Z" [ref=e775] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals/a/1
+                - listitem [ref=e776]:
+                  - link "Books A-Z" [ref=e777] [cursor=pointer]:
+                    - /url: https://link.springer.com/books/a/1
+                - listitem [ref=e778]:
+                  - link "Subjects A-Z" [ref=e779] [cursor=pointer]:
+                    - /url: https://link.springer.com/subjects
+            - generic [ref=e780]:
+              - heading "Publish with us" [level=3] [ref=e781]
+              - list [ref=e782]:
+                - listitem [ref=e783]:
+                  - link "Journal finder" [ref=e784] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals
+                - listitem [ref=e785]:
+                  - link "Publish your research" [ref=e786] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/authors
+                - listitem [ref=e787]:
+                  - link "Language editing" [ref=e788] [cursor=pointer]:
+                    - /url: https://authorservices.springernature.com/go/sn/?utm_source=SNLinkfooter&utm_medium=Web&utm_campaign=SNReferral
+                - listitem [ref=e789]:
+                  - link "Open access publishing" [ref=e790] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+            - generic [ref=e791]:
+              - heading "Products and services" [level=3] [ref=e792]
+              - list [ref=e793]:
+                - listitem [ref=e794]:
+                  - link "Our products" [ref=e795] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/products
+                - listitem [ref=e796]:
+                  - link "Librarians" [ref=e797] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/librarians
+                - listitem [ref=e798]:
+                  - link "Societies" [ref=e799] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/societies
+                - listitem [ref=e800]:
+                  - link "Partners and advertisers" [ref=e801] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/partners
+            - generic [ref=e802]:
+              - heading "Our brands" [level=3] [ref=e803]
+              - list [ref=e804]:
+                - listitem [ref=e805]:
+                  - link "Springer" [ref=e806] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/springer
+                - listitem [ref=e807]:
+                  - link "Nature Portfolio" [ref=e808] [cursor=pointer]:
+                    - /url: https://www.nature.com/
+                - listitem [ref=e809]:
+                  - link "BMC" [ref=e810] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/bmc
+                - listitem [ref=e811]:
+                  - link "Palgrave Macmillan" [ref=e812] [cursor=pointer]:
+                    - /url: /brands/palgrave
+                - listitem [ref=e813]:
+                  - link "Apress" [ref=e814] [cursor=pointer]:
+                    - /url: /brands/apress
+                - listitem [ref=e815]:
+                  - link "Discover" [ref=e816] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/discover
+          - generic [ref=e817]:
+            - heading "Corporate Navigation" [level=3] [ref=e818]
+            - list [ref=e819]:
+              - listitem [ref=e820]:
+                - button "Your privacy choices/Manage cookies" [ref=e821] [cursor=pointer]
+              - listitem [ref=e822]:
+                - link "Your US state privacy rights" [ref=e823] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/legal/ccpa
+              - listitem [ref=e824]:
+                - link "Accessibility statement" [ref=e825] [cursor=pointer]:
+                  - /url: https://link.springer.com/accessibility
+              - listitem [ref=e826]:
+                - link "Terms and conditions" [ref=e827] [cursor=pointer]:
+                  - /url: https://link.springer.com/termsandconditions
+              - listitem [ref=e828]:
+                - link "Privacy policy" [ref=e829] [cursor=pointer]:
+                  - /url: https://link.springer.com/privacystatement
+              - listitem [ref=e830]:
+                - link "Help and support" [ref=e831] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/home
+              - listitem [ref=e832]:
+                - link "Legal notice" [ref=e833] [cursor=pointer]:
+                  - /url: https://link.springer.com/legal-notice
+              - listitem [ref=e834]:
+                - link "Cancel contracts here" [ref=e835] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/solutions/articles/6000255911-subscription-cancellations
+        - generic [ref=e836]:
+          - generic [ref=e837]:
+            - paragraph [ref=e838]: 120.199.57.184
+            - paragraph [ref=e839]: China Jiliang University (3000117958) - SLCC East China eJournals Consortium 2015-2017 19709 (3991462790) - China Institute of Science & Technology acting through National Science and (3000202650) - 10846 SLCC East China Consortium (3000805169) - Springer East China Regional ejournal consortium (3902333203)
+          - link [ref=e840] [cursor=pointer]:
+            - /url: https://www.springernature.com/
+            - img "Springer Nature" [ref=e841]
+          - paragraph [ref=e842]: © 2026 Springer Nature

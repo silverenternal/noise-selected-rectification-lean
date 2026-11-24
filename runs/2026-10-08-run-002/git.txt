@@ -1,0 +1,5 @@
+Repository root: /home/hugo/codes/noise-selected-rectification-lean
+HEAD: 2825f90077feeaa2dc9e02c40b3291dd60ff588a
+Working tree: active manuscript source and this run script are untracked at execution time; no files were staged or reset.
+Script SHA-256: 41eb2f56c56fac9e3e88f5a7922b1321075801f556714159ee32087508790601
+Main manuscript SHA-256 at run start: e1ce80524860fa9e9951469c688681ffda16bfb2b3e08d986e110333bee9a7ee

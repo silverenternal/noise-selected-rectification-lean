@@ -1,0 +1,5 @@
+# Support necessity for whole-image intrinsic Gq majorants
+
+`N2SelectedOffFibreGqSupportNecessity20260927.lean` proves the actual selected inverse-COV density is strictly positive at every point of its curved chart image. Therefore, any full-image pointwise majorant `hdom` with a nonnegative coefficient forces its tangent weight to be positive at every tangent coordinate occupied by that image. If the proposed weight is supported on the selected zero-normal section, the whole chart image must land tangentially inside that section.
+
+The existing global tangent-Gaussian envelope gives a full-image majorant with a cell-dependent coefficient, but it does not identify the intrinsic physical `G_q` budget. The new theorem proves a necessary landing condition for a zero-section-supported intrinsic `G_q` weight; it does not establish that landing condition or the desired intrinsic `G_q` majorant. Focused Lean compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.

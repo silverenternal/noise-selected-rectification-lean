@@ -1,0 +1,653 @@
+% Second-stage draft. This file is deliberately independent of manuscript/en/main.tex.
+% The result is an exact theorem for one explicit model, not a class theorem.
+\section{A periodic mixed-codimension model}\label{sec:periodic-core}
+
+Let \(z=(s,y)\in\mathbb R^2\), and set
+\begin{equation}\label{eq:periodic-map}
+ F(s,y)=\bigl(y\sin(\pi s),\,y(y-1)\bigr),\qquad
+ V(s,y)=|F(s,y)|^2
+       =y^2\{\sin^2(\pi s)+(y-1)^2\}.
+\end{equation}
+The zero fibre consists of the noncompact sheet
+\(\Sigma=\mathbb R\times\{0\}\) and the isolated points
+\(p_n=(n,1)\), \(n\in\mathbb Z\). We use the standard Gaussian prior
+\(d\mu(s,y)=(2\pi)^{-1}e^{-(s^2+y^2)/2}\,ds\,dy\), the likelihood
+\(\ell_\varepsilon(z)=\exp[-V(z)/(2\varepsilon^2)]\), and the
+\emph{full} evidence and posterior
+\begin{equation}\label{eq:periodic-bayes}
+ E(\varepsilon)=\int_{\mathbb R^2}\ell_\varepsilon\,d\mu,
+ \qquad \Pi_\varepsilon(B)=E(\varepsilon)^{-1}
+     \int_B\ell_\varepsilon\,d\mu\quad(\varepsilon>0).
+\end{equation}
+The denominator is strictly positive. All event masses below refer to this
+posterior, rather than a posterior normalized within one component.
+
+Fix the following noise-independent, disjoint physical allocation:
+\begin{equation}\label{eq:explicit-atlas}
+ S=\mathbb R\times[-\tfrac12,\tfrac12],\quad
+ C_n=(n-\tfrac14,n+\tfrac14)\times(\tfrac12,\tfrac32),\quad
+ I=\bigcup_{n\in\mathbb Z}C_n,\quad
+ R=\mathbb R^2\setminus(S\cup I).
+\end{equation}
+The boundary \(y=1/2\) belongs to \(S\). These sets are the explicit physical
+atlas. They are distinct from the separately constructed canonical
+near-level selected cells; the conditional result for those cells is
+Theorem~\ref{thm:periodic-canonical-selected} below. The coordinates used in the
+Lean development are a linearly equivalent Euclidean \texttt{Plane}; its
+\texttt{pairToPlane} transport preserves Lebesgue measure and the Gaussian
+likelihood. In particular, \eqref{eq:periodic-bayes} and
+\eqref{eq:explicit-atlas} denote actual integrals and events in that model.
+
+Write
+\begin{equation}\label{eq:coefficients}
+ \begin{aligned}
+ L&=\frac1{2\pi}\int_{\mathbb R^2}
+    \exp\!\left[-\frac{s^2+u^2(1+\sin^2(\pi s))}{2}\right]ds\,du
+ \\&=\frac1{\sqrt{2\pi}}\int_{\mathbb R}
+       \frac{e^{-s^2/2}}{\sqrt{1+\sin^2(\pi s)}}\,ds,\\
+ a_n&=\frac{e^{-(n^2+1)/2}}{\pi},\qquad
+ A=\sum_{n\in\mathbb Z}a_n.
+ \end{aligned}
+\end{equation}
+Both \(L\) and \(A\) are finite and strictly positive.
+
+\begin{theorem}[Full evidence and rare isolated mass]\label{thm:periodic-two-term}
+For \eqref{eq:periodic-map}--\eqref{eq:explicit-atlas}, as
+\(\varepsilon\downarrow0\),
+\begin{equation}\label{eq:evidence-two-term}
+ \begin{aligned}
+ E(\varepsilon)&=L\varepsilon+A\varepsilon^2+o(\varepsilon^2),\\
+ \frac{\Pi_\varepsilon(I)}{\varepsilon}&\longrightarrow\frac{A}{L}>0,\\
+ \frac{\Pi_\varepsilon(C_n)}{\varepsilon}
+     &\longrightarrow\frac{a_n}{L}>0\quad(n\in\mathbb Z\text{ fixed}).
+ \end{aligned}
+\end{equation}
+Moreover \(\Pi_\varepsilon\) converges on every bounded Lipschitz test to
+the probability measure supported on \(\Sigma\) with sheet-coordinate
+density
+\begin{equation}\label{eq:sheet-law}
+ \rho(s)=\frac{e^{-s^2/2}}{\sqrt{2\pi}\,L\sqrt{1+\sin^2(\pi s)}}.
+\end{equation}
+The event estimates in \eqref{eq:evidence-two-term} give one-event
+first-order posterior rates; they do not assert a full second-order
+expansion of the posterior measure.
+\end{theorem}
+
+\begin{proof}
+We prove the three physical mass estimates first, retaining the prior
+normalization \(c=(2\pi)^{-1}\) throughout.
+
+\emph{The sheet.} Put \(y=\varepsilon u\) in \(S\). The exact Jacobian is
+\(\varepsilon\), and the moving normal window is
+\(W_\varepsilon=\{(s,u):|\varepsilon u|\leq1/2\}\). Thus
+\begin{equation}\label{eq:sheet-rescale}
+ \int_S\ell_\varepsilon\,d\mu
+ =c\varepsilon\int_{\mathbb R^2}
+       {\bf1}_{W_\varepsilon}(s,u)K_\varepsilon(s,u)\,ds\,du,
+\end{equation}
+where
+\[
+ \begin{aligned}
+ K_\varepsilon(s,u)&=
+ e^{-[s^2+(\varepsilon u)^2]/2}
+ e^{-u^2\{\sin^2(\pi s)+(\varepsilon u-1)^2\}/2},\\
+ K_0(s,u)&=e^{-[s^2+u^2(1+\sin^2(\pi s))]/2}.
+ \end{aligned}
+\]
+The exact factorization
+\begin{equation}\label{eq:sheet-factor}
+ K_\varepsilon=K_0
+ \exp\!\left(\varepsilon u^3-
+          \frac{\varepsilon^2}{2}(u^2+u^4)\right)
+\end{equation}
+shows that the pointwise first variation is \(u^3K_0(s,u)\).
+To justify integration of this variation despite the moving window, define
+\[
+ Q_\varepsilon(s,u)=
+  \frac{{\bf1}_{W_\varepsilon}K_\varepsilon-K_0}{\varepsilon}.
+\]
+For \(0<\varepsilon\leq1\), both \(K_\varepsilon\) on the window and
+\(K_0\) everywhere are bounded by
+\(B(s,u)=e^{-s^2/2}e^{-u^2/8}\); this uses
+\(|\varepsilon u|\leq1/2\) and hence
+\((\varepsilon u-1)^2\geq1/4\). On \(W_\varepsilon\), apply
+\(|e^t-1|\leq |t|(e^t+1)\) to \eqref{eq:sheet-factor}; since
+\(|t|/\varepsilon\leq |u|^3+(u^2+u^4)/2\), we obtain
+\[
+ |Q_\varepsilon(s,u)|
+ \leq (2|u|^3+u^2+|u|^4)B(s,u).
+\]
+Outside the window, \(1/\varepsilon<2|u|\), so
+\(|Q_\varepsilon|=K_0/\varepsilon\leq2|u|B\). Consequently, on
+the entire moving domain,
+\begin{equation}\label{eq:sheet-dominator}
+ |Q_\varepsilon(s,u)|\leq
+ e^{-s^2/2}(2|u|^3+u^2+|u|^4+2|u|)e^{-u^2/8}.
+\end{equation}
+The right side is integrable. For each fixed \((s,u)\), the point
+eventually lies in \(W_\varepsilon\), and
+\(Q_\varepsilon(s,u)\to u^3K_0(s,u)\). Dominated convergence and
+oddness in \(u\) therefore give \(\int Q_\varepsilon\to0\). From
+\eqref{eq:sheet-rescale},
+\begin{equation}\label{eq:sheet-o2}
+ \int_S\ell_\varepsilon\,d\mu
+ =L\varepsilon+o(\varepsilon^2).
+\end{equation}
+This argument handles the truncated tail in the \emph{same} difference
+quotient; cancellation of the pointwise odd derivative alone would not
+establish \eqref{eq:sheet-o2}.
+
+\emph{The isolated cells.} For fixed \(n\), put
+\((s,y)=(n+\varepsilon v,1+\varepsilon w)\) in \(C_n\). The Jacobian is
+\(\varepsilon^2\), and the moving box becomes
+\(|\varepsilon v|<1/4\), \(|\varepsilon w|<1/2\). The identity
+\(\sin(\pi\varepsilon v)=\pi\varepsilon v\,
+\operatorname{sinc}(\pi\varepsilon v)\) gives the exact rescaled energy
+\[
+ \frac{V(n+\varepsilon v,1+\varepsilon w)}{\varepsilon^2}
+ =(1+\varepsilon w)^2
+   \left\{[\pi v\operatorname{sinc}(\pi\varepsilon v)]^2+w^2\right\}.
+\]
+The rescaled integrand tends pointwise to
+\(e^{-(n^2+1)/2}e^{-(\pi^2v^2+w^2)/2}\). On the physical box, the
+proved local energy lower bound and prior estimate give an integrable
+majorant of the form
+\begin{equation}\label{eq:isolated-dominator}
+ e^{1/32}b_n\exp(-v^2/2-w^2/8),\qquad b_n=e^{-n^2/4},
+\end{equation}
+and \(\sum_{n\in\mathbb Z}b_n<\infty\). Indeed, writing
+\(s=n+\delta\), \(y=1+\eta\) in the box gives
+\((n+\delta)^2\geq n^2/2-\delta^2\), hence the prior bound
+\(e^{-(s^2+y^2)/2}\leq e^{1/32}b_n\). The nearest-integer sine
+estimate \(|\sin(\pi\delta)|\geq2|\delta|\) for
+\(|\delta|<1/4\), together with \(y\geq1/2\), gives
+\(V(n+\delta,1+\eta)\geq\delta^2+\eta^2/4\), which supplies the
+Gaussian factor in \eqref{eq:isolated-dominator}. Dominated convergence
+at fixed \(n\),
+followed by the two Gaussian integrals, yields
+\begin{equation}\label{eq:cell-o2}
+ \frac1{\varepsilon^2}\int_{C_n}\ell_\varepsilon\,d\mu
+ \longrightarrow c\,e^{-(n^2+1)/2}
+      \int_{\mathbb R^2}e^{-(\pi^2v^2+w^2)/2}\,dv\,dw
+ =a_n.
+\end{equation}
+The same physical estimates yield, \emph{uniformly in}
+\(\varepsilon>0\),
+\begin{equation}\label{eq:cell-series-bound}
+ 0\leq\frac1{\varepsilon^2}
+       \int_{C_n}\ell_\varepsilon\,d\mu
+ \leq c(4\pi)e^{1/32}b_n.
+\end{equation}
+The right side is summable. Applying dominated convergence to the series,
+then using countable additivity for the disjoint measurable cells and
+integrability of \(0\leq\ell_\varepsilon\leq1\) under the probability
+prior, gives the \emph{actual union integral}
+\begin{equation}\label{eq:isolated-o2}
+ \frac1{\varepsilon^2}\int_I\ell_\varepsilon\,d\mu
+ =\sum_{n\in\mathbb Z}
+    \frac1{\varepsilon^2}\int_{C_n}\ell_\varepsilon\,d\mu
+ \longrightarrow A.
+\end{equation}
+In particular, the countable exchange is justified by
+\eqref{eq:cell-series-bound}, not merely by fixed-cell convergence.
+
+\emph{The cemetery.} The explicit geometric low-energy cover proves
+\(V(z)\geq1/16\) for every \(z\in R\). Therefore, for every positive
+\(\varepsilon\),
+\begin{equation}\label{eq:cemetery}
+ 0\leq\int_R\ell_\varepsilon\,d\mu
+ \leq \mu(R)e^{-1/(32\varepsilon^2)}
+ \leq e^{-1/(32\varepsilon^2)}
+ =o(\varepsilon^q)\qquad\text{for every fixed }q\geq0.
+\end{equation}
+No compactness or finite-cell truncation is used in this estimate.
+
+The sets \(S,I,R\) form a measurable partition. Exact finite-noise
+integral additivity combines \eqref{eq:sheet-o2},
+\eqref{eq:isolated-o2}, and \eqref{eq:cemetery} to give the evidence
+expansion. Positivity and finiteness of \(L\) follow from its Gaussian
+integrand and \(1\leq1+\sin^2(\pi s)\leq2\); positivity and finiteness
+of \(A\) follow from its Gaussian lattice series.
+
+For each measurable \(B\), the posterior event identity in
+\eqref{eq:periodic-bayes} is exact at positive noise. Apply it to \(I\)
+and \(C_n\), divide by \(\varepsilon\), and rewrite the ratios as
+\[
+ \frac{\Pi_\varepsilon(I)}{\varepsilon}
+ =\frac{\varepsilon^{-2}\int_I\ell_\varepsilon\,d\mu}
+        {\varepsilon^{-1}E(\varepsilon)},\qquad
+ \frac{\Pi_\varepsilon(C_n)}{\varepsilon}
+ =\frac{\varepsilon^{-2}\int_{C_n}\ell_\varepsilon\,d\mu}
+        {\varepsilon^{-1}E(\varepsilon)}.
+\]
+The numerator limits are \eqref{eq:isolated-o2} and
+\eqref{eq:cell-o2}; the denominator tends to \(L>0\). This proves
+the rare-mass rates, and also \(\Pi_\varepsilon(I)\to0\).
+
+Finally, let \(f:\mathbb R^2\to\mathbb R\) be a bounded Lipschitz test,
+with \(|f|\leq M\). In the sheet numerator, the change of variables in
+\eqref{eq:sheet-rescale} inserts the factor \(f(s,\varepsilon u)\).
+For each fixed \((s,u)\), this factor tends to \(f(s,0)\); its absolute
+value times the rescaled kernel is at most \(M B(s,u)\). Ordinary
+dominated convergence therefore gives
+\[
+ \frac1\varepsilon\int_S f\ell_\varepsilon\,d\mu
+ \longrightarrow c\int_{\mathbb R^2}f(s,0)K_0(s,u)\,ds\,du.
+\]
+The absolute contributions from \(I\) and \(R\) are at most \(M\)
+times their respective likelihood masses, hence are \(O(\varepsilon^2)\)
+and \(o(\varepsilon^2)\) by \eqref{eq:isolated-o2} and
+\eqref{eq:cemetery}. Dividing the resulting full numerator by
+\(E(\varepsilon)/\varepsilon\to L>0\) proves convergence of the
+posterior expectations. Integrating \(K_0\) over \(u\) gives the density
+\eqref{eq:sheet-law}; exact Euclidean coordinate transport identifies it
+with the actual Gaussian-prior posterior in \eqref{eq:periodic-bayes}.
+\end{proof}
+
+\subsection{Conditional result for the original canonical selected allocation}
+
+This ancillary result assumes the near-level nonescape property
+\eqref{eq:canonical-nonescape}, which is not proved here; it is not
+used in the unconditional explicit-physical-allocation theorems above.
+
+The preceding theorem uses the explicit boxes \(C_n\). We now fix the
+\emph{original} canonical construction: at every sheet or isolated
+zero-fibre point take its least valid reciprocal-grid open COV source,
+choose a countable subcover of a residual near-level set, and
+disjointify those chosen sources in their selected order. Let
+\(U_{\mathrm{can}}\) be the resulting measurable selected region and
+\(S_{\mathrm{can}}\), \(I_{\mathrm{can}}\) its sheet-labelled and
+isolated-labelled subunions. These labels and cells are those of this
+fixed chosen allocation, not labels assigned by the boxes in
+\eqref{eq:explicit-atlas}. In the product coordinates \((s,y)\), let
+\(H_{\mathrm{sh}}=\mathbb R\times[-1/2,1/2]\) be the sheet chart tube and set
+\[
+ T_{\mathrm{tag}}
+   =(U_{\mathrm{can}}\cap H_{\mathrm{sh}})\cup I_{\mathrm{can}}.
+\]
+Thus the represented physical region contains the selected cells inside
+the sheet tube and the complete original isolated-label event. It is a
+subset of \(U_{\mathrm{can}}\), possibly a strict one. Write
+\(\Pi^{\mathrm{tag}}_\varepsilon
+=\Pi_\varepsilon(\,\cdot\mid T_{\mathrm{tag}})\).
+
+The additional hypothesis is the literal canonical near-level
+nonescape property
+\begin{equation}\label{eq:canonical-nonescape}
+ \exists\delta>0:\quad
+ \{z:\|F(z)\|<\delta\}\subseteq
+ \bigcup_{x\in F^{-1}(0)}\mathcal B_x^{\mathrm{can}},
+\end{equation}
+where \(\mathcal B_x^{\mathrm{can}}\) denotes the original least-grid
+source at \(x\). The pointwise source construction alone does not
+establish this hypothesis. In this periodic model, nonescape entails a
+uniform lower radius for the least-grid sources at all isolated roots; no such
+radius is imposed as a separate hypothesis below.
+
+\begin{theorem}[Conditional coefficients for the original canonical selection]
+\label{thm:periodic-canonical-selected}
+For the sine model \eqref{eq:periodic-map}, fix the original canonical
+selected allocation above and assume \eqref{eq:canonical-nonescape}.
+With the same \(A\) and \(L\) as in \eqref{eq:coefficients},
+as \(\varepsilon\downarrow0\),
+\begin{equation}\label{eq:canonical-selected-coefficients}
+ \begin{aligned}
+ \int_{I_{\mathrm{can}}}\ell_\varepsilon\,d\mu
+   &=A\varepsilon^2+o(\varepsilon^2),\\
+ \Pi_\varepsilon(I_{\mathrm{can}})
+   &=\frac{A}{L}\varepsilon+o(\varepsilon),\\
+ \Pi_\varepsilon(S_{\mathrm{can}})
+   &=1-\frac{A}{L}\varepsilon+o(\varepsilon),\\
+ \Pi^{\mathrm{tag}}_\varepsilon(I_{\mathrm{can}})
+   &=\frac{A}{L}\varepsilon+o(\varepsilon).
+ \end{aligned}
+\end{equation}
+The last line conditions the original isolated-label physical event on
+\(T_{\mathrm{tag}}\).
+Moreover, this event has positive posterior probability for all sufficiently
+small \(\varepsilon>0\). With
+\[
+ w_{\varepsilon,n}^{\mathrm{can}}
+   :=\frac{\Pi_\varepsilon(I_{\mathrm{can}}\cap C_n)}
+           {\Pi_\varepsilon(I_{\mathrm{can}})},
+\]
+its root-tube labels satisfy the discrete total-variation statement
+\begin{equation}\label{eq:canonical-root-label-l1}
+ \sum_{n\in\mathbb Z}
+   \left|w_{\varepsilon,n}^{\mathrm{can}}-\frac{a_n}{A}\right|
+   \longrightarrow 0.
+\end{equation}
+At finite noise these labels can omit the off-box part of
+\(I_{\mathrm{can}}\), so their weights need not sum to one.
+If that omitted part is recorded as a cemetery label, its conditional
+posterior mass tends to zero; this is a statement on the discrete label
+space and does not assert ambient physical total-variation convergence.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The original least-grid certificate makes the canonical sheet chart's
+signed determinant positive on every sheet-centred source. At sheet
+centre \((s_0,0)\), its exact determinant has the sign of
+\[
+ D_{s_0}(s,y)=1+\sin(\pi s_0)\sin(\pi s)-2y.
+\]
+On the open window
+\(W=\{(s,y):|\sin(\pi s)|+2|y-1|<1\}\), this numerator is
+negative for every \(s_0\). Hence no sheet-labelled original
+selected cell meets \(W\). Each isolated root \((n,1)\) lies in
+\(W\); nonescape covers a root-specific neighborhood by the selected
+allocation, so that neighborhood has isolated labels. This proves
+eventual equality of the original isolated-owner indicator to one
+at every fixed rescaled root coordinate. It does not require a common
+radius inside any chosen isolated source.
+
+For each \(n\), intersect \(I_{\mathrm{can}}\) with the fixed box
+\(C_n\). Exact physical change of variables, the rootwise indicator
+limit, and the same summable Gaussian majorant as in
+\eqref{eq:isolated-dominator} give coefficient \(a_n\). The slices
+are disjoint, and dominated convergence passes through their
+countable sum. For the part of \(I_{\mathrm{can}}\) outside all
+\(C_n\), the original isolated-source error bound gives a root
+\(p_n\) with \(\operatorname{dist}(z,p_n)\leq3\|F(z)\|\). A quarter-ball
+about \(p_n\) lies in \(C_n\), so this exterior part has
+\(\|F(z)\|\geq1/12\). Its likelihood is at most
+\(e^{-1/(288\varepsilon^2)}=o(\varepsilon^2)\). This proves the
+first line of \eqref{eq:canonical-selected-coefficients} without
+identifying an original selected cell with an explicit box.
+
+The full evidence satisfies \(E(\varepsilon)/\varepsilon\to L>0\)
+by Theorem~\ref{thm:periodic-two-term}, giving the isolated
+posterior coefficient. Nonescape also supplies a positive residual
+gap on \(U_{\mathrm{can}}^c\); its likelihood is exponentially small.
+Thus \(\Pi_\varepsilon(U_{\mathrm{can}}^c)=o(\varepsilon)\).
+The exact sheet/isolated/complement partition yields the sheet line.
+Finally the tagged physical-region law gives
+\(\Pi_\varepsilon(T_{\mathrm{tag}})\to1\), so conditioning on that
+region preserves the rare-isolated coefficient.
+
+For the root-label assertion, the fixed-\(n\) dominated-convergence
+argument above gives
+\(\varepsilon^{-2}\int_{I_{\mathrm{can}}\cap C_n}
+\ell_\varepsilon\,d\mu\to a_n\).
+The same summable majorant used in the countable exchange bounds every
+scaled slice uniformly in small positive noise. The whole-event denominator
+divided by \(\varepsilon^2\) tends to \(A>0\), proving eventual positivity.
+Dominated convergence for the absolute differences of the countable slice
+coefficients, followed by this common positive normalization, proves
+\eqref{eq:canonical-root-label-l1}. The off-box part remains in the
+denominator and has vanishing scaled mass.
+\end{proof}
+
+\begingroup\small\raggedright
+\paragraph{Formal proof crosswalk for Theorem~\ref{thm:periodic-canonical-selected}.}
+The fixed chosen sources and selected labels are in
+\texttt{P2NSRSNearLevelPhysicalAllocation.lean} and
+\texttt{P2NSRSNearLevelFrozenGramInterface.lean}.
+\texttt{N1PeriodicCanonicalIsolatedRootWindowOwnership20260927.lean}
+proves the determinant exclusion and root-neighborhood indicator limit;
+\texttt{N2PeriodicOriginalSelectedIsolatedScaledDensity20260927.lean}
+proves rootwise dominated convergence;
+\texttt{N2PeriodicOriginalSelectedIsolatedTubePhysicalCOV20260927.lean}
+proves exact physical transport on each original selected slice.
+\texttt{N3PeriodicOriginalSelectedIsolatedRootScaleDCT20260927.lean}
+proves countable exchange, and
+\texttt{N3PeriodicOriginalSelectedIsolatedOffTubeRemainder20260927.lean}
+proves the off-box gap, exact reassembly, the first two numerical
+limits, and the original isolated posterior coefficient.
+\texttt{N3PeriodicCanonicalSelectedNumericalRareCoefficients20260927.lean}
+proves the complement's \(o(\varepsilon)\) posterior mass and the
+sheet and tagged coefficients.
+\texttt{N3PeriodicOriginalSelectedRootLabelL1\_20260927.lean} proves
+eventual positivity of the whole isolated event and the true-posterior
+conditional root-label \(\ell^1\) limit, retaining the off-box mass in
+the denominator. The cemetery-label decay is proved in
+\texttt{N3PeriodicOriginalSelectedCemeteryObservable20260927.lean}.
+The represented region and its
+asymptotically full posterior mass are in
+\texttt{N3PeriodicTaggedPhysicalPosteriorLaw20260927.lean}; the
+conditional rare-event transfer is in
+\texttt{N3PeriodicTaggedPhysicalRareIsolated20260927.lean}.
+\par\endgroup
+
+\begin{proposition}[A matched change-of-variables atlas]
+\label{prop:periodic-matched-atlas}
+Let \(S^\circ=\mathbb R\times(-1/2,1/2)\) and \(M=S^\circ\cup I\).
+On \(S^\circ\), the map
+\(H_S(s,y)=(y(y-1),s)\) is injective with Jacobian
+\(|2y-1|\); on each \(C_n\), the map
+\(H_I(s,y)=(s,y(y-1))\) is injective with Jacobian \(2y-1\).
+Consequently the square change-of-variables formula holds on each
+matched physical cell. Its Gaussian likelihood integral equals that
+of the corresponding cell in \eqref{eq:explicit-atlas}. In particular,
+\(\int_M\ell_\varepsilon\,d\mu
+  =\int_{S\cup I}\ell_\varepsilon\,d\mu\) and
+\(\Pi_\varepsilon(M)=\Pi_\varepsilon(S\cup I)\) for every
+\(\varepsilon>0\). Moreover,
+\(V\geq1/64\) on \(M^c\), and
+\(\Pi_\varepsilon(M^c)\to0\).
+\end{proposition}
+
+\begin{proof}
+The function \(y\mapsto y(y-1)\) is strictly decreasing on
+\((-1/2,1/2)\) and strictly increasing on \((1/2,3/2)\).
+The stated Jacobians and the usual injective change-of-variables
+formula follow. The isolated boxes lie inside the second chart source.
+The only difference between \(S\) and \(S^\circ\) is two horizontal
+Lebesgue-null lines, so their likelihood integrals agree. If
+\(V(s,y)<1/64\), then \(|F(s,y)|<1/8\), and the elementary low-residual
+band calculation puts \((s,y)\) in \(S^\circ\) or one of the \(C_n\).
+Thus \(V\geq1/64\) outside \(M\). The numerator on \(M^c\) is at most
+\(e^{-1/(128\varepsilon^2)}\), while
+\(E(\varepsilon)/\varepsilon\to L>0\) by
+Theorem~\ref{thm:periodic-two-term}; division proves the claim.
+\end{proof}
+
+\begingroup\small\raggedright
+\paragraph{Formal proof crosswalk.}
+The geometry and zero-fibre calculation are in
+\texttt{P1\allowbreak Periodic\allowbreak Mixed\allowbreak Codimension\allowbreak Witness.lean}; disjoint physical boxes,
+their enumeration, and the low-energy cover are in
+\texttt{P1\allowbreak Periodic\allowbreak Mixed\allowbreak Codimension\allowbreak Physical\allowbreak Allocation.lean} and
+\texttt{P2\allowbreak NSRSPeriodic\allowbreak Explicit\allowbreak Nonescape.lean}. Exact Plane-to-product
+transport is in \texttt{P2\allowbreak NSRSPeriodic\allowbreak P1\allowbreak Calibration.lean} and
+\texttt{N2\allowbreak Periodic\allowbreak Explicit\allowbreak Plane\allowbreak Atlas\allowbreak Bridge20260927.lean}. The sheet
+change of variables and limiting kernel are in
+\texttt{P1\allowbreak Periodic\allowbreak Mixed\allowbreak Codimension\allowbreak Rescaled\allowbreak Sheet.lean}; the complete
+moving-window difference quotient, its integrable dominator, and odd
+first-variation cancellation are in
+\texttt{N2\allowbreak Periodic\allowbreak Explicit\allowbreak Sheet\allowbreak Second\allowbreak Order\allowbreak Atoms20260927.lean}. Fixed
+isolated-cell rescaling, the local dominator, and the exact coefficient
+are in \texttt{N2\allowbreak Periodic\allowbreak Explicit\allowbreak Isolated\allowbreak Second\allowbreak Order\allowbreak Atoms20260927.lean};
+the summable lattice budget, dominated series limit, and literal union
+integral are in
+\texttt{N2\allowbreak Periodic\allowbreak Explicit\allowbreak Isolated\allowbreak Aggregate\allowbreak Second\allowbreak Order20260927.lean}.
+The exact three-piece evidence identity and cemetery limit are in
+\texttt{N2\allowbreak Periodic\allowbreak Explicit\allowbreak Full\allowbreak Evidence\allowbreak Second\allowbreak Order20260927.lean};
+coefficient positivity is in
+\texttt{N2\allowbreak Periodic\allowbreak Explicit\allowbreak Full\allowbreak Evidence\allowbreak Second\allowbreak Order\allowbreak Positivity20260927.lean}.
+The posterior event identity and rare-mass ratios are in
+\texttt{N2\allowbreak Periodic\allowbreak Explicit\allowbreak Rare\allowbreak Posterior\allowbreak Rate20260927.lean}. The actual
+bounded-Lipschitz posterior theorem and its coordinate bridge are in
+\texttt{P1\allowbreak Periodic\allowbreak Mixed\allowbreak Codimension\allowbreak Ambient\allowbreak Law.lean},
+\texttt{P2\allowbreak NSRSPeriodic\allowbreak P1\allowbreak Calibration.lean}, and
+\texttt{P2\allowbreak NSRSPeriodic\allowbreak Generic\allowbreak Posterior\allowbreak Bridge.lean}. The explicit atlas
+is separate from the canonical selected allocation in the explicit-atlas
+proof; Theorem~\ref{thm:periodic-canonical-selected} bridges their
+numerical isolated coefficients under \eqref{eq:canonical-nonescape}.
+Proposition~\ref{prop:periodic-matched-atlas} is formalized in
+\texttt{N2\allowbreak Periodic\allowbreak Deterministic\allowbreak COV\allowbreak Owner\allowbreak Coverage20260927.lean}
+and \texttt{N2\allowbreak Periodic\allowbreak Replacement\allowbreak Matched\allowbreak Posterior\allowbreak Coverage20260927.lean};
+its global exact mass equality is in
+\texttt{N2\allowbreak Periodic\allowbreak Matched\allowbreak Region\allowbreak Exact\allowbreak Likelihood20260927.lean}.
+\par\endgroup
+
+\section{A non-sine model and a degeneracy test}
+\label{sec:periodic-perturbation}
+
+The preceding sine profile is not the only model for which the countable
+second-order coefficient can be recovered from the actual Gaussian evidence.
+Set \(h(s)=\sin(\pi s)\), \(g(s)=h(s)+h(s)^3=h(s)(1+h(s)^2)\), and
+\[
+\begin{aligned}
+ F_g(s,y)&=\bigl(y g(s),y(y-1)\bigr),\\
+ V_g(s,y)&=y^2\{g(s)^2+(y-1)^2\},\\
+ E_g(\varepsilon)&=\int_{\mathbb R^2}
+       e^{-V_g/(2\varepsilon^2)}\,d\mu.
+\end{aligned}
+\]
+The prior \(\mu\) and the physical sets \(S,C_n,I,R\) are exactly those in
+\eqref{eq:periodic-bayes}--\eqref{eq:explicit-atlas}. Since
+\(g(s)=0\) if and only if \(h(s)=0\), the zero fibre is again the
+noncompact sheet and the isolated integer lattice, but \(g\) is not a
+constant multiple of the sine profile.
+Define
+\begin{equation}\label{eq:perturbed-coefficient}
+ L_g=\frac1{2\pi}\int_{\mathbb R^2}
+  \exp\!\left[-\frac{s^2+u^2(1+g(s)^2)}2\right]ds\,du
+ =\frac1{\sqrt{2\pi}}\int_{\mathbb R}
+       \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds .
+\end{equation}
+
+\begin{theorem}[A second fully physical two-term example]
+\label{thm:perturbed-two-term}
+The normalized Gaussian evidence of \(F_g\) satisfies
+\[
+ E_g(\varepsilon)=L_g\varepsilon+A\varepsilon^2+
+      o(\varepsilon^2)\qquad(\varepsilon\downarrow0),
+\]
+where \(L_g>0\), \(A>0\), and \(A\) is exactly the isolated-lattice
+coefficient in \eqref{eq:coefficients}. Both terms are obtained from the
+same explicit physical allocation \eqref{eq:explicit-atlas}.
+\end{theorem}
+
+\begin{proof}
+The sheet has a particularly transparent comparison with the sine model.
+With \(y=\varepsilon u\), its rescaled kernel is
+\(K_{\varepsilon,g}(s,u)=r_g(s,u)K_\varepsilon(s,u)\), on the very same
+window \(W_\varepsilon\), where
+\[
+ r_g(s,u)=
+ \exp\!\left[-\frac{u^2\{g(s)^2-h(s)^2\}}2\right],
+ \qquad 0<r_g(s,u)\leq1.
+\]
+The ratio is independent of \(\varepsilon\). Hence the limit kernel is
+\(K_{0,g}=r_gK_0\), whose integral multiplied by \((2\pi)^{-1}\)
+is \(L_g\). More significantly, the entire moving-window difference
+quotient, including its truncated tail, obeys the exact identity
+\[
+ \frac{{\bf1}_{W_\varepsilon}K_{\varepsilon,g}-K_{0,g}}
+      {\varepsilon}
+ =r_g\,
+   \frac{{\bf1}_{W_\varepsilon}K_\varepsilon-K_0}
+        {\varepsilon}.
+\]
+It is dominated by the integrable right side of
+\eqref{eq:sheet-dominator}. Its pointwise limit is
+\[
+ r_g(s,u)u^3K_0(s,u)=u^3K_{0,g}(s,u).
+\]
+The factor \(r_g\) is even
+in \(u\); Fubini and reflection therefore make its first-variation
+integral zero. The exact sheet change of variables gives
+\(\int_S e^{-V_g/(2\varepsilon^2)}d\mu
+      =L_g\varepsilon+o(\varepsilon^2)\).
+
+For each isolated box \(C_n\), the rescaling
+\((s,y)=(n+\varepsilon v,1+\varepsilon w)\) has Jacobian
+\(\varepsilon^2\), as before. Periodicity and
+\(\sin(\pi\varepsilon v)=\pi\varepsilon v\,
+\operatorname{sinc}(\pi\varepsilon v)\) give the exact rescaled energy
+\[
+ \frac{V_g(n+\varepsilon v,1+\varepsilon w)}
+      {\varepsilon^2}
+ =(1+\varepsilon w)^2
+  \left\{\left[\pi v\operatorname{sinc}(\pi\varepsilon v)
+       \bigl(1+\sin^2(\pi\varepsilon v)\bigr)\right]^2+w^2\right\}.
+\]
+Thus the extra cubic profile factor tends to one at every fixed
+\((v,w)\), and the limiting kernel is precisely the sine-model
+isolated kernel in \eqref{eq:cell-o2}. The inequality
+\(g(s)^2\geq h(s)^2\) makes the perturbed likelihood no larger than
+the sine likelihood at each physical point. Consequently the
+fixed-box majorant \eqref{eq:isolated-dominator} and the summable
+mass estimate \eqref{eq:cell-series-bound} apply unchanged. Fixed-box
+dominated convergence followed by dominated convergence over the
+integer lattice yields
+\[
+ \varepsilon^{-2}\int_I e^{-V_g/(2\varepsilon^2)}d\mu
+ \longrightarrow \sum_{n\in\mathbb Z}a_n=A.
+\]
+This is a limit of the actual union integral: the boxes are disjoint
+and the integrand is dominated by the integrable Gaussian prior.
+
+The same pointwise likelihood comparison also bounds the perturbed
+cemetery mass by the sine cemetery mass in \eqref{eq:cemetery};
+in particular it is \(o(\varepsilon^2)\). Exact additivity over
+\(S\), \(I\), and \(R\) now proves the expansion. Positivity of
+\(L_g\) follows from the positive Gaussian integral in
+\eqref{eq:perturbed-coefficient}; positivity of \(A\) was proved
+above.
+\end{proof}
+
+The comparison \(g^2\geq h^2\) is special to this perturbation and
+supplies the dominators in this example's proof. The separate class
+theorem in Section~\ref{sec:profile-class-core} instead derives its
+domination from periodic simple-root geometry. Neither argument
+asserts a theorem for unrestricted periodic or noncompact maps.
+
+\begin{proposition}[What transverse degeneracy rules out]
+\label{prop:cubic-degeneracy}
+Use the same standard Gaussian prior and likelihood convention for
+\(F_3(s,y)=(y\sin^3(\pi s),y(y-1))\). For \(0<t\leq1/4\), put
+\(B_t=[-t,t]\times[1-t^3,1+t^3]\), \(\varepsilon=t^3\), and
+\(M_t=\int_{B_t}e^{-|F_3|^2/(2t^6)}\,d\mu\).
+Then \(B_t\) is disjoint from the sheet tube \(S\), and
+\[
+ M_t\geq\frac{4e^{-8503}}{2\pi}\,t^4,
+ \qquad
+ \frac{M_t}{\varepsilon^2}\longrightarrow+\infty
+       \quad(t\downarrow0).
+\]
+For \(t<1/4\), \(B_t\subset C_0\); thus the fixed isolated box
+\(C_0\) also has mass divided by \(\varepsilon^2\) tending to
+\(+\infty\) along \(\varepsilon=t^3\). A uniform
+\(O(\varepsilon^2)\) bound for isolated-root boxes therefore fails
+in this degenerate model. This proposition makes no assertion about
+the complete evidence asymptotic of \(F_3\).
+\end{proposition}
+
+\begin{proof}
+The zero fibre remains \(\mathbb R\times\{0\}\) together with
+\(\{(n,1):n\in\mathbb Z\}\), but the horizontal derivative of
+\(\sin^3(\pi s)\) vanishes at every integer. On \(B_t\), the elementary
+bound \(|\sin(\pi s)|\leq4t\) and \(1-t^3\leq y\leq1+t^3\)
+give \(|F_3(s,y)|^2\leq17000t^6\). The Gaussian prior weight and
+likelihood together are bounded below there by \(e^{-8503}\)
+before multiplication by \((2\pi)^{-1}\). Since
+\(\operatorname{Leb}(B_t)=4t^4\), the claimed lower bound follows.
+The box stays above \(y=1/2\), so it is disjoint from \(S\).
+Finally \(t^4/(t^3)^2=t^{-2}\to+\infty\).
+\end{proof}
+
+\begingroup\small\raggedright
+\paragraph{Formal proof crosswalk.}
+\texttt{N2PeriodicPerturbedProfileIsolatedAtoms20260927.lean}
+proves the profile comparison, the common fixed-root limit, and the
+summable isolated-cell dominator.
+\texttt{N2PeriodicPerturbedPhysicalEvidence20260927.lean}
+proves the actual perturbed residual, zero fibre, exact isolated-cell
+transport, countable union identity, and cemetery comparison.
+\texttt{N2PeriodicPerturbedSheetSecondOrder20260927.lean}
+proves the epsilon-independent sheet ratio, moving-window quotient
+domination, odd first-variation cancellation, and the sheet
+\(o(\varepsilon^2)\) remainder.
+\texttt{N2PeriodicPerturbedFullEvidenceSecondOrder20260927.lean}
+proves the exact three-piece identity, the full evidence expansion,
+and \(L_g,A>0\).
+\texttt{N3CubicPeriodicDegeneracy20260927.lean} proves the cubic
+zero fibre, vanishing transverse derivative, disjoint physical box,
+positive \(t^4\) mass bound, and divergence after division by
+\(\varepsilon^2\). The fixed-\(C_0\) consequence uses the elementary
+inclusion \(B_t\subset C_0\) for \(t<1/4\). None of these statements
+gives the full posterior or complete evidence asymptotic.
+\par\endgroup

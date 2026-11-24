@@ -1,0 +1,420 @@
+- generic [ref=e1]:
+  - generic [ref=e2]: Loading [MathJax]/jax/output/HTML-CSS/config.js
+  - dialog [ref=e3]:
+    - generic [ref=e5]:
+      - heading "Your privacy, your choice" [level=2] [ref=e7]
+      - generic [ref=e9]:
+        - paragraph [ref=e10]: We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+        - paragraph [ref=e11]: By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+        - paragraph [ref=e12]:
+          - text: See our
+          - link "privacy policy" [ref=e13] [cursor=pointer]:
+            - /url: https://link.springer.com/privacystatement
+          - text: for more information on the use of your personal data.
+        - paragraph [ref=e14]:
+          - button "Manage preferences" [ref=e15] [cursor=pointer]
+          - text: for further information and to change your choices.
+      - generic [ref=e16]:
+        - button "Accept all cookies" [ref=e17] [cursor=pointer]
+        - button "Reject optional cookies" [ref=e18] [cursor=pointer]
+  - link "Skip to main content" [ref=e21] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e22]:
+    - generic [ref=e23]:
+      - link [ref=e25] [cursor=pointer]:
+        - /url: https://link.springer.com
+        - img "Springer Nature Link" [ref=e26]
+      - link "Log in" [ref=e27] [cursor=pointer]:
+        - /url: https://idp.springer.com/auth/personal/springernature?redirect_uri=https://link.springer.com/journal/12346
+    - navigation "Site" [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - link "Find a journal" [ref=e31] [cursor=pointer]:
+            - /url: https://link.springer.com/journals/
+          - link "Publish with us" [ref=e32] [cursor=pointer]:
+            - /url: https://www.springernature.com/gp/authors
+          - link "Track your research" [ref=e33] [cursor=pointer]:
+            - /url: https://link.springernature.com/home/
+        - generic [ref=e34]:
+          - button "Search" [ref=e36] [cursor=pointer]
+          - generic [ref=e39]:
+            - link "Saved research" [ref=e41] [cursor=pointer]:
+              - /url: /saved-research
+            - link "Cart" [ref=e45] [cursor=pointer]:
+              - /url: https://order.springer.com/public/cart
+  - generic [ref=e48]:
+    - region "About this journal" [ref=e49]:
+      - generic [ref=e51]:
+        - navigation "breadcrumbs" [ref=e53]:
+          - list [ref=e54]:
+            - listitem [ref=e55]:
+              - link "Home" [ref=e56] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e59]: Qualitative Theory of Dynamical Systems
+        - link [ref=e61] [cursor=pointer]:
+          - /url: /brands/springer
+          - img "Springer" [ref=e62]
+        - link "Qualitative Theory of Dynamical Systems" [ref=e64] [cursor=pointer]:
+          - /url: /journal/12346
+        - generic [ref=e69]:
+          - generic [ref=e70]:
+            - heading [level=1] [ref=e71]:
+              - link "Qualitative Theory of Dynamical Systems" [ref=e72] [cursor=pointer]:
+                - /url: /journal/12346
+            - generic [ref=e74]:
+              - term [ref=e75]: Publishing model
+              - definition [ref=e76]: Hybrid
+          - generic [ref=e78]:
+            - link "Submit your manuscript" [ref=e79] [cursor=pointer]:
+              - /url: https://submission.nature.com/new-submission/12346/3
+            - button "Save journal" [ref=e84] [cursor=pointer]
+    - complementary [ref=e87]:
+      - generic [ref=e91]:
+        - generic [ref=e94]: China Jiliang University
+        - navigation "Funding options" [ref=e96]:
+          - list [ref=e97]:
+            - listitem [ref=e98]:
+              - link "Explore open access funding" [ref=e99] [cursor=pointer]:
+                - /url: /journal/12346/funding-eligibility?bpid=3000117958
+            - listitem [ref=e100]:
+              - link "Change institution" [ref=e101] [cursor=pointer]:
+                - /url: /journal/12346/funding-eligibility?resetInstitution=true
+  - generic [ref=e102]:
+    - navigation "journal navigation menu" [ref=e105]:
+      - list [ref=e106]:
+        - listitem [ref=e107]:
+          - button "About this journal" [ref=e108] [cursor=pointer]
+        - listitem [ref=e111]:
+          - button "Articles" [ref=e112] [cursor=pointer]
+        - listitem [ref=e115]:
+          - button "For authors" [ref=e116] [cursor=pointer]
+        - listitem [ref=e119]:
+          - link "Journal updates" [ref=e120] [cursor=pointer]:
+            - /url: /journal/12346/updates
+    - main [ref=e121]:
+      - generic [ref=e124]:
+        - generic [ref=e125]:
+          - heading "Overview" [level=2] [ref=e126]
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - paragraph [ref=e129]:
+                - emphasis [ref=e130]: Qualitative Theory of Dynamical Systems
+                - strong [ref=e131]
+                - text: is a peer-reviewed journal focusing on the theory and applications of discrete and continuous dynamical systems.
+              - list [ref=e132]:
+                - listitem [ref=e133]: Addresses mathematicians, engineers, physicists, and other scientists.
+                - listitem [ref=e134]: Not interested in numerical results unless they illustrate previously proved theoretical results.
+            - generic [ref=e135]:
+              - generic [ref=e136]:
+                - term [ref=e137]: Editor-in-Charge
+                - definition [ref=e138]:
+                  - list [ref=e139]:
+                    - listitem [ref=e140]: Jaume Giné
+              - generic [ref=e141]:
+                - term [ref=e142]: Editors-in-Chief
+                - definition [ref=e143]:
+                  - list [ref=e144]:
+                    - listitem [ref=e145]: Jaume Giné
+                    - listitem [ref=e146]: Jaume Llibre
+                    - listitem [ref=e147]: Joan Torregrosa
+              - link "View all editors" [ref=e149] [cursor=pointer]:
+                - /url: /journal/12346/editorial-board
+        - generic [ref=e153]:
+          - heading "Journal metrics" [level=2] [ref=e154]
+          - generic [ref=e158]:
+            - term [ref=e159]: Journal Impact Factor
+            - definition [ref=e160]: 3.2 (2025)
+          - generic [ref=e164]:
+            - term [ref=e165]: 5-year Journal Impact Factor
+            - definition [ref=e166]: 2.4 (2025)
+          - generic [ref=e170]:
+            - term [ref=e171]: Submission to first decision (median)
+            - definition [ref=e172]: 2 days
+          - generic [ref=e176]:
+            - term [ref=e177]: Downloads
+            - definition [ref=e178]: 153.3k (2025)
+      - generic [ref=e181]:
+        - generic [ref=e183]:
+          - generic [ref=e184]:
+            - heading "Call for papers" [level=2] [ref=e185]
+            - article [ref=e187]:
+              - generic [ref=e188]:
+                - generic [ref=e190]:
+                  - paragraph [ref=e191]: Collection
+                  - heading [level=3] [ref=e192]:
+                    - link "Math for SDG 3 - Good Health and Well-Being" [ref=e193] [cursor=pointer]:
+                      - /url: /collections/ihcfbbbjgh
+                  - paragraph [ref=e194]: ENSURE HEALTHY LIVES AND PROMOTE WELL-BEING FOR ALL AT ALL AGES.
+                - generic [ref=e197]:
+                  - term [ref=e198]: Status
+                  - definition [ref=e199]: Open for submissions
+                - generic [ref=e202]:
+                  - term [ref=e203]: Submission deadline
+                  - definition [ref=e204]: Ongoing
+            - link "View all calls for papers" [ref=e206] [cursor=pointer]:
+              - /url: /journal/12346/collections?filter=Open
+          - generic [ref=e209]:
+            - heading "Latest articles" [level=2] [ref=e210]
+            - generic [ref=e211]:
+              - list [ref=e212]:
+                - listitem [ref=e213]:
+                  - article [ref=e214]:
+                    - generic [ref=e215]:
+                      - heading [level=3] [ref=e216]:
+                        - link "Distance-Induced Vector Fields Associated to Triangles" [ref=e217] [cursor=pointer]:
+                          - /url: /article/10.1007/s12346-026-01600-2
+                      - generic [ref=e218]:
+                        - list [ref=e221]:
+                          - listitem [ref=e222]: Luiz Fernando Gonçalves
+                          - listitem [ref=e223]: "& Ronaldo Alves Garcia"
+                        - generic [ref=e225]:
+                          - generic [ref=e226]: OriginalPaper
+                          - generic [ref=e227]: Open access
+                          - generic [ref=e228]: 23 September 2026
+                          - generic [ref=e229]: "Article: 175"
+                - listitem [ref=e232]:
+                  - article [ref=e233]:
+                    - generic [ref=e234]:
+                      - heading [level=3] [ref=e235]:
+                        - link "Periodic Waves and Monotonicity of Wave Velocity in the pgKdV Equation with Two Arbitrarily High-Order Nonlinearities" [ref=e236] [cursor=pointer]:
+                          - /url: /article/10.1007/s12346-026-01590-1
+                      - generic [ref=e237]:
+                        - list [ref=e240]:
+                          - listitem [ref=e241]: Tianrui An
+                          - listitem [ref=e242]: "& Yanfei Dai"
+                        - generic [ref=e244]:
+                          - generic [ref=e245]: OriginalPaper
+                          - generic [ref=e246]: 21 September 2026
+                          - generic [ref=e247]: "Article: 174"
+                - listitem [ref=e250]:
+                  - article [ref=e251]:
+                    - generic [ref=e252]:
+                      - heading [level=3] [ref=e253]:
+                        - link "Application of Bifurcation Method to the (1 + 2)-Dimensional Chiral Nonlinear Schrödinger Equation" [ref=e254] [cursor=pointer]:
+                          - /url: /article/10.1007/s12346-026-01601-1
+                      - generic [ref=e255]:
+                        - list [ref=e258]:
+                          - listitem [ref=e259]: Ming Song
+                        - generic [ref=e261]:
+                          - generic [ref=e262]: OriginalPaper
+                          - generic [ref=e263]: 21 September 2026
+                          - generic [ref=e264]: "Article: 173"
+                - listitem [ref=e267]:
+                  - article [ref=e268]:
+                    - generic [ref=e269]:
+                      - heading [level=3] [ref=e270]:
+                        - link "Nullcline Geometry Constrains the Location of Oscillatory Instabilities in Planar Predator–Prey Systems" [ref=e271] [cursor=pointer]:
+                          - /url: /article/10.1007/s12346-026-01598-7
+                      - generic [ref=e272]:
+                        - list [ref=e275]:
+                          - listitem [ref=e276]: E. Chan-López
+                          - listitem [ref=e277]: ", A. Martín-Ruiz"
+                          - listitem [ref=e278]: "& V. Castellanos"
+                        - generic [ref=e280]:
+                          - generic [ref=e281]: OriginalPaper
+                          - generic [ref=e282]: 18 September 2026
+                          - generic [ref=e283]: "Article: 172"
+                - listitem [ref=e286]:
+                  - article [ref=e287]:
+                    - generic [ref=e288]:
+                      - heading [level=3] [ref=e289]:
+                        - link "Integrability and Bifurcation Analysis of the Problem of a Spherical Top Rolling on a Plane Without Spinning and with Partial Slipping" [ref=e290] [cursor=pointer]:
+                          - /url: /article/10.1007/s12346-026-01586-x
+                      - generic [ref=e291]:
+                        - list [ref=e294]:
+                          - listitem [ref=e295]: Alexander A. Kilin
+                          - listitem [ref=e296]: "& Tatiana B. Ivanova"
+                        - generic [ref=e298]:
+                          - generic [ref=e299]: OriginalPaper
+                          - generic [ref=e300]: 17 September 2026
+                          - generic [ref=e301]: "Article: 171"
+              - generic [ref=e304]:
+                - link "View all articles" [ref=e306] [cursor=pointer]:
+                  - /url: /journal/12346/articles
+                - generic [ref=e309]:
+                  - text: This journal has
+                  - link "126 open access articles" [ref=e310] [cursor=pointer]:
+                    - /url: https://link.springer.com/search?query=&search-within=Journal&package=openaccessarticles&facet-journal-id=12346
+          - generic [ref=e314]:
+            - heading "Journal updates" [level=2] [ref=e315]
+            - list [ref=e317]:
+              - listitem [ref=e318]:
+                - article [ref=e319]:
+                  - heading [level=3] [ref=e322]:
+                    - link "Springer Nature Editor of Distinction Awards 2026" [ref=e323] [cursor=pointer]:
+                      - /url: /journal/12346/updates/53160052
+              - listitem [ref=e326]:
+                - article [ref=e327]:
+                  - generic [ref=e329]:
+                    - heading [level=3] [ref=e330]:
+                      - link "Impact Factor" [ref=e331] [cursor=pointer]:
+                        - /url: /journal/12346/updates/27667080
+                    - paragraph [ref=e333]:
+                      - text: We are pleased to announce that
+                      - emphasis [ref=e334]: Qualitative Theory of Dynamical Systems
+                      - text: has increased its Impact Factor once again, reaching 2.1 in 2024.
+              - listitem [ref=e337]:
+                - article [ref=e338]:
+                  - generic [ref=e340]:
+                    - heading [level=3] [ref=e341]:
+                      - link "SNAPP – A New Manuscript Submission system" [ref=e342] [cursor=pointer]:
+                        - /url: /journal/12346/updates/23182654
+                    - paragraph [ref=e344]: Snapp (Springer Nature’s Article Processing Platform) is our new peer review platform, replacing the previous system, Editorial Manager.
+              - listitem [ref=e347]:
+                - article [ref=e348]:
+                  - generic [ref=e350]:
+                    - heading [level=3] [ref=e351]:
+                      - link "Guidance on the use of LLM like ChatGPT" [ref=e352] [cursor=pointer]:
+                        - /url: /journal/12346/updates/25865620
+                    - paragraph [ref=e354]:
+                      - text: Large Language Models (LLMs), such as ChatGPT, do not currently satisfy our
+                      - link "authorship criteria" [ref=e355] [cursor=pointer]:
+                        - /url: https://www.springer.com/us/editorial-policies/authorship-principles
+                      - text: . Notably an attribution of authorship carries with it accountability for the work, which cannot be effectively applied to LLMs. Use of an LLM should be properly documented in the Methods section (and if a Methods section is not available, in a suitable alternative part) of the manuscript.
+            - link "View all updates" [ref=e357] [cursor=pointer]:
+              - /url: /journal/12346/updates
+        - link [ref=e361] [cursor=pointer]:
+          - /url: https://www.springer.com/alerts-frontend/subscribe?journalNo=12346
+          - generic [ref=e363]:
+            - heading "Sign up for alerts" [level=3] [ref=e364]
+            - paragraph [ref=e365]: Get notified when new articles are published.
+      - generic [ref=e370]:
+        - heading "Journal information" [level=2] [ref=e371]
+        - generic [ref=e374]:
+          - generic [ref=e375]:
+            - term [ref=e376]: Electronic ISSN
+            - definition [ref=e377]: 1662-3592
+          - generic [ref=e378]:
+            - term [ref=e379]: Print ISSN
+            - definition [ref=e380]: 1575-5460
+          - generic [ref=e381]:
+            - term [ref=e382]: Abstracted and indexed in
+            - definition [ref=e383]:
+              - list [ref=e384]:
+                - listitem [ref=e385]: Baidu
+                - listitem [ref=e386]: CLOCKSS
+                - listitem [ref=e387]: CNKI
+                - listitem [ref=e388]: CNPIEC
+                - listitem [ref=e389]: Chinese Academy of Medical Science (CAMS)
+                - listitem [ref=e390]: Dimensions
+                - listitem [ref=e391]: EBSCO
+                - listitem [ref=e392]: Google Scholar
+                - listitem [ref=e393]: Japanese Science and Technology Agency (JST)
+                - listitem [ref=e394]: Mathematical Reviews
+                - listitem [ref=e395]: Naver
+                - listitem [ref=e396]: OCLC WorldCat Discovery Service
+                - listitem [ref=e397]: Ovid Discovery
+                - listitem [ref=e398]: Portico
+                - listitem [ref=e399]: ProQuest
+                - listitem [ref=e400]: SCImago
+                - listitem [ref=e401]: SCOPUS
+                - listitem [ref=e402]: Science Citation Index Expanded (SCIE)
+                - listitem [ref=e403]: TD Net Discovery Service
+                - listitem [ref=e404]: Wanfang
+                - listitem [ref=e405]: eLibrary.ru
+                - listitem [ref=e406]: zbMATH
+          - definition [ref=e408]: © Springer Nature Switzerland AG
+  - generic [ref=e409]:
+    - navigation
+    - contentinfo [ref=e410]:
+      - generic [ref=e411]:
+        - heading "Footer Navigation" [level=2] [ref=e412]
+        - navigation "Footer" [ref=e413]:
+          - generic [ref=e415]:
+            - generic [ref=e416]:
+              - heading "Discover content" [level=3] [ref=e417]
+              - list [ref=e418]:
+                - listitem [ref=e419]:
+                  - link "Journals A-Z" [ref=e420] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals/a/1
+                - listitem [ref=e421]:
+                  - link "Books A-Z" [ref=e422] [cursor=pointer]:
+                    - /url: https://link.springer.com/books/a/1
+                - listitem [ref=e423]:
+                  - link "Subjects A-Z" [ref=e424] [cursor=pointer]:
+                    - /url: https://link.springer.com/subjects
+            - generic [ref=e425]:
+              - heading "Publish with us" [level=3] [ref=e426]
+              - list [ref=e427]:
+                - listitem [ref=e428]:
+                  - link "Journal finder" [ref=e429] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals
+                - listitem [ref=e430]:
+                  - link "Publish your research" [ref=e431] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/authors
+                - listitem [ref=e432]:
+                  - link "Language editing" [ref=e433] [cursor=pointer]:
+                    - /url: https://authorservices.springernature.com/go/sn/?utm_source=SNLinkfooter&utm_medium=Web&utm_campaign=SNReferral
+                - listitem [ref=e434]:
+                  - link "Open access publishing" [ref=e435] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+            - generic [ref=e436]:
+              - heading "Products and services" [level=3] [ref=e437]
+              - list [ref=e438]:
+                - listitem [ref=e439]:
+                  - link "Our products" [ref=e440] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/products
+                - listitem [ref=e441]:
+                  - link "Librarians" [ref=e442] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/librarians
+                - listitem [ref=e443]:
+                  - link "Societies" [ref=e444] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/societies
+                - listitem [ref=e445]:
+                  - link "Partners and advertisers" [ref=e446] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/partners
+            - generic [ref=e447]:
+              - heading "Our brands" [level=3] [ref=e448]
+              - list [ref=e449]:
+                - listitem [ref=e450]:
+                  - link "Springer" [ref=e451] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/springer
+                - listitem [ref=e452]:
+                  - link "Nature Portfolio" [ref=e453] [cursor=pointer]:
+                    - /url: https://www.nature.com/
+                - listitem [ref=e454]:
+                  - link "BMC" [ref=e455] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/bmc
+                - listitem [ref=e456]:
+                  - link "Palgrave Macmillan" [ref=e457] [cursor=pointer]:
+                    - /url: /brands/palgrave
+                - listitem [ref=e458]:
+                  - link "Apress" [ref=e459] [cursor=pointer]:
+                    - /url: /brands/apress
+                - listitem [ref=e460]:
+                  - link "Discover" [ref=e461] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/discover
+          - generic [ref=e462]:
+            - heading "Corporate Navigation" [level=3] [ref=e463]
+            - list [ref=e464]:
+              - listitem [ref=e465]:
+                - button "Your privacy choices/Manage cookies" [ref=e466] [cursor=pointer]
+              - listitem [ref=e467]:
+                - link "Your US state privacy rights" [ref=e468] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/legal/ccpa
+              - listitem [ref=e469]:
+                - link "Accessibility statement" [ref=e470] [cursor=pointer]:
+                  - /url: https://link.springer.com/accessibility
+              - listitem [ref=e471]:
+                - link "Terms and conditions" [ref=e472] [cursor=pointer]:
+                  - /url: https://link.springer.com/termsandconditions
+              - listitem [ref=e473]:
+                - link "Privacy policy" [ref=e474] [cursor=pointer]:
+                  - /url: https://link.springer.com/privacystatement
+              - listitem [ref=e475]:
+                - link "Help and support" [ref=e476] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/home
+              - listitem [ref=e477]:
+                - link "Legal notice" [ref=e478] [cursor=pointer]:
+                  - /url: https://link.springer.com/legal-notice
+              - listitem [ref=e479]:
+                - link "Cancel contracts here" [ref=e480] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/solutions/articles/6000255911-subscription-cancellations
+        - generic [ref=e481]:
+          - generic [ref=e482]:
+            - paragraph [ref=e483]: 120.199.57.184
+            - paragraph [ref=e484]: China Jiliang University (3000117958) - SLCC East China eJournals Consortium 2015-2017 19709 (3991462790) - China Institute of Science & Technology acting through National Science and (3000202650) - 10846 SLCC East China Consortium (3000805169) - Springer East China Regional ejournal consortium (3902333203)
+          - link [ref=e485] [cursor=pointer]:
+            - /url: https://www.springernature.com/
+            - img "Springer Nature" [ref=e486]
+          - paragraph [ref=e487]: © 2026 Springer Nature

@@ -1,0 +1,132 @@
+\section{An anisotropic fixed-codimension extension}
+
+Fix $d\geq1$. Let $X\in\R$ and $Y\in\R^d$ be independent standard Gaussians.
+For Borel $A_\pm:[0,\infty)\to GL_d(\R)$ suppose
+\[
+ a_0|v|\leq |A_\pm(t)v|\leq a_1|v|\quad(v\in\R^d),\qquad 0<a_0\leq a_1.
+\]
+Set $F(x,y)=e^{-x^2/(2d)}A_{s(x)}(|x|)y$ and
+\[
+ L=\log(1/\varepsilon),\qquad S_L(t)=t^2/d-2L,\qquad T_L=\sqrt{2dL},\qquad
+ D_s(M)=\int_0^M|\det A_s(t)|^{-1}dt.
+\]
+Let $P_{A,\varepsilon}$ be the standard $(d+1)$-dimensional Gaussian law
+weighted by $\exp\{-|F(X,Y)|^2/(2\varepsilon^2)\}$, with normalizer
+$Z_A(\varepsilon)$.
+
+\begin{theorem}[Anisotropic fixed-codimension escape law]
+As $\varepsilon\downarrow0$,
+\[
+ Z_A(\varepsilon)\sim\frac{\varepsilon^d}{\sqrt{2\pi}}
+ (D_+(T_L)+D_-(T_L)),\qquad
+ P_{A,\varepsilon}(X>0)-
+ \frac{D_+(T_L)}{D_+(T_L)+D_-(T_L)}\longrightarrow0.
+\]
+Consequently the sign marginal converges exactly when the displayed cumulative
+ratio has a limit as $M\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Writing $S=S_L(t)$ and integrating first in $Y$ gives exactly
+\[
+ Z_A(\varepsilon)=\frac{\varepsilon^d}{\sqrt{2\pi}}\sum_s\int_0^\infty
+ |\det A_s(t)|^{-1}\det(I+e^S(A_s(t)^TA_s(t))^{-1})^{-1/2}dt.\tag{34}
+\]
+Below $T_L$, $1-\det(I+Q)^{-1/2}\leq\operatorname{tr}(Q)/2$ bounds the
+deficit by $d e^S/(2a_0^2)$. Above $T_L$, the integrand in (34) is at most
+$e^{-dS/2}$. The cutoff estimates used in
+Theorem~\ref{thm:fixed-codimension} therefore replace each integral by
+$D_s(T_L)+o(T_L)$. Since $T_L/a_1^d\leq D_s(T_L)\leq T_L/a_0^d$, division
+proves both assertions; the cutoff ranges over all positive $M$.
+\end{proof}
+
+\begin{theorem}[Anisotropic cumulative-coordinate joint law]
+\label{thm:anisotropic-fixed-codimension-joint}
+Let $B=D_-(T_L)+D_+(T_L)$ and $p_-=D_-(T_L)/B$.  For $t=|X|\leq T_L$,
+define
+\[
+ U_\varepsilon=
+ \begin{cases}
+ D_-(t)/B, & X<0,\\
+ \bigl(D_-(T_L)+D_+(t)\bigr)/B, & X\geq0,
+ \end{cases}
+\]
+and, for $t>T_L$, set $U_\varepsilon=p_-$ if $X<0$ and
+$U_\varepsilon=1$ if $X\geq0$.  Put
+\[
+ W_\varepsilon=F(X,Y)/\varepsilon.
+\]
+For all sufficiently small $\varepsilon$,
+\[
+ d_{\rm TV}\!\left(
+ \mathcal L_{P_{A,\varepsilon}}(U_\varepsilon,W_\varepsilon),
+ \operatorname{Unif}(0,1)\otimes N_d(0,I_d)\right)
+ \leq\frac{\bigl(d^2a_0^{-(d+2)}+2\bigr)a_1^d}{T_L^2}.             \tag{35}
+\]
+In particular, the displayed joint law converges in total variation.
+\end{theorem}
+
+\begin{proof}
+Write $T=T_L$, $G_s(t)=A_s(t)^TA_s(t)$, and
+\[
+ r_s(t,w)=\exp\!\left\{-\frac{e^{S_L(t)}}2
+ |A_s(t)^{-1}w|^2\right\}.
+\]
+On either half-line the Borel change of variables
+\[
+ w=e^{-t^2/(2d)}A_s(t)y/\varepsilon,
+ \qquad dy=\varepsilon^de^{t^2/2}|\det A_s(t)|^{-1}\,dw
+\]
+turns the unnormalized tilted law exactly into
+\[
+ \frac{\varepsilon^d}{\sqrt{2\pi}}|\det A_s(t)|^{-1}
+ \varphi_d(w)r_s(t,w)\,dt\,dw.                                      \tag{36}
+\]
+For $0\leq t\leq T$, direct normal integration and
+$1-\det(I+Q)^{-1/2}\leq\operatorname{tr}(Q)/2$ give
+\[
+ \int_{\R^d}\varphi_d(w)(1-r_s(t,w))\,dw
+ \leq\frac{d e^{S_L(t)}}{2a_0^2}.
+\]
+Set
+\[
+ D=\sum_s\int_0^T|\det A_s(t)|^{-1}
+   \int_{\R^d}\varphi_d(w)(1-r_s(t,w))\,dw\,dt,
+\]
+\[
+ J=\sum_s\int_T^\infty|\det A_s(t)|^{-1}
+   \int_{\R^d}\varphi_d(w)r_s(t,w)\,dw\,dt.
+\]
+The lower singular bound, the two cutoff integrals from the proof of
+Theorem~\ref{thm:fixed-codimension}, and determinant monotonicity above the
+cutoff yield
+\[
+ D\leq\frac{d^2}{a_0^{d+2}T},\qquad J\leq\frac2T.                  \tag{37}
+\]
+Indeed, above the cutoff the normal integral is at most
+$e^{-dS_L(t)/2}|\det A_s(t)|$, cancelling the determinant weight.
+
+Let $I$ be the sum of the two integrals in \emph{(34)} after removing its
+prefactor.  Then
+\[
+ I=B-D+J,\qquad |I-B|\leq D+J,\qquad I\geq T/a_1^d                 \tag{38}
+\]
+for all sufficiently large $L$, because $B\geq2T/a_1^d$.  Each $D_s$ is
+absolutely continuous and strictly increasing.  On the non-atomic interior,
+the branchwise change to $U_\varepsilon$ sends
+$|\det A_s(t)|^{-1}dt$ to $B\,du$, so the interior density relative to
+$du\,\varphi_d(w)dw$ is $(B/I)r_s(t_s(u),w)$.  The two clipped tails have
+combined mass $J/I$.  Comparing this finite interior measure with the unit
+density and using \emph{(37)}--\emph{(38)} gives
+\[
+ d_{\rm TV}\leq\frac{|B-I|+D+J}{2I}
+ \leq\frac{D+J}{I}
+ \leq\frac{\bigl(d^2a_0^{-(d+2)}+2\bigr)a_1^d}{T^2},
+\]
+which proves \emph{(35)}.
+\end{proof}
+
+For $A_s=b_sI_d$, this is exactly Theorem~\ref{thm:fixed-codimension}.
+The preceding joint theorem then reduces to
+Theorem~\ref{thm:fixed-codimension-joint}.  Both statements remain restricted
+to fixed finite $d$ and do not assert a general noncompact-fibre result.

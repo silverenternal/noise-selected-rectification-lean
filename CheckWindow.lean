@@ -1,0 +1,11 @@
+import Mathlib
+#check Real.rpow_lt_one_of_one_lt_of_neg
+#check Real.rpow_lt_one_of_one_lt_of_neg
+#check Real.rpow_lt_one_iff_of_pos
+#check Real.rpow_lt_one_iff
+#check Set.Icc_disjoint_Icc
+#check Set.disjoint_Icc
+#check Set.disjoint_left
+#check lt_of_add_lt_add_left
+#check lt_of_add_lt_add_right
+#check add_lt_add

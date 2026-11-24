@@ -1,0 +1,213 @@
+% Literal-beta calibration draft. The active R7 manuscript is log_tail_main.tex.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\phiG}{\varphi}
+
+\title{Escape Transitions for a Noncompact Gaussian Small-Noise Model}
+\author{Working draft}
+\date{September 2026}
+\hypersetup{hidelinks,pdftitle={Escape Transitions for a Noncompact Gaussian Small-Noise Model}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the exact three-regime small-noise law for a Gaussian product model
+whose regular zero fibre is noncompact and whose normal derivative vanishes
+at infinity. The normalized marginal undergoes a fixed-to-escaping transition
+in total variation. Independently audited finite-tail refinements and the
+exact logarithmic-tail family are outside this literal-beta calibration
+draft. The theorem-level priority audit remains incomplete, so this paper
+makes no claim of first discovery.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Laplace asymptotics; noncompact minimum;
+small-noise posterior; escape of mass; total variation.
+
+\section{Model and exact reduction}
+
+Let $X,Y$ be independent standard Gaussians and let $a:\R\to(0,\infty)$.
+We use the unnormalised likelihood
+\[
+ \exp\!\left(-\frac{a(X)^2Y^2}{2\eps^2}\right).
+\]
+Integrating the normal coordinate gives the exact evidence identity
+\begin{equation}\label{eq:reduction}
+ Z_\eps=\int_\R \frac{\phiG(x)}
+ {\sqrt{1+\eps^{-2}a(x)^2}}\,dx,
+ \qquad \phiG(x)=(2\pi)^{-1/2}e^{-x^2/2}.
+\end{equation}
+The zero fibre is $\R\times\{0\}$. It is regular at each finite point when
+$a(x)>0$, but no uniform normal lower bound is available when $a(x)$ decays.
+
+\section{Quadratic-tail transition}
+
+Put $a(x)=e^{-\beta x^2}$ and $L=\log(1/\eps)$. Let $Q_\eps$ be the
+$X$ marginal of the likelihood-tilted probability law.
+
+\begin{theorem}\label{thm:beta}
+As $\eps\to0^+$, the following hold.
+\[
+\begin{array}{rcl}
+0<\beta<1/2&:&Z_\eps/\eps\longrightarrow(1-2\beta)^{-1/2},\\
+\beta=1/2&:&Z_\eps/(\eps\sqrt L)\longrightarrow2/\sqrt\pi,\\
+\beta>1/2&:&Z_\eps\sqrt L/\eps^{1/(2\beta)}
+\longrightarrow \dfrac{B((2\beta-1)/(4\beta),1/(4\beta))}
+{2\sqrt{2\pi\beta}}.
+\end{array}
+\]
+Moreover, $Q_\eps$ converges in total variation to
+$N(0,(1-2\beta)^{-1})$ in the first regime. At criticality, the law of
+$X/\sqrt{2L}$ converges in total variation to the uniform probability measure
+on $[-1,1]$. Above criticality, the law of $X^2-L/\beta$ converges in total
+variation to the probability measure with density
+\[
+ \frac{e^{-u/2}}{I_\beta\sqrt{1+e^{-2\beta u}}},\qquad
+ I_\beta=\frac1{2\beta}B\!\left(\frac{2\beta-1}{4\beta},
+ \frac1{4\beta}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:reduction} becomes
+\[
+ Z_\eps=\int_\R\frac{\phiG(x)}
+ {\sqrt{1+e^{2L-2\beta x^2}}}\,dx.\tag{2}
+\]
+For $\beta<1/2$, divide by $\eps$ and apply dominated convergence to
+$\phiG(x)e^{\beta x^2}$.
+
+For $\beta=1/2$, substitute $x=\sqrt Ls$ after symmetry. The quotient by
+$\eps\sqrt L$ converges to the integral of the indicator of
+$(-\sqrt2,\sqrt2)$; a fixed compact interval plus Gaussian-tail split gives
+the stated constant. The corresponding rescaled density converges almost
+everywhere to the uniform density, and Scheffe's lemma gives total variation.
+
+For $\beta>1/2$, use $t=x^2$, translate $t=L/\beta+u$, and split the
+resulting integral into a fixed compact interval, its right tail, and the
+moving left endpoint. The limiting integrable kernel is
+$e^{-u/2}/\sqrt{1+e^{-2\beta u}}$. Its two tails are bounded by constant
+multiples of $e^{(\beta-1/2)u}$ and $e^{-u/2}$. Dominated convergence gives
+the evidence formula and the transformed density; Scheffe's lemma gives the
+last total-variation assertion. Substitution $q=e^{2\beta u}$ evaluates
+$I_\beta$.
+\end{proof}
+
+\iffalse
+\section{Finite tail corrections}
+
+Suppose now that
+\[
+ a(x)=e^{-\beta x^2+q(x)},\qquad
+ q(x)\to q_\pm\quad(x\to\pm\infty),
+\]
+where $q$ is Borel and locally bounded. The same proof gives the following
+robust scalar version of Theorem~\ref{thm:beta}.
+
+\begin{theorem}\label{thm:finite-tail}
+The subcritical constant is
+\[
+ \int_\R\phiG(x)e^{\beta x^2-q(x)}dx.
+\]
+At $\beta=1/2$,
+\[
+ \frac{Z_\eps}{\eps\sqrt L}\longrightarrow
+ \frac{e^{-q_-}+e^{-q_+}}{\sqrt\pi},
+\]
+and $X/\sqrt{2L}$ converges in total variation to the density equal to
+$e^{-q_-}/(e^{-q_-}+e^{-q_+})$ on $(-1,0)$ and
+$e^{-q_+}/(e^{-q_-}+e^{-q_+})$ on $(0,1)$. Above criticality the joint law of
+$(\operatorname{sgn}X,X^2-L/\beta)$ converges in total variation to the two
+densities proportional to
+\[
+ \frac{e^{-u/2}}{\sqrt{1+e^{-2\beta u+2q_\pm}}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Outside a fixed compact set, $q$ is uniformly close to its respective finite
+tail limit. The compact contribution is negligible in the critical and
+supercritical normalisations. Applying the three-region argument of
+Theorem~\ref{thm:beta} separately to the two tails proves convergence of the
+unnormalised densities and their normalisers. Scheffe's lemma proves the
+stated total-variation conclusions.
+\end{proof}
+
+\section{A logarithmic critical-tail phase diagram}
+
+At $\beta=1/2$, finite tail limits are not the only stable alternative.
+Let
+\[
+ a_\alpha(x)=e^{-x^2/2}(1+x^2)^\alpha.
+\]
+
+\begin{theorem}\label{thm:logtail}
+Let $Z_{\alpha,\eps}$ be the evidence for $a_\alpha$.
+If $\alpha>1/2$, then
+\[
+ Z_{\alpha,\eps}\sim\frac{B(1/2,\alpha-1/2)}{\sqrt{2\pi}}\eps,
+\]
+and the tilted $X$ law converges in total variation to the density
+$(1+x^2)^{-\alpha}/B(1/2,\alpha-1/2)$.
+
+If $\alpha=1/2$, let $T_L-\log(1+T_L)=2L$. Then
+\[
+ Z_{\alpha,\eps}\sim\frac{\eps\log(1+T_L)}{\sqrt{2\pi}}
+ \sim\frac{\eps\log L}{\sqrt{2\pi}},
+\]
+and $\log(1+X^2)/\log(1+T_L)$ converges in total variation to the uniform
+law on $(0,1)$.
+
+If $\alpha<1/2$, put $\kappa=1/2-\alpha$ and let
+$T_L-2\alpha\log(1+T_L)=2L$. Then
+\[
+ Z_{\alpha,\eps}\sim\frac{\eps T_L^\kappa}{\kappa\sqrt{2\pi}},
+ \qquad \frac{X}{\sqrt{T_L}}\Longrightarrow_{\rm TV}
+ \kappa|y|^{-2\alpha}\boldsymbol{1}_{\{|y|<1\}}dy.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $t=x^2$. Exact integration yields
+\[
+ Z_{\alpha,\eps}=\frac{\eps}{\sqrt{2\pi}}
+ \int_0^\infty\frac{t^{-1/2}(1+t)^{-\alpha}}
+ {\sqrt{1+e^{t-2L}(1+t)^{-2\alpha}}}\,dt.\tag{3}
+\]
+For $\alpha>1/2$, dominated convergence applies. For $\alpha<1/2$, rescale
+$t=T_Lv$: the soft cutoff converges away from $v=1$ to
+$\boldsymbol{1}_{\{v<1\}}$, and the exterior is exponentially controlled.
+This gives the beta integral and, by Scheffe's lemma, the displayed TV law.
+At $\alpha=1/2$, use
+$r=\log(1+t)/\log(1+T_L)$; the Jacobian makes the unnormalised density
+asymptotically constant on $(0,1)$, while the transition and exterior have
+bounded total mass. This proves the logarithmic law and its TV conclusion.
+\end{proof}
+
+\fi
+
+\section{Extensions outside this draft}
+
+The independently audited finite-tail refinements remain outside the theorem
+because this calibration draft is limited to the literal beta model. The
+exact logarithmic-tail family is proved separately in the active
+\texttt{log\_tail\_main.tex} draft, whose theorem-level primary-source gate
+remains open. Neither extension is a result of this manuscript.
+
+\section{Scope and priority boundary}
+
+The proved result uses an exactly integrated scalar normal coordinate under a
+standard Gaussian product prior. It does not prove a general noncompact
+coarea formula, a general posterior-selection theorem, or an NSR-S theorem.
+The primary-source audit is maintained separately and remains incomplete;
+this draft does not call its results novel, first, or submission-ready.
+
+\end{document}

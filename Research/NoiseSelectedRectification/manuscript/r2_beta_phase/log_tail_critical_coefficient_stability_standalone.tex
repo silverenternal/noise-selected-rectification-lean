@@ -1,0 +1,144 @@
+% Standalone proof package. It is not included by log_tail_main.tex.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\TV}{\mathop{\longrightarrow}\limits^{\rm TV}}
+
+\title{Critical log-tail stability under a bounded normal coefficient}
+\author{Working proof package}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+Let \(X,Y\) be independent standard normal variables, put
+
+\[
+ a(x)=e^{-x^2/2}(1+x^2)^{1/2},\qquad L=\log(1/\varepsilon),
+\]
+
+and let \(T_L>0\) be the unique solution of
+
+\[
+ T_L-\log(1+T_L)=2L,\qquad A_L=\log(1+T_L).                 \tag{1}
+\]
+
+Let \(c:\R\to(0,\infty)\) be Borel, suppose
+
+\[
+ 0<c_-\leq c(x)\leq c_+<\infty,\qquad
+ c(x)\longrightarrow c_\infty\in(0,\infty)\quad (|x|\to\infty),             \tag{2}
+\]
+
+and set \(F_c(x,y)=a(x)c(x)y\).  Let \(P^c_\varepsilon\) be the
+Gaussian-product law tilted by
+
+\[
+ \exp\{-F_c(X,Y)^2/(2\varepsilon^2)\},
+\]
+
+with normalizer \(Z^c(\varepsilon)\).  Write
+
+\[
+ R_L=\frac{\log(1+X^2)}{A_L},\qquad W_\varepsilon=
+ \frac{F_c(X,Y)}{\varepsilon}.
+\]
+
+\begin{proposition}[Critical bounded-coefficient stability]
+Under (2), as \(\varepsilon\downarrow0\),
+\[
+ \frac{Z^c(\varepsilon)}{\varepsilon A_L}
+ \longrightarrow\frac{1}{\sqrt{2\pi}\,c_\infty}.                          \tag{3}
+\]
+Consequently \(Z^c(\varepsilon)\sim
+\varepsilon\log\log(1/\varepsilon)/(\sqrt{2\pi}c_\infty)\).  Moreover,
+\[
+ (\operatorname{sgn}X,R_L,W_\varepsilon)
+ \TV \operatorname{Unif}\{-1,+1\}\otimes\operatorname{Unif}(0,1)
+       \otimes\mathcal N(0,1).                                                \tag{4}
+\]
+\end{proposition}
+
+\begin{proof}
+For \(u>0\), define
+\[
+ h(u)=(1-e^{-u})^{-1/2},\qquad
+ d_\varepsilon(u)=\frac{\varepsilon^2}{a(\sqrt{e^u-1})^2}
+ =\exp\{e^u-1-u-2L\}.                                                        \tag{5}
+\]
+The function \(h-1\) is integrable on \((0,\infty)\).  Integrating first
+in \(Y\), then making the changes \(t=x^2\) separately on the two signs and
+\(u=\log(1+t)\), gives the exact identity
+\[
+ Z^c(\varepsilon)=\frac{\varepsilon}{\sqrt{2\pi}}K_\varepsilon,
+ \quad K_\varepsilon=\sum_{s\in\{-1,+1\}}\int_0^\infty
+ \frac{h(u)}{2\sqrt{c(s\sqrt{e^u-1})^2+d_\varepsilon(u)}}\,du.               \tag{6}
+\]
+
+We first show
+\[
+ K_\varepsilon/A_L\longrightarrow 1/c_\infty.                               \tag{7}
+\]
+For a fixed \(b>0\), let
+\[
+ H_{\varepsilon,b}=\int_0^\infty
+ \frac{h(u)}{\sqrt{b^2+d_\varepsilon(u)}}\,du.
+\]
+The substitution above identifies this with \(b^{-1}\) times the critical
+constant-coefficient integral with noise \(\varepsilon/b\).  The elementary
+critical estimate is
+\[
+ H_{\varepsilon,b}=b^{-1}\{A_{L+\log b}+O_b(1)\}=A_L/b+o(A_L).               \tag{8}
+\]
+For completeness, its first equality follows by splitting at the root of
+\(t-\log(1+t)=2(L+\log b)\): on the inner side \(h(u)=1+(h(u)-1)\), the
+second summand has bounded integral, and the loss from the likelihood is
+bounded by a geometric integral in the distance to the root; the outer tail
+is bounded the same way.  The root differs from \(T_L\) by \(O_b(1)\), so
+\(A_{L+\log b}=A_L+o(A_L)\).
+
+Fix \(\delta\in(0,c_\infty)\).  By (2), there is \(U\) such that for both
+signs and \(u\geq U\),
+\[
+ c_\infty-\delta\leq c(s\sqrt{e^u-1})\leq c_\infty+\delta.
+\]
+Since \(b\mapsto(b^2+d)^{-1/2}\) is decreasing, (6)--(8), while the fixed
+interval \((0,U)\) contributes \(O_U(1)\), give
+\[
+ \frac1{c_\infty+\delta}\leq\liminf\frac{K_\varepsilon}{A_L}
+ \leq\limsup\frac{K_\varepsilon}{A_L}\leq\frac1{c_\infty-\delta}.
+\]
+Letting \(\delta\downarrow0\) proves (7), and (3) follows from (6).  Equation
+(1) gives \(T_L=2L+\log(2L)+o(1)\), hence \(A_L\sim\log\log(1/\varepsilon)\).
+
+It remains to prove the joint total-variation assertion.  Use the fibre
+coordinate \(w=F_c(x,y)/\varepsilon\).  In the coordinates
+\((s,r,w)=(\operatorname{sgn}x,u/A_L,w)\), the exact normalized density is
+\[
+ p_\varepsilon(s,r,w)=
+ \frac{A_Lh(A_Lr)}{2c(s\sqrt{e^{A_Lr}-1})K_\varepsilon}\,
+ \varphi(w)\exp\!\left\{-\frac{d_\varepsilon(A_Lr)w^2}
+ {2c(s\sqrt{e^{A_Lr}-1})^2}\right\},                                       \tag{9}
+\]
+where \(r>0,w\in\R\), and
+\(\varphi(w)=(2\pi)^{-1/2}e^{-w^2/2}\).  For every fixed \(0<r<1\),
+\(d_\varepsilon(A_Lr)\to0\), \(c(s\sqrt{e^{A_Lr}-1})\to c_\infty\), and
+(7) shows that (9) tends to \(\varphi(w)/2\).  For fixed \(r>1\) and
+\(w\ne0\), \(d_\varepsilon(A_Lr)\to\infty\), so (9) tends to zero.  Thus
+the density converges almost everywhere to
+\[
+ \frac12\boldsymbol{1}_{(0,1)}(r)\varphi(w).
+\]
+Both it and (9) are probability densities on
+\(\{-1,+1\}\times(0,\infty)\times\R\).  Scheffe's lemma proves (4).
+\end{proof}
+
+\paragraph{Boundary.}
+The conclusion uses a fixed, globally positive bounded coefficient with one
+common two-sided tail limit.  It does not cover coefficients depending on
+\(\varepsilon\), a vanishing or unbounded tail coefficient, unequal one-sided
+limits, or a general noncompact-fibre theorem.  It makes no priority claim.
+
+\end{document}

@@ -1,0 +1,63 @@
+\section{A two-sided cumulative-mass criterion for the escaped sign}
+
+The preceding examples show that pointwise tail limits are not necessary for
+sign convergence.  The following result identifies the exact condition for a
+larger, still explicitly parametrized, two-sided class.
+
+\begin{proposition}[Two-sided reciprocal cumulative-mass criterion]
+Fix \(\eta\leq1\), let \(H=H_\eta\), and let
+\(a_+,a_-:[0,\infty)\to(0,\infty)\) be Borel functions with
+\(0<c_0\leq a_s\leq c_1<\infty\) for \(s\in\{+,-\}\).  Define
+\[
+ c(x)=a_+(H(x^2))\quad(x\geq0),\qquad
+ c(x)=a_-(H(x^2))\quad(x<0),
+\]
+and put
+\[
+ A_s(M)=\int_0^M\frac{du}{a_s(u)},\qquad
+ R(M)=\frac{A_+(M)}{A_+(M)+A_-(M)}.
+\]
+If \(M_L=H(T_L)\), then
+\[
+ \mathbb P_\varepsilon(X>0)-R(M_L)\longrightarrow0. \tag{25}
+\]
+Consequently the posterior sign marginal converges as
+\(\varepsilon\downarrow0\) if and only if \(R(M)\) converges as
+\(M\to\infty\); its positive-sign limit is then \(\lim_{M\to\infty}R(M)\).
+\end{proposition}
+
+\begin{proof}
+For measurable \(d(t)\in[c_0,c_1]\), the cutoff replacement
+\[
+ \int_0^\infty\frac{w_\eta(t)}{\sqrt{d(t)^2+e^{S_L(t)}}}\,dt
+ =\int_0^{T_L}\frac{w_\eta(t)}{d(t)}\,dt+o(M_L) \tag{26}
+\]
+is uniform in \(d\).  Below the large root, rationalization bounds the
+difference by \(e^{S_L(t)}/(2c_0^3)\); for \(0\leq q\leq1\),
+\(q\leq4(1-(1+q)^{-1/2})\).  Above the root the retained integrand is at
+most \(e^{-S_L(t)/2}\).  Thus the two errors are bounded by constants times
+the inner-loss and outer-tail integrals from the preceding cutoff proof,
+which are \(o(M_L)\).  The bounds do not depend on \(d\).
+
+Apply (26) on the two signs to \(d_s(t)=a_s(H(t))\).  The change of
+variables \(u=H(t)\) gives
+\(I_L^s=A_s(M_L)+o(M_L)\).  The signed Gaussian-fibre formula has the same
+factor one half on both branches, so
+\[
+ \mathbb P_\varepsilon(X>0)=\frac{I_L^+}{I_L^++I_L^-}.
+\]
+Since \(A_s(M)\geq M/c_1\), substituting the two uniform errors proves
+(25).  On the large-root branch, \(L\mapsto M_L\) continuously traverses
+every sufficiently large positive value.  Therefore convergence of \(R\)
+implies sign convergence by (25), while convergent sign probabilities force
+convergence of \(R(M_L)\) and hence of \(R(M)\) over all large \(M\).
+\end{proof}
+
+The criterion concerns only this sign marginal.  For example, take
+\(R_0=2\), \(R_{n+1}=R_n^2\), let \(b=1\) on \([0,R_0)\), and let \(b\)
+alternate between \(1\) and \(2\) on the successive intervals
+\([R_n,R_{n+1})\).  With \(a_+=b\) and \(a_-=2b\), both individual
+reciprocal Cesaro means oscillate at block endpoints, whereas
+\(A_-(M)=A_+(M)/2\) and thus \(R(M)=2/3\) for every \(M>0\).  It neither
+characterizes joint escaped total-variation limits nor applies to
+\(\eta>1\), arbitrary coefficients, or general noncompact fibres.

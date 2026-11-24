@@ -1,0 +1,5 @@
+# Reverse Gaussian/area comparison from a full-section Jacobian floor
+
+`N2SelectedReverseAreaFromJacobianFloor20260927.lean` proves the physical inverse of the **entire literal selected zero-normal section** has finite norm bound `R`, derived from the original canonical source ball. If the selected zero-section area density has one positive floor `δ` on that whole section, the actual Gaussian weight is bounded below there and the tangent Gaussian `exp(-‖t‖²/4)` is bounded above by `K * selectedAreaDensity(t) * physicalGaussian(f(t))` with explicit finite `K = exp(R²/2)/δ`.
+
+This closes the source/Gaussian part of the reverse comparison conditional on a full-section area-Jacobian floor. Such a floor is **not** supplied by the existing local owned-ball Jacobian theorem; nor does this theorem prove that the whole curved chart image's occupied tangent projection lands in the selected zero section. Focused Lean compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.

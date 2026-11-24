@@ -1,0 +1,222 @@
+- generic:
+  - generic:
+    - list [ref=f5e1]:
+      - listitem [ref=f5e2]:
+        - link "MSC2010 database" [ref=f5e5] [cursor=pointer]:
+          - /url: msc2010.html
+      - listitem [ref=f5e6]:
+        - link "MSC2020 database" [ref=f5e9] [cursor=pointer]:
+          - /url: msc2020.html
+      - listitem [ref=f5e10]:
+        - link "How to use the MSC" [ref=f5e13] [cursor=pointer]:
+          - /url: useMSC.html
+    - generic [ref=f5e14]:
+      - generic [ref=f5e19]:
+        - generic:
+          - generic [ref=f5e20]:
+            - heading "Browse Classification" [level=3] [ref=f5e21]
+            - generic [ref=f5e22]: Select a 2 digit classification
+            - combobox [ref=f5e23]:
+              - option "Select a Mathematics subject classification"
+              - option "00 General and overarching topics; collections"
+              - option "01 History and biography"
+              - option "03 Mathematical logic and foundations"
+              - option "05 Combinatorics"
+              - option "06 Order, lattices, ordered algebraic structures"
+              - option "08 General algebraic systems"
+              - option "11 Number theory"
+              - option "12 Field theory and polynomials"
+              - option "13 Commutative algebra"
+              - option "14 Algebraic geometry"
+              - option "15 Linear and multilinear algebra; matrix theory"
+              - option "16 Associative rings and algebras"
+              - option "17 Nonassociative rings and algebras"
+              - option "18 Category theory; homological algebra"
+              - option "19 $K$-theory"
+              - option "20 Group theory and generalizations"
+              - option "22 Topological groups, Lie groups"
+              - option "26 Real functions"
+              - option "28 Measure and integration"
+              - option "30 Functions of a complex variable"
+              - option "31 Potential theory"
+              - option "32 Several complex variables and analytic spaces"
+              - option "33 Special functions (33-XX deals with the properties of functions as functions)"
+              - option "34 Ordinary differential equations"
+              - option "35 Partial differential equations"
+              - option "37 Dynamical systems and ergodic theory"
+              - option "39 Difference and functional equations"
+              - option "40 Sequences, series, summability"
+              - option "41 Approximations and expansions"
+              - option "42 Harmonic analysis on Euclidean spaces"
+              - option "43 Abstract harmonic analysis"
+              - option "44 Integral transforms, operational calculus"
+              - option "45 Integral equations"
+              - option "46 Functional analysis"
+              - option "47 Operator theory"
+              - option "49 Calculus of variations and optimal control; optimization"
+              - option "51 Geometry"
+              - option "52 Convex and discrete geometry"
+              - option "53 Differential geometry"
+              - option "54 General topology"
+              - option "55 Algebraic topology"
+              - option "57 Manifolds and cell complexes"
+              - option "58 Global analysis, analysis on manifolds"
+              - option "60 Probability theory and stochastic processes" [selected]
+              - option "62 Statistics"
+              - option "65 Numerical analysis"
+              - option "68 Computer science"
+              - option "70 Mechanics of particles and systems"
+              - option "74 Mechanics of deformable solids"
+              - option "76 Fluid mechanics"
+              - option "78 Optics, electromagnetic theory"
+              - option "80 Classical thermodynamics, heat transfer"
+              - option "81 Quantum theory"
+              - option "82 Statistical mechanics, structure of matter"
+              - option "83 Relativity and gravitational theory"
+              - option "85 Astronomy and astrophysics"
+              - option "86 Geophysics"
+              - option "90 Operations research, mathematical programming"
+              - option "91 Game theory, economics, finance, and other social and behavioral sciences"
+              - option "92 Biology and other natural sciences"
+              - option "93 Systems theory; control"
+              - option "94 Information and communication theory, circuits"
+              - option "97 Mathematics education"
+          - generic [ref=f5e24]:
+            - heading "Search Classifications" [level=3] [ref=f5e25]
+            - generic [ref=f5e26]: Enter a keyword, phrase or a 2-, 3-, or 5-digit classification
+            - textbox [active] [ref=f5e27]
+            - button "Search" [ref=f5e29]
+        - generic [ref=f5e30]:
+          - button "Clear" [ref=f5e32]
+          - generic [ref=f5e33]:
+            - text: <
+            - link "60Axx" [ref=f5e34] [cursor=pointer]:
+              - /url: msc2020.html?t=60Axx&btn=Current
+            - text: "|"
+            - link "60-XX" [ref=f5e35] [cursor=pointer]:
+              - /url: msc2020.html?t=60-XX&btn=Current
+            - text: "|"
+            - link "60Cxx" [ref=f5e36] [cursor=pointer]:
+              - /url: msc2020.html?t=60Cxx&btn=Current
+            - text: ">"
+          - table [ref=f5e37]:
+            - rowgroup [ref=f5e38]:
+              - row [ref=f5e39]:
+                - cell [ref=f5e40]:
+                  - link "60-XX" [ref=f5e41] [cursor=pointer]:
+                    - /url: msc2020.html?t=60-XX&btn=Current
+                - cell [ref=f5e42]
+                - cell [ref=f5e43]
+                - cell [ref=f5e44]:
+                  - generic [ref=f5e45]:
+                    - text: "Probability theory and stochastic processes {For additional applications, see"
+                    - link "05Cxx" [ref=f5e46] [cursor=pointer]:
+                      - /url: msc2020.html?t=05Cxx&btn=Current
+                    - text: ","
+                    - link "11Kxx" [ref=f5e47] [cursor=pointer]:
+                      - /url: msc2020.html?t=11Kxx&btn=Current
+                    - text: ","
+                    - link "34-XX" [ref=f5e48] [cursor=pointer]:
+                      - /url: msc2020.html?t=34-XX&btn=Current
+                    - text: ","
+                    - link "35-XX" [ref=f5e49] [cursor=pointer]:
+                      - /url: msc2020.html?t=35-XX&btn=Current
+                    - text: ","
+                    - link "62-XX" [ref=f5e50] [cursor=pointer]:
+                      - /url: msc2020.html?t=62-XX&btn=Current
+                    - text: ","
+                    - link "76-XX" [ref=f5e51] [cursor=pointer]:
+                      - /url: msc2020.html?t=76-XX&btn=Current
+                    - text: ","
+                    - link "81-XX" [ref=f5e52] [cursor=pointer]:
+                      - /url: msc2020.html?t=81-XX&btn=Current
+                    - text: ","
+                    - link "82-XX" [ref=f5e53] [cursor=pointer]:
+                      - /url: msc2020.html?t=82-XX&btn=Current
+                    - text: ","
+                    - link "90-XX" [ref=f5e54] [cursor=pointer]:
+                      - /url: msc2020.html?t=90-XX&btn=Current
+                    - text: ","
+                    - link "91-XX" [ref=f5e55] [cursor=pointer]:
+                      - /url: msc2020.html?t=91-XX&btn=Current
+                    - text: ","
+                    - link "92-XX" [ref=f5e56] [cursor=pointer]:
+                      - /url: msc2020.html?t=92-XX&btn=Current
+                    - text: ","
+                    - link "93-XX" [ref=f5e57] [cursor=pointer]:
+                      - /url: msc2020.html?t=93-XX&btn=Current
+                    - text: ","
+                    - link "94-XX" [ref=f5e58] [cursor=pointer]:
+                      - /url: msc2020.html?t=94-XX&btn=Current
+                    - text: "}"
+              - row [ref=f5e59]:
+                - cell [ref=f5e60]
+                - cell [ref=f5e61]:
+                  - link "60Bxx" [ref=f5e62] [cursor=pointer]:
+                    - /url: msc2020.html?t=60Bxx&btn=Current
+                - cell [ref=f5e63]
+                - cell "Probability theory on algebraic and topological structures" [ref=f5e64]
+              - row [ref=f5e65]:
+                - cell [ref=f5e66]
+                - cell [ref=f5e67]
+                - cell "60B05" [ref=f5e68]
+                - cell "Probability measures on topological spaces" [ref=f5e69]
+              - row [ref=f5e70]:
+                - cell [ref=f5e71]
+                - cell [ref=f5e72]
+                - cell "60B10" [ref=f5e73]
+                - cell "Convergence of probability measures" [ref=f5e74]
+              - row [ref=f5e75]:
+                - cell [ref=f5e76]
+                - cell [ref=f5e77]
+                - cell "60B11" [ref=f5e78]
+                - cell [ref=f5e79]:
+                  - text: Probability theory on linear topological spaces [See also
+                  - link "28C20" [ref=f5e80] [cursor=pointer]:
+                    - /url: msc2020.html?t=28C20&btn=Current
+                  - text: "]"
+              - row [ref=f5e81]:
+                - cell [ref=f5e82]
+                - cell [ref=f5e83]
+                - cell "60B12" [ref=f5e84]
+                - cell "Limit theorems for vector-valued random variables (infinite-dimensional case)" [ref=f5e85]
+              - row [ref=f5e86]:
+                - cell [ref=f5e87]
+                - cell [ref=f5e88]
+                - cell "60B15" [ref=f5e89]
+                - cell "Probability measures on groups or semigroups, Fourier transforms, factorization" [ref=f5e90]
+              - row [ref=f5e91]:
+                - cell [ref=f5e92]
+                - cell [ref=f5e93]
+                - cell "60B20" [ref=f5e94]
+                - cell [ref=f5e95]:
+                  - text: "Random matrices (probabilistic aspects) {For algebraic aspects, see"
+                  - link "15B52" [ref=f5e96] [cursor=pointer]:
+                    - /url: msc2020.html?t=15B52&btn=Current
+                  - text: "}"
+              - row [ref=f5e97]:
+                - cell [ref=f5e98]
+                - cell [ref=f5e99]
+                - cell "60B99" [ref=f5e100]
+                - cell "None of the above, but in this section" [ref=f5e101]
+          - button "Clear" [ref=f5e103]
+          - generic [ref=f5e104]:
+            - text: <
+            - link "60Axx" [ref=f5e105] [cursor=pointer]:
+              - /url: msc2020.html?t=60Axx&btn=Current
+            - text: "|"
+            - link "60-XX" [ref=f5e106] [cursor=pointer]:
+              - /url: msc2020.html?t=60-XX&btn=Current
+            - text: "|"
+            - link "60Cxx" [ref=f5e107] [cursor=pointer]:
+              - /url: msc2020.html?t=60Cxx&btn=Current
+            - text: ">"
+      - generic [ref=f5e111]:
+        - link "© Copyright 2026, American Mathematical Society" [ref=f5e112] [cursor=pointer]:
+          - /url: http://www.ams.org/ams/copyright.html
+        - link "Privacy Statement" [ref=f5e113] [cursor=pointer]:
+          - /url: http://www.ams.org/ams/privacy.html
+      - generic [ref=f5e114]:
+        - link "American Mathematical Society":
+          - /url: http://www.ams.org
+          - img "American Mathematical Society" [ref=f5e115] [cursor=pointer]

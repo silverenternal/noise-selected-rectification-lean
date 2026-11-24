@@ -1,0 +1,758 @@
+                                                                  Bull. Math. Soc. Sci. Math. Roumanie
+                                                                    Tome 58(106) No. 1, 2015, 81–94
+
+
+
+
+    Laplace’s method for the case of a countably infinite set of global
+                           maximum points
+                                            by
+                          Bucurel Minea[1] and Eugen Păltănea[2]
+
+
+
+                                                 Abstract
+         We propose an extension of the well-known method of Laplace which provides the
+      asymptotic expansion of exponential integrals. We study the situation where the corre-
+      sponding exponent is a function with a countably infinite set of global maximum points.
+      We establish conditions for a certain asymptotic behaviour of this kind of integrals. Finally,
+      we illustrate the theoretical results with two examples.
+
+      Key Words: Exponential integral, asymptotic behaviour, Laplace’s method, Wat-
+      son’s lemma.
+      2010 Mathematics Subject Classification: Primary 41A60,
+      Secondary 40A05, 26A42.
+
+1   Introduction
+
+Laplace’s method provides an asymptotic evaluation of an exponential integral depending on
+a positive parameter. Asymptotic analysis, including this very important method, is treated
+in comprehensive monographs, as Dingle [2], Olver [6], Murray [5] and Miller [4], among many
+others. Laplace’s method has attracted the attention of many researchers, who provide various
+extensions with appropriate applications and computational algorithms. We mention here some
+very recent contributions in this area: Aygar and Bairamov [1], Hanna and Davis [3], Ozalp
+and Bairamov [7] and Paris [8].
+    In the classical context of real Laplace’s integrals, the exponent function has an unique global
+maximum point on the integration interval. The asymptotic behavior provided by Laplace’s
+method can further be extended to the case of a finite set of global maximum points. In
+this paper, we study the case where the exponent function has a countably infinite number of
+saddle points of global maximum. We think this approach may find interesting applications in
+optimization problems.
+    Let us recall the classical version of the Laplace’s method. Consider the Laplace integrals
+                                             Z b
+                                   Iλ (f ) =     eλR(t) f (t) dt, λ > 0,
+                                             a
+82                                                                       Bucurel Minea and Eugen Păltănea
+
+
+where f ∈ C[a, b] and R ∈ C 2 [a, b]. We shall denote
+                                                   Z b
+                                            Iλ =         eλR(t) dt, λ > 0,
+                                                    a
+
+the particular case of f = 1.
+   Assume that maxt∈[a,b] R(t) = 0. If R attains its global maximum at a unique point t0 (i.e.
+R(t0 ) = 0), such that t0 ∈ (a, b) and R00 (t0 ) < 0, then
+                                                          s
+                                      √                      −2π
+                                   lim λIλ (f ) = f (t0 )             ,
+                                  λ→∞                       R00 (t0 )
+
+i.e.                                          s
+                                                    −2π           
+                                                                     −1/2
+                                                                          
+                              Iλ (f ) = f (t0 )               + o   λ       , λ → ∞.
+                                                   λR00 (t0 )
+
+More generally, if R has a finite set TR = {t1 , . . . , tn } of global maximum points (i.e. R(tk ) = 0,
+for k = 1, · · · , n), such that TR ⊂ (a, b) and R00 (tk ) < 0, for k = 1, . . . , n, then
+                                     n
+                                              s
+                                     X           −2π            
+                                                                   −1/2
+                                                                        
+                           Iλ (f ) =   f (tk )             +  o   λ       , λ → ∞.
+                                                λR00 (tk )
+                                      k=1
+
+Also, if R attains its global maximum at an endpoint of the interval [a, b], say at b, with
+R0 (b) = 0 > R00 (b) then
+                                          s
+                                    f (b)    −2π         
+                                                            −1/2
+                                                                 
+                          Iλ (f ) =                  + o   λ       , λ → ∞.
+                                      2     λR00 (b)
+
+   Our aim is to study the asymptotic behaviour of Iλ (f ), λ → ∞, in the case when the set of
+global maximum points of R,
+                                TR = {t ∈ [a, b]|R(t) = 0},
+is countably infinite.
+    Throughout this paper, we shall assume that the function R satisfies the following conditions
+denoted C0 :
+    1) R : [a, b] → (−∞, 0], with max R(t) = 0;
+                                        t∈[a,b]
+    2) TR \ {b} = {tk |k ≥ 1} ⊂ (a, b), so that the sequence (tk )k≥1 is strictly increasing, with
+ lim tk = b;
+k→∞
+    3) R is continuous on [a, b) and there are two strictly increasing sequences (uk )k≥1 and
+(vk )k≥1 in the interval (a, b), with tk ∈ (uk , vk ) and vk ≤ uk+1 , for k ≥ 1, such that
+
+     a. R ∈ C 2 [uk , vk ] and R00 (tk ) < 0, for all k ≥ 1;
+
+     b. R0 (t) > 0, ∀ t ∈ [uk , tk ), and R0 (t) < 0, ∀ t ∈ (tk , vk ], for k = 1, 2, · · · .
+Laplace’s method for a countably infinite set of maximum points                                         83
+
+
+   We find a general characterization of R for having an asymptotic formula of the following
+type
+                                      ∞
+                                                             !
+                             1       X                                
+                  Iλ (f ) = √             ak f (tk ) + Bf (b) + o λ−1/2 , λ → ∞,               (1.1)
+                              λ k=1
+                          q
+where f ∈ C[a, b], ak := R−2π 00 (t ) , k ≥ 1, and B ≥ 0. Furthermore, by using a set of appropriate
+                                   k
+
+functions (namely, the indicator functions), we introduce an auxiliary function g which provides
+another characterization for (1.1). In this context, we further indicate some sufficient conditions
+to have B = 0 in (1.1). These results are illustrated by examples.
+
+2    Main results
+
+Firstly, we formulate necessary and sufficient conditions for the asymptotic formula (1.1), re-
+spectively.
+                                                                                  Rb
+Theorem 1. Assume that a function R satisfies the conditions C0 . Denote Iλ = a eλR(t) dt,
+                    q
+for λ > 0, and ak = R−2π 00 (t ) , for k = 1, 2, . . ..
+                              k
+                   √
+    If the function λIλ , λ > 0, has a finite limit at infinity, then
+                                              ∞
+                                              P
+    1. the series of positive numbers              ak is convergent;
+                                             k=1
+
+    2. the function
+                                               √ Z b λR(t)
+                                                λ    e     dt, λ > 0,
+                                                       b−δ
+
+       has a finite limit at infinity, for all δ ∈ (0, b − a];
+
+    3. the following finite limits exist
+                                                                               !
+                                                                 √ Z b λR(t)
+                                         B := lim lim             λ    e     dt
+                                               δ→0+ λ→∞                b−δ
+
+
+       and
+                                     √                ∞
+                                                      X
+                               lim       λIλ (f ) =         ak f (tk ) + Bf (b), ∀ f ∈ C[a, b].       (2.1)
+                               λ→∞
+                                                      k=1
+
+                               ∞
+                               P
+Conversely, if the series            ak is convergent and
+                               k=1
+                                         !                                                     !
+                           √ Z b λR(t)                                           √ Z b λR(t)
+             inf   lim sup  λ    e     dt =                     inf    lim inf    λ    e     dt < ∞
+        δ∈(0,b−a] λ→∞                 b−δ                    δ∈(0,b−a] λ→∞            b−δ
+
+                      √
+then the function         λIλ , λ > 0, has a finite limit at infinity.
+84                                                                      Bucurel Minea and Eugen Păltănea
+
+                             √
+Proof: Suppose that limλ→∞ λIλ = L ≥ 0.
+1. There exists M > 0 such that
+                     √ Z vk λR(t)     √
+                       λ      e   dt ≤ λIλ ≤ M, ∀ λ > 0, ∀ k ≥ 1.
+                                   a
+
+Then, Laplace’s method ensures
+                             k
+                             X                
+                                               √ Z vk λR(t)
+                                                              
+                                   ai = lim     λ    e      dt ≤ M, ∀ k ≥ 1.
+                                       λ→∞            a
+                             i=1
+
+                                                     ∞
+                                                     P
+As follows, the series of positive numbers     ak is convergent.
+                                                     k=1
+                                                               √ R b−δ
+2. Let δ be a positive number, with δ ≤ b − a. The function λ a eλR(t) dt has a finite limit
+L(δ) at infinity, where
+                          
+                            0,
+                           P                     if b − δ < t1 ;
+                               k
+                   L(δ) =         a,              if b − δ ∈ (tk , tk+1 ), k ≥ 1;
+                           Pi=1 i
+                               1≤i<k ai + ak /2, if b − δ = tk , k ≥ 1;
+
+Then, from the relation
+                        √ Z b λR(t)     √     √ Z b−δ λR(t)
+                         λ    e     dt = λIλ − λ     e      dt, λ > 0,
+                               b−δ                                  a
+                 √ Rb
+we obtain limλ→∞   λ b−δ eλR(t) dt = L − L(δ) =: J(δ).
+                                 √ R              
+                                       b
+3. The function J(δ) = limλ→∞       λ b−δ eλR(t) dt is positive and monotone increasing on
+(0, b − a], so limδ→0+ J(δ) = inf δ∈(0,b−a] J(δ). Let us denote this limit by B. Consider
+                                                                                     P∞       now
+f ∈ C[a, b]. Since there exists m > 0 such that |f (x)| ≤ m, ∀ x ∈ [a, b], the series k=1 ak f (tk )
+is absolutely convergent. For δ ∈ (0, b − a], we have
+
+                       ∞
+                                                 !
+      √                X                                   √ Z b−δ λR(t)                  X
+          λIλ (f ) −         ak f (tk ) + Bf (b)     ≤      λ     e      f (t) dt −                  ak f (tk )
+                       k=1                                      a                     k≥1; tk ≤b−δ
+
+
+                                   X                       √ Z b λR(t)
+                        +                   ak f (tk ) +    λ    e     |f (t) − f (b)| dt
+                             k≥1; tk >b−δ                       b−δ
+                                                                         !
+                                       √ Z b λR(t)
+                         +|f (b)|       λ    e     dt − J(δ) + |J(δ) − B| .
+                                              b−δ
+
+Let ε be an arbitrary positive number.              P∞
+We can find a positive integer p such that            i=k+1 ai f (ti ) < ε/5, ∀ k ≥ p. Also there are
+δ1 , δ2 ∈ (0, b − a] such that |f (t) − f (b)| < ε/(5M ), ∀ t ∈ (b − δ1 , b] and J(δ) − B = |J(δ) − B| <
+Laplace’s method for a countably infinite set of maximum points                                           85
+
+
+ε/(5m), ∀ δ ∈ (0, δ2 ). Let k ≥ p be a fixed positive integer, such that tk > maxi=1,2 (b − δi ).
+Then, for δ = b − vk , we have
+                          ∞
+                                                !                           k
+          √              X                         √ Z vk λR(t)             X
+            λIλ (f ) −       ak f (tk ) + Bf (b) < λ       e     f (t) dt −   ai f (ti )
+                             k=1                                      a                        i=1
+                    √ Z
+                   ε λ b λR(t)             √ Z b λR(t)                   2ε
+                 +       e     dt + |f (b)| λ    e     dt − J(b − vk ) +
+                   5M vk                      vk                         5
+
+         √ Z vk λR(t)             k                √ Z b λR(t)
+                                 X                                              3ε
+        < λ    e      f (t) dt −     ai f (ti ) + m λ    e     dt − J(b − vk ) + .
+            a                    i=1                  vk                        5
+According to the Laplace’s method and the definition of J(δ), there are λ1 , λ2 > 0 so that
+
+                           √ Z vk λR(t)             k
+                                                   X               ε
+                            λ    e      f (t) dt −     ai f (ti ) < , ∀ λ > λ1 ,
+                              a                    i=1
+                                                                   5
+
+and
+                              √ Z b λR(t)                    ε
+                               λ    e     dt − J(b − vk ) <    , ∀ λ > λ2 ,
+                                 vk                         5m
+respectively. Therefore,
+                                        ∞
+                                                                  !
+                       √                X
+                           λIλ (f ) −         ak f (tk ) + Bf (b)         < ε, ∀ λ > max λi .
+                                                                                       i=1,2
+                                        k=1
+
+So, (2.1) is proved.
+                                                           ∞
+                                                           P
+For the converse statement, let us denote S =                   ak and
+                                                          k=1
+                                             !                                                       !
+                               √ Z b λR(t)                                             √ Z b λR(t)
+       B=      inf     lim sup  λ    e     dt =                     inf      lim inf    λ    e     dt .
+             δ∈(0,b−a] λ→∞               b−δ                    δ∈(0,b−a] λ→∞                  b−δ
+
+We have                                                  !
+                       √                   √ Z b λR(t)
+              lim sup λIλ = L(δ) + lim sup  λ    e     dt , δ ∈ (0, b − a),
+               λ→∞                             λ→∞              b−δ
+
+hence, passing to limit with δ → 0+, we find
+                                           √
+                                   lim sup λIλ = S + B.
+                                              λ→∞
+
+Similarly,                                           √
+                                          lim inf        λIλ = S + B.
+                                              λ→∞
+So we obtain the conclusion.
+86                                                                        Bucurel Minea and Eugen Păltănea
+
+
+   For the rest of this section, we will assume that R satisfies C0 and:
+   C1 : There is m > 0 such that R(uk ) = R(vk ) = −m2 , ∀ k ≥ 1, and supt∈[a,b]\Sk≥1 [uk ,vk ] R(t) =
+−m2 .
+   Remark that, under the assumption C0 , the above condition C1 can be reduced to the
+assumption
+                                          S
+                                           sup      R(t) < 0.
+                                         t∈[a,b]\   k≥1 [uk ,vk ]
+
+
+Indeed, let m be a positive number such that −m2 ≥ supt∈[a,b]\Sk≥1 [uk ,vk ] R(t). We have
+R(uk ), R(vk ) ≤ −m2 and R(tk ) = 0, for k = 1, 2, . . .. Then, the continuity of R on [a, b) ensures
+the existence of the numbers u0k ∈ [uk , tk ) and vk0 ∈ (tk , vk ] such that R(u0k ) = R(vk0 ) = −m2 ,
+for all k ≥ 1. From C0 , item 3), we obtain supt∈[a,b]\Sk≥1 [u0k ,vk0 ] R(t) = −m2 .
+    Clearly, under the condition C1 , R is discontinuous at b.
+    In what follows we use a technique similar to the one described in Miller [4, §3.4]. For each
+k ≥ 1, let us define the bijection τk : [−m, m] → [uk , vk ] by
+                                     (                 −1
+                                           R|[uk ,tk ]     (−s2 ),     s ∈ [−m, 0]
+                          τk (s) =                     −1                         .                   (2.2)
+                                           R|[tk ,vk ]     (−s2 ),     s ∈ [0, m]
+
+Note that τk (−m) = uk , τk (m) = vk and τk (0) = tk , ∀ k ≥ 1. Let us consider the indicator
+functions rk : [−m, m] → R, k ≥ 1, of R, defined by
+
+                                   rk (s) = R0 (τk (s)), s ∈ [−m, m].
+
+The function τk (k ≥ 1) is continuous differentiable on [−m, m], with a positive derivative:
+                                  −2s             2|s|
+                                  rk (s) = |R0 (τk (s))| ,
+                                                                   s ∈ [−m, m] \ {0}
+                       τk0 (s) =   q                                                      .            (2.3)
+                                        −2          ak
+                                 
+                                       R00 (tk ) =
+                                                    √
+                                                      π
+                                                        ,           s=0
+
+See Miller [4, §3.4] for details.
+   For every positive integer p, let us define the function gp : [−m, m] → (0, ∞),
+                                                p
+                                                X
+                                     gp (s) =         τk0 (s), s ∈ [−m, m].
+                                                k=1
+
+Let g : [−m, m] → (0, ∞] be the function defined by
+
+                              g(s) = lim gp (s) ∈ (0, ∞], s ∈ [−m, m],
+                                         p→∞
+
+                                                                             P∞     0
+i.e. g is the sum of the series of continuous positive functions               k=1 τk .
+    We obtain the following general result.
+Laplace’s method for a countably infinite set of maximum points                                                       87
+
+                                                   P∞
+Theorem 2. Assume that R satisfies C0 and C1 , with k=1 ak < ∞. Consider a real number
+B. Then
+                             √ Z m −λs2
+                                                        
+                       lim     λ     e    (g(s) − g(0))ds = B                     (2.4)
+                                λ→∞                −m
+
+if and only if
+                                √                  ∞
+                                                   X
+                          lim       λIλ (f ) =           ak f (tk ) + Bf (b), for f ∈ C[a, b].                      (2.5)
+                          λ→∞
+                                                   k=1
+
+Proof: Firstly, observe that
+                                              ∞                          ∞
+                                              X                1 X
+                                    g(0) =          τk0 (0) = √    ak ∈ (0, ∞).
+                                                                π
+                                              k=1                      k=1
+
+Denote                                                   [
+                                              DR =             [uk , vk ] ⊂ (a, b).
+                                                         k≥1
+                                                                    √
+The contribution of the set [a, b] \ DR to the value of the function λIλ is asymptotically
+negligible (for λ → ∞). Thus, under the assumption C1 , we have
+                √ Z                   √ −λm2 Z               √      2
+           0< λ           e λR(t)
+                                  dt ≤ λe               dt ≤ λe−λm (b − a).
+                      [a,b]\DR                                        [a,b]\DR
+                  √ R                  
+Therefore, limλ→∞   λ [a,b]\DR eλR(t) dt = 0.
+   Let k be a positive integer. With the substitution t = τk (s), we obtain
+                                   Z vk              Z m
+                                                             2
+                           Iλ,k :=      e λR(t)
+                                                dt =     e−λs τk0 (s) ds
+                                              uk                        −m
+                              Z m                              Z m
+                                          2                                  2
+                          =          e−λs τk0 (0) ds +                e−λs (τk0 (s) − τk0 (0)) ds.
+                                −m                               −m
+
+Denote                    Z m                                            Z m
+                  (1)               2                            (2)                      2
+                 Iλ,k =         e−λs τk0 (0) ds         and     Iλ,k =               e−λs (τk0 (s) − τk0 (0)) ds.
+                           −m                                                −m
+
+For the first integral, we have:
+                                              Z m                            Z m2
+                           (1)                          −λs2        ak
+                          Iλ,k = 2τk0 (0)           e          ds = √                  e−λu u−1/2 du.
+                                              0                       π          0
+
+From Watson’s lemma (see, for example, Miller [4, Proposition 2.1]) we obtain
+         Z m2                         r
+                                          π                                
+                 e−λu u−1/2 du =            + ∆m (λ), where ∆m (λ) = O λ−3/2 , for λ → ∞.
+          0                               λ
+88                                                                     Bucurel Minea and Eugen Păltănea
+
+
+Hence
+                               (1)   ak  ak ∆m (λ)
+                              Iλ,k = √ +    √      , k = 1, 2, · · · .
+                                      λ       π
+                   P∞
+Since the series    k=1 ak is convergent, we get the following estimation
+
+                         ∞              ∞
+                        X    (1)    1 X               
+                            Iλ,k = √       ak + O λ−3/2 , for λ → ∞.
+                        k=1
+                                     λ k=1
+
+Now we see that (2.5) with f = 1 is equivalent to the condition
+                                             ∞
+                                                      !
+                                         √ X      (2)
+                                  lim      λ    Iλ,k = B.
+                                       λ→∞
+                                                        k=1
+
+We can apply the Theorem of monotone convergence of Beppo-Levi to the sequence of functions
+(gp )p≥1 , to obtain
+                            ∞        Z m
+                           X   (2)           2
+                              Iλ,k =     e−λs (g(s) − g(0)) ds.
+                              k=1             −m
+
+Hence (2.5) with f = 1 is equivalent to (2.4). Then we apply Theorem 1 to complete the proof.
+In addition, note that we must have B ≥ 0.
+
+
+    The following theorem indicates an useful sufficient condition for B = 0.
+                                                          P∞
+Theorem 3. Assume that R satisfies C0 and C1 , with k=1 ak < ∞.
+If the function g is continuous at 0, then
+
+                                 √                ∞
+                                                  X
+                           lim       λIλ (f ) =         ak f (tk ), for f ∈ C[a, b].                (2.6)
+                          λ→∞
+                                                  k=1
+                                                    P∞
+In particular, if there is a convergent series           k=1 Ak of positive numbers, such that
+                            p
+                           2 −R(t)
+                                     ≤ Ak , t ∈ [uk , vk ] \ {tk }, ∀ k ≥ 1,
+                            |R0 (t)|
+
+then we have (2.6).
+
+Proof: From Theorem 2, it suffices to show
+                               √ Z m −λs2
+                                                         
+                        lim      λ      e  (g(s) − g(0))ds = 0.
+                           λ→∞             −m
+
+Let ε > 0. Since the function g is assumed to be continuous at 0, we can choose δ = δε ∈ (0, m)
+such that |g(s) − g(0)| < ε, ∀ s ∈ [−δ, δ]. Denote u0k = τk (−δ) ∈ (uk , tk ) and vk0 = τk (δ) ∈
+Laplace’s method for a countably infinite set of maximum points                                                                  89
+
+
+(tk , vk ). Note that R(u0k ) = R(vk0 ) = −δ 2 .
+We have                                 Z                  m
+                                                                       2
+                                                               e−λs (g(s) − g(0)) ds
+                                                        −m
+                       Z δ                                                 Z
+                                    2                                                                2
+                  ≤             e−λs |g(s) − g(0)| ds +                                     e−λs |g(s) − g(0)| ds
+                           −δ                                              [−m,−δ]∪[δ,m]
+                 Z δ                        Z                                                    Z
+                           −λs2                                        −λs2                                                2
+            ≤ε         e          ds +                             e            g(s) ds + g(0)                        e−λs ds.
+                  −δ                        [−m,−δ]∪[δ,m]                                          [−m,−δ]∪[δ,m]
+
+Firstly, recall that
+                                  Z δ                          r
+                                                    2              π         
+                                         e−λs ds =                   + O λ−3/2 , for λ → ∞.
+                                   −δ                              λ
+Then                   Z                                                       ∞ Z
+                                                    −λs2                                                      2
+                                                                               X
+                                                e          g(s) ds =                                     e−λs τk0 (s) ds
+                       [−m,−δ]∪[δ,m]                                           k=1   [−m,−δ]∪[δ,m]
+
+                                        ∞ Z
+                                        X                                                      2
+                                   =                                       eλR(t) dt ≤ e−λδ (b − a)
+                                        k=1         [uk ,u0k ]∪[vk
+                                                                 0 ,v ]
+                                                                     k
+
+
+and                                     Z
+                                                                           2                              2
+                                                                e−λs ds < 2(m − δ)e−λδ .
+                                         [−m,−δ]∪[δ,m]
+
+Therefore
+                                         √ Z m −λs2                     √
+                                  lim sup λ   e     (g(s) − g(0)) ds ≤ ε π.
+                                   λ→∞                     −m
+
+Since ε > 0 is arbitrary, we obtain
+                                            √ Z m −λs2
+                                         lim λ   e     (g(s) − g(0)) ds = 0.
+                                        λ→∞                −m
+
+The conclusion follows from Theorem 2.
+    For the last part, observe that the relations (2.2) and (2.3) provide the following equivalence
+             p
+           2 −R(t)
+                       ≤ Ak , ∀ t ∈ [uk , vk ] \ {tk } ⇔ 0 < τk0 (s) ≤ Ak , ∀ s ∈ [−m, m],
+             |R0 (t)|
+                                                                                         P∞
+for k ≥ 1. Then, from the Weierstrass M-test,   P∞ the   series of continuous functions k=1 τk0 is
+uniformly convergent on [−m, m]. So g = k=1 τk0 is continuous on [−m, m] and we obtain the
+conclusion.
+
+
+   Let us see now some useful results based on above theorem.
+90                                                                 Bucurel Minea and Eugen Păltănea
+
+                                                         P∞
+Corollary 1. Assume that R satisfies C0 and C1 , with k=1 ak < ∞. If the indicator func-
+tions {rk }k≥1 are convex on [−m, 0] and concave on [0, m], then the relation (2.6) is satisfied.
+We have the same conclusion if the functions {τk }k≥1 are convex on [−m, 0] and concave on
+[0, m].
+
+Proof: Let k be a positive integer. Since τk ∈ C 1 [−m, m], and rk (0) = 0, we can use the rule
+of l’Hôpital in (2.3) to obtain τk0 (0) = r0−2   .
+                                            k (0)
+    The convexity of rk on [−m, 0] ensures the inequality
+
+                                    rk (s) ≥ rk0 (0)s, ∀ s ∈ [−m, 0].
+
+Since rk0 (0) = R00 (tk )τk0 (0) < 0 and rk (s) = R0 (τk (s)) > 0, we get the inequality
+                                             −2s      −2
+                                                    ≤ 0     .
+                                             rk (s)  rk (0)
+Hence, from (2.3),
+                                     τk0 (s) ≤ τk0 (0), ∀ s ∈ [−m, 0].                          (2.7)
+Similarly, using the concavity of rk on [0, m], we obtain
+
+                                     τk0 (s) ≤ τk0 (0), ∀ s ∈ [0, m].                           (2.8)
+
+Now, fromPthe inequalities 0P< τk0 (s) ≤ τk0 (0), ∀ s ∈ [−m, m], ∀ k ≥ 1, and the convergence of
+             ∞                  ∞
+the series k=1 τk0 (0) = √1π k=1 ak , we obtain the conclusion by applying Theorem 3.
+    If the functions {τk }k≥1 are convex on [−m, 0] and concave on [0, m], then the relations
+(2.7) and (2.8) hold for all positive integers k. So we obtain the same conclusion.
+
+                                                              P∞
+Corollary 2. Assume that R satisfies C0 and C1 , with           k=1 ak < ∞. If there are two
+functions ψ : (a, b) → (0, ∞) and ϕ : [−m2 , 0] → [0, ∞), where ψ is continuous differentiable
+and monotone, such that
+                               |R0 (t)| = ϕ(R(t))ψ(t), ∀ t ∈ DR ,
+then we have (2.6).
+
+Proof: For k ≥ 1, we have ϕ(0) = ϕ(R(tk )) = |R0 (tk )|/ψ(tk ) = 0. Since
+                                            R0 (τk (s))
+                                ϕ(−s2 ) =               , for s ∈ [−m, 0],
+                                            ψ(τk (s))
+we deduce that the function ϕ is continuous on [−m2 , 0] and differentiable on [−m2 , 0). From
+(2.3), we find
+                          2|s|
+                                 = ψ(τk (s))τk0 (s), s ∈ [−m, m] \ {0}.
+                        ϕ(−s2 )
+                                                   2|s|
+Then, the positive continuous function h(s) := ϕ(−s    2 ) , s ∈ [−m, m] \ {0} has a finite limit L
+
+at 0, where
+                      L = lim ψ(τk (s))τk0 (s) = ψ(tk )τk0 (0) > 0, ∀ k ≥ 1.                   (2.9)
+                              s→0
+Laplace’s method for a countably infinite set of maximum points                                     91
+
+
+Thus, there is M ≥ L such that 0 < h(s) ≤ M, ∀ s ∈ [−m, m] \ {0}. So,
+                                                1
+                            0 < τk0 (s) ≤ M            , ∀ s ∈ [−m, m].                (2.10)
+                                             ψ(τk (s))
+                   P∞                                 √         √
+The assumption k=1 ak < ∞, where ak = τk0 (0) π = L π/ψ(tk ), for k ≥ 1 (see (2.3) and
+(2.9)), ensures limk→∞ ψ(tk ) = ∞. As follows, the monotone function ψ must be increasing on
+(a, b), with limt↑b ψ(t) = ∞. In this case, from (2.9) and (2.10), we get
+                                          1       M 0
+                  0 < τk0 (s) ≤ M               =  τ    (0), s ∈ [−m, m], k ≥ 2.
+                                       ψ(tk−1 )   L k−1
+
+In
+P∞  addition, the continuous function τ10 is bounded on the compact [−m, m]. Since the series
+        0
+   k=1 τk (0) is convergent, we can apply Theorem 3 to finish the proof of (2.6).
+
+
+
+    Notice that one can rewrite all above results for the case when the set TR \ {a} forms a
+strictly decreasing sequence (tk )k≥1 ⊂ (a, b), with limk→∞ tk = a.
+
+3   Examples
+
+We illustrate our theoretical results by two examples.
+Example 1. Let                         Z 1
+                          Iλ (f ) =          eλR(t) f (t) dt, f ∈ C[0, 1], λ > 0,
+                                        0
+where R : [0, 1) → R,
+                               "       k−1
+                                                              #2        "k−1     k
+                                                                                       #
+                        2k+2
+                                       X  1     1                        X 1 X      1
+              R(t) = −2            t−      i
+                                             − k+1                 , t∈        ,         , k ≥ 1.
+                                      i=1
+                                          2   2                          i=1
+                                                                             2i i=1 2i
+
+    We have                        (                         )
+                                              k−1
+                                              X1     1
+                          TR =        tk =        + k+1 k ≥ 1 ⊂ (0, 1),
+                                           i=1
+                                               2i  2
+with (tk )k≥1 strictly increasing and limk→∞ tk = 1. We can choose m = 1. Thus, we find
+     Pk−1                 Pk
+uk = i=1 21i and vk = i=1 21i , for k ≥ 1. For every k ≥ 1, the indicator function of R is
+                                             k−1
+                                             X   1         s+1
+                               rk (s) =                +        , s ∈ [−1, 1].
+                                              i=1
+                                                  2i       2k+1
+
+Then, from Corollary 1 we obtain
+                                             √                ∞ √
+                                                              X   π
+                                    lim          λIλ (f ) =                f (tk ).
+                                   λ→∞                              2k+1
+                                                              k=1
+92                                                                    Bucurel Minea and Eugen Păltănea
+
+
+
+
+                         Figure 1: The exponent function R(t)
+
+
+Example 2. Let
+
+                             Z π1                                          
+                                        λ(sin 1t −1)                      1
+                 Iλ (f ) =          e                  f (t) dt, f ∈ C 0,     , λ > 0.
+                              0                                           π
+
+
+
+
+                         Figure 2: The exponent function R(t)
+Laplace’s method for a countably infinite set of maximum points                                             93
+
+
+   We have                                                        
+                                                1                1
+                                   R(t) = sin     − 1, t ∈    0,
+                                                t                π
+with                                                                         
+                                                2                           1
+                            TR =       tk =           k≥1        ⊂       0,         .
+                                            (4k + 1)π                       π
+The sequence (tk )k≥1 is strictly decreasing, with limk→∞ tk = 0. We can choose m = 1 and we
+             1                 1
+find uk = (2k+1)π and vk = 2kπ   , for k ≥ 1. For t ∈ 0, π1 , one has
+                                                                            
+                                  1 1          00         1        1    2       1
+                 R0 (t) = − cos        2
+                                         and R    (t) = −   4
+                                                              sin     +  3
+                                                                           cos     .
+                                   t t                    t        t    t       t
+                                      P∞
+Hence R00 (tk ) = − t14 , k ≥ 1. Thus, k=1 ak < ∞. On the other hand,
+                     k
+
+
+                                  |R0 (t)| = ϕ(R(t))ψ(t), ∀ t ∈ DR ,
+
+where
+                                                                             
+                                       p                                  1                          1
+        ϕ : [−1, 0] → [0, ∞), ϕ(x) =    1 − (x + 1)2 , and ψ :       0,           → (0, ∞), ψ(t) =      .
+                                                                          π                          t2
+
+   Thus, from Corollary 2 (adapted to the case tk ↓ a) we obtain
+                                          √      ∞
+                             √           4 2π X         1
+                          lim λIλ (f ) =                      f (tk ).
+                         λ→∞               π2       (4k + 1)2
+                                                     k=1
+
+   Acknowledgments
+We are grateful to the referee for careful reading of the manuscript and for all comments and
+suggestions which help to improve the presentation of this paper.
+
+References
+
+[1] Y. Aygar, E. Bairamov, Properties of the two-dimensional exponential integral functions,
+    Journal of Mathematical Chemistry, 49(2011), 1014-1025.
+[2] R. B. Dingle, Asymptotic Expansions: Their Derivation and Interpretation, Academic
+    Press, New York, 1973.
+[3] O. T. Hanna, R. A. Davis, An optimal exponential method for improved calculation
+    of Laplace integrals and power series, Chemical Engineering Communications 198(2011),
+    1603-1629.
+[4] P. D. Miller, Applied Asymptotic Analysis, American Mathematical Society, 2006.
+[5] J. D. Murray, Asymptotic Analysis, Springer-Verlag, 1984.
+[6] F. W. J. Olver, Asymptotics and Special Functions, Academic Press, New York, 1974.
+94                                                          Bucurel Minea and Eugen Păltănea
+
+
+[7] N. Ozalp, E. Bairamov, Uniform convergence and computation of the generalized expo-
+    nential integrals, Journal of Mathematical Chemistry, 49(2011), 520-530.
+[8] R. B. Paris, The discrete analogue of Laplace’s method, Computers & Mathematics with
+    Applications, 61(2011), 3024-3034.
+
+Received: 09.11.2013
+Revised: 02.04.2014
+Accepted: 20.04.2014
+                                                                          [1]
+                                                                           Research Department
+                                                                       Route66, Braşov, Romania
+                                                               E-mail: bucurel.minea@gmail.com
+
+                                         [2]
+                                               Department of Mathematics and Computer Science,
+                                                               Transilvania University of Braşov
+                                                                  E-mail: epaltanea@unitbv.ro
+

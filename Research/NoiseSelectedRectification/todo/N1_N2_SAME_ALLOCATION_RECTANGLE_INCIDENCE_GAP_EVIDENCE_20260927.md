@@ -1,0 +1,5 @@
+# Same-allocation finite rectangle and local-incidence obstruction
+
+`N1N2SameAllocationRectangleIncidenceGap20260927.lean` proves every actual selected cell's own chart image fits some finite normal-by-tangent coordinate rectangle about its canonical base. It then isolates the gap to the certified **small** energy-safe rectangle: if an actual selected zero-section coordinate lies beyond a proposed tangent radius, the full selected chart image cannot lie in that radius. The same-cell remainder then has a literal zero-residual point, so a positive residual gap cannot dismiss it as an exponentially small error.
+
+This does not prove that the finite coverage rectangle lies within N1's certified energy-safe inverse rectangle, nor weighted physical-to-N1 density transport for all of that rectangle. It makes the whole-cell incidence requirement and a real obstruction to a tail shortcut explicit. Focused Lean compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.

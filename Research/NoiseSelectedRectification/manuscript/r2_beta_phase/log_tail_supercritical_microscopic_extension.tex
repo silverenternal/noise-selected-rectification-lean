@@ -1,0 +1,40 @@
+% Audited supplementary proposition included by log_tail_main.tex.
+% Its theorem-level priority comparison remains incomplete.
+\begin{proposition}[Supercritical microscopic normal law]\label{prop:log-tail-microscopic}
+In the setting of Theorem~\ref{thm:log-tail}, suppose that
+\(\alpha>1/2\). Then, under \(P_{\alpha,\varepsilon}\),
+\[
+ \left(X,\frac{F_\alpha(X,Y)}{\varepsilon}\right)
+ \longrightarrow_{\rm TV}
+ p_\alpha(x)\,dx\otimes\mathcal N(0,1),
+\]
+where \(p_\alpha(x)=(1+x^2)^{-\alpha}/B(1/2,\alpha-1/2)\).
+\end{proposition}
+
+\begin{proof}
+Put \(w=a_\alpha(x)y/\varepsilon\). Fibrewise in \(x\),
+\(dy=\varepsilon\,dw/a_\alpha(x)\), and
+\[
+ \frac{\varphi(x)}{a_\alpha(x)}
+ =\frac{(1+x^2)^{-\alpha}}{\sqrt{2\pi}}.
+\]
+Consequently, after removal of the factor
+\(\varepsilon B(1/2,\alpha-1/2)/\sqrt{2\pi}\), the transformed
+unnormalized density is
+\[
+ p_\alpha(x)\varphi(w)
+ r_\varepsilon(x,w),\qquad
+ r_\varepsilon(x,w)=
+ \exp\left\{-\frac{\varepsilon^2w^2}{2a_\alpha(x)^2}\right\}.
+\]
+Let \(\nu\) have probability density \(p_\alpha(x)\varphi(w)\) on
+\(\mathbb R^2\). Since \(0<r_\varepsilon\leq1\) and
+\(r_\varepsilon\to1\) pointwise, bounded convergence gives
+\(m_\varepsilon:=\int r_\varepsilon\,d\nu\to1\). The exact normalized
+density is
+\[
+ \frac{p_\alpha(x)\varphi(w)r_\varepsilon(x,w)}{m_\varepsilon},
+\]
+which converges almost everywhere to the density of \(\nu\). Scheffe's lemma
+proves the asserted total-variation convergence.
+\end{proof}

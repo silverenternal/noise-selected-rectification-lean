@@ -1,0 +1,6 @@
+Repository root: /home/hugo/codes/noise-selected-rectification-lean
+HEAD: 2825f90077feeaa2dc9e02c40b3291dd60ff588a
+Working tree: the three active periodic manuscript source files were already untracked at run start; they were not staged or reset.
+Script SHA-256 at run start: be1187372c13acad63f7c8c2ef09ad083a5b104536390577bba55a38c65fa5c2
+Main manuscript SHA-256 at run start: 874ee3e61b8e6fc6ed151f7f1c85f7155068f01d27426b795a54b19415b2f07a
+The experiment outputs and this provenance note are outside tracked source paths.

@@ -1,0 +1,112 @@
+\section{A branch-dependent static matrix polynomial phase law}
+\label{sec:branch-fixed-matrix-polynomial-phase}
+
+The preceding fixed-matrix theorem has a sharp two-branch extension.  The
+new feature is a determinant-weighted sign law; in particular, fixed normal
+geometry can bias the escaping sign without moving the phase boundary.
+
+\begin{theorem}[Branch-dependent static matrix polynomial phase law]
+\label{thm:branch-fixed-matrix-polynomial-phase}
+Fix an integer $d\geq1$, $\beta\in\R$, and $A_+,A_-\in GL_d(\R)$.  For
+$s(x)=+$ when $x\geq0$ and $s(x)=-$ otherwise, put
+\[
+ F(x,y)=e^{-x^2/(2d)}(1+x^2)^\beta A_{s(x)}y,\quad
+ q=d\beta,\quad a_s=|\det A_s|^{-1},\quad a=a_++a_-.
+\]
+Under the normalized Gaussian-product tilt by
+$\exp\{-|F(X,Y)|^2/(2\varepsilon^2)\}$, the following hold as
+$\varepsilon\downarrow0$.
+\begin{enumerate}
+\item If $q>1/2$, then
+\[
+ \frac{Z(\varepsilon)}{\varepsilon^d}\longrightarrow
+ \frac{aB(1/2,q-1/2)}{2\sqrt{2\pi}},
+\]
+and $(\operatorname{sgn}X,|X|,F(X,Y)/\varepsilon)$ converges in total
+variation to $p\otimes\rho_q\otimes N_d(0,I_d)$, where
+$p\{s\}=a_s/a$ and
+\[ \rho_q(dr)=\frac{2(1+r^2)^{-q}}{B(1/2,q-1/2)}\,dr\quad(r>0). \]
+\item If $q=1/2$, with $T_L$ as in
+Theorem~\ref{thm:fixed-codimension-polynomial-phase}, then
+\[
+ \frac{Z(\varepsilon)}{\varepsilon^d\log(1+T_L)}\longrightarrow
+ \frac{a}{2\sqrt{2\pi}},
+\]
+and the coordinate triple
+\[
+ \left(\operatorname{sgn}X,
+ \frac{\log(1+X^2)}{\log(1+T_L)},
+ \frac{F(X,Y)}{\varepsilon}\right)
+\]
+converges in total variation to
+$p\otimes\operatorname{Unif}(0,1)\otimes N_d(0,I_d)$.
+\item If $q<1/2$, put $\kappa=1/2-q$.  Then
+\[
+ \frac{Z(\varepsilon)}{\varepsilon^dT_L^\kappa}\longrightarrow
+ \frac{a}{2\kappa\sqrt{2\pi}},
+\]
+and $(\operatorname{sgn}X,|X|/\sqrt{T_L},F(X,Y)/\varepsilon)$ converges
+in total variation to $p\otimes\rho_\kappa\otimes N_d(0,I_d)$, where
+\[ \rho_\kappa(dr)=2\kappa r^{-2q}\mathbf1_{(0,1)}(r)\,dr. \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $C_s=A_s^TA_s$ and
+\[
+ D_s(v)=\det(I_d+e^vC_s^{-1})^{-1/2},\qquad
+ K_{s,L}=\int_0^\infty w_q(t)D_s(S_L(t))\,dt.
+\]
+On either half-line, Gaussian integration in $Y$, determinant factoring,
+and $t=x^2$ give exactly
+\[
+ Z(\varepsilon)=\frac{\varepsilon^d}{2\sqrt{2\pi}}
+ (a_+K_{+,L}+a_-K_{-,L}).                                    \tag{55}
+\]
+Indeed,
+\[
+ \det(I_d+e^{-v}C_s)^{-1/2}=e^{dv/2}a_sD_s(v),
+\]
+and $e^{dS_L(t)/2}=\varepsilon^de^{t/2}(1+t)^{-q}$ cancels the
+one-dimensional Gaussian factor.  The branchwise bounds
+\[
+ 0\leq1-D_s(v)\leq\tfrac12e^v\operatorname{tr}(C_s^{-1})\ (v\leq0),
+ \qquad D_s(v)\leq|\det A_s|e^{-dv/2}\ (v\geq0)             \tag{56}
+\]
+are the bounds used in the proof of the preceding theorem.  Applied
+separately on the two branches, that proof gives
+\[
+ K_{s,L}\to B(1/2,q-1/2),\quad
+ K_{s,L}=\log(1+T_L)+O(1),\quad
+ K_{s,L}\sim T_L^\kappa/\kappa                                \tag{57}
+\]
+in the three respective phases.  Equations (55)--(57) prove the normalizer
+claims.
+
+For the joint laws, set $W=F(X,Y)/\varepsilon$.  On branch $s$, the inverse
+fibre map has Jacobian
+\[
+ dy=\varepsilon^de^{x^2/2}(1+x^2)^{-q}a_s\,dw.
+\]
+Thus the exact normalized $(x,w)$ density is
+\[
+ \frac{2a_{s(x)}(1+x^2)^{-q}\varphi_d(w)
+ e^{-e^{S_L(x^2)}|A_{s(x)}^{-1}w|^2/2}}
+ {a_+K_{+,L}+a_-K_{-,L}}.                                    \tag{58}
+\]
+In the integrable phase, (57) makes its $(s,|x|,w)$ pushforward converge
+almost everywhere to $(a_s/a)\rho_q(r)\varphi_d(w)$.  At criticality, the
+change $u=\log(1+x^2)/\log(1+T_L)$ makes (58) converge almost everywhere
+to $(a_s/a)\mathbf1_{(0,1)}(u)\varphi_d(w)$.  In the subcritical phase,
+$r=|x|/\sqrt{T_L}$ gives the limit
+$(a_s/a)2\kappa r^{-2q}\mathbf1_{(0,1)}(r)\varphi_d(w)$.
+In each case the limiting density has mass one and every prelimit is a
+probability density, so Scheffe's lemma yields the stated total-variation
+convergence.
+\end{proof}
+
+The sign is fair exactly when $|\det A_+|=|\det A_-|$.  For example,
+$A_-=I_d$ and $A_+=2I_d$ give limiting positive-sign mass
+$2^{-d}/(1+2^{-d})$, so no universal fair-sign conclusion survives unequal
+fixed branch determinants.  Singular matrices, matrix fields, varying
+codimension, and general noncompact fibres are outside this theorem.

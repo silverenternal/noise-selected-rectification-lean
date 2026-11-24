@@ -1,0 +1,5 @@
+# Countable root-scale limit for original selected isolated labels
+
+`N3PeriodicOriginalSelectedIsolatedRootScaleDCT20260927.lean` integrates the literal original selected isolated-label indicator against each root-scaled Gaussian density. Building on the fixed root-window ownership and rootwise dominated convergence, it identifies each normalized root limit with the explicit isolated second-order coefficient, proves a uniform nonnegative summable majorant, and exchanges the positive-noise limit with the countable root `tsum`. The resulting limit is `isolatedSecondOrderTotalCoefficient`, conditional on original canonical `HasCanonicalNearLevelNonescape` and a nonempty zero fibre.
+
+This theorem concerns the sum of the defined root-scaled integrals. An exact physical change-of-variables and reassembly identity is still needed before it becomes a theorem about the genuine original selected isolated-label likelihood. Focused Lean compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.

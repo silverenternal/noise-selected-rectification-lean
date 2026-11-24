@@ -1,5 +1,10 @@
 # N1 coarea instantiation ledger: exact analytic bridge, no surrogate
 
+> **Second-stage scope.** This ledger records only the N1/G2 analytic bridge.
+> QTDS, the rejected original JMAA submission, R4, and R7 are preceding-stage
+> archives and contribute zero to current novelty, completion, and
+> submission-readiness accounting.
+
 ## Purpose
 
 N1 needs a fibre-Hausdorff identity, not another ambient square
@@ -274,3 +279,30 @@ and inverse-product-cell validity remain separate N1 requirements.
 - A zero slice not proved equal to the literal stratum must be rejected.
 - Any non-unit Hausdorff convention constant must remain explicit.
 - If global assembly needs an extra summable sequence, NSR-S must narrow.
+
+### 2026-09-24 — same-chart fixed-slice middleware
+
+`P2FixedChartAreaFormula.exists_owned_inverseTangentSlice_injective_area_interface`
+now packages the actual fixed inverse-chart slice with its continuity,
+injectivity, pointwise strict-derivative and derivative-injectivity hypotheses,
+literal stratum ownership, and exact project-Hausdorff image identity on every
+Borel subcell of one common closed tangent ball.  This is a same-chart
+fixed-slice area interface only.  It does not supply normal rescaling,
+`dH / normalGram`, a `G_q` majorant, a nonlinear tube/coarea identity, or
+countable/global assembly.  See
+`todo/N1_FIXED_SLICE_AREA_MIDDLEWARE_{BLUEPRINT,SEMANTIC_AUDIT,EVIDENCE}_20260924.md`.
+
+### 2026-09-24 — same-cell Euclidean inverse measurability middleware
+
+`P2N1EuclideanInverseMeasurability.exists_compact_owned_euclideanLocalInverse_aestronglyMeasurableCell`
+uses the compact Borel Euclidean cell and `LipschitzOnWith` certificate from
+`P2NSRSEuclideanInverseCOV` to prove strong a.e. measurability of the literal
+strict inverse under that cell's restricted Euclidean volume.  Its source,
+map, and restricted measure are all the same `WithLp 2` cell.  This is not a
+density-integrability result and provides no normal rescaling, determinant
+comparison, Fubini, coarea, `G_q` transfer, or fixed-level Hausdorff identity.
+See `todo/N1_EUCLIDEAN_INVERSE_MEASURABILITY_{BLUEPRINT,SEMANTIC_AUDIT,EVIDENCE}_20260924.md`.
+
+### 2026-09-27 — isolated actual-chart J versus source likelihood
+
+`N2PeriodicOriginalSelectedIsolatedImageJLikelihoodBridge20260927` proves, under the original canonical nonescape and nonempty-zero-fibre premises, exact equality of the isolated actual-chart unweighted intrinsic image `J_i` and same-cell root-weighted physical likelihood charge `W_i(0)` at zero noise. At positive noise, `W_i(epsilon) <= J_i`; this is the wrong direction for transferring the proved `O(epsilon^2)` likelihood budget to epsilon-independent `J_i`. A reverse `J_i <= K W_i(epsilon)` is kernel-checked only under the explicit same-cell lower likelihood-mass hypothesis `prior(cell_i) <= K likelihoodMass_epsilon(cell_i)`. No such uniform hypothesis follows from the current upper likelihood estimate. This neither supplies generic fixed-level Hausdorff/coarea transport nor closes N2. See `todo/N2_PERIODIC_ORIGINAL_SELECTED_ISOLATED_IMAGE_J_LIKELIHOOD_BRIDGE_EVIDENCE_20260927.md`.

@@ -1,0 +1,5 @@
+# Signed area transport on the original promoted zero section
+
+`N1N2PromotedCompactSignedZeroSection20260927.lean` proves `exists_promoted_compact_zeroSection_signed_area` for each literal promoted canonical selected cell. Under the displayed clean-stratum, owner, canonical nonescape, nonempty-fibre, Gaussian prior compatibility, and continuous-observable assumptions, it intersects the cell's actual Borel zero-normal section with one positive compact Euclidean tangent ball. The selected Euclidean inverse image lies inside the **same** promoted physical cell and the literal zero fibre. The live physical Gaussian/normal-Gram weight and its live tangent-Jacobian pullback are integrable, and their signed Hausdorff and tangent integrals are exactly equal.
+
+This compact piece is not proved to exhaust the entire selected zero section, and this theorem supplies no uniform finite-noise charge bound. Focused Lean compilation passed, with only `propext`, `Classical.choice`, and `Quot.sound` reported by `#print axioms`.

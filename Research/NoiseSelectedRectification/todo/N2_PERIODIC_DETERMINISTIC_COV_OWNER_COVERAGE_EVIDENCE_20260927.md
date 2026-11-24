@@ -1,0 +1,5 @@
+# Deterministic periodic owner and replacement chart coverage
+
+`N2PeriodicDeterministicCOVOwnerCoverage20260927.lean` assigns an explicit valid COV source to each explicit periodic physical owner: the nonlinear sheet source for owner zero and the isolated upper-strip source for isolated owners. Every isolated explicit cell lies in its assigned source. Every sheet-owned point with actual residual norm below `1/8` lies in its assigned source. Combined with the existing explicit physical allocation, **every actual point with residual norm below `1/8`**, and every literal zero-fibre point, has a matching explicit owner and replacement COV source.
+
+This is an F-side uniform coverage theorem for the deterministic replacement allocation. It does not place those points in the original `Classical.choose` least-grid canonical source union and does not prove its `HasCanonicalNearLevelNonescape` premise. Focused Lean compilation passed; both printed declarations use only `propext`, `Classical.choice`, and `Quot.sound`.

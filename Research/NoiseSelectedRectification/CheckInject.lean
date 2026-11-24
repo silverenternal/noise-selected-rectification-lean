@@ -1,0 +1,14 @@
+import Research.NoiseSelectedRectification.P2NSRSPhysicalGqSliceBridge20260925
+#check ENNReal.tsum_subtype_le
+#check tsum_subtype_le
+#check tsum_subtype
+#check tsum_set_le
+#check tsum_indicator
+#check Set.indicator_le_self
+#check Set.indicator_le'
+#check tsum_mono
+#check Summable.tsum_le_tsum
+#check tsum_le_tsum
+#check ENNReal.summable
+#check summable_iff
+#check Summable.tsum_eq

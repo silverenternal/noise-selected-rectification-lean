@@ -1,0 +1,5 @@
+# Local physical Gq charge on an owned tangent ball
+
+`N1N2LocalPhysicalGqCharge20260927.lean` localizes the selected zero-normal section to a closed tangent ball, transports its weighted area through the actual chart, and bounds the resulting local Gaussian-area charge by the corresponding physical intrinsic `G_q` charge when the normal Gram ceiling is imposed only on that local image. Continuity of the normal Gram along the inverse tangent slice and compactness of a smaller closed tangent ball yield a finite local ceiling. The module then derives one same-cell finite-noise local bound valid for all positive noise levels.
+
+The local intrinsic charge is proved no larger than the corresponding full selected-cell charge. The selected intersection with a closed ball is Borel but need not be compact because the selected allocation boundary need not be closed; the theorem uses its measurable physical image and makes no compactness claim for that image. Whole-cell source incidence and across-cell summable domination remain separate. Focused Lean compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.

@@ -1,0 +1,165 @@
+\section{Polynomial phase transition at fixed codimension}
+\label{sec:fixed-codimension-polynomial-phase}
+
+Fix an integer $d\geq1$ and $\beta\in\R$.  Let $X\in\R$ and
+$Y\in\R^d$ be independent standard Gaussians, and set
+\[
+ a_{d,\beta}(x)=e^{-x^2/(2d)}(1+x^2)^\beta,\qquad
+ F_{d,\beta}(x,y)=a_{d,\beta}(x)y.
+\]
+For $0<\varepsilon<1$, let $P_{d,\beta,\varepsilon}$ be the normalized
+probability law obtained by weighting the Gaussian product law by
+$\exp\{-|F_{d,\beta}(X,Y)|^2/(2\varepsilon^2)\}$, and denote its
+normalizer by $Z_{d,\beta}(\varepsilon)$.  Put
+\[
+ L=\log(1/\varepsilon),\quad q=d\beta,\quad
+ S_L(t)=t/d-2L-2\beta\log(1+t),\quad
+ w_q(t)=t^{-1/2}(1+t)^{-q}.
+\]
+
+\begin{theorem}[Fixed-codimension polynomial phase law]
+\label{thm:fixed-codimension-polynomial-phase}
+The following alternatives hold as $\varepsilon\downarrow0$.
+\begin{enumerate}
+\item If $q>1/2$, then
+\[
+ \frac{Z_{d,\beta}(\varepsilon)}{\varepsilon^d}
+ \longrightarrow\frac{B(1/2,q-1/2)}{\sqrt{2\pi}},
+\]
+and $(X,F_{d,\beta}(X,Y)/\varepsilon)$ converges in total variation to
+the product of $N_d(0,I_d)$ and the law on $\R$ with density
+\[
+ \frac{(1+x^2)^{-q}}{B(1/2,q-1/2)}.
+\]
+\item If $q=1/2$, let $T_L$ be the unique positive solution of
+$S_L(T_L)=0$, and put $A_L=\log(1+T_L)$.  Then
+\[
+ \frac{Z_{d,\beta}(\varepsilon)}{\varepsilon^dA_L}
+ \longrightarrow\frac1{\sqrt{2\pi}},
+\]
+and
+\[
+ \left(\mathop{\rm sgn}X,\frac{\log(1+X^2)}{A_L},
+ \frac{F_{d,\beta}(X,Y)}\varepsilon\right)
+ \ \longrightarrow_{\rm TV}\
+ \operatorname{Unif}\{-1,+1\}\otimes\operatorname{Unif}(0,1)
+ \otimes N_d(0,I_d).
+\]
+\item If $q<1/2$, put $\kappa=1/2-q$ and let $T_L$ be the unique
+positive solution of $S_L(T_L)=0$.  Then
+\[
+ \frac{Z_{d,\beta}(\varepsilon)}{\varepsilon^dT_L^\kappa}
+ \longrightarrow\frac1{\kappa\sqrt{2\pi}},
+\]
+and $(X/\sqrt{T_L},F_{d,\beta}(X,Y)/\varepsilon)$ converges in total
+variation to the product of $N_d(0,I_d)$ and the probability law with
+density $\kappa|z|^{-2q}\mathbf1_{\{|z|<1\}}$ on $\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $D_L(t)=(1+e^{S_L(t)})^{-d/2}$.  Gaussian integration in $Y$ and
+then the even change of variables $t=x^2$ give the exact identity
+\[
+ Z_{d,\beta}(\varepsilon)=\frac{\varepsilon^d}{\sqrt{2\pi}}K_L,
+ \qquad K_L=\int_0^\infty w_q(t)D_L(t)\,dt.                 \tag{39}
+\]
+Indeed, after factoring $e^{-S_L(x^2)}$ from the Gaussian determinant,
+the $X$ density is exactly
+$\varepsilon^d(1+x^2)^{-q}D_L(x^2)/\sqrt{2\pi}$.
+
+Suppose first that $q\leq1/2$.  Then
+\[
+ S_L'(t)=1/d-2\beta/(1+t)>0\quad(t>0),                         \tag{40}
+\]
+where endpoint equality can occur only at $q=1/2$.  Hence $S_L$ has the
+stated unique root, which satisfies
+\[
+ T_L=2dL+2q\log(1+T_L),\qquad T_L/(2dL)\longrightarrow1.       \tag{41}
+\]
+For the latter assertion, the root equation first gives $T_L=O(L)$ (also
+when $q<0$, by evaluating $S_L$ at $dL$), and then its logarithmic term is
+$o(L)$.  In particular, at $q=1/2$,
+\[
+ T_L=2dL+\log(2dL)+o(1).                                        \tag{42}
+\]
+
+When $q>1/2$, $w_q$ is integrable and $D_L(t)\to1$ pointwise.  Dominated
+convergence in (39) gives
+\[
+ K_L\longrightarrow\int_0^\infty t^{-1/2}(1+t)^{-q}\,dt
+ =B(1/2,q-1/2).                                                  \tag{43}
+\]
+At $q=1/2$, the substitution $u=\log(1+t)$ gives
+\[
+ w_{1/2}(t)dt=(1-e^{-u})^{-1/2}du.
+\]
+The difference of this last factor from one is integrable on $(0,\infty)$.
+Moreover, with $r(t)=t-\log(1+t)$, the root identity gives
+$S_L(t)=(r(t)-r(T_L))/d$.  Since $r'(t)\geq1/2$ for $t\geq1$, the soft
+cutoff losses below $T_L$ and tail above $T_L$ are bounded uniformly in
+$L$, using respectively $1-D_L(t)\leq C_de^{S_L(t)}$ for $S_L(t)\leq0$
+and $D_L(t)\leq e^{-dS_L(t)/2}$ for $S_L(t)\geq0$.  Thus
+\[
+ K_L=A_L+O_d(1).                                                 \tag{44}
+\]
+If $q<1/2$, regular variation gives
+\[
+ \int_0^T w_q(t)dt\sim T^\kappa/\kappa.                        \tag{45}
+\]
+For fixed $0<\delta<1/2$, (41) shows uniformly on
+$[0,(1-\delta)T_L]$ that $S_L(t)\leq-\delta T_L/d+O_\beta(\log T_L)$.
+The corresponding soft-cutoff loss is $o(T_L^\kappa)$.  The remaining
+inner strip has relative mass tending to
+$(1-(1-\delta)^\kappa)/\kappa$.  Finally (40) is at least $1/(2d)$ above
+the root for large $L$, so the outer tail is
+$O_{d,\beta}(T_L^{-q-1/2})=o(T_L^\kappa)$.  Letting $\delta$ tend to zero
+proves $K_L\sim T_L^\kappa/\kappa$.  Together with (43)--(44), this proves
+all three displayed normalizer limits.
+
+It remains to prove the joint assertions.  Make the fibrewise change of
+variables $w=F_{d,\beta}(x,y)/\varepsilon$.  Its Jacobian is
+\[
+ dy=\varepsilon^de^{x^2/2}(1+x^2)^{-q}\,dw.
+\]
+Consequently the normalized $(x,w)$ density is exactly
+\[
+ f_L(x,w)=K_L^{-1}(1+x^2)^{-q}\varphi_d(w)
+ \exp\{-e^{S_L(x^2)}|w|^2/2\},                                 \tag{46}
+\]
+where $\varphi_d$ is the standard $d$-Gaussian density.  In the integrable
+case, (43) makes (46) converge almost everywhere to the first claimed
+product density.  Both are probability densities, so Scheffe's lemma gives
+the asserted total-variation convergence.
+
+At criticality, use $s=\mathop{\rm sgn}x$ and
+$u=\log(1+x^2)/A_L$.  On each sign branch the pushforward density is
+\[
+ \frac{A_L}{2K_L\sqrt{1-e^{-A_Lu}}}\varphi_d(w)
+ \exp\{-e^{S_L(e^{A_Lu}-1)}|w|^2/2\},\qquad u>0.                \tag{47}
+\]
+By the root equation, the residual exponential tends to one for
+$0<u<1$ and to zero for $u>1$, outside the null set $w=0$.  Equation (44)
+therefore makes (47) converge almost everywhere to
+$\tfrac12\mathbf1_{(0,1)}(u)\varphi_d(w)$.  This is the stated product
+probability density, and Scheffe applies again.
+
+In the subcritical case, set $z=x/\sqrt{T_L}$.  Formula (46) becomes
+\[
+ \frac{\sqrt{T_L}}{K_L}(1+T_Lz^2)^{-q}\varphi_d(w)
+ \exp\{-e^{S_L(T_Lz^2)}|w|^2/2\}.                              \tag{48}
+\]
+Subtracting the root equation shows that the last exponential tends to one
+for $0<|z|<1$ and to zero for $|z|>1$, outside a null set.  By (45), (48)
+converges almost everywhere to
+$\kappa|z|^{-2q}\mathbf1_{\{|z|<1\}}\varphi_d(w)$.  Its mass is one,
+since $\int_{-1}^1\kappa|z|^{-2q}dz=1$.  Scheffe's lemma completes the
+proof.
+\end{proof}
+
+For $d=1$, this recovers the literal polynomial/log-tail classification in
+Section~\ref{sec:log-tail}.  For $\beta=0$, it is the constant-coefficient
+fixed-codimension escape scale.  When $d>1$, $\beta=1/2$ belongs to the
+integrable regime; the critical threshold is $\beta=1/(2d)$.  These are
+fixed finite-dimensional explicit Gaussian families only and do not assert
+a general noncompact-fibre theorem.

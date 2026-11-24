@@ -1,0 +1,615 @@
+- generic [ref=e1]:
+  - dialog [ref=e2]:
+    - generic [ref=e4]:
+      - heading "Your privacy, your choice" [level=2] [ref=e6]
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+        - paragraph [ref=e10]: By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+        - paragraph [ref=e11]:
+          - text: See our
+          - link "privacy policy" [ref=e12] [cursor=pointer]:
+            - /url: https://link.springer.com/privacystatement
+          - text: for more information on the use of your personal data.
+        - paragraph [ref=e13]:
+          - button "Manage preferences" [ref=e14] [cursor=pointer]
+          - text: for further information and to change your choices.
+      - generic [ref=e15]:
+        - button "Accept all cookies" [ref=e16] [cursor=pointer]
+        - button "Reject optional cookies" [ref=e17] [cursor=pointer]
+  - link "Skip to main content" [ref=e20] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e22]:
+    - generic [ref=e23]:
+      - link [ref=e25] [cursor=pointer]:
+        - /url: https://link.springer.com
+        - img "Springer Nature Link" [ref=e26]
+      - link "Log in" [ref=e27] [cursor=pointer]:
+        - /url: https://idp.springer.com/auth/personal/springernature?redirect_uri=https://link.springer.com/search?query=preimage&content-type=Article&sortBy=newestFirst&search-within=Journal&facet-journal-id=12346
+    - navigation "Site" [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - link "Find a journal" [ref=e31] [cursor=pointer]:
+            - /url: https://link.springer.com/journals/
+          - link "Publish with us" [ref=e32] [cursor=pointer]:
+            - /url: https://www.springernature.com/gp/authors
+          - link "Track your research" [ref=e33] [cursor=pointer]:
+            - /url: https://link.springernature.com/home/
+        - generic [ref=e34]:
+          - button "Search" [ref=e36] [cursor=pointer]
+          - generic [ref=e39]:
+            - link "Saved research" [ref=e41] [cursor=pointer]:
+              - /url: /saved-research
+            - link "Cart" [ref=e45] [cursor=pointer]:
+              - /url: https://order.springer.com/public/cart
+  - main [ref=e48]:
+    - generic [ref=e49]:
+      - heading "Search" [level=1] [ref=e50]
+      - search "Search from the body" [ref=e51]:
+        - generic [ref=e55]:
+          - generic [ref=e56]: Search for articles, journals, books, authors, videos
+          - generic [ref=e57]:
+            - textbox "Search for articles, journals, books, authors, videos" [ref=e58]: preimage
+            - button "Search" [ref=e60] [cursor=pointer]
+          - list [ref=e64]:
+            - listitem [ref=e65]:
+              - link "Advanced search" [ref=e66] [cursor=pointer]:
+                - /url: /advanced-search?query=preimage&content-type=Article&sortBy=newestFirst&search-within=Journal&facet-journal-id=12346&advanced-search=true
+            - listitem [ref=e67]:
+              - link "Search help" [ref=e68] [cursor=pointer]:
+                - /url: https://support.springernature.com/en/support/solutions/articles/6000271990-search-options-on-springerlink
+        - generic [ref=e75]:
+          - paragraph [ref=e76]: Want to try a new way to search?
+          - link "Ask a research question." [ref=e77] [cursor=pointer]:
+            - /url: /research-questions
+      - generic [ref=e79]:
+        - generic [ref=e81]:
+          - generic [ref=e83]:
+            - generic [ref=e84]: Showing 1-20 of 47 results
+            - group [ref=e86]:
+              - group [ref=e88]:
+                - generic "Content type" [ref=e89] [cursor=pointer]
+                - list [ref=e95]:
+                  - listitem [ref=e96]:
+                    - generic [ref=e97]:
+                      - checkbox "Article (47)" [checked] [ref=e98]
+                      - generic [ref=e99] [cursor=pointer]: Article (47)
+                  - listitem [ref=e101]:
+                    - generic [ref=e102]:
+                      - checkbox "Research article (47)" [ref=e103]
+                      - generic [ref=e104] [cursor=pointer]: Research article (47)
+            - group [ref=e106]:
+              - group [ref=e108]:
+                - generic "Publishing model" [ref=e109] [cursor=pointer]
+                - list [ref=e115]:
+                  - listitem [ref=e116]:
+                    - generic [ref=e117]:
+                      - checkbox "Open access (7)" [ref=e118]
+                      - generic [ref=e119] [cursor=pointer]: Open access (7)
+            - group [ref=e121]:
+              - group [ref=e123]:
+                - generic "Date published" [ref=e124] [cursor=pointer]
+                - generic [ref=e129]:
+                  - group "Predefined Dates" [ref=e130]:
+                    - generic [ref=e132]:
+                      - radio "Last 3 months" [ref=e133]
+                      - generic [ref=e134] [cursor=pointer]: Last 3 months
+                    - generic [ref=e136]:
+                      - radio "Last 6 months" [ref=e137]
+                      - generic [ref=e138] [cursor=pointer]: Last 6 months
+                    - generic [ref=e140]:
+                      - radio "Last 12 months" [ref=e141]
+                      - generic [ref=e142] [cursor=pointer]: Last 12 months
+                    - generic [ref=e144]:
+                      - radio "Last 24 months" [ref=e145]
+                      - generic [ref=e146] [cursor=pointer]: Last 24 months
+                  - group [ref=e147]:
+                    - generic [ref=e149]:
+                      - radio "Custom dates" [ref=e150]
+                      - generic [ref=e151] [cursor=pointer]: Custom dates
+                    - generic [ref=e152]:
+                      - generic [ref=e153]:
+                        - generic [ref=e155]:
+                          - text: Start year
+                          - generic [ref=e156]: (YYYY)
+                        - generic [ref=e158]:
+                          - text: End year
+                          - generic [ref=e159]: (YYYY)
+                      - generic [ref=e160]:
+                        - textbox "Start year (YYYY)" [ref=e162]
+                        - textbox "End year (YYYY)" [ref=e164]
+            - group [ref=e165]:
+              - group [ref=e167]:
+                - generic "Languages" [ref=e168] [cursor=pointer]
+                - list [ref=e174]:
+                  - listitem [ref=e175]:
+                    - generic [ref=e176]:
+                      - checkbox "English (47)" [ref=e177]
+                      - generic [ref=e178] [cursor=pointer]: English (47)
+            - group [ref=e180]:
+              - group [ref=e182]:
+                - generic "Subjects" [ref=e183] [cursor=pointer]
+                - generic [ref=e188]:
+                  - list [ref=e189]:
+                    - listitem [ref=e190]:
+                      - generic [ref=e191]:
+                        - checkbox "Dynamical systems (27)" [ref=e192]
+                        - generic [ref=e193] [cursor=pointer]: Dynamical systems (27)
+                    - listitem [ref=e195]:
+                      - generic [ref=e196]:
+                        - checkbox "Nonlinear dynamics and chaos theory (20)" [ref=e197]
+                        - generic [ref=e198] [cursor=pointer]: Nonlinear dynamics and chaos theory (20)
+                    - listitem [ref=e200]:
+                      - generic [ref=e201]:
+                        - checkbox "Ergodic theory (18)" [ref=e202]
+                        - generic [ref=e203] [cursor=pointer]: Ergodic theory (18)
+                    - listitem [ref=e205]:
+                      - generic [ref=e206]:
+                        - checkbox "Algebraic topology (13)" [ref=e207]
+                        - generic [ref=e208] [cursor=pointer]: Algebraic topology (13)
+                    - listitem [ref=e210]:
+                      - generic [ref=e211]:
+                        - checkbox "Functional analysis (13)" [ref=e212]
+                        - generic [ref=e213] [cursor=pointer]: Functional analysis (13)
+                    - listitem [ref=e215]:
+                      - generic [ref=e216]:
+                        - checkbox "Dynamical systems and ergodic theory (12)" [ref=e217]
+                        - generic [ref=e218] [cursor=pointer]: Dynamical systems and ergodic theory (12)
+                    - listitem [ref=e220]:
+                      - generic [ref=e221]:
+                        - checkbox "Ordinary differential equations (12)" [ref=e222]
+                        - generic [ref=e223] [cursor=pointer]: Ordinary differential equations (12)
+                    - listitem [ref=e225]:
+                      - generic [ref=e226]:
+                        - checkbox "Topology (12)" [ref=e227]
+                        - generic [ref=e228] [cursor=pointer]: Topology (12)
+                  - button "Show more" [ref=e230] [cursor=pointer]
+            - group [ref=e233]:
+              - group [ref=e235]:
+                - generic "Disciplines" [ref=e236] [cursor=pointer]
+                - list [ref=e242]:
+                  - listitem [ref=e243]:
+                    - generic [ref=e244]:
+                      - checkbox "Mathematics (47)" [ref=e245]
+                      - generic [ref=e246] [cursor=pointer]: Mathematics (47)
+            - group [ref=e248]:
+              - group [ref=e250]:
+                - generic "Subdisciplines" [ref=e251] [cursor=pointer]
+                - list [ref=e257]:
+                  - listitem [ref=e258]:
+                    - generic [ref=e259]:
+                      - checkbox "Difference and functional equations (47)" [ref=e260]
+                      - generic [ref=e261] [cursor=pointer]: Difference and functional equations (47)
+                  - listitem [ref=e263]:
+                    - generic [ref=e264]:
+                      - checkbox "Dynamical systems and ergodic theory (47)" [ref=e265]
+                      - generic [ref=e266] [cursor=pointer]: Dynamical systems and ergodic theory (47)
+                  - listitem [ref=e268]:
+                    - generic [ref=e269]:
+                      - checkbox "Mathematics, general (47)" [ref=e270]
+                      - generic [ref=e271] [cursor=pointer]: Mathematics, general (47)
+            - group [ref=e273]:
+              - group [ref=e275]:
+                - generic "Sustainable Development Goals (SDGs)" [ref=e276] [cursor=pointer]
+                - generic [ref=e281]:
+                  - link "Learn more about Springer Nature's SDG Programme" [ref=e287] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/researchers/sdg-programme
+                  - list [ref=e288]:
+                    - listitem [ref=e289]:
+                      - generic [ref=e290]:
+                        - checkbox "Reduced inequalities (1)" [ref=e291]
+                        - generic [ref=e292] [cursor=pointer]: Reduced inequalities (1)
+            - group "Sustainable Development Goals (SDGs)" [ref=e294]:
+              - group [ref=e296]:
+                - generic "Accessibility" [ref=e297] [cursor=pointer]
+          - generic [ref=e303]:
+            - button "Clear selected" [ref=e304] [cursor=pointer]
+            - button "Update results" [ref=e305] [cursor=pointer]
+        - generic [ref=e306]:
+          - generic [ref=e307]:
+            - list [ref=e309]:
+              - listitem [ref=e310]:
+                - link "Download results (.csv)" [ref=e311] [cursor=pointer]:
+                  - /url: /search/csv?query=preimage&content-type=Article&sortBy=newestFirst&search-within=Journal&facet-journal-id=12346
+              - listitem [ref=e314]:
+                - link "RSS feed" [ref=e315] [cursor=pointer]:
+                  - /url: /search.rss?query=preimage&content-type=Article&sortBy=newestFirst&search-within=Journal&facet-journal-id=12346
+            - generic [ref=e318]:
+              - generic [ref=e319]: Sort by (updates page)
+              - combobox "Sort by (updates page)" [ref=e321] [cursor=pointer]:
+                - option "Relevance"
+                - option "Date published (new to old)" [selected]
+                - option "Date published (old to new)"
+          - generic [ref=e323]:
+            - link "Remove filter Article" [ref=e324] [cursor=pointer]:
+              - /url: /search?query=preimage&sortBy=newestFirst&search-within=Journal&facet-journal-id=12346
+              - generic [ref=e325]: Remove filter
+              - text: Article
+            - link "Remove filter Qualitative Theory of Dynamical Systems" [ref=e328] [cursor=pointer]:
+              - /url: /search?query=preimage&content-type=Article&sortBy=newestFirst
+              - generic [ref=e329]: Remove filter
+              - text: Qualitative Theory of Dynamical Systems
+          - generic [ref=e332]:
+            - heading "Search Results" [level=2] [ref=e333]
+            - list [ref=e334]:
+              - listitem [ref=e335]:
+                - generic [ref=e336]:
+                  - generic [ref=e337]: Article
+                  - heading [level=3] [ref=e340]:
+                    - link "Classification of Global Phase Portraits for Reversible Equivariant Hamiltonian Systems of Linear Plus Quintic Homogeneous Polynomials" [ref=e341] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-026-01575-0
+                  - paragraph [ref=e343]: The global phase portraits (GPPs) of Hamiltonian systems composed of a linear part plus homogeneous nonlinear terms have been extensively studied....
+                  - generic [ref=e345]:
+                    - text: Jian Gao, Jiang Min, ... Hongping Ma in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e346] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e347]: 07 September 2026
+              - listitem [ref=e352]:
+                - generic [ref=e353]:
+                  - generic [ref=e354]: Article
+                  - heading [level=3] [ref=e357]:
+                    - 'link "Nonautonomous Dynamical Systems I: Topological Pressures and Entropies" [ref=e358] [cursor=pointer]':
+                      - /url: /article/10.1007/s12346-026-01578-x
+                  - generic [ref=e360]:
+                    - text: Zhuo Chen, Jun Jie Miao in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e361] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e362]: 29 August 2026
+              - listitem [ref=e365]:
+                - generic [ref=e366]:
+                  - generic [ref=e367]: Article
+                  - heading [level=3] [ref=e370]:
+                    - 'link "Chaos Detection and Bounded Control in an Allee Predator–Prey Map: Local Bifurcations, Global Crises, and Validation" [ref=e371] [cursor=pointer]':
+                      - /url: /article/10.1007/s12346-026-01535-8
+                  - paragraph [ref=e373]: We study a discrete-time predator–prey model in which the prey population is subject to a strong Allee effect and the interaction is governed by a...
+                  - generic [ref=e375]:
+                    - text: Naseema Aslam, Qamar Din in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e376] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e377]: 04 July 2026
+              - listitem [ref=e382]:
+                - generic [ref=e383]:
+                  - generic [ref=e385]:
+                    - generic [ref=e386]: Article
+                    - generic [ref=e387]: Full access
+                  - heading [level=3] [ref=e391]:
+                    - link "Linear Relations of Finite Length Modules are Shift Equivalent to Maps" [ref=e392] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-026-01525-w
+                  - paragraph [ref=e394]: Linear relations, defined as submodules of the direct sum of two modules, can be viewed as objects that carry dynamical information and reflect the...
+                  - generic [ref=e396]:
+                    - text: Bartosz Furmanek, Filip Oskar Łanecki, ... Jim Wiseman in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e397] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e399]:
+                    - generic [ref=e400]: 20 May 2026
+                    - link "Open access" [ref=e402] [cursor=pointer]:
+                      - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+              - listitem [ref=e405]:
+                - generic [ref=e406]:
+                  - generic [ref=e407]: Article
+                  - heading [level=3] [ref=e410]:
+                    - link "Liouvillian and Analytic Integrability of a Generalized Gause System" [ref=e411] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-026-01514-z
+                  - paragraph [ref=e413]: In this work, we identify the regions of the parameter space in which a predator–prey system-derived from the classical Gause model with a...
+                  - generic [ref=e415]:
+                    - text: Jorge A. Borrego-Morell in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e416] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e417]: 29 April 2026
+              - listitem [ref=e420]:
+                - generic [ref=e421]:
+                  - generic [ref=e422]: Article
+                  - heading [level=3] [ref=e425]:
+                    - link "Mean Equicontinuity and Mean Sensitivity for Non-Autonomous Dynamical Systems" [ref=e426] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-026-01495-z
+                  - paragraph [ref=e428]: We establish the classical Auslander–Yorke dichotomy and its variants for non-autonomous discrete dynamical systems generated by uniformly convergent...
+                  - generic [ref=e430]:
+                    - text: Saksham Malik, Mohammad Salman, Ruchi Das in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e431] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e432]: 09 April 2026
+              - listitem [ref=e435]:
+                - generic [ref=e436]:
+                  - generic [ref=e437]: Article
+                  - heading [level=3] [ref=e440]:
+                    - link "On Dynamics of Chebyshev’s Method for Quartic Polynomials" [ref=e441] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-025-01417-5
+                  - paragraph [ref=e443]: Let p be a normalized (monic and centered) quartic polynomial with non-trivial symmetry group. It is already known that if pis unicritical, with...
+                  - generic [ref=e445]:
+                    - text: Tarakanta Nayak, Soumen Pal in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e446] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e447]: 19 November 2025
+              - listitem [ref=e452]:
+                - generic [ref=e453]:
+                  - generic [ref=e455]:
+                    - generic [ref=e456]: Article
+                    - generic [ref=e457]: Full access
+                  - heading [level=3] [ref=e461]:
+                    - link "Baby Mandelbrot Sets and Spines in Some One-Dimensional Subspaces of the Parameter Space for Generalized McMullen Maps" [ref=e462] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-025-01312-z
+                  - generic [ref=e464]:
+                    - text: Suzanne Boyd, Matthew Hoeppner in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e465] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e467]:
+                    - generic [ref=e468]: 17 June 2025
+                    - link "Open access" [ref=e470] [cursor=pointer]:
+                      - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+              - listitem [ref=e473]:
+                - generic [ref=e474]:
+                  - generic [ref=e476]:
+                    - generic [ref=e477]: Article
+                    - generic [ref=e478]: Full access
+                  - heading [level=3] [ref=e482]:
+                    - link "Note on the Metric Entropy for Multivalued Maps" [ref=e483] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-025-01245-7
+                  - paragraph [ref=e485]: The first goal of this note is to highlight several discrepancies in the proofs of the recent paper by Vivas and Sirvent (Discrete Contin Dyn Syst...
+                  - generic [ref=e487]:
+                    - text: Jan Andres, Pavel Ludvík in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e488] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e490]:
+                    - generic [ref=e491]: 27 February 2025
+                    - link "Open access" [ref=e493] [cursor=pointer]:
+                      - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+              - listitem [ref=e494]:
+                - generic [ref=e495]:
+                  - generic [ref=e497]:
+                    - generic [ref=e498]: Article
+                    - generic [ref=e499]: Full access
+                  - heading [level=3] [ref=e503]:
+                    - link "Invariant Graphs and Dynamics of a Family of Continuous Piecewise Linear Planar Maps" [ref=e504] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-025-01221-1
+                  - generic [ref=e506]:
+                    - text: Anna Cima, Armengol Gasull, ... Francesc Mañosas in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e507] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e509]:
+                    - generic [ref=e510]: 11 February 2025
+                    - link "Open access" [ref=e512] [cursor=pointer]:
+                      - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+              - listitem [ref=e515]:
+                - generic [ref=e516]:
+                  - generic [ref=e518]:
+                    - generic [ref=e519]: Article
+                    - generic [ref=e520]: Full access
+                  - heading [level=3] [ref=e524]:
+                    - link "Morse Predecomposition of an Invariant Set" [ref=e525] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-024-01144-3
+                  - paragraph [ref=e527]: Motivated by the study of recurrent orbits and dynamics within a Morse set of a Morse decomposition we introduce the concept of Morse...
+                  - generic [ref=e529]:
+                    - text: Michał Lipiński, Konstantin Mischaikow, Marian Mrozek in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e530] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e532]:
+                    - generic [ref=e533]: 15 November 2024
+                    - link "Open access" [ref=e535] [cursor=pointer]:
+                      - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+              - listitem [ref=e538]:
+                - generic [ref=e539]:
+                  - generic [ref=e540]: Article
+                  - heading [level=3] [ref=e543]:
+                    - 'link "Cubic Rational Maps with Escaping Critical Points, Part I: Julia Set Dichotomy in the Case of an Attracting Fixed Point" [ref=e544] [cursor=pointer]':
+                      - /url: /article/10.1007/s12346-022-00593-y
+                  - paragraph [ref=e546]: The Julia set of any quadratic rational map is either connected or a Cantor set. In this paper, we extend this dichotomy to any cubic rational map...
+                  - generic [ref=e548]:
+                    - text: Jun Hu, Arkady Etkin in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e549] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e550]: 10 May 2022
+              - listitem [ref=e555]:
+                - generic [ref=e556]:
+                  - generic [ref=e557]: Article
+                  - heading [level=3] [ref=e560]:
+                    - link "Buried Julia Components and Julia Sets" [ref=e561] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-021-00550-1
+                  - generic [ref=e563]:
+                    - text: Youming Wang, Guoping Zhan, Liangwen Liao in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e564] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e565]: 22 December 2021
+              - listitem [ref=e570]:
+                - generic [ref=e571]:
+                  - generic [ref=e572]: Article
+                  - heading [level=3] [ref=e575]:
+                    - link "On Limit Sets of Monotone Maps on Regular Curves" [ref=e576] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-021-00523-4
+                  - generic [ref=e578]:
+                    - text: Aymen Daghar, Habib Marzougui in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e579] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e580]: 28 September 2021
+              - listitem [ref=e585]:
+                - generic [ref=e586]:
+                  - generic [ref=e587]: Article
+                  - heading [level=3] [ref=e590]:
+                    - link "Attractors of Direct Products" [ref=e591] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-021-00510-9
+                  - generic [ref=e593]:
+                    - text: Stanislav Minkov, Ivan Shilin in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e594] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e595]: 22 August 2021
+              - listitem [ref=e600]:
+                - generic [ref=e601]:
+                  - generic [ref=e602]: Article
+                  - heading [level=3] [ref=e605]:
+                    - link "Gromov’s Amenable Localization and Geodesic Flows" [ref=e606] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-021-00448-y
+                  - paragraph [ref=e608]: Let M be a compact smooth Riemannian n-manifold with boundary. We combine Gromov’s amenable localization technique with the Poincaré duality to study...
+                  - generic [ref=e610]:
+                    - text: Gabriel Katz in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e611] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e612]: 24 February 2021
+              - listitem [ref=e615]:
+                - generic [ref=e616]:
+                  - generic [ref=e617]: Article
+                  - heading [level=3] [ref=e620]:
+                    - link "Dynamics of a Family of Meromorphic Functions with Two Essential Singularities Which Are Not Omitted Values" [ref=e621] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-020-00443-9
+                  - generic [ref=e623]:
+                    - text: P. Domínguez, G. Sienra, I. Hernández in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e624] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e625]: 01 January 2021
+              - listitem [ref=e630]:
+                - generic [ref=e631]:
+                  - generic [ref=e632]: Article
+                  - heading [level=3] [ref=e635]:
+                    - link "Dynamics of a Population with Two Equal Dominated Species" [ref=e636] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-020-00399-w
+                  - paragraph [ref=e638]: We consider a population with two equal dominated species, dynamics of which is defined by an one-dimensional piecewise-continuous, two parametric...
+                  - generic [ref=e640]:
+                    - text: U. A. Rozikov, J. B. Usmonov in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e641] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e642]: 02 June 2020
+              - listitem [ref=e647]:
+                - generic [ref=e648]:
+                  - generic [ref=e649]: Article
+                  - heading [level=3] [ref=e652]:
+                    - link "Loss of Gibbs Property in One-Dimensional Mixing Shifts of Finite Type" [ref=e653] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-020-00360-x
+                  - generic [ref=e655]:
+                    - text: Soonjo Hong in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e656] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e657]: 29 January 2020
+              - listitem [ref=e662]:
+                - generic [ref=e663]:
+                  - generic [ref=e664]: Article
+                  - heading [level=3] [ref=e667]:
+                    - link "Specification and Thermodynamic Properties of Topological Time-Dependent Dynamical Systems" [ref=e668] [cursor=pointer]:
+                      - /url: /article/10.1007/s12346-019-00331-x
+                  - paragraph [ref=e670]: This paper discusses the thermodynamic properties for certain time-dependent dynamical systems. In particular, we are interested in time-dependent...
+                  - generic [ref=e672]:
+                    - text: Javad Nazarian Sarkooh, F. H. Ghane in
+                    - link "Qualitative Theory of Dynamical Systems" [ref=e673] [cursor=pointer]:
+                      - /url: /journal/12346
+                  - generic [ref=e674]: 13 July 2019
+            - generic [ref=e681]:
+              - text: Did you find what you were looking for?
+              - link "Share feedback" [ref=e682] [cursor=pointer]:
+                - /url: https://www.surveymonkey.com/r/FRTQNGW?smquery=preimage&smappliedfilter=Article%2CQualitative+Theory+of+Dynamical+Systems
+              - text: .
+          - navigation "pagination" [ref=e684]:
+            - list [ref=e685]:
+              - listitem [ref=e686]:
+                - generic [ref=e687] [cursor=pointer]: "1"
+              - listitem [ref=e688]:
+                - link "2" [ref=e689] [cursor=pointer]:
+                  - /url: /search?query=preimage&content-type=Article&sortBy=newestFirst&search-within=Journal&facet-journal-id=12346&page=2
+              - listitem [ref=e690]:
+                - link "3" [ref=e691] [cursor=pointer]:
+                  - /url: /search?query=preimage&content-type=Article&sortBy=newestFirst&search-within=Journal&facet-journal-id=12346&page=3
+              - listitem [ref=e692]:
+                - link "Next page" [ref=e693] [cursor=pointer]:
+                  - /url: /search?query=preimage&content-type=Article&sortBy=newestFirst&search-within=Journal&facet-journal-id=12346&page=2
+                  - generic [ref=e695]:
+                    - text: Next
+                    - generic [ref=e696]: page
+  - generic [ref=e699]:
+    - navigation
+    - contentinfo [ref=e700]:
+      - generic [ref=e701]:
+        - heading "Footer Navigation" [level=2] [ref=e702]
+        - navigation "Footer" [ref=e703]:
+          - generic [ref=e705]:
+            - generic [ref=e706]:
+              - heading "Discover content" [level=3] [ref=e707]
+              - list [ref=e708]:
+                - listitem [ref=e709]:
+                  - link "Journals A-Z" [ref=e710] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals/a/1
+                - listitem [ref=e711]:
+                  - link "Books A-Z" [ref=e712] [cursor=pointer]:
+                    - /url: https://link.springer.com/books/a/1
+                - listitem [ref=e713]:
+                  - link "Subjects A-Z" [ref=e714] [cursor=pointer]:
+                    - /url: https://link.springer.com/subjects
+            - generic [ref=e715]:
+              - heading "Publish with us" [level=3] [ref=e716]
+              - list [ref=e717]:
+                - listitem [ref=e718]:
+                  - link "Journal finder" [ref=e719] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals
+                - listitem [ref=e720]:
+                  - link "Publish your research" [ref=e721] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/authors
+                - listitem [ref=e722]:
+                  - link "Language editing" [ref=e723] [cursor=pointer]:
+                    - /url: https://authorservices.springernature.com/go/sn/?utm_source=SNLinkfooter&utm_medium=Web&utm_campaign=SNReferral
+                - listitem [ref=e724]:
+                  - link "Open access publishing" [ref=e725] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+            - generic [ref=e726]:
+              - heading "Products and services" [level=3] [ref=e727]
+              - list [ref=e728]:
+                - listitem [ref=e729]:
+                  - link "Our products" [ref=e730] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/products
+                - listitem [ref=e731]:
+                  - link "Librarians" [ref=e732] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/librarians
+                - listitem [ref=e733]:
+                  - link "Societies" [ref=e734] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/societies
+                - listitem [ref=e735]:
+                  - link "Partners and advertisers" [ref=e736] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/partners
+            - generic [ref=e737]:
+              - heading "Our brands" [level=3] [ref=e738]
+              - list [ref=e739]:
+                - listitem [ref=e740]:
+                  - link "Springer" [ref=e741] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/springer
+                - listitem [ref=e742]:
+                  - link "Nature Portfolio" [ref=e743] [cursor=pointer]:
+                    - /url: https://www.nature.com/
+                - listitem [ref=e744]:
+                  - link "BMC" [ref=e745] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/bmc
+                - listitem [ref=e746]:
+                  - link "Palgrave Macmillan" [ref=e747] [cursor=pointer]:
+                    - /url: /brands/palgrave
+                - listitem [ref=e748]:
+                  - link "Apress" [ref=e749] [cursor=pointer]:
+                    - /url: /brands/apress
+                - listitem [ref=e750]:
+                  - link "Discover" [ref=e751] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/discover
+          - generic [ref=e752]:
+            - heading "Corporate Navigation" [level=3] [ref=e753]
+            - list [ref=e754]:
+              - listitem [ref=e755]:
+                - button "Your privacy choices/Manage cookies" [ref=e756] [cursor=pointer]
+              - listitem [ref=e757]:
+                - link "Your US state privacy rights" [ref=e758] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/legal/ccpa
+              - listitem [ref=e759]:
+                - link "Accessibility statement" [ref=e760] [cursor=pointer]:
+                  - /url: https://link.springer.com/accessibility
+              - listitem [ref=e761]:
+                - link "Terms and conditions" [ref=e762] [cursor=pointer]:
+                  - /url: https://link.springer.com/termsandconditions
+              - listitem [ref=e763]:
+                - link "Privacy policy" [ref=e764] [cursor=pointer]:
+                  - /url: https://link.springer.com/privacystatement
+              - listitem [ref=e765]:
+                - link "Help and support" [ref=e766] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/home
+              - listitem [ref=e767]:
+                - link "Legal notice" [ref=e768] [cursor=pointer]:
+                  - /url: https://link.springer.com/legal-notice
+              - listitem [ref=e769]:
+                - link "Cancel contracts here" [ref=e770] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/solutions/articles/6000255911-subscription-cancellations
+        - generic [ref=e771]:
+          - generic [ref=e772]:
+            - paragraph [ref=e773]: 120.199.57.184
+            - paragraph [ref=e774]: China Jiliang University (3000117958) - SLCC East China eJournals Consortium 2015-2017 19709 (3991462790) - China Institute of Science & Technology acting through National Science and (3000202650) - 10846 SLCC East China Consortium (3000805169) - Springer East China Regional ejournal consortium (3902333203)
+          - link [ref=e775] [cursor=pointer]:
+            - /url: https://www.springernature.com/
+            - img "Springer Nature" [ref=e776]
+          - paragraph [ref=e777]: © 2026 Springer Nature

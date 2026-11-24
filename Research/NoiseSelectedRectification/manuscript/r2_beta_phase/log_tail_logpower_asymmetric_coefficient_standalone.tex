@@ -1,0 +1,117 @@
+% Standalone proof package. It is not included by log_tail_main.tex.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\TV}{\mathop{\longrightarrow}\limits^{\rm TV}}
+\title{Log-power phases with asymmetric bounded normal coefficients}
+\author{Working proof package}
+\date{September 2026}
+\begin{document}
+\maketitle
+
+Let $X,Y$ be independent standard normal variables.  Put
+\[
+ b(t)=\log(e+t),\quad a(x)=e^{-x^2/2}(1+x^2)^{1/2},\quad L=\log(1/\varepsilon).
+\]
+Fix $\eta\in\R$, and let $c:\R\to(0,\infty)$ be Borel with
+\[
+ 0<c_0\leq c(x)\leq c_1<\infty,\qquad
+ c(x)\to c_s>0\quad(x\to s\infty),\quad s\in\{-1,+1\}. \tag{1}
+\]
+Set $F_{\eta,c}(x,y)=a(x)b(x^2)^\eta c(x)y$.  Tilt the Gaussian-product
+law by $\exp\{-F_{\eta,c}(X,Y)^2/(2\varepsilon^2)\}$ and call its
+normalizer $Z_{\eta,c}(\varepsilon)$.  Let $T_L$ be the large solution of
+\[
+ T_L-\log(1+T_L)-2\eta\log b(T_L)=2L, \tag{2}
+\]
+and define
+\[
+ w_\eta(t)=\frac{1}{\sqrt{t(1+t)}b(t)^\eta},\quad
+ H_\eta(t)=\int_0^t w_\eta(v)\,dv,\quad C=\frac{c_+^{-1}+c_-^{-1}}2. \tag{3}
+\]
+
+\begin{proposition}[Asymmetric bounded-coefficient log-power phases]
+If $\eta<1$, then
+\[
+ Z_{\eta,c}(\varepsilon)\sim\frac{\varepsilon C}{\sqrt{2\pi}(1-\eta)}
+ (\log T_L)^{1-\eta}; \tag{4}
+\]
+if $\eta=1$, then $Z_{1,c}(\varepsilon)\sim
+\varepsilon C\log\log T_L/\sqrt{2\pi}$.  In both cases, writing
+\[
+ U_L=H_\eta(X^2)/H_\eta(T_L),\qquad W_\varepsilon=F_{\eta,c}(X,Y)/\varepsilon,
+\]
+one has
+\[
+ (\operatorname{sgn}X,U_L,W_\varepsilon)\ \TV\
+ \pi\otimes\operatorname{Unif}(0,1)\otimes\mathcal N(0,1), \tag{5}
+\]
+where $\pi(\{s\})=c_s^{-1}/(c_+^{-1}+c_-^{-1})$.  If $\eta>1$, then
+\[
+ \frac{Z_{\eta,c}(\varepsilon)}\varepsilon\longrightarrow
+ \frac{B_{\eta,c}}{\sqrt{2\pi}},\qquad
+ (X,W_\varepsilon)\ \TV\ p_{\eta,c}(x)\,dx\otimes\mathcal N(0,1), \tag{6}
+\]
+where
+\[
+ B_{\eta,c}=\int_\R\frac{dx}{\sqrt{1+x^2}b(x^2)^\eta c(x)},\qquad
+ p_{\eta,c}(x)=\frac{1}{B_{\eta,c}\sqrt{1+x^2}b(x^2)^\eta c(x)}. \tag{7}
+\]
+\end{proposition}
+
+\begin{proof}
+Put $S_L(t)=t-2L-\log(1+t)-2\eta\log b(t)$.  Integrating first in $Y$,
+then using $t=x^2$ on each sign, gives exactly
+\[
+ Z_{\eta,c}(\varepsilon)=\frac{\varepsilon}{\sqrt{2\pi}}K_L^c,\qquad
+ K_L^c=\sum_s\frac12\int_0^\infty
+ \frac{w_\eta(t)}{\sqrt{c(s\sqrt t)^2+e^{S_L(t)}}}\,dt. \tag{8}
+\]
+For fixed $d>0$, the corresponding unsigned integral is $d^{-1}$ times
+the $c\equiv1$ integral with $L$ replaced by $L+\log d$.  The cutoff
+estimate for that integral gives, for $\eta\leq1$,
+\[
+ \int_0^\infty\frac{w_\eta(t)}{\sqrt{d^2+e^{S_L(t)}}}\,dt
+ =d^{-1}H_\eta(T_L)(1+o(1)). \tag{9}
+\]
+Indeed the shifted root differs from $T_L$ by $O_d(1)$, while
+$H_\eta(T_L)\to\infty$ and the transition error is $o(1)$.
+
+For a fixed sign, remove a fixed $t$-head.  It is uniformly $O(1)$ by
+(1).  On the remainder, (1) squeezes the signed integrand between its
+constant values $c_s-\delta$ and $c_s+\delta$.  Applying (9), then letting
+$\delta\downarrow0$, gives
+\[
+ K_L^c/H_\eta(T_L)\longrightarrow C\qquad(\eta\leq1). \tag{10}
+\]
+The usual tail comparison $H_\eta(T)=(\log T)^{1-\eta}/(1-\eta)+O(1)$
+for $\eta<1$, and $H_1(T)=\log\log T+O(1)$, proves (4).
+
+Away from $X=0$, use $(s,r,z)=(\operatorname{sgn}X,U_L,W_\varepsilon)$.
+With $t_L(r)=H_\eta^{-1}(rH_\eta(T_L))$, its exact normalized density is
+\[
+ \frac{H_\eta(T_L)}{2K_L^c c(s\sqrt{t_L(r)})}\varphi(z)
+ \exp\left\{-\frac{e^{S_L(t_L(r))}z^2}{2c(s\sqrt{t_L(r)})^2}\right\}. \tag{11}
+\]
+For $0<r<1$ the exponential tends to one and for $r>1$, $z\ne0$, it
+tends to zero.  By (10) and (1), the almost-everywhere limit is
+$\pi(\{s\})\boldsymbol1_{(0,1)}(r)\varphi(z)$.  Both are probability
+densities, so Scheffe's lemma proves (5).
+
+Finally, if $\eta>1$, the density in (7) is integrable by (1).  Directly
+in $(x,z=F_{\eta,c}/\varepsilon)$, the unnormalized density is
+\[
+ \frac{\varepsilon B_{\eta,c}}{\sqrt{2\pi}}p_{\eta,c}(x)\varphi(z)
+ \exp\left\{-\frac{\varepsilon^2z^2}{2a(x)^2b(x^2)^{2\eta}c(x)^2}\right\}.
+\]
+The final factor lies in $(0,1]$ and tends pointwise to one.  Bounded
+convergence gives the normalizer in (6), and Scheffe gives its TV limit.
+\end{proof}
+
+\paragraph{Boundary.} The global lower bound and fixed positive one-sided
+limits are material.  The statement does not cover epsilon-dependent,
+vanishing, unbounded, or tail-oscillatory coefficients; it is an exact-family
+result and makes no priority or general noncompact-fibre claim.
+\end{document}

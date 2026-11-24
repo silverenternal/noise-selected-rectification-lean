@@ -1,0 +1,5 @@
+# Genuine full weighted limit integrability
+
+Strengthen the generic rectangle DCT endpoint to return `Integrable` of its exact displayed full-normal/compact-tangent limiting density and the existing integral Tendsto. Reuse the same integrable Gaussian-times-tangent-indicator majorant. Retain the already valid finite-noise measurability for every epsilon and its positive-epsilon pointwise norm bound. Almost-everywhere pointwise convergence gives almost-everywhere strong measurability of the limit; pass the pointwise bound through norm continuity to bound the limiting density by the same integrable function. Apply Integrable.mono'. No positivity of the signed test-weighted coefficient is required.
+
+Preserve the original generic DCT signature as the second projection. Refactor the capped actual weighted endpoint to return, for every continuous psi on a radius fixed before psi, both exact limit Integrable and Tendsto. Preserve both existing actual weighted endpoint signatures as wrappers. The resulting integrability certificate is suitable for Fubini and signed tests, including coefficients equal to zero.

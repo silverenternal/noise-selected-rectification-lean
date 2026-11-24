@@ -1,0 +1,27 @@
+experiment_id: 2026-10-08-run-001
+purpose: deterministic numerical corroboration only; not proof
+models:
+  - sine: sin(pi*s)
+  - sine_plus_sine_cubed: sin(pi*s) + sin(pi*s)^3
+noise_levels: [0.2, 0.1, 0.05, 0.025, 0.0125]
+quadrature:
+  finite_epsilon_integrals: tensor Gauss-Legendre on original (s,y) Gaussian-prior integrands
+  orders: [32, 48, 64]
+  evidence_domain: {s: [-10, 10], y: [-8, 8]}
+  root_union_boxes: {labels: [-9, 9], s_radius: 0.25, y_interval: [0.5, 1.5]}
+  peak_splits: 8*epsilon around each integer root
+  peak_y_splits: 8*epsilon around y=0 and y=1
+coefficient_oracles:
+  L: scipy.integrate.quad on [-10, 10]
+  A: Gaussian root series truncated at labels [-15, 15]
+reported_metrics:
+  - E/epsilon
+  - (E - L*epsilon)/epsilon^2
+  - physical_root_mass/E/epsilon
+  - quadrature_order_refinement_relative_change
+  - omitted-domain Gaussian prior tail bound
+acceptance: smallest two epsilons at both profiles within 5% of A and A/L; order 48-to-64 refinement change <=1%
+software:
+  python: 3.14.7
+  scipy: 1.18.1
+  numpy: to be captured in results.json

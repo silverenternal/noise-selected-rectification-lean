@@ -1,0 +1,1 @@
+python3 /home/hugo/codes/noise-selected-rectification-lean/runs/2026-10-08-run-002/numerical_check.py

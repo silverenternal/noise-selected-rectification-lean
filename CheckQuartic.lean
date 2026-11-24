@@ -1,0 +1,10 @@
+import Research.NoiseSelectedRectification.R7NonlinearQuarticPhaseCutoff
+open MeasureTheory Filter Topology
+#check integral_mono_ae
+#check Integrable.integrableOn
+#check integral_nonneg_of_ae
+#check squeeze_zero
+#check tendsto_of_tendsto_of_tendsto_of_le_of_le
+#check tendsto_natCast_atTop_atTop
+#check Real.continuous_exp
+#check tendsto_const_nhds.div

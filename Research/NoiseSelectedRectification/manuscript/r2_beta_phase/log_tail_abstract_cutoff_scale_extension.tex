@@ -1,0 +1,57 @@
+\section{An abstract two-sided cutoff-scale criterion}\label{sec:abstract-cutoff-scale}
+
+The two-sided sign calculation is not tied to the particular formula for
+\(H_\eta\). The next statement applies only after a Gaussian-fibre cutoff
+representation and its error estimates have been derived.
+
+\begin{proposition}[Two-sided cutoff-scale criterion]\label{prop:abstract-cutoff-scale}
+Let \(H:[0,\infty)\to[0,\infty)\) be absolutely continuous, strictly
+increasing and unbounded, with \(H(0)=0\) and \(h=H'>0\) almost everywhere.
+For \(\ell\to\infty\), let \(T_\ell>0\), \(M_\ell=H(T_\ell)\), and let
+\(S_\ell\) be measurable, nonpositive on \([0,T_\ell]\) and nonnegative
+afterwards. Suppose
+\[
+ \int_0^{T_\ell}h(t)e^{S_\ell(t)}dt=o(M_\ell),\qquad
+ \int_{T_\ell}^{\infty}h(t)e^{-S_\ell(t)/2}dt=o(M_\ell),                    \tag{27}
+\]
+and that the range of \(\ell\mapsto M_\ell\) contains every sufficiently
+large real value. Let Borel \(a_+,a_-\) satisfy
+\(0<c_0\leq a_s\leq c_1<\infty\), and set
+\[
+ I_s(\ell)=\int_0^\infty\frac{h(t)}{\sqrt{a_s(H(t))^2+e^{S_\ell(t)}}}dt,
+ \quad A_s(M)=\int_0^M\frac{du}{a_s(u)},\quad
+ R(M)=\frac{A_+(M)}{A_+(M)+A_-(M)}.
+\]
+If the two branch masses of a probability law are the same positive common
+factor times \(I_+(\ell)\) and \(I_-(\ell)\), then
+\[\mathbb P_\ell(X>0)-R(M_\ell)\longrightarrow0.\]
+Its sign marginal converges if and only if \(R(M)\) converges as
+\(M\to\infty\), with positive limiting mass \(\lim R(M)\).
+\end{proposition}
+
+\begin{proof}
+For \(d\in[c_0,c_1]\) and \(0\leq q\leq1\), rationalization gives
+\[
+ 0\leq d^{-1}-(d^2+q)^{-1/2}\leq q/(2c_0^3).
+\]
+Apply this below the cutoff with \(q=e^{S_\ell(t)}\). Above it,
+\((d^2+e^{S_\ell(t)})^{-1/2}\leq e^{-S_\ell(t)/2}\). Thus, uniformly in
+\(d:[0,\infty)\to[c_0,c_1]\),
+\[
+ \int_0^\infty\frac{h(t)}{\sqrt{d(t)^2+e^{S_\ell(t)}}}dt
+ =\int_0^{T_\ell}\frac{h(t)}{d(t)}dt+o(M_\ell).                              \tag{28}
+\]
+Taking \(d(t)=a_s(H(t))\), monotone substitution gives the right hand side
+as \(A_s(M_\ell)+o(M_\ell)\). Since \(A_s(M)\geq M/c_1\), the common
+branch factor cancels and quotient perturbation proves the approximation.
+Tail coverage transfers convergence in both directions.
+\end{proof}
+
+The estimates in (27) are a checkable cutoff certificate, not the
+conclusion. The common branch factor is required for the displayed ratio, and
+full tail coverage is required for the converse for arbitrary Borel branches.
+The coefficient upper bound may be replaced by
+\(A_+(M)+A_-(M)\geq\kappa M\). For R7 take \(H=H_\eta\), \(h=w_\eta\),
+and the selected large root. Its existing \(\eta\leq1\) cutoff estimates
+verify (27), but this proposition proves neither a new model instance nor a
+general noncompact-fibre theorem.

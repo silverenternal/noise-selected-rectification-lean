@@ -1,0 +1,602 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{d_{\rm TV}}
+
+\title{Uniform Small-Noise Transitions for Coalescing Algebraic Contacts}
+\author{Working draft}
+\date{September 2026}
+\hypersetup{hidelinks,pdftitle={Uniform Small-Noise Transitions for Coalescing Algebraic Contacts}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a scalar residual with two algebraic zeroes which merge at the noise
+scale, we prove a compact-parameter evidence transition and total-variation
+convergence of the rescaled posterior. The transition profile has a second,
+separated-contact asymptotic that recovers the two local algebraic scales.
+At the fused boundary it has an explicit Lipschitz total-variation control.
+Under a global H\"older prior it also controls the canonical law along every
+coalescing moving-parameter path. The proof is elementary but keeps the compact
+parameter uniform throughout. This draft records a proved theorem. Its theorem-level priority comparison is
+still in progress, so it makes no claim of first discovery.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Laplace asymptotics; coalescing zeroes;
+degenerate contacts; small-noise posterior; total variation.
+
+\section{Introduction}
+
+Let $m,n\geq1$, and consider the residual
+\[
+ r_\tau(x)=x^m(x-\tau)^n.
+\]
+When $\tau$ is fixed, its two zeroes are separate algebraic contacts. When
+$\tau$ tends to zero with the noise, neither the fused contact nor the
+separated approximation describes the whole transition. The exact critical
+scale is $\delta_\eps=\eps^{1/(m+n)}$. This note proves the transition at
+$\tau=\delta_\eps\lambda$, uniformly for $\lambda$ in compact sets, and
+then computes the large-$\lambda$ matching of its canonical profile.
+
+Uniform asymptotics for coalescing critical points have a substantial
+classical history. The simple-saddle and contour settings of Temme
+\cite{Temme1983,Temme1985} and Bleistein \cite{Bleistein1968} do not directly
+instantiate the permanently degenerate real contacts studied here. Bennett,
+Howls, Nemes, and Olde Daalhuis \cite{Bennett2018} provide a closer
+fixed-phase arbitrary-degeneracy contour precedent. Berglund and Gentz
+\cite{BerglundGentz2010} give parameter-uniform nonquadratic pitchfork
+capacity crossover, including multiple nearby saddles, at a
+\(\varepsilon^{1/2}\) scale. Their capacity and first-passage object does
+not directly instantiate the positive evidence integral below. These
+comparisons do not establish novelty: a theorem-level source audit remains
+necessary before any priority claim. The normalized-law result below also differs from the
+unique-nondegenerate Gaussian Laplace regimes considered by
+Schillings--Sprungk--Wacker \cite{Schillings2020} and
+Helin--Kretschmann \cite{HelinKretschmann2022}.
+
+The result concerns the literal squared-residual likelihood and its normalized
+law. It does not assert a general normal-form theorem, a multidimensional
+coarea formula, or a theorem for arbitrary noncompact fibres.
+
+\section{Transition theorem}
+
+Let $\rho:\R\to[0,\infty)$ be bounded and continuous with $\rho(0)>0$.
+For $\eps>0$ and $\tau\in\R$, write
+\[
+ E_{\eps,\tau}(A)=\int_A\rho(x)
+ \exp\!\left(-\frac{x^{2m}(x-\tau)^{2n}}{2\eps^2}\right)dx.
+\]
+Put $p=m+n$, $\delta_\eps=\eps^{1/p}$, and
+\[
+ h_\lambda(y)=\exp\!\left(-\frac{y^{2m}(y-\lambda)^{2n}}2\right),
+ \qquad H(\lambda)=\int_\R h_\lambda(y)dy.
+\]
+Let $\Pi_\lambda$ denote the probability law with density
+$h_\lambda/H(\lambda)$.
+
+\begin{theorem}[Compact coalescing transition]\label{thm:transition}
+For every compact $K\subset\R$,
+\[
+ \sup_{\lambda\in K}\left|
+ \frac{E_{\eps,\delta_\eps\lambda}(\R)}{\delta_\eps}
+ -\rho(0)H(\lambda)\right|\longrightarrow0.
+\]
+If $P_{\eps,\lambda}$ is the normalized law obtained from
+$E_{\eps,\delta_\eps\lambda}$ after the rescaling $x=\delta_\eps y$, then
+\[
+ \sup_{\lambda\in K}\TV(P_{\eps,\lambda},\Pi_\lambda)\longrightarrow0.
+\]
+If, for some $0<\alpha\leq1$, $\rho$ is globally
+$\alpha$--H\"older, then both convergences have rate
+$O_K(\delta_\eps^\alpha)$.  In particular, the Lipschitz case has rate
+$O_K(\delta_\eps)$.
+\end{theorem}
+
+\begin{proof}
+The substitution $x=\delta_\eps y$ is exact and gives
+\[
+ E_{\eps,\delta_\eps\lambda}(\R)
+ =\delta_\eps\int_\R\rho(\delta_\eps y)h_\lambda(y)dy.\tag{1}
+\]
+Choose $L\geq1$ with $K\subset[-L,L]$. For $|y|\geq2L$,
+$|y-\lambda|\geq|y|/2$, and hence every $h_\lambda$ is bounded by the
+integrable envelope
+\[
+ g_L(y)=\boldsymbol{1}_{\{|y|<2L\}}
+ +\exp(-2^{-2n-1}|y|^{2p}).\tag{2}
+\]
+Moreover, integration over $|y|\leq1$ gives the uniform lower bound
+\[
+ H(\lambda)\geq2\exp(-(1+L)^{2n}/2)=:b_K>0.\tag{3}
+\]
+Boundedness and continuity of $\rho$, followed by a fixed-tail and compact
+split using (2), yield
+\[
+ \sup_{\lambda\in K}\int_\R
+ |\rho(\delta_\eps y)-\rho(0)|h_\lambda(y)dy\longrightarrow0.\tag{4}
+\]
+This proves the first assertion by (1). If $\rho$ is globally
+$\alpha$--H\"older with constant $A_\alpha$, the left hand side of (4) is
+bounded by
+\[
+ A_\alpha\delta_\eps^\alpha\int_\R |y|^\alpha g_L(y)dy.
+\]
+The integral is finite.  This proves the asserted rate, including the
+Lipschitz case $\alpha=1$.
+
+For the second assertion set $f=\rho(\delta_\eps\cdot)h_\lambda$ and
+$g=\rho(0)h_\lambda$, with integrals $A$ and $B$. By (3)--(4), uniformly for
+small $\eps$, $A\geq\rho(0)b_K/2$. The elementary inequality
+\[
+ \left\|\frac fA-\frac gB\right\|_1
+ \leq\frac{2\|f-g\|_1}{A}
+\]
+and (4) prove the total-variation claim and the stated rate.
+\end{proof}
+
+\begin{remark}[Why continuity gives no universal power rate]
+The power rate needs a quantitative modulus at the origin.  For example, a
+bounded nonnegative continuous prior may be defined by adding
+\(\psi(x)/\log(e/|x|)\) to \(\rho(0)\) away from zero, where \(\psi\) is
+nonnegative, equals one on \(|x|\leq e^{-2}\), and is supported in
+\(|x|<e^{-1}\).  It is assigned the value \(\rho(0)\) at zero.  This makes
+the evidence error nonnegative everywhere; at $\lambda=0$, integration over
+\(1\leq|y|\leq2\) bounds it below by a positive constant times
+$1/\log(e/\delta_\eps)$ for small $\eps$.  This is not
+$O(\delta_\eps^\beta)$ for any $\beta>0$.  Thus the continuity hypothesis in
+Theorem~\ref{thm:transition} does not by itself imply a uniform power rate.
+\end{remark}
+
+\section{The fused boundary}
+
+The compact transition includes a qualitative fused limit.  The next result
+makes its canonical and actual-law control explicit.  It remains a statement
+only for this scalar positive kernel.
+
+\begin{theorem}[Quantitative fused boundary]\label{thm:fused}
+Set
+\[
+ C_p=H(0),\qquad b_{m,n}=2\exp(-2^{2n-1}),
+\]
+and let
+\[
+\begin{split}
+ q_{m,n}(y)={}&n2^{2m}3^{2n-1}\boldsymbol{1}_{\{|y|\leq2\}}\\
+ &+n|y|^{2m}(|y|+1)^{2n-1}
+ \exp\!\left(-2^{-2n-1}|y|^{2p}\right)
+ \boldsymbol{1}_{\{|y|>2\}},
+ \qquad J_{m,n}=\int_\R q_{m,n}(y)\,dy.
+\end{split}
+\]
+Then $J_{m,n}<\infty$, $b_{m,n}>0$, and, for $|\lambda|\leq1$,
+\[
+ |H(\lambda)-C_p|\leq J_{m,n}|\lambda|,
+ \qquad
+ \TV(\Pi_\lambda,\Pi_0)\leq
+ \frac{J_{m,n}}{b_{m,n}}|\lambda|.\tag{5}
+\]
+Consequently, if $\eps\to0$ and
+$\tau/\delta_\eps\to0$, then the law of
+$X/\delta_\eps$ converges in total variation to $\Pi_0$.  If $\rho$ is
+globally Lipschitz with constant $L_\rho$, then, eventually along such a
+path,
+\[
+ \left|\frac{E_{\eps,\tau}(\R)}{\delta_\eps}-\rho(0)C_p\right|
+ \leq L_\rho M_1\delta_\eps+\rho(0)J_{m,n}|\lambda|,
+\]
+\[
+ \TV\bigl(\mathop{\rm Law}(X/\delta_\eps),\Pi_0\bigr)
+ \leq \frac{2L_\rho M_1\delta_\eps}{\rho(0)b_{m,n}}
+       +\frac{J_{m,n}|\lambda|}{b_{m,n}},\tag{6}
+\]
+where $\lambda=\tau/\delta_\eps$ and
+$M_1=\int_\R |y|g_1(y)\,dy<\infty$, with $g_1$ as in \emph{(2)} for
+$L=1$.
+\end{theorem}
+
+\begin{proof}
+For $|t|\leq1$, differentiation gives
+\[
+ \partial_t h_t(y)=n y^{2m}(y-t)^{2n-1}h_t(y).
+\]
+On $|y|\leq2$ its absolute value is at most the first term of $q_{m,n}$.
+On $|y|>2$, $|y-t|\geq|y|/2$ and $|y-t|\leq|y|+1$, so it is at most the
+second term.  Thus $q_{m,n}$ is an integrable common derivative envelope:
+its tail is a polynomial times $\exp(-c|y|^{2p})$.  The mean-value theorem
+and integration give
+\[
+ \|h_\lambda-h_0\|_1\leq J_{m,n}|\lambda|.\tag{7}
+\]
+For $|y|\leq1$, the exponent in $h_\lambda$ is at most $2^{2n-1}$.
+Therefore $H(\lambda)\geq b_{m,n}$.  The elementary inequality
+\[
+ \left\|\frac f{\int f}-\frac g{\int g}\right\|_1
+ \leq\frac{2\|f-g\|_1}{\int f}
+\]
+for nonnegative integrable $f,g$ gives (5), using
+$\TV=\|\cdot\|_1/2$.
+
+For the actual law, take $K=[-1,1]$ in the proof of
+Theorem~\ref{thm:transition}.  Its Lipschitz estimate gives an $L^1$ error
+at most $L_\rho M_1\delta_\eps$ between
+$\rho(\delta_\eps\,\cdot)h_\lambda$ and
+$\rho(0)h_\lambda$.  The normalizer is eventually at least
+$\rho(0)b_{m,n}/2$.  The same normalization inequality followed by (5)
+proves (6), and the nonquantitative assertion follows by the same triangle
+inequality.
+\end{proof}
+
+\section{Separated-end matching}
+
+Define
+\[
+ C_k=\int_\R\exp(-|u|^{2k}/2)du.
+\]
+
+\begin{theorem}[Matching of the canonical profile]\label{thm:matching}
+As $\lambda\to+\infty$,
+\[
+ H(\lambda)=C_m\lambda^{-n/m}+C_n\lambda^{-m/n}
+ +o(\lambda^{-n/m}+\lambda^{-m/n}).
+\]
+\end{theorem}
+
+\begin{proof}
+Split the line into $(-\infty,\lambda/3]$, $[\lambda/3,2\lambda/3]$,
+and $[2\lambda/3,\infty)$. On the first interval, use
+$u=\lambda^{n/m}y$. The scaled integrand converges pointwise to
+$\exp(-u^{2m}/2)$ and is dominated by
+$\exp(-(2/3)^{2n}u^{2m}/2)$. Dominated convergence gives the first term.
+On the last interval, $v=\lambda^{m/n}(y-\lambda)$ gives the second term
+in exactly the same way. On the middle interval both factors have absolute
+value at least $\lambda/3$, so its contribution is at most
+\[
+ \lambda\exp\!\left(-\frac{\lambda^{2(m+n)}}{2\,3^{2(m+n)}}\right),
+\]
+which is negligible compared with both displayed powers.
+\end{proof}
+
+\begin{remark}[Status of the two-parameter expansion]
+Theorem~\ref{thm:transition} concerns compact $\lambda$ and
+Theorem~\ref{thm:matching} concerns only the canonical profile. The following
+separate argument supplies the required original-variable control.
+\end{remark}
+
+\begin{theorem}[Separated coalescing expansion]\label{thm:separated}
+Suppose that $\eps\to0$, $\tau\to0^+$, and
+$\lambda=\tau/\delta_\eps\to\infty$. Then
+\[
+ E_{\eps,\tau}(\R)=\rho(0)C_m\eps^{1/m}\tau^{-n/m}
+ +\rho(\tau)C_n\eps^{1/n}\tau^{-m/n}
+ +o\!\left(\eps^{1/m}\tau^{-n/m}
+ +\eps^{1/n}\tau^{-m/n}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $a=\delta_\eps\lambda^{-n/m}$ and
+$b=\delta_\eps\lambda^{-m/n}$. Thus
+$a=\eps^{1/m}\tau^{-n/m}$ and
+$b=\eps^{1/n}\tau^{-m/n}$, while $a/\tau$ and $b/\tau$ tend to zero.
+Use the exact rescaling in (1), now with the moving partition
+\[
+ D_0=(-\infty,\lambda/3],\quad
+ D_{\rm mid}=(\lambda/3,2\lambda/3),\quad
+ D_1=[2\lambda/3,\infty).
+\]
+On $D_0$, $u=\lambda^{n/m}y$ gives
+\[
+ a\int_{u\leq\lambda^{1+n/m}/3}\rho(au)
+ \exp\!\left(-\frac{u^{2m}(1-\lambda^{-1-n/m}u)^{2n}}2\right)du.
+\]
+The integrand converges pointwise to $\rho(0)e^{-u^{2m}/2}$ and is
+dominated by the integrable function
+\[
+ \|\rho\|_\infty\exp\!\left(-\frac{(2/3)^{2n}|u|^{2m}}2\right),
+\]
+so this is
+$a[\rho(0)C_m+o(1)]$. Similarly, $v=\lambda^{m/n}(y-\lambda)$ on $D_1$
+gives $b[\rho(\tau)C_n+o(1)]$: continuity at zero applies because both
+$\tau$ and $\tau+bv$ tend to zero for fixed $v$.
+
+On $D_{\rm mid}$ both polynomial factors have absolute value at least
+$\lambda/3$. Its contribution is at most
+\[
+ \|\rho\|_\infty\delta_\eps\lambda
+ \exp\!\left(-\frac{\lambda^{2(m+n)}}{2\,3^{2(m+n)}}\right)=o(a+b).
+\]
+Adding the three parts proves the result.
+\end{proof}
+
+\begin{theorem}[Negative separated coalescing expansion]
+\label{thm:separated-negative}
+Suppose that $\eps\to0$, $\tau\to0^-$, and
+$|\tau|/\delta_\eps\to\infty$. Then
+\[
+ E_{\eps,\tau}(\R)=\rho(0)C_m\eps^{1/m}|\tau|^{-n/m}
+ +\rho(\tau)C_n\eps^{1/n}|\tau|^{-m/n}
+ +o\!\left(\eps^{1/m}|\tau|^{-n/m}
+ +\eps^{1/n}|\tau|^{-m/n}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $s=-\tau>0$ and $\widetilde\rho(z)=\rho(-z)$. The change of
+variables $x=-z$ gives the exact identity
+\[
+ E_{\eps,-s}^{\rho}(\R)=E_{\eps,s}^{\widetilde\rho}(\R),
+\]
+because $(-z)^{2m}(-z+s)^{2n}=z^{2m}(z-s)^{2n}$. The prior
+$\widetilde\rho$ is bounded and continuous, with
+$\widetilde\rho(0)=\rho(0)$ and $\widetilde\rho(s)=\rho(-s)=\rho(\tau)$.
+Theorem~\ref{thm:separated}, applied to $s$, therefore gives the displayed
+formula.
+\end{proof}
+
+\section{A global canonical-law bound}
+
+The compact transition and the separated expansion leave open the comparison
+with the canonical law when $\lambda=\tau/\delta_\eps$ is unbounded. A
+global H\"older modulus supplies this comparison exactly along every path
+whose two contacts coalesce.
+
+\begin{theorem}[Global moving-parameter canonical law]
+\label{thm:global-canonical-law}
+Suppose that $\rho$ is bounded, $\rho(0)>0$, and, for some
+$0<\alpha\leq1$ and $A_\alpha<\infty$,
+\[
+ |\rho(x)-\rho(z)|\leq A_\alpha|x-z|^\alpha\qquad(x,z\in\R).
+\]
+There is a finite constant $B_{m,n,\alpha}$, depending only on the displayed
+indices, such that for every $\lambda\in\R$,
+\[
+ \int_\R |y|^\alpha h_\lambda(y)\,dy
+ \leq B_{m,n,\alpha}(1+|\lambda|)^\alpha H(\lambda).          \tag{8}
+\]
+Consequently, with $\delta=\delta_\eps$ and
+\[
+ \theta_{\eps,\lambda}=
+ \frac{A_\alpha B_{m,n,\alpha}}{\rho(0)}
+ \delta^\alpha(1+|\lambda|)^\alpha,
+\]
+one has
+\[
+ \left|\frac{E_{\eps,\delta\lambda}(\R)}
+ {\delta\rho(0)H(\lambda)}-1\right|\leq\theta_{\eps,\lambda}.       \tag{9}
+\]
+Whenever $\theta_{\eps,\lambda}<1$, one also has
+\[
+ \TV(P_{\eps,\lambda},\Pi_\lambda)
+ \leq\frac{\theta_{\eps,\lambda}}{1-\theta_{\eps,\lambda}}.          \tag{10}
+\]
+In particular, if
+$\eps\to0$ and $\tau\to0$ with $\lambda=\tau/\delta_\eps$, the
+right-hand sides of \emph{(9)} and \emph{(10)} tend to zero.
+\end{theorem}
+
+\begin{proof}
+The simultaneous reflection $(y,\lambda)\mapsto(-y,-\lambda)$ preserves
+both $H$ and the moment in \emph{(8)}, so take $\lambda=L\geq0$. On
+$0\leq L\leq2$, the common integrable envelope from the proof of
+Theorem~\ref{thm:transition} and a fixed positive lower bound on $H(L)$
+prove \emph{(8)}. For $L\geq2$, the interval
+\[
+ y=L^{-n/m}u,\qquad |u|\leq1,
+\]
+has $|y-L|\leq3L/2$, and hence gives
+\[
+ H(L)\geq2e^{-(3/2)^{2n}/2}L^{-n/m}.
+\]
+The portion of the moment with $|y|\leq2L$ is at most
+$(2L)^\alpha H(L)$. Put $c_n=2^{-2n-1}$ and
+\[
+ K_{m,n,\alpha}=\sup_{r\geq0}
+ r^\alpha\exp\left(-c_n r^{2p}/2\right)<\infty,
+\]
+since the displayed continuous function tends to zero at infinity. On either
+remaining tail,
+$h_L(y)\leq\exp(-c_n|y|^{2p})$; hence, using
+$r^{2p}/2\geq r$ for $r\geq2$,
+\[
+ \begin{split}
+ \int_{|y|>2L}|y|^\alpha h_L(y)\,dy
+ &\leq2K_{m,n,\alpha}\int_{2L}^\infty
+       \exp\left(-c_n r^{2p}/2\right)dr\\
+ &\leq\frac{2K_{m,n,\alpha}}{c_n}e^{-2c_nL}.
+ \end{split}                                                     \tag{11}
+\]
+Together with this lower bound, the tail divided by $H(L)$ is bounded by a
+finite constant times $L^{n/m}e^{-2c_nL}$, hence by a finite constant times
+$L^\alpha$ on $[2,\infty)$. This proves \emph{(8)}.
+
+The exact rescaling gives
+\[
+ E_{\eps,\delta\lambda}(\R)=
+ \delta\int_\R\rho(\delta y)h_\lambda(y)\,dy.
+\]
+For $F=\rho(\delta\,\cdot)h_\lambda$ and
+$G=\rho(0)h_\lambda$, the H\"older bound and \emph{(8)} imply
+\[
+ \|F-G\|_1\leq\theta_{\eps,\lambda}\rho(0)H(\lambda).      \tag{12}
+\]
+This proves the relative evidence estimate. If $A=\int F$ and
+$C=\int G$, then (12) gives $A\geq(1-\theta_{\eps,\lambda})C$.
+The normalization inequality
+\[
+ \TV(F/A,G/C)\leq\|F-G\|_1/A
+\]
+proves the second estimate in \emph{(10)}. Finally,
+$\delta^\alpha(1+|\lambda|)^\alpha=(\delta+|\tau|)^\alpha\to0$,
+which gives the last assertion.
+\end{proof}
+
+\begin{remark}[Necessary coalescence condition]
+The condition $\tau\to0$ cannot be removed. For $m=n=1$, a nonconstant
+bounded Lipschitz prior and fixed $\tau\ne0$ give unequal actual weights at
+the contacts $0$ and $\tau$, whereas the canonical law uses $\rho(0)$ at
+both contacts. The corresponding total-variation distance therefore need
+not tend to zero.
+\end{remark}
+
+\begin{theorem}[Branch-adapted canonical law]
+\label{thm:branch-adapted-canonical-law}
+Under the global H\"older hypotheses of
+Theorem~\ref{thm:global-canonical-law}, there is a finite constant
+$D_{m,n,\alpha}$ such that, for every $\lambda\in\R$,
+\[
+ \int_\R\min\{|y|,|y-\lambda|\}^\alpha h_\lambda(y)\,dy
+ \leq D_{m,n,\alpha}H(\lambda).                              \tag{13}
+\]
+Put $\delta=\delta_\eps$, $\tau=\delta\lambda$, and define the
+nearest-contact weight
+\[
+ q_{\tau,\lambda}(y)=
+ \begin{cases}
+ \rho(0),& |y|\leq|y-\lambda|,\\
+ \rho(\tau),& |y|>|y-\lambda|.
+ \end{cases}
+\]
+Let $Q_{\eps,\tau}$ be the probability law with density proportional to
+$q_{\tau,\lambda}(y)h_\lambda(y)$.  If $A_\alpha>0$, set
+\[
+ r_*=\left(\frac{\rho(0)}{2A_\alpha}\right)^{1/\alpha};
+\]
+when $A_\alpha=0$, set $r_*=+\infty$.  For $|\tau|\leq r_*$, write
+\[
+ \eta_\eps=\frac{2A_\alpha D_{m,n,\alpha}}{\rho(0)}
+ \delta_\eps^\alpha.
+\]
+Then, whenever $\eta_\eps<1$,
+\[
+ \left|\frac{E_{\eps,\tau}(\R)}
+ {\delta_\eps\int_\R q_{\tau,\lambda}(y)h_\lambda(y)\,dy}-1\right|
+ \leq\eta_\eps,
+ \qquad
+ \TV(P_{\eps,\lambda},Q_{\eps,\tau})
+ \leq\frac{\eta_\eps}{1-\eta_\eps}.                         \tag{14}
+\]
+\end{theorem}
+
+\begin{proof}
+Simultaneous reflection reduces (13) to $\lambda=L\geq0$.  For $0\leq L\leq2$,
+the integrable envelope from the proof of Theorem~\ref{thm:transition},
+together with a positive lower bound for $H(L)$, proves (13).  For $L\geq2$,
+split at $L/2$.  On the left half, $\min\{|y|,|y-L|\}\leq|y|$ and
+$|y-L|\geq L/2$, so scaling $u=L^{n/m}y$ bounds its contribution by a
+constant times $L^{-n(\alpha+1)/m}$.  On the right half, the translated
+scaling $u=L^{m/n}(y-L)$ gives a constant times
+$L^{-m(\alpha+1)/n}$.  The disjoint root intervals of radii $L^{-n/m}$ and
+$L^{-m/n}$ give the lower bounds
+\[
+ H(L)\geq2e^{-(3/2)^{2n}/2}L^{-n/m}
+       +2e^{-(3/2)^{2m}/2}L^{-m/n}.
+\]
+Dividing the two half-line bounds by their respective terms proves (13).
+
+For every $y$, the selected contact $c(y)\in\{0,\tau\}$ satisfies
+$|\delta y-c(y)|=\delta\min\{|y|,|y-\lambda|\}$.  Thus (13) and the
+H\"older condition give
+\[
+ \|\rho(\delta\,\cdot)h_\lambda-q_{\tau,\lambda}h_\lambda\|_1
+ \leq A_\alpha D_{m,n,\alpha}\delta^\alpha H(\lambda).      \tag{15}
+\]
+The bound $|\tau|\leq r_*$ implies $\rho(\tau)\geq\rho(0)/2$, so the
+target normalizer is at least $\rho(0)H(\lambda)/2$.  Hence (15) is at most
+$\eta_\eps$ times that normalizer.  The evidence bound follows directly.
+Writing $F=\rho(\delta\,\cdot)h_\lambda$ and
+$G=q_{\tau,\lambda}h_\lambda$, its integral also gives
+\[
+ \int F\geq(1-\eta_\eps)\int G.
+\]
+Finally,
+\[
+ \TV(F/\int F,G/\int G)\leq\|F-G\|_1/\int F,
+\]
+which proves (14).
+\end{proof}
+
+\begin{remark}[Why the target changes]
+The law $Q_{\eps,\tau}$ retains $\rho(\tau)$ at the second contact.  It
+therefore applies to fixed sufficiently small nonzero $\tau$, but it does
+not strengthen the single-weight law $\Pi_\lambda$ in
+Theorem~\ref{thm:global-canonical-law} beyond its stated coalescing regime.
+\end{remark}
+
+\section{Scope and priority boundary}
+
+The conventional analytic proof audit is maintained in companion reproducibility notes for
+the compact transition and matching, the two-parameter separated expansion,
+the quantitative fused boundary, and the global moving-parameter canonical
+law. The latter has a dedicated September 15 relative-moment evidence record
+and September 21 current-source audit in the project reproducibility ledger.
+For positive H\"older constant and exponent, the literal estimates (13)--(15),
+normalizer positivity, probability-density and probability-measure
+certificates, and the event-supremum interpretation of (14) are now formalized
+in the registered Lean modules
+\texttt{R4AllSeparationUniformRatio20260924},
+\texttt{R4BranchAdaptedDensityTVBound20260924}, and
+\texttt{R4ConventionalSetwiseTVBridge20260924}, together with their imported
+middleware.  The zero-H\"older-constant case in the displayed manuscript
+remains the immediate constant-prior analytic specialization rather than a
+claim covered by that positive-constant Lean interface.  The branch-adapted
+theorem also retains its September 15 analytic evidence, independent audit,
+and post-integration audit, which record its distinct nearest-contact target
+law and fixed-small-separation boundary.
+The theorem-level primary-source comparison is a separate gate. In
+particular, uniform asymptotic methods and coalescing stationary points have
+substantial prior literature; this manuscript does not call the result novel,
+first, or submission-ready until that comparison has been completed.
+
+\begin{thebibliography}{9}
+
+\bibitem{BerglundGentz2010}
+N. Berglund and B. Gentz,
+The Eyring--Kramers law for potentials with nonquadratic saddles,
+\emph{Markov Processes and Related Fields} \textbf{16} (2010), 549--598.
+HAL: hal-00294931; arXiv:0807.1681.
+
+\bibitem{Bennett2018}
+T. Bennett, C. J. Howls, G. Nemes, and A. B. Olde Daalhuis,
+Globally exact asymptotics for integrals with arbitrary order saddles,
+\emph{SIAM Journal on Mathematical Analysis} \textbf{50} (2018), 2144--2177.
+
+\bibitem{HelinKretschmann2022}
+T. Helin and R. Kretschmann,
+Non-asymptotic error estimates for the Laplace approximation in Bayesian
+inverse problems,
+\emph{Numerische Mathematik} \textbf{150} (2022), 521--549.
+DOI: 10.1007/s00211-021-01266-9.
+
+\bibitem{Bleistein1968}
+R. Bleistein,
+Uniform asymptotic expansions of integrals with many nearby stationary points
+and algebraic singularities,
+\emph{Indiana University Mathematics Journal} \textbf{17} (1968), 533--559.
+
+\bibitem{Schillings2020}
+C. Schillings, B. Sprungk, and P. Wacker,
+On the convergence of the Laplace approximation and noise-level-robustness of
+Laplace-based Monte Carlo methods for Bayesian inverse problems,
+\emph{Numerische Mathematik} \textbf{145} (2020), 915--971.
+
+\bibitem{Temme1983}
+N. M. Temme,
+Uniform asymptotic expansions of Laplace integrals,
+\emph{Analysis} \textbf{3} (1983), 221--249.
+
+\bibitem{Temme1985}
+N. M. Temme,
+Laplace type integrals: transformation to standard form and uniform
+asymptotic expansions,
+\emph{Quarterly of Applied Mathematics} \textbf{43} (1985), 103--123.
+
+\end{thebibliography}
+
+\end{document}

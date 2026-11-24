@@ -1,0 +1,325 @@
+- generic:
+  - generic:
+    - list [ref=f6e1]:
+      - listitem [ref=f6e2]:
+        - link "MSC2010 database" [ref=f6e5] [cursor=pointer]:
+          - /url: msc2010.html
+      - listitem [ref=f6e6]:
+        - link "MSC2020 database" [ref=f6e9] [cursor=pointer]:
+          - /url: msc2020.html
+      - listitem [ref=f6e10]:
+        - link "How to use the MSC" [ref=f6e13] [cursor=pointer]:
+          - /url: useMSC.html
+    - generic [ref=f6e14]:
+      - generic [ref=f6e19]:
+        - generic:
+          - generic [ref=f6e20]:
+            - heading "Browse Classification" [level=3] [ref=f6e21]
+            - generic [ref=f6e22]: Select a 2 digit classification
+            - combobox [ref=f6e23]:
+              - option "Select a Mathematics subject classification"
+              - option "00 General and overarching topics; collections"
+              - option "01 History and biography"
+              - option "03 Mathematical logic and foundations"
+              - option "05 Combinatorics"
+              - option "06 Order, lattices, ordered algebraic structures"
+              - option "08 General algebraic systems"
+              - option "11 Number theory"
+              - option "12 Field theory and polynomials"
+              - option "13 Commutative algebra"
+              - option "14 Algebraic geometry"
+              - option "15 Linear and multilinear algebra; matrix theory"
+              - option "16 Associative rings and algebras"
+              - option "17 Nonassociative rings and algebras"
+              - option "18 Category theory; homological algebra"
+              - option "19 $K$-theory"
+              - option "20 Group theory and generalizations"
+              - option "22 Topological groups, Lie groups"
+              - option "26 Real functions"
+              - option "28 Measure and integration"
+              - option "30 Functions of a complex variable"
+              - option "31 Potential theory"
+              - option "32 Several complex variables and analytic spaces"
+              - option "33 Special functions (33-XX deals with the properties of functions as functions)"
+              - option "34 Ordinary differential equations"
+              - option "35 Partial differential equations"
+              - option "37 Dynamical systems and ergodic theory"
+              - option "39 Difference and functional equations"
+              - option "40 Sequences, series, summability"
+              - option "41 Approximations and expansions" [selected]
+              - option "42 Harmonic analysis on Euclidean spaces"
+              - option "43 Abstract harmonic analysis"
+              - option "44 Integral transforms, operational calculus"
+              - option "45 Integral equations"
+              - option "46 Functional analysis"
+              - option "47 Operator theory"
+              - option "49 Calculus of variations and optimal control; optimization"
+              - option "51 Geometry"
+              - option "52 Convex and discrete geometry"
+              - option "53 Differential geometry"
+              - option "54 General topology"
+              - option "55 Algebraic topology"
+              - option "57 Manifolds and cell complexes"
+              - option "58 Global analysis, analysis on manifolds"
+              - option "60 Probability theory and stochastic processes"
+              - option "62 Statistics"
+              - option "65 Numerical analysis"
+              - option "68 Computer science"
+              - option "70 Mechanics of particles and systems"
+              - option "74 Mechanics of deformable solids"
+              - option "76 Fluid mechanics"
+              - option "78 Optics, electromagnetic theory"
+              - option "80 Classical thermodynamics, heat transfer"
+              - option "81 Quantum theory"
+              - option "82 Statistical mechanics, structure of matter"
+              - option "83 Relativity and gravitational theory"
+              - option "85 Astronomy and astrophysics"
+              - option "86 Geophysics"
+              - option "90 Operations research, mathematical programming"
+              - option "91 Game theory, economics, finance, and other social and behavioral sciences"
+              - option "92 Biology and other natural sciences"
+              - option "93 Systems theory; control"
+              - option "94 Information and communication theory, circuits"
+              - option "97 Mathematics education"
+          - generic [ref=f6e24]:
+            - heading "Search Classifications" [level=3] [ref=f6e25]
+            - generic [ref=f6e26]: Enter a keyword, phrase or a 2-, 3-, or 5-digit classification
+            - textbox [active] [ref=f6e27]
+            - button "Search" [ref=f6e29]
+        - generic [ref=f6e30]:
+          - button "Clear" [ref=f6e32]
+          - generic [ref=f6e33]:
+            - text: <
+            - link:
+              - /url: msc2020.html?t=&btn=Current
+            - text: "|"
+            - link "41-XX" [ref=f6e34] [cursor=pointer]:
+              - /url: msc2020.html?t=41-XX&btn=Current
+            - text: "|"
+            - link:
+              - /url: msc2020.html?t=&btn=Current
+            - text: ">"
+          - table [ref=f6e35]:
+            - rowgroup [ref=f6e36]:
+              - row [ref=f6e37]:
+                - cell [ref=f6e38]:
+                  - link "41-XX" [ref=f6e39] [cursor=pointer]:
+                    - /url: msc2020.html?t=41-XX&btn=Current
+                - cell [ref=f6e40]
+                - cell [ref=f6e41]
+                - cell [ref=f6e42]:
+                  - generic [ref=f6e43]:
+                    - text: "Approximations and expansions {For approximation theory in the complex domain, see"
+                    - link "30E05" [ref=f6e44] [cursor=pointer]:
+                      - /url: msc2020.html?t=30E05&btn=Current
+                    - text: ","
+                    - link "30E10" [ref=f6e45] [cursor=pointer]:
+                      - /url: msc2020.html?t=30E10&btn=Current
+                    - text: ; for trigonometric approximation and interpolation, see
+                    - link "42A10" [ref=f6e46] [cursor=pointer]:
+                      - /url: msc2020.html?t=42A10&btn=Current
+                    - text: ","
+                    - link "42A15" [ref=f6e47] [cursor=pointer]:
+                      - /url: msc2020.html?t=42A15&btn=Current
+                    - text: ; for numerical approximation, see
+                    - link "65Dxx" [ref=f6e48] [cursor=pointer]:
+                      - /url: msc2020.html?t=65Dxx&btn=Current
+                    - text: "}"
+              - row [ref=f6e49]:
+                - cell [ref=f6e50]
+                - cell [ref=f6e51]:
+                  - link "41Axx" [ref=f6e52] [cursor=pointer]:
+                    - /url: msc2020.html?t=41Axx&btn=Current
+                - cell [ref=f6e53]
+                - cell [ref=f6e54]:
+                  - text: "Approximations and expansions {For approximation theory in the complex domain, see"
+                  - link "30E05" [ref=f6e55] [cursor=pointer]:
+                    - /url: msc2020.html?t=30E05&btn=Current
+                  - text: ","
+                  - link "30E10" [ref=f6e56] [cursor=pointer]:
+                    - /url: msc2020.html?t=30E10&btn=Current
+                  - text: ; for trigonometric approximation and interpolation, see
+                  - link "42A10" [ref=f6e57] [cursor=pointer]:
+                    - /url: msc2020.html?t=42A10&btn=Current
+                  - text: ","
+                  - link "42A15" [ref=f6e58] [cursor=pointer]:
+                    - /url: msc2020.html?t=42A15&btn=Current
+                  - text: ; for numerical approximation, see
+                  - link "65Dxx" [ref=f6e59] [cursor=pointer]:
+                    - /url: msc2020.html?t=65Dxx&btn=Current
+                  - text: "}"
+              - row [ref=f6e60]:
+                - cell [ref=f6e61]
+                - cell [ref=f6e62]
+                - cell "41A05" [ref=f6e63]
+                - cell [ref=f6e64]:
+                  - text: Interpolation in approximation theory [See also
+                  - link "42A15" [ref=f6e65] [cursor=pointer]:
+                    - /url: msc2020.html?t=42A15&btn=Current
+                  - text: ","
+                  - link "65D05" [ref=f6e66] [cursor=pointer]:
+                    - /url: msc2020.html?t=65D05&btn=Current
+                  - text: "]"
+              - row [ref=f6e67]:
+                - cell [ref=f6e68]
+                - cell [ref=f6e69]
+                - cell "41A10" [ref=f6e70]
+                - cell [ref=f6e71]:
+                  - text: "Approximation by polynomials {For approximation by trigonometric polynomials, see"
+                  - link "42A10" [ref=f6e72] [cursor=pointer]:
+                    - /url: msc2020.html?t=42A10&btn=Current
+                  - text: "}"
+              - row [ref=f6e73]:
+                - cell [ref=f6e74]
+                - cell [ref=f6e75]
+                - cell "41A15" [ref=f6e76]
+                - cell "Spline approximation" [ref=f6e77]
+              - row [ref=f6e78]:
+                - cell [ref=f6e79]
+                - cell [ref=f6e80]
+                - cell "41A17" [ref=f6e81]
+                - cell "Inequalities in approximation (Bernstein, Jackson, Nikol'skiĭ-type inequalities)" [ref=f6e82]
+              - row [ref=f6e83]:
+                - cell [ref=f6e84]
+                - cell [ref=f6e85]
+                - cell "41A20" [ref=f6e86]
+                - cell "Approximation by rational functions" [ref=f6e87]
+              - row [ref=f6e88]:
+                - cell [ref=f6e89]
+                - cell [ref=f6e90]
+                - cell "41A21" [ref=f6e91]
+                - cell "Padé approximation" [ref=f6e92]
+              - row [ref=f6e93]:
+                - cell [ref=f6e94]
+                - cell [ref=f6e95]
+                - cell "41A25" [ref=f6e96]
+                - cell "Rate of convergence, degree of approximation" [ref=f6e97]
+              - row [ref=f6e98]:
+                - cell [ref=f6e99]
+                - cell [ref=f6e100]
+                - cell "41A27" [ref=f6e101]
+                - cell "Inverse theorems in approximation theory" [ref=f6e102]
+              - row [ref=f6e103]:
+                - cell [ref=f6e104]
+                - cell [ref=f6e105]
+                - cell "41A28" [ref=f6e106]
+                - cell "Simultaneous approximation" [ref=f6e107]
+              - row [ref=f6e108]:
+                - cell [ref=f6e109]
+                - cell [ref=f6e110]
+                - cell "41A29" [ref=f6e111]
+                - cell "Approximation with constraints" [ref=f6e112]
+              - row [ref=f6e113]:
+                - cell [ref=f6e114]
+                - cell [ref=f6e115]
+                - cell "41A30" [ref=f6e116]
+                - cell "Approximation by other special function classes" [ref=f6e117]
+              - row [ref=f6e118]:
+                - cell [ref=f6e119]
+                - cell [ref=f6e120]
+                - cell "41A35" [ref=f6e121]
+                - cell "Approximation by operators (in particular, by integral operators)" [ref=f6e122]
+              - row [ref=f6e123]:
+                - cell [ref=f6e124]
+                - cell [ref=f6e125]
+                - cell "41A36" [ref=f6e126]
+                - cell "Approximation by positive operators" [ref=f6e127]
+              - row [ref=f6e128]:
+                - cell [ref=f6e129]
+                - cell [ref=f6e130]
+                - cell "41A40" [ref=f6e131]
+                - cell "Saturation in approximation theory" [ref=f6e132]
+              - row [ref=f6e133]:
+                - cell [ref=f6e134]
+                - cell [ref=f6e135]
+                - cell "41A44" [ref=f6e136]
+                - cell "Best constants in approximation theory" [ref=f6e137]
+              - row [ref=f6e138]:
+                - cell [ref=f6e139]
+                - cell [ref=f6e140]
+                - cell "41A45" [ref=f6e141]
+                - cell "Approximation by arbitrary linear expressions" [ref=f6e142]
+              - row [ref=f6e143]:
+                - cell [ref=f6e144]
+                - cell [ref=f6e145]
+                - cell "41A46" [ref=f6e146]
+                - cell "Approximation by arbitrary nonlinear expressions; widths and entropy" [ref=f6e147]
+              - row [ref=f6e148]:
+                - cell [ref=f6e149]
+                - cell [ref=f6e150]
+                - cell "41A50" [ref=f6e151]
+                - cell "Best approximation, Chebyshev systems" [ref=f6e152]
+              - row [ref=f6e153]:
+                - cell [ref=f6e154]
+                - cell [ref=f6e155]
+                - cell "41A52" [ref=f6e156]
+                - cell "Uniqueness of best approximation" [ref=f6e157]
+              - row [ref=f6e158]:
+                - cell [ref=f6e159]
+                - cell [ref=f6e160]
+                - cell "41A55" [ref=f6e161]
+                - cell "Approximate quadratures" [ref=f6e162]
+              - row [ref=f6e163]:
+                - cell [ref=f6e164]
+                - cell [ref=f6e165]
+                - cell "41A58" [ref=f6e166]
+                - cell "Series expansions (e.g., Taylor, Lidstone series, but not Fourier series)" [ref=f6e167]
+              - row [ref=f6e168]:
+                - cell [ref=f6e169]
+                - cell [ref=f6e170]
+                - cell "41A60" [ref=f6e171]
+                - cell [ref=f6e172]:
+                  - text: Asymptotic approximations, asymptotic expansions (steepest descent, etc.) [See also
+                  - link "30E15" [ref=f6e173] [cursor=pointer]:
+                    - /url: msc2020.html?t=30E15&btn=Current
+                  - text: "]"
+              - row [ref=f6e174]:
+                - cell [ref=f6e175]
+                - cell [ref=f6e176]
+                - cell "41A63" [ref=f6e177]
+                - cell [ref=f6e178]:
+                  - text: Multidimensional problems [Should also be assigned at least one other classification number from Section
+                  - link "41-XX" [ref=f6e179] [cursor=pointer]:
+                    - /url: msc2020.html?t=41-XX&btn=Current
+                  - text: "]"
+              - row [ref=f6e180]:
+                - cell [ref=f6e181]
+                - cell [ref=f6e182]
+                - cell "41A65" [ref=f6e183]
+                - cell "Abstract approximation theory (approximation in normed linear spaces and other abstract spaces)" [ref=f6e184]
+              - row [ref=f6e185]:
+                - cell [ref=f6e186]
+                - cell [ref=f6e187]
+                - cell "41A80" [ref=f6e188]
+                - cell "Remainders in approximation formulas" [ref=f6e189]
+              - row [ref=f6e190]:
+                - cell [ref=f6e191]
+                - cell [ref=f6e192]
+                - cell "41A81" [ref=f6e193]
+                - cell "Weighted approximation" [ref=f6e194]
+              - row [ref=f6e195]:
+                - cell [ref=f6e196]
+                - cell [ref=f6e197]
+                - cell "41A99" [ref=f6e198]
+                - cell "None of the above, but in this section" [ref=f6e199]
+          - button "Clear" [ref=f6e201]
+          - generic [ref=f6e202]:
+            - text: <
+            - link:
+              - /url: msc2020.html?t=&btn=Current
+            - text: "|"
+            - link "41-XX" [ref=f6e203] [cursor=pointer]:
+              - /url: msc2020.html?t=41-XX&btn=Current
+            - text: "|"
+            - link:
+              - /url: msc2020.html?t=&btn=Current
+            - text: ">"
+      - generic [ref=f6e207]:
+        - link "© Copyright 2026, American Mathematical Society" [ref=f6e208] [cursor=pointer]:
+          - /url: http://www.ams.org/ams/copyright.html
+        - link "Privacy Statement" [ref=f6e209] [cursor=pointer]:
+          - /url: http://www.ams.org/ams/privacy.html
+      - generic [ref=f6e210]:
+        - link "American Mathematical Society":
+          - /url: http://www.ams.org
+          - img "American Mathematical Society" [ref=f6e211] [cursor=pointer]

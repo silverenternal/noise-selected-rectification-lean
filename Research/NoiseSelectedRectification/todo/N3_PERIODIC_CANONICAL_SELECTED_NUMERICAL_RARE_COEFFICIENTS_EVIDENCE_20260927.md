@@ -1,0 +1,5 @@
+# Numerical rare-event and sheet-defect coefficients for original selected labels
+
+`N3PeriodicCanonicalSelectedNumericalRareCoefficients20260927.lean` composes the proved literal original selected isolated-label posterior coefficient with the tagged-conditioned physical law. Under original canonical `HasCanonicalNearLevelNonescape` and nonempty zero fibre, the tagged physical isolated mass divided by positive `epsilon` tends to `isolatedSecondOrderTotalCoefficient / explicitFirstOrderEvidenceCoefficient`.
+
+The module also uses the actual promoted near-level complement exponential bound to prove its true posterior mass is `o(epsilon)`. The exact original three-way partition then gives the original selected sheet-label mass defect: `(1 - sheet posterior mass) / epsilon` tends to that same ratio. These are numerical first-order rare-event statements for the literal original selected allocation, conditional on original canonical nonescape. Focused compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.

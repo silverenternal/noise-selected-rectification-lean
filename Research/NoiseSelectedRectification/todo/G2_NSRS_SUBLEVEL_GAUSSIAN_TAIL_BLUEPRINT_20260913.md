@@ -1,0 +1,5 @@
+# Sublevel geometry and noise-scale Gaussian posterior tails
+
+Assume a genuine local prior sublevel-volume bound of order q=data.normalRank x at an actual stratum point x. Use the generic proved shell theorem to derive an eventual evidence upper order; combine the F-derived local evidence lower order. For rho>=R*epsilon split the actual likelihood against noise 2epsilon and bound it by exp(-R²/4) times that wider-noise likelihood. Thus the actual normalized posterior has a uniform-in-small-noise Gaussian tail for rho/epsilon, with constants derived from sublevel volume and local geometry.
+
+This strengthens the floor-only sqrt(log) scale under an explicit new geometric measure condition, not an assumed integral budget or posterior tail. It controls residual/noise, not ambient tightness on nonproper maps. Classical Laplace/Chernoff ideas underlie the estimates; potential novelty lies in the complete geometric criterion/comparison and later sharpness, not a firstness claim for Gaussian algebra.

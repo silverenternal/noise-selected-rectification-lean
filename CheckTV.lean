@@ -1,0 +1,6 @@
+import Research.NoiseSelectedRectification.R7NonlinearQuarticPhaseSmallNoiseBranches
+open MeasureTheory
+#check aestronglyMeasurable_const
+#check AEStronglyMeasurable.const_mul
+#check AEStronglyMeasurable.mul_const
+#check AEStronglyMeasurable.mul

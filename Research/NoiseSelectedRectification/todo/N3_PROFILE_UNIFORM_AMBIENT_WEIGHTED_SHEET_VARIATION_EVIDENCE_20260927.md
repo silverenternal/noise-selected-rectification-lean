@@ -1,0 +1,9 @@
+# Uniform ambient moving-sheet weighted numerator variation (2026-09-27)
+
+`N3ProfileUniformAmbientWeightedSheetVariation20260927.lean` proves a substantive uniform first-variation theorem for the **actual physical moving sheet** of the periodic simple-root profile. `physical_weighted_sheet_uniform_firstVariation` states that for every error tolerance there is one positive-noise threshold, independent of the ambient unit bounded-Lipschitz observable `f` and continuous normal trace `df`, whenever all tests share a fixed nonnegative quadratic Taylor constant `K` and `|df|≤1`. Uniformly in that class, the actual Gaussian-prior weighted sheet numerator minus its order-`epsilon` coefficient, divided by `epsilon²`, tends to zero.
+
+The quantitative bound `weighted_sheet_integral_uniform_error_le` identifies exactly three contributions: the unweighted sheet-kernel L¹ discrepancy, `epsilon` times the integrable `|u| Q` moment, and `K epsilon` times the integrable `Q` majorant. The original weighted first-variation integral cancels by the proved oddness lemma. `physical_weighted_sheet_remainder_eq_quotient` identifies this quotient with the literal physical sheet integral, including the moving strip and Gaussian normalizing factor. No test-dependent domination, substituted sheet atlas, or pointwise-only convergence is used.
+
+This is a sheet result. It does not give uniform root-box/cemetery first variation or a uniform full posterior theorem for ambient tests; those require their own physical uniform estimates. The common C¹,¹ normal Taylor condition is an explicit test-class restriction and does not follow from the unit BL bound alone.
+
+Focused `lake env lean Research/NoiseSelectedRectification/N3ProfileUniformAmbientWeightedSheetVariation20260927.lean` passed. Printed axioms for the quantitative and final uniform theorems are only `propext`, `Classical.choice`, and `Quot.sound`.

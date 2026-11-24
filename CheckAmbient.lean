@@ -1,0 +1,13 @@
+import Research.NoiseSelectedRectification.G2_2AffineExplicitRawCoordinateBridge20260924
+open MeasureTheory Set
+open scoped ENNReal
+open VPSP.G2_2AffineCoupledNormalEnvelope20260923
+#check Measurable.ennreal_ofReal
+#check Continuous.measurable
+#check continuous_exp
+#check MeasurableSet.indicator
+#check Measurable.indicator
+#check measurable_affineCoupledDensity
+#check continuous_affineCoupledDensity
+#check MeasurableSet.preimage
+#check MeasurableSet.indicator

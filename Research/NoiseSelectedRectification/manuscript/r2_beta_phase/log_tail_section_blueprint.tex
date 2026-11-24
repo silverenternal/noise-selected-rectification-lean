@@ -1,0 +1,162 @@
+% Standalone section blueprint.  It is deliberately not included by main.tex.
+% Mathematical source: todo/R2_BETA_LOG_TAIL_PROOF_REPAIR_20260914.md.
+% Release gate: theorem-level primary-source comparison remains unresolved.
+\section{A critical logarithmic-tail family}\label{sec:log-tail-blueprint}
+
+This section concerns one explicit Gaussian product model. It may appear in a
+pre-review draft while the source-comparison placeholders below remain open;
+it makes no priority or novelty assertion by itself. Let $X,Y$ be independent
+standard normal random variables, let $\alpha\in\mathbb R$ be fixed, and put
+\[
+ a_\alpha(x)=e^{-x^2/2}(1+x^2)^\alpha,
+ \qquad F_\alpha(x,y)=a_\alpha(x)y.
+\]
+Write $L=\log(1/\varepsilon)$ and let $P_{\alpha,\varepsilon}$ denote the
+probability law obtained by weighting the joint Gaussian law by
+$\exp\{-F_\alpha(X,Y)^2/(2\varepsilon^2)\}$.  Its normalizing constant is
+denoted by $Z_\alpha(\varepsilon)$.
+
+\begin{theorem}[Exact logarithmic-tail classification]\label{thm:log-tail-blueprint}
+As $\varepsilon\downarrow0$, the following statements hold.
+
+\begin{enumerate}
+\item If $\alpha>1/2$, then
+\[
+ \frac{Z_\alpha(\varepsilon)}{\varepsilon}
+ \longrightarrow
+ \frac{B(1/2,\alpha-1/2)}{\sqrt{2\pi}},
+\]
+and the $X$ marginal of $P_{\alpha,\varepsilon}$ converges in total
+variation to the probability density
+\[
+ p_\alpha(x)=\frac{(1+x^2)^{-\alpha}}
+ {B(1/2,\alpha-1/2)}.
+\]
+
+\item If $\alpha=1/2$, let $T_L>0$ be the unique solution of
+\[
+ T_L-\log(1+T_L)=2L.
+\]
+Then $T_L=2L+\log(2L)+o(1)$ and
+\[
+ \frac{Z_{1/2}(\varepsilon)}
+ {\varepsilon\log(1+T_L)}\longrightarrow\frac1{\sqrt{2\pi}}.
+\]
+Equivalently,
+$Z_{1/2}(\varepsilon)\sim\varepsilon\log\log(1/\varepsilon)/\sqrt{2\pi}$.
+Under $P_{1/2,\varepsilon}$,
+\[
+ \left(\operatorname{sgn}X,\frac{\log(1+X^2)}{\log(1+T_L)}\right)
+ \longrightarrow_{\rm TV}
+ \operatorname{Unif}\{-1,+1\}\otimes\operatorname{Unif}(0,1).
+\]
+
+\item If $\alpha<1/2$, set $\kappa=1/2-\alpha$ and let $T_L>0$ be the
+unique solution of
+\[
+ T_L-2\alpha\log(1+T_L)=2L.
+\]
+Then $T_L=2L+2\alpha\log(2L)+o(1)$ and
+\[
+ \frac{Z_\alpha(\varepsilon)}{\varepsilon T_L^\kappa}
+ \longrightarrow\frac1{\kappa\sqrt{2\pi}}.
+\]
+In particular,
+\[
+ Z_\alpha(\varepsilon)\sim
+ \frac{2^\kappa}{\kappa\sqrt{2\pi}}\,
+ \varepsilon[\log(1/\varepsilon)]^\kappa.
+\]
+The law of $X/\sqrt{T_L}$ converges in total variation to the probability
+density
+\[
+ \rho_\alpha(y)=\kappa |y|^{-2\alpha}\boldsymbol{1}_{\{|y|<1\}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof blueprint and dependency graph]
+Integrating out $Y$, then setting $t=x^2$, gives the exact reduction
+\[
+ Z_\alpha(\varepsilon)=\frac{\varepsilon}{\sqrt{2\pi}}K_L,
+ \quad K_L=\int_0^\infty t^{-1/2}(1+t)^{-\alpha}D_L(t)\,dt,
+\]
+where
+\[
+ D_L(t)=\left[1+e^{t-2L}(1+t)^{-2\alpha}\right]^{-1/2}.
+\]
+The sign of $X$ is an independent fair sign conditional on $X^2$, and the
+normalized density of $T=X^2$ is the displayed integrand divided by $K_L$.
+This exact reduction is the common root of the three branches.
+
+\[
+\begin{gathered}
+ \text{Gaussian integration and }t=x^2
+ \longrightarrow (K_L,D_L,\text{ fair sign})\\
+ \swarrow\hspace{20mm}\downarrow\hspace{20mm}\searrow\\
+ \alpha>1/2\quad\quad \alpha=1/2\quad\quad \alpha<1/2\\
+ \downarrow\hspace{17mm}\downarrow\hspace{17mm}\downarrow\\
+ \text{dominated convergence}\quad
+ \substack{u=\log(1+t),\\K_L=A+O(1)}\quad
+ \substack{t=T_Lv,\\\text{strip/tail bounds}}\\
+ \searrow\hspace{20mm}\downarrow\hspace{20mm}\swarrow\\
+ \text{normalized densities}\longrightarrow\text{Scheffe's lemma}
+ \longrightarrow\text{total-variation conclusions.}
+\end{gathered}
+\]
+
+For $\alpha>1/2$, dominated convergence applies to the integrable function
+$t^{-1/2}(1+t)^{-\alpha}$.  Pointwise convergence of the exactly normalized
+$X$ densities, followed by Scheffe's lemma, supplies total variation.
+
+For $\alpha<1/2$, use the cutoff equation to rescale $t=T_Lv$.  The proof
+requires four quantitative components: the regular-variation integral on
+$[0,bT_L]$, exponentially small inner cutoff loss, an $O_\alpha(\delta)$
+normalized mass bound on $[(1-\delta)T_L,(1+\delta)T_L]$, and an outer
+tail that is $o(T_L^\kappa)$.  These yield
+$K_L/T_L^\kappa\to1/\kappa$.  The exact density of $X^2/T_L$ then converges
+almost everywhere to $\kappa v^{\kappa-1}\boldsymbol{1}_{(0,1)}(v)$;
+Scheffe's lemma and the fair-sign square-root pushforward give the stated
+law of $X/\sqrt{T_L}$.
+
+For $\alpha=1/2$, use $u=\log(1+t)$ and
+$A=\log(1+T_L)$.  The transformed base measure is
+$(1-e^{-u})^{-1/2}du$, whose difference from $du$ is integrable.  Quantitative
+inner-loss and outer-tail estimates give $K_L=A+O(1)$.  The exact density of
+$R_L=\log(1+X^2)/A$ is
+\[
+ \frac{A}{K_L}(1-e^{-Ar})^{-1/2}
+ \left[1+\exp\{g(Ar)-g(A)\}\right]^{-1/2},
+ \quad g(u)=e^u-1-u.
+\]
+It converges almost everywhere to $\boldsymbol{1}_{(0,1)}(r)$; Scheffe's
+lemma and fair-sign independence finish the borderline conclusion.
+
+The complete displayed estimates and normalization checks are in the
+``R2 beta-log-tail proof-repair record,'' equations (A)--(Q).  The independent
+adversarial verification is in the corresponding beta-log-tail audit record.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem is restricted to this fixed, even, two-dimensional Gaussian
+family.  It does not establish perturbation stability, a theorem for general
+logarithmic tails or noncompact fibres, a joint $(X,Y)$ limit, an NSR-S
+posterior theorem, or a priority claim.
+
+\paragraph{Mandatory source-comparison insertion before release.}
+Replace every bracketed item below with a checked theorem-level comparison:
+\begin{enumerate}
+\item \textbf{[Closest primary source for logarithmic Laplace asymptotics.]}
+Record its exact integral, domain, hypotheses, conclusion, theorem/page, and
+whether its leading region can escape to infinity.
+\item \textbf{[Closest primary source for normalized-law asymptotics.]}
+Record whether it proves convergence of normalized measures and its topology.
+\item \textbf{[Feature comparison.]}
+Decide separately whether either source covers the regular finite-point zero
+fibre, transverse coefficient $a_\alpha(x)\to0$, the threshold
+$\alpha=1/2$, the $\varepsilon\log\log(1/\varepsilon)$ term, and the stated
+total-variation coordinates.
+\end{enumerate}
+Until these fields are filled from readable primary texts, the correct status
+of this section is \texttt{priority\_unverified}; it must not be described as
+novel, first, submission-ready, or a general theorem.

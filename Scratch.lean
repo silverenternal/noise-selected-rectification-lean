@@ -1,0 +1,14 @@
+import Research.NoiseSelectedRectification.P2NSRSFixedSourceCommonWindow
+open Set Metric Topology MeasureTheory
+#check OpenPartialHomeomorph.continuousOn_symm
+#check OpenPartialHomeomorph.continuousOn
+#check ContinuousOn.measurable_piecewise
+#check MeasurableSet.preimage
+#check MeasurableSet.preimage_of_continuousOn
+#check MeasurableSet.preimage_of_continuousOn
+#check continuousOn_iff_continuous_restrict
+#check WithLp.prodContinuousLinearEquiv
+#check WithLp.prod_continuous_toLp
+#check MeasurableSet.preimage
+#check MeasurableSet.inter
+#check Set.preimage_inter

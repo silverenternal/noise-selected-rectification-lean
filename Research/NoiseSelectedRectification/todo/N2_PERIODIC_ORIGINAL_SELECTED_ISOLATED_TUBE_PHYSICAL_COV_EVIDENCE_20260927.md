@@ -1,0 +1,5 @@
+# Literal original selected isolated tube: physical COV
+
+`N2PeriodicOriginalSelectedIsolatedTubePhysicalCOV20260927.lean` intersects the literal original selected isolated-label union with each explicit physical isolated root tube. For every positive noise level it proves an exact physical Gaussian likelihood identity: the actual likelihood of that intersection equals the Gaussian normalization factor times `epsilon²` times the selected-indicator root-scaled density integral. Combining this with the proved rootwise dominated convergence identifies each fixed tube's normalized likelihood limit with its explicit positive root coefficient.
+
+The theorem is conditional on original canonical `HasCanonicalNearLevelNonescape` and a nonempty zero fibre. The later `N3PeriodicOriginalSelectedIsolatedOffTubeRemainder20260927.lean` supplies the countable tube reassembly and outside-tube estimate, yielding the whole original selected isolated-label coefficient under those same premises. Focused compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.

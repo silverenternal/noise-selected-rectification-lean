@@ -1,0 +1,116 @@
+% Standalone proof package.  It is not included by log_tail_main.tex.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb{R}}
+
+\title{A bounded normal-coefficient extension of the supercritical log-tail model}
+\author{Working proof package}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+Let \(X,Y\) be independent standard normal variables, fix
+\(\alpha>1/2\), and write
+\[
+ a_\alpha(x)=e^{-x^2/2}(1+x^2)^\alpha.
+\]
+Let \(c:\R\to(0,\infty)\) be Borel and suppose that, for constants
+\(0<c_-\leq c_+<\infty\),
+\[
+ c_-\leq c(x)\leq c_+\qquad(x\in\R).                                      \tag{1}
+\]
+The intended finite-tail case, \(c(x)\to c_\infty\in(0,\infty)\) as
+\(\lvert x\rvert\to\infty\), is a special case.  Set
+\[
+ F_{\alpha,c}(x,y)=a_\alpha(x)c(x)y
+\]
+and let \(P^{c}_{\alpha,\varepsilon}\) be the probability law obtained
+by weighting the Gaussian-product law by
+\[
+ \exp\{-F_{\alpha,c}(X,Y)^2/(2\varepsilon^2)\}.
+\]
+Its normalizer is
+denoted by \(Z^c_\alpha(\varepsilon)\).
+
+\begin{proposition}[Bounded positive normal-coefficient stability]
+Define
+\[
+ B_{\alpha,c}=\int_\R\frac{(1+x^2)^{-\alpha}}{c(x)}\,dx,
+ \qquad
+ q_{\alpha,c}(x)=\frac{(1+x^2)^{-\alpha}}{c(x)B_{\alpha,c}}.
+\]
+Then \(0<B_{\alpha,c}<\infty\), and, as \(\varepsilon\downarrow0\),
+\[
+ \frac{Z^c_\alpha(\varepsilon)}{\varepsilon}
+ \longrightarrow\frac{B_{\alpha,c}}{\sqrt{2\pi}},                           \tag{2}
+\]
+and under \(P^c_{\alpha,\varepsilon}\),
+\[
+ \left(X,\frac{F_{\alpha,c}(X,Y)}{\varepsilon}\right)
+ \longrightarrow_{\rm TV}
+ q_{\alpha,c}(x)\,dx\otimes\mathcal N(0,1).                                 \tag{3}
+\]
+\end{proposition}
+
+\begin{proof}
+The bounds (1) and \(\alpha>1/2\) give
+\[
+ \frac1{c_+}\int_\R(1+x^2)^{-\alpha}\,dx
+ \leq B_{\alpha,c}\leq
+ \frac1{c_-}\int_\R(1+x^2)^{-\alpha}\,dx,
+\]
+which proves the first assertion.
+
+Put \(w=F_{\alpha,c}(x,y)/\varepsilon\).  For each fixed \(x\), this
+is a bijective affine coordinate in \(y\), with
+\(dy=\varepsilon\,dw/(a_\alpha(x)c(x))\).  If
+\(\varphi(z)=(2\pi)^{-1/2}e^{-z^2/2}\), then the transformed unnormalized
+density is
+\[
+ \frac{\varepsilon B_{\alpha,c}}{\sqrt{2\pi}}
+ q_{\alpha,c}(x)\varphi(w)r_\varepsilon(x,w),
+ \qquad
+ r_\varepsilon(x,w)=
+ \exp\!\left\{-\frac{\varepsilon^2w^2}
+ {2a_\alpha(x)^2c(x)^2}\right\}.                                             \tag{4}
+\]
+Indeed, the only cancellation used here is
+\[
+ \frac{\varphi(x)}{a_\alpha(x)c(x)}
+ =\frac{(1+x^2)^{-\alpha}}{\sqrt{2\pi}\,c(x)}.
+\]
+
+Let \(\nu_{\alpha,c}\) be the probability measure with density
+\(q_{\alpha,c}(x)\varphi(w)\).  At every finite \((x,w)\), the multiplier
+\(r_\varepsilon(x,w)\) tends to one and lies in \((0,1]\).  Bounded
+convergence gives
+\[
+ m_\varepsilon:=\int r_\varepsilon\,d\nu_{\alpha,c}\longrightarrow1.       \tag{5}
+\]
+Integrating (4) proves
+\[
+ Z^c_\alpha(\varepsilon)
+ =\frac{\varepsilon B_{\alpha,c}}{\sqrt{2\pi}}m_\varepsilon,
+\]
+which gives (2).  Formula (4) also gives the exact normalized density of
+the pair in (3):
+\[
+ h_\varepsilon(x,w)=q_{\alpha,c}(x)\varphi(w)
+ \frac{r_\varepsilon(x,w)}{m_\varepsilon}.
+\]
+By (5), it converges almost everywhere to \(q_{\alpha,c}(x)\varphi(w)\).
+Both are probability densities, so Scheffe's lemma proves (3).
+\end{proof}
+
+\paragraph{Boundary.}
+This proposition concerns a fixed coefficient \(c\).  Its proof does not
+cover epsilon-dependent coefficients, coefficients that approach zero or
+infinity, the critical or subcritical log-tail regimes, or a general
+noncompact-fibre theorem.  The condition \(c(x)\to c_\infty\) is not needed
+for this supercritical conclusion; it is retained only to identify the
+finite-tail perturbation subclass.
+
+\end{document}

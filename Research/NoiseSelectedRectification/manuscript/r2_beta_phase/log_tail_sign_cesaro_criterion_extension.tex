@@ -1,0 +1,52 @@
+\section{A sign criterion beyond pointwise tail limits}
+
+The preceding counterexample has a sharp positive companion for one varying
+sign branch.
+
+\begin{proposition}[Reciprocal Cesaro criterion for the escaped sign]
+Fix \(\eta\leq1\), let \(H=H_\eta\), and let
+\(a:[0,\infty)\to(0,\infty)\) be Borel with
+\(0<c_0\leq a\leq c_1<\infty\).  Define
+\[
+ c(x)=a(H(x^2))\quad(x\geq0),\qquad c(x)=1\quad(x<0),
+ \qquad A(M)=\int_0^M\frac{du}{a(u)}.
+\]
+If \(M_L=H(T_L)\), then
+\[
+ \mathbb P_\varepsilon(X>0)-\frac{A(M_L)}{A(M_L)+M_L}\longrightarrow0.
+ \tag{25}
+\]
+Consequently the posterior sign marginal converges as \(\varepsilon\downarrow0\)
+if and only if \(A(M)/M\to q\); its positive-sign limit is then
+\(q/(1+q)\).
+\end{proposition}
+
+\begin{proof}
+For measurable \(d(t)\in[c_0,c_1]\), the cutoff replacement
+\[
+ \int_0^\infty\frac{w_\eta(t)}{\sqrt{d(t)^2+e^{S_L(t)}}}\,dt
+ =\int_0^{T_L}\frac{w_\eta(t)}{d(t)}\,dt+o(M_L) \tag{26}
+\]
+is uniform in \(d\).  Below the large root, rationalization bounds the
+difference by \(e^{S_L(t)}/(2c_0^3)\); for \(0\leq q\leq1\),
+\(q\leq4(1-(1+q)^{-1/2})\).  Above the root the retained integrand is at
+most \(e^{-S_L(t)/2}\).  Thus the two errors are bounded by constants times
+the inner-loss and outer-tail integrals from the preceding cutoff proof,
+which are \(o(M_L)\).
+
+Apply (26) to \(d(t)=a(H(t))\) and to \(d=1\).  The change of variables
+\(u=H(t)\) gives \(I_L^+=A(M_L)+o(M_L)\) and
+\(I_L^-=M_L+o(M_L)\).  The signed Gaussian-fibre formula has equal factors
+one half on the two branches, so
+\(\mathbb P_\varepsilon(X>0)=I_L^+/(I_L^++I_L^-)\), proving (25).
+
+On the large-root branch, \(L\mapsto M_L\) continuously traverses every
+sufficiently large positive value.  Since \(A(M)/M\) stays in
+\([c_1^{-1},c_0^{-1}]\), (25) and the homeomorphism
+\(r\mapsto r/(1+r)\) prove both directions of the final assertion.
+\end{proof}
+
+This characterizes only the sign marginal in the displayed one-sided family.
+It does not characterize joint escaped total-variation limits, which require
+more than a reciprocal cumulative mean; it also does not concern two varying
+sign branches, \(\eta>1\), general noncompact fibres, or priority.

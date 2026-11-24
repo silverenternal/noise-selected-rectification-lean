@@ -1,0 +1,170 @@
+% Standalone proof package. It is not included by log_tail_main.tex.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\TV}{\mathop{\longrightarrow}\limits^{\rm TV}}
+\newcommand{\N}{\mathcal N}
+\title{A log-power refinement at the critical logarithmic tail}
+\author{Working proof package}
+\date{September 2026}
+\begin{document}
+\maketitle
+
+Let \(X,Y\) be independent standard normal variables.  Fix \(\eta\in\mathbb R\), put
+\[
+ b(t)=\log(e+t),\quad c_\eta(x)=b(x^2)^\eta,\quad
+ a(x)=e^{-x^2/2}(1+x^2)^{1/2},\quad F_\eta(x,y)=a(x)c_\eta(x)y,
+\]
+and tilt the Gaussian-product law by
+\(\exp\{-F_\eta(X,Y)^2/(2\varepsilon^2)\}\).  Its normalizer is denoted
+by \(Z_\eta(\varepsilon)\), and \(L=\log(1/\varepsilon)\).
+
+For all sufficiently large \(L\), let \(T_L\in[L,4L]\) be the unique
+solution of
+\[
+ T_L-\log(1+T_L)-2\eta\log b(T_L)=2L. \tag{1}
+\]
+Define
+\[
+ w_\eta(t)=t^{-1/2}(1+t)^{-1/2}b(t)^{-\eta},\qquad
+ H_\eta(t)=\int_0^t w_\eta(v)\,dv. \tag{2}
+\]
+
+\begin{proposition}[Log-power critical phases]\label{prop:logpower}
+As \(\varepsilon\downarrow0\),
+\[
+ T_L=2L+\log(2L)+2\eta\log\log(2L)+o(1). \tag{3}
+\]
+The evidence has the three phases
+\[
+ Z_\eta(\varepsilon)\sim
+ \begin{cases}
+ \displaystyle\frac{\varepsilon}{\sqrt{2\pi}(1-\eta)}
+ (\log T_L)^{1-\eta},&\eta<1,\\[6pt]
+ \displaystyle\frac{\varepsilon}{\sqrt{2\pi}}\log\log T_L,&\eta=1,\\[6pt]
+ \displaystyle\frac{\varepsilon}{\sqrt{2\pi}}H_\eta(\infty),&\eta>1.
+ \end{cases} \tag{4}
+\]
+For \(\eta\leq1\), set
+\[
+ U_L=H_\eta(X^2)/H_\eta(T_L),\qquad W_\varepsilon=F_\eta(X,Y)/\varepsilon.
+\]
+Then
+\[
+ (\operatorname{sgn}X,U_L,W_\varepsilon)\ \TV\
+ \operatorname{Unif}\{-1,+1\}\otimes\operatorname{Unif}(0,1)
+ \otimes\N(0,1). \tag{5}
+\]
+For \(\eta>1\), with
+\[
+ p_\eta(x)=\frac{(1+x^2)^{-1/2}\,[\log(e+x^2)]^{-\eta}}
+ {H_\eta(\infty)}, \tag{6}
+\]
+one instead has
+\[
+ (X,W_\varepsilon)\ \TV\ p_\eta(x)\,dx\otimes\N(0,1). \tag{7}
+\]
+In particular, at \(\eta=1\), (4) is
+\[
+ Z_1(\varepsilon)\sim\frac{\varepsilon}{\sqrt{2\pi}}
+ \log\log\log(1/\varepsilon), \tag{8}
+\]
+and \(U_L\) is asymptotically the normalized \(\log\log\log\) escape
+coordinate: \(H_1(t)=\log\log(e+t)+O(1)\).
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ S_L(t)=t-2L-\log(1+t)-2\eta\log b(t),\qquad
+ D_L(t)=(1+e^{S_L(t)})^{-1/2}. \tag{9}
+\]
+Integrating the Gaussian \(Y\)-coordinate gives the exact identity
+\[
+ Z_\eta(\varepsilon)=\frac{\varepsilon}{\sqrt{2\pi}}K_L,qquad
+ K_L=\int_0^\infty w_\eta(t)D_L(t)\,dt. \tag{10}
+\]
+The function on the left of (1) has derivative tending to one uniformly on
+\([L,4L]\), while its values at the endpoints lie respectively below and
+above \(2L\).  This proves the asserted existence and uniqueness.  Equation
+(1) first gives \(T_L/(2L)\to1\), and substitution back into it proves (3).
+
+We record the cutoff estimate
+\[
+ K_L=H_\eta(T_L)+o(H_\eta(T_L))\quad(\eta\leq1),\qquad
+ K_L\longrightarrow H_\eta(\infty)\quad(\eta>1). \tag{11}
+\]
+Here are details sufficient for both assertions.  On \([T_L/2,2T_L]\),
+\(S_L'(t)=1+O_\eta(1/T_L)\).  Thus, for every fixed \(M>0\), outside the
+window \([T_L-M,T_L+M]\), the elementary bounds
+\[
+ 1-D_L(t)\leq e^{S_L(t)}\ (S_L(t)\leq0),\qquad
+ D_L(t)\leq e^{-S_L(t)/2}\ (S_L(t)\geq0) \tag{12}
+\]
+give exponentially decaying errors on the two adjacent tails.  The bounded
+window has \(w_\eta\)-mass \(O_\eta(M/(T_L(\log T_L)^\eta))\).  On the
+fixed head \([0,T_L/2]\), the same first inequality, after enlarging the
+head once if necessary, gives an integrable geometric majorant for
+\(w_\eta(1-D_L)\); the far outer tail is handled similarly by the second
+inequality.  Consequently
+\[
+ K_L-H_\eta(T_L)=O_\eta(1)+o(H_\eta(T_L))
+\]
+when \(H_\eta(T_L)\to\infty\), which proves the first part of (11).
+When \(\eta>1\), \(w_\eta\) is integrable and \(D_L(t)\to1\) for every
+fixed \(t\), so the second part follows directly from dominated convergence.
+
+The substitutions \(u=\log(1+t)\), followed by comparison of
+\(\log(e+t)\) with \(\log t\), give
+\[
+ H_\eta(T)=
+ \begin{cases}
+ (\log T)^{1-\eta}/(1-\eta)+O_\eta(1),&\eta<1,\\
+ \log\log T+O(1),&\eta=1.
+ \end{cases} \tag{13}
+\]
+Together, (10)--(13) prove (4), including (8).
+
+It remains to prove the joint statements.  For \(\eta\leq1\), transform
+away from the null set \(X=0\) by
+\[
+ s=\operatorname{sgn}X,\quad r=H_\eta(X^2)/H_\eta(T_L),\quad
+ z=F_\eta(X,Y)/\varepsilon.
+\]
+If \(t_L(r)=H_\eta^{-1}(rH_\eta(T_L))\), direct changes of variables in
+\(x\) and \(y\) give the probability density
+\[
+ q_L(s,r,z)=\frac{H_\eta(T_L)}{2K_L}\,\varphi(z)
+ \exp\!\left\{-\frac{e^{S_L(t_L(r))}z^2}{2}\right\},\quad r>0, \tag{14}
+\]
+where \(\varphi\) is the standard normal density.  By (13), for fixed
+\(0<r<1\), \(t_L(r)\) is far below \(T_L\), and for \(r>1\) it is far
+above \(T_L\): more explicitly,
+\(\log t_L(r)/\log T_L\to r^{1/(1-\eta)}\) when \(\eta<1\), while
+\(\log\log t_L(r)/\log\log T_L\to r\) when \(\eta=1\).
+Hence \(S_L(t_L(r))\to-\infty\) for \(r<1\) and to \(+\infty\) for
+\(r>1\).  From (11), (14) converges almost everywhere to
+\(\frac12\boldsymbol1_{(0,1)}(r)\varphi(z)\), a probability density on
+\(\{-1,+1\}\times(0,\infty)\times\mathbb R\).  Scheffe's lemma proves
+(5).
+
+Finally suppose \(\eta>1\).  The direct transformation
+\((x,y)\mapsto(x,z=F_\eta(x,y)/\varepsilon)\) gives a density proportional
+to
+\[
+ p_\eta(x)\varphi(z)
+ \exp\!\left\{-\frac{\varepsilon^2z^2}
+ {2a(x)^2c_\eta(x)^2}\right\}. \tag{15}
+\]
+The final exponential is at most one and converges pointwise to one.  Its
+integral under the probability density \(p_\eta\varphi\) converges to one by
+bounded convergence.  The normalized densities in (15) therefore converge
+almost everywhere to \(p_\eta\varphi\), and Scheffe's lemma proves (7).
+\end{proof}
+
+\paragraph{Scope.} This is a proof for one explicit even Gaussian family.
+It does not establish a result for arbitrary slowly varying normal
+coefficients, general noncompact fibres, a priority claim, or submission
+readiness.
+\end{document}

@@ -1,0 +1,143 @@
+% R7 manuscript appendix: Lean 4 artifact list and reproducible build manifest.
+% Appended by \input{log_tail_appendix.tex} from log_tail_main.tex.
+\section{Lean 4 artifact list and reproducible build manifest}\label{sec:lean-appendix}
+
+This appendix lists the formal Lean~4 artifacts that accompany the
+manuscript and the exact commands required for a clean reproducible build
+under the repository's Lake build harness.  It is intentionally a manifest,
+not a re-statement of any theorem: every cited module is local to
+\texttt{Research/NoiseSelectedRectification/} and is referenced verbatim
+from this section so that a reader can grep them without leaving the PDF.
+
+\subsection*{A.~Trust boundary}
+
+The NSR transitive trust boundary is enforced by
+\texttt{scripts/NSRTrustedBoundary.lean}.  The latest registered replay
+recorded in the 00$\to$05 execution ledger prints
+
+\begin{verbatim}
+NSR transitive trusted boundary checked 15267 VPSP declarations
+\end{verbatim}
+
+\noindent The count applies only to that replay's import closure; its dated
+coverage snapshot is
+\texttt{todo/NSR\_AUDIT\_COVERAGE\_SNAPSHOT\_20260924\_uniform\_tv\_closure.json}.
+
+\subsection*{B.~Per-input R7 Lean module map}
+
+The fourteen \verb|\input{...}| sections of
+\texttt{log\_tail\_main.tex} are linked to Lean~4 modules as follows.
+The repository's \emph{R7 manuscript claim ledger} is the authoritative
+traceability record: it gives, item by item, the exact proof source, the
+independent audit, the scope boundary, and any registered Lean module.  The
+following list is a concise manuscript-facing index; it deliberately does not
+present every extension as fully formalized.
+
+\begin{enumerate}
+\item Primary three-regime family (Section~\ref{sec:log-tail}): scalar
+  normalizer, phase, and tail calculations; see claim-ledger item 1.
+\item Supercritical microscopic joint-TV extension; see claim-ledger item 2.
+\item Bounded positive Borel normal-coefficient stability; see claim-ledger
+  item 3.
+\item Critical asymmetric-tail coefficient law; see claim-ledger item 4.
+\item Log-power critical and asymmetric-coefficient extensions; see
+  claim-ledger item 5.
+\item Oscillatory-coefficient boundary counterexample; see claim-ledger item
+  6.
+\item Two-sided reciprocal cumulative-mass sign criterion; see claim-ledger
+  item 7.
+\item Fixed-codimension cumulative-coordinate escape law; see claim-ledger
+  item 8.
+\item Anisotropic fixed-codimension escape and joint law; see claim-ledger
+  item 9.
+\item Fixed-codimension polynomial phase law; see claim-ledger item 10.
+\item Fixed-matrix polynomial phase law; see claim-ledger item 11.
+\item Branch-dependent fixed-matrix polynomial phase law; see claim-ledger
+  item 12.
+\end{enumerate}
+
+\subsection*{C.~Reproducible build manifest}
+
+The exact command sequence required to rebuild the manuscript PDF and
+verify the Lean artifacts is:
+
+\begin{verbatim}
+# from repository root
+lake env lean scripts/NSRTrustedBoundary.lean
+cd Research/NoiseSelectedRectification
+python3 ../../scripts/NSRAuditCoverage.py \
+  --output todo/NSR_AUDIT_COVERAGE_SNAPSHOT.json
+cd manuscript/r2_beta_phase
+pdflatex -interaction=nonstopmode -halt-on-error log_tail_main.tex
+pdflatex -interaction=nonstopmode -halt-on-error log_tail_main.tex
+rg -n -i 'warning|undefined|overfull|underfull|^!' log_tail_main.log
+pdfinfo log_tail_main.pdf
+pdffonts log_tail_main.pdf
+\end{verbatim}
+
+\noindent The first \texttt{pdflatex} pass materialises cross-references
+and \texttt{.aux} files; the second pass resolves them.  Both must exit
+zero.  The diagnostic search must return no matches.  The resulting
+\texttt{log\_tail\_main.pdf} should be a 25-page A4 document with
+every listed font embedded and subsetted, exactly as recorded by the
+Richter independent audit of 2026-09-14.
+
+\subsection*{D.~Formalization scope}
+
+The Lean development does not formalize the whole manuscript.  It checks
+restricted finite-dimensional identities (including exact Gaussian mass
+under a fixed invertible normal matrix and a reciprocal-determinant
+two-branch mass ratio), and it now formalizes the canonical
+successor-indexed critical endpoint described below.  It does \emph{not}
+formalize:
+
+\begin{itemize}
+\item the branchwise coordinate change that delivers equation~(58);
+\item the determinant factoring of equation~(55);
+\item the subcritical and supercritical parts of
+  Theorem~\ref{thm:log-tail};
+\item the critical limit for every real \(L\to\infty\), as opposed to the
+  cofinal canonical sequence \(L_n=n+1\).
+\end{itemize}
+
+\subsection*{E.~Canonical critical posterior-to-uniform endpoint}
+
+A registered physical-measure chain first identifies the separately
+normalized selected-head candidate with the literal posterior conditioned on
+that head and proves that the posterior mass of the omitted head tends to
+zero along the critical roots.  The final result no longer depends on
+relabeling that conditional candidate as the full law: it starts from the
+literal normalized Gaussian-product posterior itself.
+
+Concretely, put \(L_n=n+1\).  The registered root-selection module constructs
+the unique nonnegative \(T_n\) satisfying
+
+\[
+  T_n-\log(1+T_n)=2L_n=2(n+1),
+\]
+
+and the cutoff-alignment module identifies the escape scale
+\(A_n=\log(1+T_n)\) used in (17).  The subsequent registered modules identify
+the pushed full-posterior density with \(q_{L_n}/2\) on the fixed
+counting--Lebesgue sign/escape reference.  They prove its almost-everywhere
+limit \(\tfrac12\boldsymbol 1_{(0,1)}\) and certify that both sides have mass
+one.  The canonical-uniform limit module then applies the formalized Scheffe
+middleware to obtain the literal \(L^1\) limit.
+
+The same module finally proves convergence of the actual full posterior in
+measurable-event-supremum total variation.  Its source measure is the actual
+normalized scalar physical posterior at \(L_n=n+1\) and \(\alpha=1/2\); its
+measurable map is exactly the fair sign and \(\log(1+X^2)/A_n\) escape
+coordinate; its target is the fair-sign product with
+\(\operatorname{Unif}(0,1)\).  The metric is the supremum of
+\(\lvert\mu(E)-\nu(E)\rvert\) over measurable events, identified exactly with
+one half of the common-reference \(L^1\) distance.  Thus the canonical
+successor-indexed instance of the critical total-variation assertion in
+Theorem~\ref{thm:log-tail} is kernel-checked for the full posterior.  The
+theorem does not state an arbitrary-root result or the full continuous
+\(L\to\infty\) version.  Exact declaration names are recorded in the
+repository's dated synchronization evidence.
+
+\noindent This formal endpoint does not settle historical priority, journal
+fit, or submission readiness.  Those questions remain governed by the
+source-comparison records and execution ledger; no such claim is made here.

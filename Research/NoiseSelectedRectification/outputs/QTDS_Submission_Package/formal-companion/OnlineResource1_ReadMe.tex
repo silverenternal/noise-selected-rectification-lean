@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\title{Lean 4 Companion to\\Preimage Selection and Parabolic Dynamics on a Noncompact Hitting Layer}
+\author{Yuguo Li, Geng Bo, Jiajun Xu, and Jiabin Yu\\Department of Artificial Intelligence, College of Information Engineering\\China Jiliang University, No. 258, Xueyuan Street\\Qiantang District, Hangzhou 310018, Zhejiang, China\\Corresponding author: Jiabin Yu\\\href{mailto:justin@cjlu.edu.cn}{justin@cjlu.edu.cn}\\ORCID: \href{https://orcid.org/0009-0009-9074-1665}{0009-0009-9074-1665}}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Journal:} Qualitative Theory of Dynamical Systems.
+\section*{Caption}
+Online Resource 1. Lean 4 source archive checking selected exact fibre/residual identities, profile-cell geometry, Gaussian root-packing bounds, and posterior-law interfaces for the article. The archive is supporting evidence, not a formalization of the full paper. It does not formalize the global dominated-convergence/integration arguments or the exact basin, local-stability, parabolic orbit/path, crossover, or entrance-time theorems. Some constants, tube conventions, and Gaussian normalization conventions differ from the displayed article; consult the archive README, module map, and coverage limits.
+\section*{Contents and provenance}
+The candidate archive contains 11 direct manuscript-facing Lean entry points and their 95-module project-local source dependency closure, a minimal Lake configuration, pinned toolchain and manifest, a module map, a coverage note, and a scoped trusted-boundary checker. The Lean source baseline is commit \texttt{690d2458396f120725b139c5a317c2731fa7aecf} (tree \texttt{f5db5623511e0b235968620bc4e272ff769d5159}), dated 2026-08-18. The corresponding author's active institutional email must be added here before submission.
+\section*{Rebuild}
+From the extracted archive root with Lean 4.32.1 installed and network access for the pinned Mathlib dependency:
+\begin{verbatim}
+lake build
+lake env lean scripts/QTDSCompanionTrustedBoundary.lean
+\end{verbatim}
+A fresh-source build of the exact candidate archive passed on 2026-10-24 (`lake build`, 8,750 jobs); the scoped checker passed for 2,369 declarations with allowed axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The Lean-workstream-owner sign-off is still required. This scoped checker is not a full-project trust audit and does not certify all article claims.
+\end{document}

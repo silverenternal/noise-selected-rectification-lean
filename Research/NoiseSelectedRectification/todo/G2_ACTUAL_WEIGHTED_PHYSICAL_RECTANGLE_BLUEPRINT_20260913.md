@@ -1,0 +1,3 @@
+# Actual weighted physical rectangle blueprint
+
+Combine the single-radius all-continuous-test inverse DCT with the existing exact test-weighted actual Gaussian-prior COV and the verified Haar plus normal-only rescaling. The resulting positive-radius physical rectangle is fixed before selecting psi. Its actual scalar and continuous-test likelihood integrals have the corresponding inverse-coordinate coefficient limits at the same epsilon^normalRank scale. No test-dependent cells, global test bounds, or supplied coefficient limits are allowed. Intrinsic Hausdorff identification and global countable tails remain separate.

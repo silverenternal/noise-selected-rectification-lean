@@ -1,0 +1,57 @@
+\begin{proposition}[Bounded positive normal-coefficient stability]
+\label{prop:bounded-coefficient}
+Fix \(\alpha>1/2\). Let \(c:\R\to(0,\infty)\) be Borel and suppose that
+\(0<c_-\leq c(x)\leq c_+<\infty\). Put
+\[
+ F_{\alpha,c}(x,y)=e^{-x^2/2}(1+x^2)^\alpha c(x)y,
+ \qquad
+ B_{\alpha,c}=\int_\R\frac{(1+x^2)^{-\alpha}}{c(x)}\,dx,
+\]
+and define
+\[
+ q_{\alpha,c}(x)=\frac{(1+x^2)^{-\alpha}}{c(x)B_{\alpha,c}}.
+\]
+If \(P^c_{\alpha,\varepsilon}\) is the Gaussian-product law tilted by
+\(\exp\{-F_{\alpha,c}^2/(2\varepsilon^2)\}\), then
+\[
+ \frac{Z^c_\alpha(\varepsilon)}{\varepsilon}
+ \longrightarrow\frac{B_{\alpha,c}}{\sqrt{2\pi}},
+ \qquad
+ \left(X,\frac{F_{\alpha,c}(X,Y)}{\varepsilon}\right)
+ \longrightarrow_{\rm TV}q_{\alpha,c}(x)\,dx\otimes\mathcal N(0,1).
+\]
+\end{proposition}
+
+\begin{proof}
+The bounds on \(c\) and \(\alpha>1/2\) give
+\(0<B_{\alpha,c}<\infty\). Set
+\(a_\alpha(x)=e^{-x^2/2}(1+x^2)^\alpha\) and use the fibre coordinate
+\(w=a_\alpha(x)c(x)y/\varepsilon\). Since
+\(dy=\varepsilon\,dw/(a_\alpha(x)c(x))\) and
+\[
+ \frac{\varphi(x)}{a_\alpha(x)c(x)}
+ =\frac{(1+x^2)^{-\alpha}}{\sqrt{2\pi}\,c(x)},
+\]
+the transformed unnormalized density is
+\[
+ \frac{\varepsilon B_{\alpha,c}}{\sqrt{2\pi}}
+ q_{\alpha,c}(x)\varphi(w)
+ r_\varepsilon(x,w),\qquad
+ r_\varepsilon(x,w)=
+ \exp\!\left\{-\frac{\varepsilon^2w^2}
+ {2a_\alpha(x)^2c(x)^2}\right\}.
+\]
+Under the probability density \(q_{\alpha,c}(x)\varphi(w)\), the multiplier
+lies in \((0,1]\) and tends pointwise to one. Hence its integral
+\(m_\varepsilon\) tends to one by bounded convergence. Integrating the last
+display gives the evidence limit, while the normalized pair has density
+\(q_{\alpha,c}(x)\varphi(w)r_\varepsilon(x,w)/m_\varepsilon\). It converges
+almost everywhere to a probability density, and Scheffe's lemma proves the
+total-variation assertion.
+\end{proof}
+
+\paragraph{Boundary.}
+This statement concerns a fixed globally bounded positive coefficient. It
+does not cover critical or subcritical tails, coefficients depending on
+\(\varepsilon\), coefficients that degenerate at infinity, or general
+noncompact fibres.

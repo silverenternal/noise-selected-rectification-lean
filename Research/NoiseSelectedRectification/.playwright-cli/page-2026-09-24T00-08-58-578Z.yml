@@ -1,0 +1,484 @@
+- generic [ref=e1]:
+  - dialog [ref=e2]:
+    - generic [ref=e4]:
+      - heading "Your privacy, your choice" [level=2] [ref=e6]
+      - generic [ref=e8]:
+        - paragraph [ref=e9]: We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+        - paragraph [ref=e10]: By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+        - paragraph [ref=e11]:
+          - text: See our
+          - link "privacy policy" [ref=e12] [cursor=pointer]:
+            - /url: https://link.springer.com/privacystatement
+          - text: for more information on the use of your personal data.
+        - paragraph [ref=e13]:
+          - button "Manage preferences" [ref=e14] [cursor=pointer]
+          - text: for further information and to change your choices.
+      - generic [ref=e15]:
+        - button "Accept all cookies" [ref=e16] [cursor=pointer]
+        - button "Reject optional cookies" [ref=e17] [cursor=pointer]
+  - link "Skip to main content" [ref=e20] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e21]:
+    - generic [ref=e22]:
+      - link [ref=e24] [cursor=pointer]:
+        - /url: https://link.springer.com
+        - img "Springer Nature Link" [ref=e25]
+      - link "Log in" [ref=e26] [cursor=pointer]:
+        - /url: https://idp.springer.com/auth/personal/springernature?redirect_uri=https://link.springer.com/article/10.1007/s12346-020-00417-x
+    - navigation "Site" [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - link "Find a journal" [ref=e30] [cursor=pointer]:
+            - /url: https://link.springer.com/journals/
+          - link "Publish with us" [ref=e31] [cursor=pointer]:
+            - /url: https://www.springernature.com/gp/authors
+          - link "Track your research" [ref=e32] [cursor=pointer]:
+            - /url: https://link.springernature.com/home/
+        - generic [ref=e33]:
+          - button "Search" [ref=e35] [cursor=pointer]
+          - generic [ref=e38]:
+            - link "Saved research" [ref=e40] [cursor=pointer]:
+              - /url: /saved-research
+            - link "Cart" [ref=e44] [cursor=pointer]:
+              - /url: https://order.springer.com/public/cart
+  - article [ref=e47]:
+    - region "About this article" [ref=e48]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - navigation "breadcrumbs" [ref=e52]:
+            - list [ref=e53]:
+              - listitem [ref=e54]:
+                - link "Home" [ref=e55] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e58]:
+                - link "Qualitative Theory of Dynamical Systems" [ref=e59] [cursor=pointer]:
+                  - /url: /journal/12346
+              - listitem [ref=e62]: Article
+          - 'heading "Geometric Quantization of the 1 : 1 Oscillator" [level=1] [ref=e63]'
+          - list [ref=e64]:
+            - listitem [ref=e65]:
+              - text: "Published:"
+              - time [ref=e66]: 31 August 2020
+          - list [ref=e67]:
+            - listitem [ref=e68]: Volume 19, article number 81 (2020)
+            - listitem [ref=e69]:
+              - link "Cite this article" [ref=e70] [cursor=pointer]:
+                - /url: "#citeas"
+          - link "Save article" [ref=e74] [cursor=pointer]:
+            - /url: /article/10.1007/s12346-020-00417-x/save-research?_csrf=1TrY0Ievqjkx9q9nyCACnI1EYwli7_yA
+        - generic [ref=e77]:
+          - link "Qualitative Theory of Dynamical Systems" [ref=e78] [cursor=pointer]:
+            - /url: /journal/12346
+          - link "Aims and scope" [ref=e81] [cursor=pointer]:
+            - /url: /journal/12346/aims-and-scope
+          - link "Submit manuscript" [ref=e84] [cursor=pointer]:
+            - /url: https://submission.nature.com/new-submission/12346/3
+    - generic [ref=e87]:
+      - main [ref=e88]:
+        - generic [ref=e90]:
+          - list [ref=e91]:
+            - listitem [ref=e92]:
+              - link "Richard Cushman" [ref=e93] [cursor=pointer]:
+                - /url: "#auth-Richard-Cushman-Aff1"
+              - text: "&"
+            - listitem [ref=e96]:
+              - link "Jędrzej Śniatycki" [ref=e97] [cursor=pointer]:
+                - /url: "#auth-J_drzej-_niatycki-Aff1"
+          - list [ref=e99]:
+            - listitem [ref=e100]:
+              - paragraph [ref=e101]: 161 Accesses
+            - listitem [ref=e104]:
+              - paragraph [ref=e105]:
+                - link "Explore all metrics" [ref=e106] [cursor=pointer]:
+                  - /url: /article/10.1007/s12346-020-00417-x/metrics
+        - generic [ref=e109]:
+          - region [ref=e110]:
+            - generic [ref=e111]:
+              - heading "Abstract" [level=2] [ref=e112]
+              - paragraph [ref=e114]: "We study geometric quantization of the 1 : 1 in terms of a singular real polarization given by fibres of its energy momentum map."
+          - paragraph [ref=e116]:
+            - text: This is a preview of subscription content,
+            - link "log in via an institution" [ref=e119] [cursor=pointer]:
+              - /url: //wayf.springernature.com?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs12346-020-00417-x
+            - text: to check access.
+          - region [ref=e122]:
+            - heading "Similar content being viewed by others" [level=3] [ref=e123]
+            - generic [ref=e124]:
+              - article [ref=e126]:
+                - generic [ref=e128]:
+                  - heading [level=3] [ref=e129]:
+                    - link "Introduction" [ref=e130] [cursor=pointer]:
+                      - /url: https://link.springer.com/chapter/10.1007/978-3-031-65801-3_1?fromPaywallRec=true
+                  - generic [ref=e131]: Chapter © 2024
+              - article [ref=e133]:
+                - generic [ref=e135]:
+                  - heading [level=3] [ref=e136]:
+                    - link "Geometric Quantization (55 Years Later)" [ref=e137] [cursor=pointer]:
+                      - /url: https://link.springer.com/chapter/10.1007/978-3-031-62407-0_7?fromPaywallRec=true
+                  - generic [ref=e138]: Chapter © 2024
+              - article [ref=e140]:
+                - generic [ref=e142]:
+                  - heading [level=3] [ref=e143]:
+                    - link "Geometric quantization via cotangent models" [ref=e144] [cursor=pointer]:
+                      - /url: https://link.springer.com/article/10.1007/s13324-021-00559-4?fromPaywallRec=true
+                  - generic [ref=e145]: Article 04 June 2021
+          - region [ref=e146]:
+            - heading "Explore related subjects" [level=3] [ref=e147]
+            - generic [ref=e148]: Discover the latest articles, books and news in related subjects, suggested using machine learning.
+            - list [ref=e149]:
+              - listitem [ref=e150]:
+                - link "Classical Optics, Geometric and Wave optics" [ref=e151] [cursor=pointer]:
+                  - /url: /subjects/classical-optics-geometric-and-wave-optics
+              - listitem [ref=e152]:
+                - link "Oscillators" [ref=e153] [cursor=pointer]:
+                  - /url: /subjects/oscillators
+              - listitem [ref=e154]:
+                - link "Real Functions" [ref=e155] [cursor=pointer]:
+                  - /url: /subjects/real-functions
+              - listitem [ref=e156]:
+                - link "Mathematics" [ref=e157] [cursor=pointer]:
+                  - /url: /subjects/mathematics
+              - listitem [ref=e158]:
+                - link "Differential Geometry" [ref=e159] [cursor=pointer]:
+                  - /url: /subjects/differential-geometry
+              - listitem [ref=e160]:
+                - link "Mathematical Physics" [ref=e161] [cursor=pointer]:
+                  - /url: /subjects/mathematical-physics
+              - listitem [ref=e162]:
+                - link "Quantum Field Theory and Gravitational Phenomena" [ref=e163] [cursor=pointer]:
+                  - /url: /subjects/quantum-field-theory-and-gravitational-phenomena
+          - generic [ref=e165]:
+            - heading "Notes" [level=2] [ref=e166]
+            - list [ref=e168]:
+              - listitem [ref=e169]:
+                - text: "1."
+                - paragraph [ref=e171]: In representation theory, shifting operators are called ladder operators. The corresponding operators in quantum field theory are called the creation and annihilation operators.
+              - listitem [ref=e172]:
+                - text: "2."
+                - paragraph [ref=e174]:
+                  - text: Our discussion is similar to the standard treatment of quantizing the 2d harmonic oscillator in Messiah [
+                  - link "Reference 4" [ref=e175] [cursor=pointer]:
+                    - /url: /article/10.1007/s12346-020-00417-x#ref-CR4
+                    - text: "4"
+                  - text: ", p.451-456]."
+              - listitem [ref=e176]:
+                - text: "3."
+                - paragraph [ref=e178]:
+                  - text: This is reminiscent of half integer and integer spin, see Messiah [
+                  - link "Reference 4" [ref=e179] [cursor=pointer]:
+                    - /url: /article/10.1007/s12346-020-00417-x#ref-CR4
+                    - text: "4"
+                  - text: ", p.544–549]."
+          - region [ref=e181]:
+            - generic [ref=e182]:
+              - heading "References" [level=2] [ref=e183]
+              - generic [ref=e185]:
+                - list [ref=e186]:
+                  - listitem [ref=e187]:
+                    - text: "1."
+                    - paragraph [ref=e188]: "Bohr, N.: On the constitution of atoms and molecules. Philos. Mag. 26, 1–25 (1913)"
+                    - paragraph [ref=e189]:
+                      - link "Article reference 1" [ref=e190] [cursor=pointer]:
+                        - /url: https://doi.org/10.1080%2F14786441308634955
+                        - text: Article
+                      - link "Google Scholar reference 1" [ref=e191] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=On%20the%20constitution%20of%20atoms%20and%20molecules&journal=Philos.%20Mag.&doi=10.1080%2F14786441308634955&volume=26&pages=1-25&publication_year=1913&author=Bohr%2CN
+                        - text: Google Scholar
+                  - listitem [ref=e192]:
+                    - text: "2."
+                    - paragraph [ref=e193]: "Cushman, R.H., Bates, L.M.: Global Aspects of Classical Integrable Systems, 2nd edn. Birkhäuser, Basel (2015)"
+                    - paragraph [ref=e194]:
+                      - link "Book reference 2" [ref=e195] [cursor=pointer]:
+                        - /url: https://link.springer.com/book/10.1007/978-3-0348-0918-4
+                        - text: Book
+                      - link "Google Scholar reference 2" [ref=e196] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Global%20Aspects%20of%20Classical%20Integrable%20Systems&doi=10.1007%2F978-3-0348-0918-4&publication_year=2015&author=Cushman%2CRH&author=Bates%2CLM
+                        - text: Google Scholar
+                  - listitem [ref=e197]:
+                    - text: "3."
+                    - paragraph [ref=e198]: "Cushman, R., Śniatycki, J.: Bohr–Sommerfeld–Heisenberg theory in geometric quantization. J. Geom. Symmetry Phys. 35, 11–19 (2014)"
+                    - paragraph [ref=e199]:
+                      - link "MathSciNet reference 3" [ref=e200] [cursor=pointer]:
+                        - /url: http://www.ams.org/mathscinet-getitem?mr=3363621
+                        - text: MathSciNet
+                      - link "MATH reference 3" [ref=e201] [cursor=pointer]:
+                        - /url: http://www.emis.de/MATH-item?1328.53113
+                        - text: MATH
+                      - link "Google Scholar reference 3" [ref=e202] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Bohr%E2%80%93Sommerfeld%E2%80%93Heisenberg%20theory%20in%20geometric%20quantization&journal=J.%20Geom.%20Symmetry%20Phys.&volume=35&pages=11-19&publication_year=2014&author=Cushman%2CR&author=%C5%9Aniatycki%2CJ
+                        - text: Google Scholar
+                  - listitem [ref=e203]:
+                    - text: "4."
+                    - paragraph [ref=e204]: "Messiah, A.: Mécanique Quantique, 2nd edn, Dunod, Paris, 1995. Reprint: Quantum Mechanics, Dover, Mineola, N.Y. (2014)"
+                  - listitem [ref=e205]:
+                    - text: "5."
+                    - paragraph [ref=e206]: "Śniatycki, J.: Geometric Quantization and Quantum Mechanics, Applied Mathematics Series 30. Springer, New York (1980)"
+                    - paragraph [ref=e207]:
+                      - link "Book reference 5" [ref=e208] [cursor=pointer]:
+                        - /url: https://link.springer.com/book/10.1007/978-1-4612-6066-0
+                        - text: Book
+                      - link "Google Scholar reference 5" [ref=e209] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Geometric%20Quantization%20and%20Quantum%20Mechanics%2C%20Applied%20Mathematics%20Series%2030&doi=10.1007%2F978-1-4612-6066-0&publication_year=1980&author=%C5%9Aniatycki%2CJ
+                        - text: Google Scholar
+                  - listitem [ref=e210]:
+                    - text: "6."
+                    - paragraph [ref=e211]: "Śniatycki, J.: Differential Geometry of Singular Spaces and Reduction of Symmetries. Cambridge University Press, Cambridge (2013)"
+                    - paragraph [ref=e212]:
+                      - link "Book reference 6" [ref=e213] [cursor=pointer]:
+                        - /url: https://doi.org/10.1017%2FCBO9781139136990
+                        - text: Book
+                      - link "Google Scholar reference 6" [ref=e214] [cursor=pointer]:
+                        - /url: http://scholar.google.com/scholar_lookup?&title=Differential%20Geometry%20of%20Singular%20Spaces%20and%20Reduction%20of%20Symmetries&doi=10.1017%2FCBO9781139136990&publication_year=2013&author=%C5%9Aniatycki%2CJ
+                        - text: Google Scholar
+                  - listitem [ref=e215]:
+                    - text: "7."
+                    - paragraph [ref=e216]: "Sommerfeld, A.: Zur Theorie der Balmerschen Serie, Sitzungberichte der Bayerischen Akademie der Wissenschaften (München), mathematisch-physikalische Klasse (1915) 425–458"
+                - paragraph [ref=e217]:
+                  - link "Download references" [ref=e218] [cursor=pointer]:
+                    - /url: https://citation-needed.springer.com/v2/references/10.1007/s12346-020-00417-x?format=refman&flavour=references
+          - region [ref=e221]:
+            - generic [ref=e222]:
+              - heading "Author information" [level=2] [ref=e223]
+              - generic [ref=e224]:
+                - heading "Authors and Affiliations" [level=3] [ref=e225]
+                - list [ref=e226]:
+                  - listitem [ref=e227]:
+                    - paragraph [ref=e228]: University of Calgary, Calgary, Alberta, Canada
+                    - paragraph [ref=e229]: Richard Cushman & Jędrzej Śniatycki
+                - heading "Corresponding author" [level=3] [ref=e230]
+                - paragraph [ref=e231]:
+                  - text: Correspondence to
+                  - link "email Richard Cushman" [ref=e232] [cursor=pointer]:
+                    - /url: mailto:rcushman@ucalgary.ca
+                    - text: Richard Cushman
+                  - text: .
+          - generic [ref=e234]:
+            - heading "Additional information" [level=2] [ref=e235]
+            - generic [ref=e236]:
+              - heading "Publisher's Note" [level=3] [ref=e237]
+              - paragraph [ref=e238]: Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+          - generic [ref=e240]:
+            - heading "Rights and permissions" [level=2] [ref=e241]
+            - paragraph [ref=e243]:
+              - link "Reprints and permissions" [ref=e244] [cursor=pointer]:
+                - /url: https://s100.copyright.com/AppDispatchServlet?title=Geometric%20Quantization%20of%20the%201%C2%A0%3A%C2%A01%20Oscillator&author=Richard%20Cushman%20et%20al&contentID=10.1007%2Fs12346-020-00417-x&copyright=Springer%20Nature%20Switzerland%20AG&publication=1575-5460&publicationDate=2020-08-31&publisherName=SpringerNature&orderBeanReset=true
+          - region [ref=e245]:
+            - generic [ref=e246]:
+              - heading "About this article" [level=2] [ref=e247]
+              - generic [ref=e249]:
+                - link [ref=e251] [cursor=pointer]:
+                  - /url: https://crossmark.crossref.org/dialog/?doi=10.1007/s12346-020-00417-x
+                  - img "Check for updates. Verify currency and authenticity via CrossMark" [ref=e252]
+                - generic [ref=e253]:
+                  - heading "Cite this article" [level=3] [ref=e254]
+                  - paragraph [ref=e255]: "Cushman, R., Śniatycki, J. Geometric Quantization of the 1 : 1 Oscillator. Qual. Theory Dyn. Syst. 19, 81 (2020). https://doi.org/10.1007/s12346-020-00417-x"
+                  - paragraph [ref=e256]:
+                    - link "Download citation" [ref=e257] [cursor=pointer]:
+                      - /url: https://citation-needed.springer.com/v2/references/10.1007/s12346-020-00417-x?format=refman&flavour=citation
+                  - list [ref=e260]:
+                    - listitem [ref=e261]:
+                      - paragraph [ref=e262]:
+                        - text: Received
+                        - time [ref=e264]: 06 July 2019
+                    - listitem [ref=e265]:
+                      - paragraph [ref=e266]:
+                        - text: Accepted
+                        - time [ref=e268]: 10 August 2020
+                    - listitem [ref=e269]:
+                      - paragraph [ref=e270]:
+                        - text: Published
+                        - time [ref=e272]: 31 August 2020
+                    - listitem [ref=e273]:
+                      - paragraph [ref=e274]:
+                        - text: Version of record
+                        - time [ref=e276]: 31 August 2020
+                    - listitem [ref=e277]:
+                      - paragraph [ref=e278]:
+                        - text: DOI
+                        - generic [ref=e279]: https://doi.org/10.1007/s12346-020-00417-x
+                  - heading "Keywords" [level=3] [ref=e280]
+                  - list [ref=e281]:
+                    - listitem [ref=e282]:
+                      - link "2d-harmonic oscillator" [ref=e284] [cursor=pointer]:
+                        - /url: /search?query=2d-harmonic%20oscillator&facet-discipline="Mathematics"
+                    - listitem [ref=e285]:
+                      - link "Bohr–Sommerfeld–Heisenberg quantization" [ref=e287] [cursor=pointer]:
+                        - /url: /search?query=Bohr%E2%80%93Sommerfeld%E2%80%93Heisenberg%20quantization&facet-discipline="Mathematics"
+                    - listitem [ref=e288]:
+                      - 'link "\\(\\mathrm {SU}(2)\\) representation" [ref=e290] [cursor=pointer]':
+                        - /url: /search?query=%24%24%5Cmathrm%20%7BSU%7D%282%29%24%24%20SU%20%28%202%20%29%20representation&facet-discipline="Mathematics"
+                  - heading "Mathematics Subject Classification" [level=3] [ref=e291]
+                  - list [ref=e292]:
+                    - listitem [ref=e293]:
+                      - link "81Q70" [ref=e295] [cursor=pointer]:
+                        - /url: /search?query=81Q70&facet-discipline="Mathematics"
+                    - listitem [ref=e296]:
+                      - link "81S10" [ref=e298] [cursor=pointer]:
+                        - /url: /search?query=81S10&facet-discipline="Mathematics"
+      - complementary "reading companion" [ref=e300]:
+        - generic [ref=e302]:
+          - heading "Associated Content" [level=2] [ref=e303]
+          - generic [ref=e304]:
+            - paragraph [ref=e305]: "Part of a collection:"
+            - heading [level=3] [ref=e306]:
+              - link "In Memoriam Florin Diacu" [ref=e307] [cursor=pointer]:
+                - /url: https://link.springer.com/collections/bcdchhijgb
+        - generic [ref=e309]:
+          - generic [ref=e310]:
+            - heading "Access this article" [level=2] [ref=e311]
+            - link "Log in via an institution" [ref=e313] [cursor=pointer]:
+              - /url: //wayf.springernature.com?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs12346-020-00417-x
+            - generic [ref=e317]:
+              - generic [ref=e319]:
+                - generic [ref=e320]:
+                  - heading "Subscribe and save" [level=2] [ref=e321]
+                  - generic [ref=e322]:
+                    - generic [ref=e323]:
+                      - generic [ref=e324]: Springer+
+                      - generic [ref=e328]: from €37.37 /Month
+                    - list [ref=e329]:
+                      - listitem [ref=e330]: Starting from 10 chapters or articles per month
+                      - listitem [ref=e331]: Access and download chapters and articles from more than 300k books and 2,500 journals
+                      - listitem [ref=e332]: Cancel anytime
+                    - link "View plans" [ref=e333] [cursor=pointer]:
+                      - /url: https://link.springer.com/product/springer-plus
+                  - heading "Buy Now" [level=2] [ref=e336]
+                - generic [ref=e337]:
+                  - button "Buy article PDF 39,95 €" [ref=e340] [cursor=pointer]
+                  - paragraph [ref=e341]: Price includes VAT (China (P.R.))
+                  - paragraph [ref=e342]: Instant access to the full article PDF.
+              - paragraph [ref=e344]:
+                - link "Institutional subscriptions" [ref=e345] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/librarians/licensing/agc/journals
+          - tablist [ref=e348]:
+            - tab "Sections" [selected] [ref=e349] [cursor=pointer]
+            - tab "Figures" [ref=e350] [cursor=pointer]
+            - tab "References" [ref=e351] [cursor=pointer]
+          - tabpanel "Sections" [ref=e352]:
+            - list [ref=e354]:
+              - listitem [ref=e355]:
+                - link "Abstract" [ref=e356] [cursor=pointer]:
+                  - /url: "#Abs1"
+              - listitem [ref=e357]:
+                - link "Notes" [ref=e358] [cursor=pointer]:
+                  - /url: "#notes"
+              - listitem [ref=e359]:
+                - link "References" [ref=e360] [cursor=pointer]:
+                  - /url: "#Bib1"
+              - listitem [ref=e361]:
+                - link "Author information" [ref=e362] [cursor=pointer]:
+                  - /url: "#author-information"
+              - listitem [ref=e363]:
+                - link "Additional information" [ref=e364] [cursor=pointer]:
+                  - /url: "#additional-information"
+              - listitem [ref=e365]:
+                - link "Rights and permissions" [ref=e366] [cursor=pointer]:
+                  - /url: "#rightslink"
+              - listitem [ref=e367]:
+                - link "About this article" [ref=e368] [cursor=pointer]:
+                  - /url: "#article-info"
+            - paragraph [ref=e372]: Advertisement
+  - generic [ref=e373]:
+    - navigation
+    - contentinfo [ref=e374]:
+      - generic [ref=e375]:
+        - heading "Footer Navigation" [level=2] [ref=e376]
+        - navigation "Footer" [ref=e377]:
+          - generic [ref=e379]:
+            - generic [ref=e380]:
+              - heading "Discover content" [level=3] [ref=e381]
+              - list [ref=e382]:
+                - listitem [ref=e383]:
+                  - link "Journals A-Z" [ref=e384] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals/a/1
+                - listitem [ref=e385]:
+                  - link "Books A-Z" [ref=e386] [cursor=pointer]:
+                    - /url: https://link.springer.com/books/a/1
+                - listitem [ref=e387]:
+                  - link "Subjects A-Z" [ref=e388] [cursor=pointer]:
+                    - /url: https://link.springer.com/subjects
+            - generic [ref=e389]:
+              - heading "Publish with us" [level=3] [ref=e390]
+              - list [ref=e391]:
+                - listitem [ref=e392]:
+                  - link "Journal finder" [ref=e393] [cursor=pointer]:
+                    - /url: https://link.springer.com/journals
+                - listitem [ref=e394]:
+                  - link "Publish your research" [ref=e395] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/authors
+                - listitem [ref=e396]:
+                  - link "Language editing" [ref=e397] [cursor=pointer]:
+                    - /url: https://authorservices.springernature.com/go/sn/?utm_source=SNLinkfooter&utm_medium=Web&utm_campaign=SNReferral
+                - listitem [ref=e398]:
+                  - link "Open access publishing" [ref=e399] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research
+            - generic [ref=e400]:
+              - heading "Products and services" [level=3] [ref=e401]
+              - list [ref=e402]:
+                - listitem [ref=e403]:
+                  - link "Our products" [ref=e404] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/products
+                - listitem [ref=e405]:
+                  - link "Librarians" [ref=e406] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/librarians
+                - listitem [ref=e407]:
+                  - link "Societies" [ref=e408] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/societies
+                - listitem [ref=e409]:
+                  - link "Partners and advertisers" [ref=e410] [cursor=pointer]:
+                    - /url: https://www.springernature.com/gp/partners
+            - generic [ref=e411]:
+              - heading "Our brands" [level=3] [ref=e412]
+              - list [ref=e413]:
+                - listitem [ref=e414]:
+                  - link "Springer" [ref=e415] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/springer
+                - listitem [ref=e416]:
+                  - link "Nature Portfolio" [ref=e417] [cursor=pointer]:
+                    - /url: https://www.nature.com/
+                - listitem [ref=e418]:
+                  - link "BMC" [ref=e419] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/bmc
+                - listitem [ref=e420]:
+                  - link "Palgrave Macmillan" [ref=e421] [cursor=pointer]:
+                    - /url: /brands/palgrave
+                - listitem [ref=e422]:
+                  - link "Apress" [ref=e423] [cursor=pointer]:
+                    - /url: /brands/apress
+                - listitem [ref=e424]:
+                  - link "Discover" [ref=e425] [cursor=pointer]:
+                    - /url: https://link.springer.com/brands/discover
+          - generic [ref=e426]:
+            - heading "Corporate Navigation" [level=3] [ref=e427]
+            - list [ref=e428]:
+              - listitem [ref=e429]:
+                - button "Your privacy choices/Manage cookies" [ref=e430] [cursor=pointer]
+              - listitem [ref=e431]:
+                - link "Your US state privacy rights" [ref=e432] [cursor=pointer]:
+                  - /url: https://www.springernature.com/gp/legal/ccpa
+              - listitem [ref=e433]:
+                - link "Accessibility statement" [ref=e434] [cursor=pointer]:
+                  - /url: https://link.springer.com/accessibility
+              - listitem [ref=e435]:
+                - link "Terms and conditions" [ref=e436] [cursor=pointer]:
+                  - /url: https://link.springer.com/termsandconditions
+              - listitem [ref=e437]:
+                - link "Privacy policy" [ref=e438] [cursor=pointer]:
+                  - /url: https://link.springer.com/privacystatement
+              - listitem [ref=e439]:
+                - link "Help and support" [ref=e440] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/home
+              - listitem [ref=e441]:
+                - link "Legal notice" [ref=e442] [cursor=pointer]:
+                  - /url: https://link.springer.com/legal-notice
+              - listitem [ref=e443]:
+                - link "Cancel contracts here" [ref=e444] [cursor=pointer]:
+                  - /url: https://support.springernature.com/en/support/solutions/articles/6000255911-subscription-cancellations
+        - generic [ref=e445]:
+          - generic [ref=e446]:
+            - paragraph [ref=e447]: 120.199.57.184
+            - paragraph [ref=e448]: China Jiliang University (3000117958) - SLCC East China eJournals Consortium 2015-2017 19709 (3991462790) - China Institute of Science & Technology acting through National Science and (3000202650) - 10846 SLCC East China Consortium (3000805169) - Springer East China Regional ejournal consortium (3902333203)
+          - link [ref=e449] [cursor=pointer]:
+            - /url: https://www.springernature.com/
+            - img "Springer Nature" [ref=e450]
+          - paragraph [ref=e451]: © 2026 Springer Nature

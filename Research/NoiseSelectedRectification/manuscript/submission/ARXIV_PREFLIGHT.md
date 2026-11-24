@@ -1,11 +1,11 @@
 # arXiv preflight
 
-## Recommended route
+## Optional preprint route
 
-Upload the English manuscript source as a preprint first, then submit the
-same scientific version to the journal after checking its current policy.
-The arXiv record establishes a public timestamp; it does not replace peer
-review or journal acceptance.
+An arXiv upload is an author decision, not a prerequisite for QTDS submission.
+Before uploading, verify QTDS's then-current preprint policy and any disclosure
+required in the journal submission interface. The arXiv record establishes a
+public timestamp; it does not replace peer review or journal acceptance.
 
 ## Source bundle
 
@@ -42,7 +42,9 @@ supplement.
 
 ## Journal boundary
 
-JMAA's public page lists mathematical-analysis areas including real and
-harmonic analysis and probability, and exposes its current Guide for Authors.
-Verify that Guide at submission time: automated access can be incomplete and
-publisher policies can change.
+QTDS's current [submission guidelines](https://link.springer.com/journal/12346/submission-guidelines)
+require all editable source files, an active corresponding-author email,
+relevant declarations, and a data-availability statement for original research
+articles. The author must re-open the guideline and verify the preprint policy
+and disclosure fields immediately before submission: policies and the portal
+can change.

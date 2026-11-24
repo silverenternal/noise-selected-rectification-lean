@@ -1,0 +1,34 @@
+[
+  {
+    "source": "lean-reference",
+    "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/",
+    "status": 200,
+    "bytes": 1613763,
+    "sha256": "c58937bcec50e9fe482f61fc39a5103c069c0e5c94fba262fe9b98c3c93b4ca5",
+    "artifact": "output/lean_automation/lean-reference.html"
+  },
+  {
+    "source": "lean-copilot",
+    "url": "https://raw.githubusercontent.com/lean-dojo/LeanCopilot/main/README.md",
+    "status": 200,
+    "bytes": 13932,
+    "sha256": "aaef399651315ad6a837c990db4493831295cda13edb56b941e6e67c0234e593",
+    "artifact": "output/lean_automation/lean-copilot.md"
+  },
+  {
+    "source": "reprover",
+    "url": "https://raw.githubusercontent.com/lean-dojo/ReProver/main/README.md",
+    "status": 200,
+    "bytes": 17651,
+    "sha256": "c41cc75dc780443a138382a9ab475bf2edfccb82cbeda3cbe76902bf90e835e3",
+    "artifact": "output/lean_automation/reprover.md"
+  },
+  {
+    "source": "lean-dojo",
+    "url": "https://raw.githubusercontent.com/lean-dojo/LeanDojo/main/README.md",
+    "status": 200,
+    "bytes": 5173,
+    "sha256": "ea303b9f712b2511790986ae7f0f6ba3eba20c455538b9ef8b918572783c77c7",
+    "artifact": "output/lean_automation/lean-dojo.md"
+  }
+]

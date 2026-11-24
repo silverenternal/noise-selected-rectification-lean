@@ -1,0 +1,5 @@
+# Original selected isolated scaled density
+
+`N2PeriodicOriginalSelectedIsolatedScaledDensity20260927.lean` multiplies the explicit physical root-scaled Gaussian kernel by the indicator of the **literal original selected isolated-label union**. Under original canonical `HasCanonicalNearLevelNonescape` and nonempty zero fibre, root-window ownership makes this indicator eventually one for each fixed root and scaled coordinate. The module proves pointwise convergence to the full root Gaussian kernel, nonnegativity, measurability, the existing integrable root majorant, and dominated convergence of the scaled density integral for each root.
+
+This is a rootwise density limit. It does not yet equate its integral with the original selected likelihood charge or exchange the limit with the countable root sum. Those require a physical change-of-variables/reassembly identity and a uniform summable bound. Focused compilation and standard-axiom inspection were reported; aggregate checks are recorded in `05_execution_ledger.md`.

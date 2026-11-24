@@ -1,0 +1,5 @@
+# Original canonical source separation near isolated roots
+
+`N1PeriodicCanonicalRootWindowSourceSeparation20260927.lean` proves without canonical nonescape that every original sheet least-grid source misses the explicit root window. Inside that window, the original canonical source union is therefore exactly the original isolated full-source union. For a point vertically aligned with root `n`, entry into that union must come from `n`'s own selected source: the other root sources have radius at most `1/2` and their centres are at least one unit away.
+
+Consequently original canonical `HasCanonicalNearLevelNonescape` forces a **uniform positive lower bound** on the selected least-grid radii at all isolated roots. This is a necessary condition, not a proof that the chosen radii have such a bound. In particular, neither sheet sources nor neighbouring root sources can repair vanishing root radii. Focused Lean compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.

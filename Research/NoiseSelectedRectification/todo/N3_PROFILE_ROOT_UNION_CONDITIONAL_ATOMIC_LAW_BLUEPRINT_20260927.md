@@ -1,0 +1,11 @@
+# Profile-class root-union conditional atomic law
+
+Target: for a common physical root-box radius `ρ`, condition the actual Gaussian-prior posterior on the literal union `I_ρ = ⋃ i, rootBoxFamily profile ρ i`. For every unit bounded-Lipschitz physical test `f`, prove the conditional expectation tends to `Σ_i isolatedCellCoefficient(profile,i) f(root_i,1) / A_g`, where `A_g = Σ_i isolatedCellCoefficient(profile,i)>0`.
+
+Proof atoms: fixed-cell weighted rescaled DCT using the existing coercive Gaussian majorant; exact weighted physical change of variables; uniform bound by the existing summable `isolatedCellMajorant`; dominated exchange of the countable root sum; exact physical-box integral reassembly; divide by the already proved positive root-union mass limit. This is a conditional law on physical boxes and does not identify canonical selected cells.
+
+Verified 2026-09-27: `N3ProfileRootUnionConditionalAtomicLaw20260927.lean` closes the complete target. `exists_rootUnionConditionalExpectation_unitBL_atomic_limit` derives one common radius from the profile's geometry and proves the real conditional Gaussian-prior expectation limit for every unit bounded-Lipschitz physical test. The proof contains weighted fixed-cell DCT, exact physical COV, the original cellwise Gaussian majorant, countable dominated limit exchange, actual disjoint root-box integral reassembly, and the positive denominator quotient. `rootAtomicWeight_pos` and `rootAtomicWeight_tsum_eq_one` prove the limiting atomic coefficients are a probability mixture. Focused `lake env lean` exits 0; both final `#print axioms` list only `propext`, `Classical.choice`, and `Quot.sound`.
+
+`rootUnionConditionalExpectation_bayes` also proves the conditioning quotient equals the quotient formed directly from the unnormalized whole-plane likelihood density; the Gaussian normalizing constant cancels exactly. This prevents the conditional law from relying on an artificial rescaled model.
+
+Scope boundary: the conditioning set is the literal physical union of root boxes and its Gaussian-prior posterior; this theorem does not assert equality with opaque canonical selected cells. The conditional limit is separate from the unconditional sheet-supported limit, and its nonzero unconditional probability is of order `ε` by the existing rare-rate theorem.

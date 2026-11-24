@@ -1,0 +1,534 @@
+[
+  [
+    "G2 cross-pivot fixed-rank Gram continuity",
+    "Derive continuity of actual normalGram and its reciprocal on every fixed-rank locus without supplied kernels or frames",
+    "P2ConstantRankNormalGramContinuity",
+    "G2_CONSTANT_RANK_NORMAL_GRAM_CONTINUITY",
+    "continuousOn_reciprocal_dataNormalGram_on_rank_locus"
+  ],
+  [
+    "G2 actual owned-slice Gram continuity",
+    "Derive a positive owned tangent ball carrying actual rank constancy and continuous normalGram and reciprocal",
+    "P2OwnedSliceNormalGramContinuity",
+    "G2_OWNED_SLICE_NORMAL_GRAM_CONTINUITY",
+    "exists_owned_inverseSlice_normalGram_continuous_ball"
+  ],
+  [
+    "G2 derived posterior complement decay",
+    "Use the actual minimum-rank evidence floor to prove normalized near-level complement and fixed residual-gap decay",
+    "P2NSRSDerivedPosteriorComplement",
+    "G2_3_DERIVED_POSTERIOR_COMPLEMENT",
+    "tendsto_residualPosteriorMeasure_residual_ge_toReal_zero"
+  ],
+  [
+    "G2 normal-only affine rescaling",
+    "Prove exact product-measure and integral transport while scaling only normal coordinates",
+    "P2NormalOnlyAffineRescaling",
+    "G2_NORMAL_ONLY_RESCALING",
+    "setIntegral_div_noise_pow_eq_indicator"
+  ],
+  [
+    "G2 actual linear-product Haar rescaling",
+    "Derive the actual positive Haar factor and combine ambient coordinate transport with normal scaling",
+    "P2LinearProductRescaling",
+    "G2_LINEAR_PRODUCT_RESCALING",
+    "setIntegral_preimage_div_noise_pow_eq_indicator"
+  ],
+  [
+    "G2 full rectangle analytic DCT",
+    "Integrate all normal coordinates and a compact tangent set with the expanding-domain indicator",
+    "P2FullRectangleRescaledDCT",
+    "G2_FULL_RECTANGLE_INVERSE_DCT",
+    "tendsto_rescaledRectangleIntegral"
+  ],
+  [
+    "G2 actual full rectangle DCT",
+    "Derive the owned C1 rectangle and full normal-times-tangent inverse-integral limit from actual F-side hypotheses",
+    "P2ActualFullRectangleDCT",
+    "G2_FULL_RECTANGLE_INVERSE_DCT",
+    "exists_actualRectangle_fullNormal_tangent_limit"
+  ],
+  [
+    "G2 actual physical rectangle asymptotic",
+    "Prove the actual physical likelihood mass divided by epsilon^normalRank tends to the live inverse-integral coefficient times its exact coordinate Haar factor",
+    "P2ActualPhysicalRectangleLimit",
+    "G2_ACTUAL_PHYSICAL_RECTANGLE_LIMIT",
+    "exists_actualPhysicalRectangle_mass_limit"
+  ],
+  [
+    "G2 shared rectangle continuous-test DCT",
+    "Derive one owned inverse rectangle supporting full normal and compact tangent limits for every continuous moving test weight",
+    "P2ActualWeightedRectangleDCT",
+    "G2_ACTUAL_WEIGHTED_RECTANGLE_DCT",
+    "exists_actualRectangle_fullNormal_tangent_weighted_limit"
+  ],
+  [
+    "G2 shared physical rectangle test asymptotic",
+    "Prove actual physical test likelihood limits on one F-derived rectangle selected before every continuous test",
+    "P2ActualWeightedPhysicalRectangle",
+    "G2_ACTUAL_WEIGHTED_PHYSICAL_RECTANGLE",
+    "exists_actualPhysicalRectangle_weighted_mass_limit"
+  ],
+  [
+    "G2 exact normal Gaussian mass",
+    "Compute the whole-space Gaussian integral of an injective rectangular map and actual linearNormalLikelihood as the standard Gaussian constant divided by actual normalGram",
+    "P2LinearNormalGaussianMass",
+    "G2_LINEAR_NORMAL_GAUSSIAN_MASS",
+    "integral_linearNormalLikelihood"
+  ],
+  [
+    "G2 positive integrable actual rectangle coefficient",
+    "Derive a positive raw mass lower order and prove strict positivity and genuine integrability of the same rectangle limiting coefficient",
+    "P2ActualRectangleLimitPositive",
+    "G2_ACTUAL_RECTANGLE_LIMIT_POSITIVE",
+    "actualRectangleLimit_pos_of_tendsto"
+  ],
+  [
+    "G2 positive physical rectangle asymptotic",
+    "Prove actual physical likelihood mass divided by its normal rank power has a strictly positive derived coefficient",
+    "P2ActualPhysicalRectanglePositiveLimit",
+    "G2_ACTUAL_RECTANGLE_LIMIT_POSITIVE",
+    "exists_actualPhysicalRectangle_positive_mass_limit"
+  ],
+  [
+    "G2 local rectangle normalized test law",
+    "Derive the actual likelihood ratio limit for every continuous test on one shared physical rectangle with positive scalar coefficient",
+    "P2LocalRectangleNormalizedTest",
+    "G2_LOCAL_RECTANGLE_NORMALIZED_TEST",
+    "exists_actualRectangle_normalized_test_limit"
+  ],
+  [
+    "G2 actual inverse-normal derivative Gram",
+    "Derive actual inverse normal block equality and its live forward-over-residual Gram ratio on an owned zero-slice ball",
+    "P2ActualResidualNormalGram",
+    "G2_ACTUAL_RESIDUAL_NORMAL_GRAM",
+    "exists_owned_zeroSlice_actualNormalMap_gram"
+  ],
+  [
+    "G2 exact actual product Haar factor",
+    "Compute the actual coordinate Haar factor and cancel it against the ambientized inverse Jacobian, including an F-derived owned ball endpoint",
+    "P2LinearProductHaarNormDet",
+    "G2_LINEAR_PRODUCT_HAAR_NORMDET",
+    "exists_owned_ball_actualInverse_haarFactor_mul_abs_det_eq_normalGram"
+  ],
+  [
+    "G2 actual inverse-normal Gaussian integration",
+    "Derive the complete actual inverse-normal Gaussian integral and integrability on an F-derived closed tangent ball",
+    "P2ActualNormalGaussianMass",
+    "G2_ACTUAL_NORMAL_GAUSSIAN_MASS",
+    "exists_owned_tangentBall_actualNormalGaussian_mass"
+  ],
+  [
+    "G2 actual inverse tangent density",
+    "Identify the actual ambient tangent metric Jacobian and derive Haar times live multiplier equals tangent-over-residual Jacobian times prior",
+    "P2ActualInverseTangentJacobian",
+    "G2_ACTUAL_INVERSE_TANGENT_JACOBIAN",
+    "haarFactor_mul_actualRawMultiplier_eq_tangent_density"
+  ],
+  [
+    "G2 actual normal tangent coefficient cancellation",
+    "Derive on a common owned closed tangent ball the exact cancellation of actual normal Gaussian mass with Haar and live inverse density",
+    "P2ActualNormalTangentCancellation",
+    "G2_ACTUAL_NORMAL_TANGENT_CANCELLATION",
+    "exists_owned_closedTangentBall_actual_cancellation"
+  ],
+  [
+    "G2 actual zero slice Hausdorff area",
+    "Identify the actual zero-slice derivative and prove its Hausdorff area formula for every measurable subcell of one derived closed tangent ball",
+    "P2ActualTangentSliceArea",
+    "G2_ACTUAL_TANGENT_SLICE_AREA",
+    "exists_owned_actualZeroSlice_area_formula"
+  ],
+  [
+    "G2 rectangle coefficient Fubini",
+    "Use the proved signed limit integrability to integrate the full normal variable first without changing the tangent indicator",
+    "P2RectangleCoefficientFubini",
+    "G2_RECTANGLE_COEFFICIENT_FUBINI",
+    "integral_tangent_indicator_eq_iterated"
+  ],
+  [
+    "G2 complete actual tangent coefficient",
+    "On one derived capped rectangle identify the full Haar-adjusted continuous-test coefficient with the live tangent-over-forward-Gram integral and its DCT limit",
+    "P2ActualRectangleTangentCoefficient",
+    "G2_ACTUAL_RECTANGLE_TANGENT_COEFFICIENT",
+    "exists_actualRectangle_tangent_coefficient"
+  ],
+  [
+    "G2 actual weighted slice area",
+    "Derive the actual Jacobian-density pushforward and nonnegative measurable weighted Hausdorff area identity on every subcell of a derived tangent ball",
+    "P2ActualWeightedSliceArea",
+    "G2_ACTUAL_WEIGHTED_SLICE_AREA",
+    "exists_owned_actualZeroSlice_weighted_area"
+  ],
+  [
+    "G2 quantitative actual residual contraction",
+    "Derive a shrinking epsilon sqrt(log(1/epsilon)) residual threshold and polynomial actual posterior tail rate from the attained minimum-rank evidence floor",
+    "P2NSRSResidualContractionRate",
+    "G2_NSRS_RESIDUAL_CONTRACTION_RATE",
+    "exists_minimumRank_actualPosterior_contraction_rate"
+  ],
+  [
+    "G2 actual Bochner weighted slice area",
+    "Transfer actual tangent-volume integrals for measurable real weights to the literal Hausdorff slice integral",
+    "P2ActualBochnerSliceArea",
+    "G2_ACTUAL_BOCHNER_SLICE_AREA",
+    "exists_actualTangentCoefficient_eq_hausdorff_integral"
+  ],
+  [
+    "G2 physical intrinsic Hausdorff rectangle limit",
+    "Derive one actual physical rectangle whose scaled continuous-test likelihood limits have the literal prior-density over normal-Gram Hausdorff coefficient",
+    "P2ActualPhysicalIntrinsicLimit",
+    "G2_ACTUAL_PHYSICAL_INTRINSIC_LIMIT",
+    "exists_actualPhysicalRectangle_intrinsic_test_limit"
+  ],
+  [
+    "R2 generic sublevel-evidence power law",
+    "Relate local sublevel-mass power bounds and Gaussian evidence without assuming a chart budget",
+    "P2SublevelEvidencePowerLaw",
+    "G2_SUBLEVEL_EVIDENCE_POWER_LAW",
+    "evidence_le_power_add_exponential"
+  ],
+  [
+    "R2 actual noise-scale Gaussian tail under sublevel control",
+    "Combine a genuine residual sublevel power bound and derived evidence floor into a uniform Gaussian tail for residual divided by noise",
+    "P2NSRSSublevelGaussianTail",
+    "G2_NSRS_SUBLEVEL_GAUSSIAN_TAIL",
+    "exists_actualPosterior_noise_scale_gaussian_tail"
+  ],
+  [
+    "R1 fixed-prior spike sequence atoms",
+    "Build a fixed probability prior and separated residual/noise sequence exposing what a polynomial evidence floor alone cannot control",
+    "R1FixedPriorSpikeSequences",
+    "R1_FIXED_PRIOR_RESIDUAL_SPIKES",
+    "tendsto_competingMassUpper_div_selectedMass_zero"
+  ],
+  [
+    "R4 fixed-Gaussian high-order contact scaling",
+    "Prove the exact epsilon^(1/k) whole-space evidence asymptotic for a monomial residual under a fixed standard Gaussian prior",
+    "P2HighOrderContactScaling",
+    "G2_HIGH_ORDER_CONTACT_GAUSSIAN",
+    "tendsto_gaussianPriorMonomialMass"
+  ],
+  [
+    "R5 clean Gaussian nonproper boundary",
+    "Package a smooth regular-zero Gaussian-prior model whose branch budget is nonsummable and whose actual posterior sequence is not tight",
+    "R5CleanGaussianNonproperBoundary",
+    "R5_CLEAN_GAUSSIAN_NONPROPER_BOUNDARY",
+    "exists_clean_gaussian_nonproper_boundary"
+  ],
+  [
+    "R1 fixed-prior posterior sharpness bridge",
+    "Turn the fixed-prior selected atom into a true posterior-concentration conclusion conditional on one explicit raw-evidence remainder bound",
+    "R1FixedPriorPosteriorSharpness",
+    "R1_FIXED_PRIOR_POSTERIOR_SHARPNESS",
+    "tendsto_selectedPosteriorMass_one_of_rawEvidence_upper"
+  ],
+  [
+    "R4 two-contact polynomial localization",
+    "Give disjoint-neighborhood Gaussian kernel sandwiches for quadratic and quartic contacts of x^2*(x-1)^4 before global selection assembly",
+    "P2TwoContactLocalization",
+    "R4_TWO_CONTACT_LOCALIZATION",
+    "two_contact_localization_at_one"
+  ],
+  [
+    "R1 fixed-prior raw-evidence decomposition",
+    "Split the actual fixed prior evidence into its continuous baseline and an absolutely summable Dirac-evidence series before numerical sharpness estimates",
+    "R1FixedPriorRemainderDecomposition",
+    "R1_FIXED_PRIOR_REMAINDER_DECOMPOSITION",
+    "rawEvidence_eq_baseline_add_atom_tsum"
+  ],
+  [
+    "G2 local physical-to-slice charge prelude",
+    "Derive an eventual scaled actual physical rectangle mass bound by its literal positive Hausdorff slice charge at each clean stratum point",
+    "P2ActualPhysicalChargePrelude",
+    "G2_ACTUAL_PHYSICAL_CHARGE_PRELUDE",
+    "exists_actualPhysicalRectangle_eventually_mass_le_sliceCharge"
+  ],
+  [
+    "G2 periodic physical-tail/intrinsic-budget boundary",
+    "Record the simultaneous physical isolated-tube tail and live intrinsic budget for the periodic witness while isolating their missing coefficient comparison",
+    "P2NSRSPeriodicPhysicalChargeBoundary",
+    "G2_PERIODIC_PHYSICAL_CHARGE_BOUNDARY",
+    "periodic_isolatedPhysicalTail_and_intrinsicBudget"
+  ],
+  [
+    "G2 canonical Borel subcell square COV",
+    "Restrict the actual nonlinear square change-of-variables formula to an arbitrary Borel subcell of a canonical owned COV source.",
+    "P2NSRSCanonicalBorelSubcellCOV",
+    "G2_RELATIVE_BOREL_SUBCELL_SQUARE_COV",
+    "integralOn_canonicalOwnedCOVCellChart_image_eq_integralOn_actualDerivative_of_subset"
+  ],
+  [
+    "G2 periodic isolated affine local-inverse germ transport",
+    "Instantiate strict local-inverse uniqueness under the checked affine source and rank-selected coordinate conjugacies.",
+    "P2NSRSPeriodicIsolatedLocalInverseTransport",
+    "G2_PERIODIC_LOCAL_INVERSE_GERM_TRANSPORT",
+    "periodicIsolated_euclideanLocalInverse_affine_germ_transport"
+  ],
+  [
+    "R2 measurable moving product slab in common inverse cell",
+    "Place the normal-epsilon by fixed-tangent slab in one COV cell and retain Borel physical-image data.",
+    "R2MovingProductSlabCell",
+    "R2_MOVING_PRODUCT_SLAB_CELL",
+    "exists_measurable_movingProductSlab_in_commonInverseCell"
+  ],
+  [
+    "G2 canonical finite-head slice charge",
+    "Identify finite allocated zero-slice charge exactly and sum genuine per-cell bounds without a multiplicity loss.",
+    "P2NSRSCanonicalFiniteHeadCharge",
+    "G2_SAME_CELL_CANONICAL_COAREA",
+    "sum_contribution_le_constant_mul_intrinsicMeasure_allocatedStratumHead"
+  ],
+  [
+    "R2 moving normal slab product-volume lower bound",
+    "Prove the finite-dimensional normal-epsilon by fixed-tangent product slab has a positive Gaussian integral lower bound of the expected normal power.",
+    "R2MovingNormalSlabProductVolume",
+    "R2_MOVING_NORMAL_SLAB_PRODUCT_VOLUME",
+    "exists_movingNormalSlab_gaussianIntegral_ge_noise_pow"
+  ],
+  [
+    "G2 periodic frozen projected-residual coordinate conjugacy",
+    "Prove the range and zero-kernel factors of the root-dependent frozen rank-selected coordinate conjugacy before WithLp packaging.",
+    "P2NSRSPeriodicIsolatedFrozenResidualConjugacy",
+    "G2_PERIODIC_FROZEN_RESIDUAL_CONJUGACY",
+    "periodicIsolatedPlaneOutputSignRangeEquiv_derivativeRangeResidual"
+  ],
+  [
+    "R2 common moving-normal-slab COV radius",
+    "Intersect F-derived local COV, density-floor, and residual-likelihood radii before the moving-slab product-volume assembly.",
+    "R2MovingNormalSlabCOV",
+    "R2_MOVING_NORMAL_SLAB_COV",
+    "exists_commonRadius_inverseCOV_densityFloor_likelihoodLower"
+  ],
+  [
+    "G2 canonical slice-charge tail transfer",
+    "Derive a uniform finite-head tail from the one intrinsic budget conditional on same-cell canonical slice-charge domination.",
+    "P2NSRSCanonicalSliceTailTransfer",
+    "G2_2_CANONICAL_SLICE_TAIL_TRANSFER",
+    "uniformTail_of_local_canonicalSliceCharge_bound"
+  ],
+  [
+    "R2 moving local slab prior-mass bridge",
+    "Transfer a literal moving-slab likelihood lower bound through likelihood <= 1 to actual prior mass and then residual sublevel mass.",
+    "R2LocalSlabPriorMass",
+    "R2_LOCAL_SLAB_PRIOR_MASS",
+    "sublevel_lower_of_local_slab_likelihood_lower"
+  ],
+  [
+    "G2 periodic isolated Plane affine conjugacy",
+    "Transport periodic isolated source/output conjugacy to the Euclidean Plane ambient and package the linear output reflection equivalence.",
+    "P2NSRSPeriodicIsolatedPlaneAffineConjugacy",
+    "G2_PERIODIC_PLANE_AFFINE_CONJUGACY",
+    "periodicPlaneForward_sourceOutput_conjugacy"
+  ],
+  [
+    "G2 capped actual physical intrinsic rectangle limit",
+    "Refine the local physical intrinsic rectangle to obey an arbitrary positive cap while retaining the same radius in charge and all test limits.",
+    "P2ActualPhysicalIntrinsicLimit",
+    "G2_CAPPED_ACTUAL_PHYSICAL_INTRINSIC_LIMIT",
+    "exists_actualPhysicalRectangle_positive_intrinsic_test_limit_le"
+  ],
+  [
+    "R2 local inverse rectangle residual sublevel",
+    "Derive the literal residual-sublevel inclusion of a clean F-derived inverse normal slab while retaining the separate local-mass obligation.",
+    "R2LocalRectangleSublevel",
+    "R2_LOCAL_RECTANGLE_SUBLEVEL",
+    "exists_inverseNormalSlab_subset_residualSublevel"
+  ],
+  [
+    "R4 two-contact Gaussian higher-order selection",
+    "Assemble the literal quadratic/quartic/exterior evidence bounds into quartic-cutoff normalized selection for x^2*(x-1)^4.",
+    "P2TwoContactGaussianSelection",
+    "R4_TWO_CONTACT_GAUSSIAN_SELECTION",
+    "tendsto_quarticCutoffEvidence_div_totalEvidence_one"
+  ],
+  [
+    "G2 rank-selected local-inverse affine-conjugacy interface",
+    "Transport strict local inverses under supplied source/coordinate conjugacies while leaving dependent range/kernel construction explicit.",
+    "P2RankSelectedLocalInverseAffineConjugacy",
+    "G2_RANK_SELECTED_LOCAL_INVERSE_AFFINE_CONJUGACY",
+    "rankSelectedLocalInverse_congr_of_affineConjugacy"
+  ],
+  [
+    "R4 literal three-region Gaussian evidence decomposition",
+    "Prove the exact total-evidence partition into the two contact cutoffs and their literal exterior.",
+    "P2TwoContactThreeRegionDecomposition",
+    "R4_LITERAL_THREE_REGION_DECOMPOSITION",
+    "totalEvidence_eq_quadratic_add_quartic_add_exterior"
+  ],
+  [
+    "R4 Gaussian-weighted quadratic cutoff upper bound",
+    "Transfer the unweighted quadratic cutoff estimate through the standard-Gaussian density envelope.",
+    "P2TwoContactGaussianQuadraticUpper",
+    "R4_TWO_CONTACT_GAUSSIAN_QUADRATIC_UPPER",
+    "gaussian_prior_zero_contact_cutoff_evidence_le"
+  ],
+  [
+    "R1 fixed-prior remainder absorption and posterior sharpness",
+    "Absorb the actual baseline, early prefix, and later tail into the selected-atom remainder bound and derive selected posterior concentration.",
+    "R1FixedPriorRemainderAbsorption",
+    "R1_FIXED_PRIOR_REMAINDER_ABSORPTION",
+    "tendsto_selectedPosteriorMass_actual_one"
+  ],
+  [
+    "R4 exterior-to-quartic Gaussian evidence ratio",
+    "Show the literal Gaussian exterior evidence is negligible relative to the actual quartic cutoff evidence.",
+    "P2TwoContactExteriorRatio",
+    "R4_TWO_CONTACT_EXTERIOR_RATIO",
+    "tendsto_exteriorEvidence_div_quarticCutoffEvidence_zero"
+  ],
+  [
+    "G3 fixed-noise bounded observable continuity",
+    "Prove continuity of actual normalized posterior expectations for bounded measurable observables at a fixed noise scale.",
+    "P3FixedNoiseBoundedObservableContinuity",
+    "G3_FIXED_NOISE_BOUNDED_OBSERVABLE_CONTINUITY",
+    "continuous_integral_energyProbabilityLaw"
+  ],
+  [
+    "R1 fixed-prior earlier atomic prefix",
+    "Bound each actual earlier atom and its finite prefix at the selected noise before absorbing the residual polynomial factor.",
+    "R1FixedPriorEarlierAtoms",
+    "R1_FIXED_PRIOR_EARLIER_ATOMS",
+    "earlier_atomEvidence_prefix_le"
+  ],
+  [
+    "G2 periodic isolated germ transport",
+    "Prove explicit source/output conjugacy and residual-energy invariance between periodic isolated roots before dependent local-inverse transport.",
+    "P2NSRSPeriodicIsolatedGermTransport",
+    "G2_PERIODIC_LOCAL_INVERSE_TRANSPORT",
+    "periodicMixedEnergy_sourceTranslation"
+  ],
+  [
+    "R4 Gaussian-weighted quartic cutoff lower bound",
+    "Transfer the fixed cutoff likelihood lower bound through the positive standard-Gaussian density floor to obtain an actual evidence lower bound.",
+    "P2TwoContactGaussianCutoffLower",
+    "R4_TWO_CONTACT_GAUSSIAN_CUTOFF_LOWER",
+    "gaussian_one_contact_cutoff_mass_lower"
+  ],
+  [
+    "R2 sublevel lower-power evidence transfer",
+    "Transfer a local sublevel-mass lower power law to actual Gaussian evidence and combine it with the existing upper shell estimate.",
+    "R2SublevelEvidenceLowerPower",
+    "R2_SUBLEVEL_EVIDENCE_LOWER_POWER",
+    "evidence_sandwich_of_sublevel_power_laws"
+  ],
+  [
+    "R4 three-region selection ratio interface",
+    "Derive reusable quadratic/quartic/exterior ratio and normalized-deficit estimates for later weighted evidence assembly.",
+    "P2ThreeRegionSelection",
+    "R4_THREE_REGION_RATIO_INTERFACE",
+    "normalized_quartic_deficit_le"
+  ],
+  [
+    "R1 fixed-prior later atomic tail",
+    "Reindex the actual atomic evidence strictly after the selected atom and bound it by a summable exponential envelope.",
+    "R1FixedPriorLaterTail",
+    "R1_FIXED_PRIOR_LATER_TAIL",
+    "laterAtomTail_le_exp_envelope_tsum"
+  ],
+  [
+    "G2 periodic isolated root conjugacy",
+    "Prove the exact periodic root translation/output-reflection conjugacy before transporting F-local inverse germs.",
+    "P2NSRSPeriodicIsolatedConjugacy",
+    "G2_PERIODIC_ISOLATED_CONJUGACY",
+    "periodicMixedForward_isolated_conjugacy"
+  ],
+  [
+    "G2 periodic isolated rank-selected algebra",
+    "At each periodic isolated root, prove the F-derived projected residual has full derivative range and zero rank-selected tangent kernel.",
+    "P2NSRSPeriodicIsolatedRankSelectedAlgebra",
+    "G2_PERIODIC_ISOLATED_RANK_SELECTED_ALGEBRA",
+    "periodicIsolated_fderiv_derivativeRangeResidual_ker_eq_bot"
+  ],
+  [
+    "G2 periodic isolated F-local refinement",
+    "Derive a pointwise F-local inverse closed ball inside every literal periodic isolated physical tube before seeking uniform charge control",
+    "P2NSRSPeriodicIsolatedLocalRefinement",
+    "G2_PERIODIC_ISOLATED_LOCAL_REFINEMENT",
+    "exists_isolatedLocalInverse_closedBall_subset_explicitTube"
+  ],
+  [
+    "R2 moving product-slab actual Gaussian COV",
+    "Apply the certified local inverse COV identity to every Borel moving normal-epsilon times fixed-tangent slab and identify its WithLp preimage with the ordinary product coordinate slab.",
+    "R2MovingProductSlabGaussianCOV",
+    "R2_MOVING_PRODUCT_SLAB_GAUSSIAN_COV",
+    "exists_movingProductSlab_actualGaussianCOV"
+  ],
+  [
+    "G2 periodic uniform-radius transport boundary",
+    "Prove physical tube translation equivariance and conditionally assemble a common physical containment from a common coordinate-ball transport premise; record that the unconditional quantifier upgrade remains blocked.",
+    "P2NSRSPeriodicIsolatedUniformRadiusBoundary",
+    "G2_PERIODIC_UNIFORM_LOCAL_INVERSE_RADIUS",
+    "uniform_closedBall_containment_of_uniform_coordinate_transport"
+  ],
+  [
+    "G2 canonical normal/tangent Borel sections",
+    "Put an arbitrary Borel canonical subcell in normal/tangent coordinates, prove Borel tangent sections, and identify the base-normal section with the literal target fibre before any relative Fubini/coarea step.",
+    "P2NSRSCanonicalNormalTangentSections",
+    "G2_CANONICAL_NORMAL_TANGENT_SECTIONS",
+    "mem_base_canonicalOwnedTangentSection_iff"
+  ],
+  [
+    "R2 moving product-slab actual Gaussian lower bound",
+    "Combine the literal moving-slab COV identity, exact coordinate preimage, live density/Jacobian and likelihood floors, and product volume to obtain a local actual rank-power evidence lower bound.",
+    "R2MovingProductSlabLowerBound",
+    "R2_MOVING_PRODUCT_SLAB_LOWER_BOUND",
+    "exists_movingProductSlab_actualGaussian_ge_noise_pow"
+  ],
+  [
+    "G2 periodic isolated coordinate isometry",
+    "Prove the actual dependent WithLp coordinate transport preserves norm exactly, closing the uniform-norm part of periodic radius transport while leaving the germ quantifier issue explicit.",
+    "P2NSRSPeriodicIsolatedCoordinateIsometry",
+    "G2_PERIODIC_Q_ISOMETRY",
+    "periodicIsolatedRankSelectedWithLpEquiv_norm"
+  ],
+  [
+    "G2 canonical product-subcell Fubini atom",
+    "Establish normal-to-tangent Fubini for an arbitrary Borel product subcell with an explicit integrability premise, and discharge the domain/section measurability prerequisites for canonical owned subcells.",
+    "P2NSRSCanonicalSubcellFubini",
+    "G2_CANONICAL_SUBCELL_FUBINI_ATOM",
+    "integralOn_productSubcell_eq_iterated_sections"
+  ],
+  [
+    "R2 moving product-slab joint radius",
+    "Intersect the local inverse COV, live density/Jacobian floor, likelihood lower profile, and literal residual upper bound into one F-derived coordinate radius before deriving a same-slab sublevel mass bound.",
+    "R2MovingProductSlabJointRadius",
+    "R2_MOVING_PRODUCT_SLAB_JOINT_RADIUS",
+    "exists_commonRadius_inverseCOV_densityFloor_likelihoodLower_residualUpper"
+  ],
+  [
+    "R2 moving product-slab joint sublevel lower bound",
+    "Use one joint COV/residual radius for the same nonlinear moving slab to derive both actual Gaussian evidence and literal residual-sublevel containment, then transfer through likelihood at most one to a local prior sublevel rank-power lower bound.",
+    "R2MovingProductSlabJointSublevel",
+    "R2_JOINT_WITNESS_SLAB_SUBLEVEL",
+    "exists_joint_sublevelMass_ge_noise_pow"
+  ],
+  [
+    "R4 coalescing-contact exact scaling algebra",
+    "Kernel-check the critical-scale power identity and the two separated-coalescing local-width algebraic identities used by the scalar R4 proof, without asserting any integral asymptotic.",
+    "R4CoalescingContactLeanAtoms",
+    "R4_COALESCING_CONTACT_LEAN_ATOMS",
+    "criticalScale_pow_eq"
+  ],
+  [
+    "R2 clean-stratum local sublevel power theorem",
+    "Package the same-witness moving-slab construction as a directly usable actual ambient-prior residual-sublevel rank-power lower bound at each fixed clean stratum point.",
+    "R2CleanStratumLocalSublevelPower",
+    "R2_CLEAN_STRATUM_LOCAL_SUBLEVEL_POWER",
+    "exists_local_residual_sublevelMass_ge_normalRank_power"
+  ],
+  [
+    "R2 exact logarithmic-tail scaling algebra",
+    "Kernel-check the exact alpha-regime, cutoff-equation, and exponent identities used by the R7 exact Gaussian logarithmic-tail analysis, without asserting integrals, cutoff roots, asymptotics, or probability-law limits.",
+    "R2BetaLogTailLeanAtoms",
+    "R2_BETA_PHASE_LEAN_ATOMS",
+    "nonintegrable_iff_kappa_positive"
+  ],
+  [
+    "G4 dissipation/stationarity algebra",
+    "Derive scalar dissipation monotonicity and the stationary zero-dissipation implication after an analytic energy identity has been separately established.",
+    "G4DissipationStationarityAlgebra",
+    "G4_DISSIPATION_STATIONARITY_ALGEBRA",
+    "stationary_dissipation_certificate"
+  ]
+]

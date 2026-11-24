@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Escape Classifications for a Noncompact Gaussian Small-Noise Family}
+\author{Working draft}
+\date{September 2026}
+\hypersetup{hidelinks,pdftitle={Escape Classifications for a Noncompact Gaussian Small-Noise Family}}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study an explicit Gaussian small-noise family with a regular noncompact
+zero fibre whose transverse scale decays only at infinity.  The evidence and
+the normalized marginal exhibit a three-regime classification according to a
+logarithmic tail exponent. In the integrable regime, the position and its
+adaptively rescaled normal coordinate have a joint total-variation limit. At
+the boundary, the evidence has an
+\(\varepsilon\log\log(1/\varepsilon)\) scale and the escaping marginal is
+uniform in a logarithmic coordinate. A bounded positive Borel perturbation
+of the normal coefficient preserves the supercritical microscopic law with
+the exact reweighted tangential limit; with positive one-sided tail limits, it
+also determines the critical escaped-coordinate law, its sign bias, and the
+corresponding evidence constant. The proof is complete for the stated
+family and its displayed coefficient refinements. The closest recovered
+compact-support logarithmic-Laplace theorems
+do not directly instantiate it.  The theorem-level priority comparison is
+still incomplete, so this draft makes no firstness or submission claim.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Laplace asymptotics; noncompact minimum;
+Gaussian small noise; escape of mass; total variation.
+
+\section{Problem and scope}
+
+Let \(X,Y\) be independent standard normal variables.  For fixed
+\(\alpha\in\R\), we weight their joint law by
+\[
+ \exp\!\left[-\frac{1}{2\varepsilon^2}
+ \left(e^{-X^2/2}(1+X^2)^\alpha Y\right)^2\right].
+\]
+The zero fibre is the regular line \(y=0\), but its normal derivative tends
+to zero as \(\lvert x\rvert\) tends to infinity. This draft proves the
+resulting exact two-dimensional Gaussian classification and the separate
+fixed-finite-codimension exact sign-marginal and cumulative-coordinate joint
+total-variation calculation in Section~\ref{sec:fixed-codimension}; its former
+codimension-two family is the \(d=2\) member. It does not state a theorem for
+general noncompact fibres, dimensions varying with the noise, general
+logarithmic tails, or NSR-S posteriors.
+
+\input{log_tail_section.tex}
+\input{log_tail_supercritical_microscopic_extension.tex}
+\input{log_tail_bounded_coefficient_stability_extension.tex}
+\input{log_tail_critical_asymmetric_tails_extension.tex}
+\input{log_tail_logpower_critical_phase_extension.tex}
+\input{log_tail_logpower_asymmetric_coefficient_extension.tex}
+\input{log_tail_coefficient_oscillation_boundary_extension.tex}
+\input{log_tail_two_sided_sign_ratio_criterion_extension.tex}
+\input{log_tail_codimension_two_escape_extension.tex}
+\input{log_tail_anisotropic_fixed_codimension_extension.tex}
+\input{log_tail_fixed_codimension_polynomial_phase_extension.tex}
+\input{log_tail_fixed_matrix_polynomial_phase_extension.tex}
+\input{log_tail_branch_fixed_matrix_polynomial_phase_extension.tex}
+\input{log_tail_appendix.tex}
+
+\section{Primary-source comparison status}
+
+The recovered Maslov--Fedoryuk and Chebotarev theorems
+\cite{MaslovFedoryuk1981,Chebotarev1983} impose compact support and give
+unnormalized logarithmic integral asymptotics. Their displayed
+statements therefore do not directly include the escaping mass, the exact
+boundary normalization, or the total-variation conclusions above.  The
+evidence is recorded with primary page locators and hashes in
+\path{R7_LOG_TAIL_PRIMARY_TEXT_RECOVERY_20260914.md}.
+
+This does not establish priority. The recovered Watanabe 2001 journal
+Theorems~1--2 have a different iid expected-free-energy setting and do not
+state this deterministic Gaussian evidence or its escaping total-variation
+law; the second theorem also assumes a compactly supported smooth prior.
+
+Two further recovered comparisons fix the present boundary more sharply.
+Ievlev's finite stratified-minimum assembly theorem assumes a compact
+minimum set, a finite supplied normal-cell atlas, and pre-existing local
+piece expansions; its bounded-collar critical logarithm is an unnormalised
+scalar conclusion, not an escaping law \cite{Ievlev2026}.  The normalized
+Laplace theorem of Schillings--Sprungk--Wacker assumes one unique minimizer
+and a positive-definite limiting Hessian \cite{SchillingsSprungkWacker2020}.
+Those displayed hypotheses do not instantiate the noncompact zero line and
+normal coercivity loss at infinity studied here. These are checked
+hypothesis/conclusion comparisons, not an exhaustive literature result.
+Further direct noncompact comparators remain unresolved before any assertion
+of originality or firstness.
+
+Drasin's scalar Tauberian theorems record the classical
+logarithmic-coordinate slow-variation mechanism used in related asymptotic
+analysis \cite{Drasin1968}.  Their displayed convolution hypotheses and
+conclusions contain no noncompact minimum set, Gaussian normal fibre,
+asymmetric normal coefficient, normalized escape law, or total-variation
+statement.  This is therefore contextual primary-source evidence only, and
+does not support a claim to originate the slow-variation mechanism; the
+page-level comparison is recorded in
+\path{R7_LOGPOWER_ASYMMETRIC_PRIMARY_COMPARATOR_20260914.md}.
+
+Hult and Lindskog give a closer normalized-tail-measure comparison
+\cite{HultLindskog2006}.  Their Theorem~3.1 is an equivalence for regular
+variation of one fixed measure and normalizes its scaled tail measure by a
+fixed tail-event mass; boundary-null sectors then determine limiting sector
+weights.  It does not state a noise-indexed Gaussian posterior, two arbitrary
+Borel coefficient branches, or the sign-convergence if-and-only-if proved
+here.  This is a bounded theorem-page comparison, not a priority statement;
+see \path{R7_TWO_SIDED_SIGN_RATIO_PRIMARY_COMPARISON_20260915.md}.
+
+Bolthausen's normalized tilted-law theorem for degenerate manifolds of
+maxima gives a relevant compact comparison \cite{Bolthausen1987}.  Its
+Section~6 assumes a compact maximizing set and proves ordinary weak
+convergence to a law supported on that set.  The checked theorem does not
+state an unbounded zero fibre, loss of normal coercivity only at infinity,
+an escape coordinate, or a total-variation law.  This limits the comparison
+to its displayed compact/tight scope and does not establish priority; the
+page-level record is
+\path{R7_BOLTHAUSEN_1987_COMPACT_MANIFOLD_NORMALIZED_COMPARATOR_20260914.md}.
+
+Bilodeau, Tang, and Stringer give a complementary unbounded-domain evidence
+comparison \cite{BilodeauTangStringer2023}.  Their Gamma random-effects
+example integrates a latent variable over \((0,\infty)\), but the checked
+theorems impose one fixed finite nondegenerate mode and an order-\(n\) gap
+outside a fixed neighborhood.  Those assumptions rule out R7's noncompact
+flat zero fibre and escaping leading mass; their conclusions concern scalar
+Laplace relative error rather than an escape-coordinate TV law.  This is a
+bounded primary comparison, not a priority statement; see
+\path{R7_BILODEAU_TANG_STRINGER_2023_UNBOUNDED_LATENT_COMPARATOR_20260914.md}.
+
+Bras gives normalized Gibbs scaling laws at strictly degenerate fixed
+minima \cite{Bras2022}.  The checked single-well and finite-well theorems
+assume either a positive energy gap outside every fixed ball or coercivity,
+together with one or finitely many minimizers.  The present rate vanishes on
+an unbounded line, so those hypotheses fail; their conclusions are weak
+fixed-well scaling limits rather than an escape-coordinate total-variation
+law.  This is a bounded theorem-page comparison, not a priority statement;
+see \path{R7_BRAS_2022_DEGENERATE_GIBBS_PRIMARY_COMPARATOR_20260915.md}.
+
+Hwang's normalized Laplace theorems give another direct probability-law
+comparison \cite{Hwang1980}. The finite-minimum theorem assumes finitely many
+nondegenerate minima, and the manifold theorem assumes finitely many compact
+smooth minimum components and obtains an ordinary weak limit on their
+highest-dimensional components. The compactness argument supplies a uniform
+positive normal quadratic bound. These hypotheses exclude the noncompact
+zero line and coercivity loss at infinity in the present family, and the
+conclusions contain neither an escape coordinate nor total variation. This
+is a bounded theorem-page comparison, not an exhaustive priority result; see
+\path{R7_HWANG_1980_PRIMARY_THEOREM_COMPARISON_20260914.md}.
+
+Piterbarg and Fatalov's Hilbert/Banach-space Laplace survey provides a
+further Gaussian comparison \cite{PiterbargFatalov1995}. Its stated
+manifold theorem assumes a compact smooth minimum manifold with strictly
+positive normal second variation, while its boundary theorem assumes only
+finitely many minimizing boundary points. Both conclusions are scalar
+asymptotic expansions. Thus neither displayed theorem instantiates the
+noncompact zero fibre, coercivity loss at infinity, or normalized
+escape-coordinate total-variation law considered here. This is a bounded
+theorem-page comparison, not an exhaustive priority result; the repository
+records its source and page locators.
+
+Richter's Gaussian escape-to-infinity results concern scalar probabilities
+of prescribed moving Borel sets whose distance from the origin diverges
+\cite{Richter1985}.  The checked statements do not contain a fixed
+noncompact likelihood zero fibre, a transverse coefficient that degenerates
+along it, a tail-exponent phase transition, or a normalized
+escape-coordinate total-variation conclusion.  This is another bounded
+theorem-page comparison and leaves priority unresolved; its exact locators
+are recorded in \path{R7_RICHTER_1985_ESCAPE_TO_INFINITY_GAUSSIAN_PRIMARY_COMPARATOR_20260914.md}.
+
+Fatalov's Gaussian large-deviation theorem assumes that its minimizer set is
+a compact one-dimensional twice-differentiable manifold and gives a scalar
+tail-probability asymptotic \cite{Fatalov2017}.  The checked theorem does not
+admit the noncompact zero line or state a normalized escape-coordinate law or
+total-variation convergence.  This bounded theorem-page comparison leaves
+priority unresolved; the independently audited source record is
+\path{R7_FATALOV_2017_COMPACT_MINIMUM_MANIFOLD_PRIMARY_COMPARATOR_20260914.md}.
+
+Freire and Vargas study normalized equilibrium states on a noncompact
+countable symbolic state space at zero temperature \cite{FreireVargas2018}.
+Their summability and coercivity hypotheses yield tightness and accumulation
+points, rather than escaping mass.  The checked theorem has no continuous
+Gaussian zero fibre, degenerating normal direction, escape coordinate, or
+total-variation law. This bounded comparison leaves priority unresolved; its
+independent source audit is recorded in
+\path{R7_FREIRE_VARGAS_2018_NONCOMPACT_EQUILIBRIUM_TIGHTNESS_INDEPENDENT_AUDIT_20260915.md}.
+
+\section{Reproducibility and proof boundary}
+
+The conventional proof is reproduced in Section~\ref{sec:log-tail} and was
+independently checked against the atomised proof record and adversarial audit.
+The supplementary supercritical microscopic proposition was separately
+checked in a repository audit record. The accompanying Lean development
+kernel-checks restricted finite-dimensional identities, including the exact
+mass of an affine, positive-precision Gaussian under a fixed invertible normal
+matrix and the resulting reciprocal-determinant two-branch mass ratio.  For
+the critical scalar family it now also constructs the unique nonnegative
+cutoff root at each canonical successor \(L_n=n+1\), identifies the literal
+Gaussian-product posterior after the sign/logarithmic escape pushforward,
+proves almost-everywhere convergence of its common-reference density, and
+uses Scheffe's lemma and an exact half-\(L^1\)/event-supremum identity to prove
+conventional total-variation convergence to
+\(\operatorname{Unif}\{-1,+1\}\otimes\operatorname{Unif}(0,1)\) along that
+canonical sequence.  This formal endpoint is the successor-indexed instance
+of the critical conclusion in Theorem~\ref{thm:log-tail}; it is not a Lean
+formalization of every real \(L\to\infty\), of the other two regimes, of the
+branchwise coordinate change giving (58), or of the determinant factoring in
+(55). The current manuscript release gates include completion of the primary
+theorem table, a verified current journal-fit record, and final
+publisher-format review; source compilation alone discharges none of them.
+
+\begin{thebibliography}{9}
+\bibitem{MaslovFedoryuk1981}
+V. P. Maslov and M. V. Fedoryuk,
+Logarithmic asymptotic of the Laplace integrals,
+\emph{Mathematical Notes} 30 (1981), 880--883.
+DOI: 10.1007/BF01140224.
+
+\bibitem{Chebotarev1983}
+A. M. Chebotarev,
+Formula for the second term of the logarithmic asymptotic of Laplace
+integrals, \emph{Mathematical Notes} 34 (1983), 620--625.
+DOI: 10.1007/BF01141780.
+
+\bibitem{Watanabe2001}
+S. Watanabe,
+Algebraic analysis for nonidentifiable learning machines,
+\emph{Neural Computation} 13 (2001), 899--933.
+DOI: 10.1162/089976601300014402.
+The recovered journal Theorems~1--2 are used only for the scope-qualified
+comparison stated above; they do not establish a priority claim.
+
+\bibitem{Ievlev2026}
+P. Ievlev,
+Laplace asymptotics near stratified minimum sets,
+arXiv:2608.02626v1 (2026).
+
+\bibitem{SchillingsSprungkWacker2020}
+C. Schillings, B. Sprungk, and P. Wacker,
+On the convergence of the Laplace approximation and noise-level-robustness
+of Laplace-based Monte Carlo methods for Bayesian inverse problems,
+\emph{Numerische Mathematik} 145 (2020), 915--971.
+DOI: 10.1007/s00211-020-01131-1.
+
+\bibitem{Drasin1968}
+D. Drasin,
+Tauberian theorems and slowly varying functions,
+\emph{Transactions of the American Mathematical Society} 133 (1968),
+333--356.
+DOI: 10.1090/S0002-9947-1968-0226017-4.
+
+\bibitem{HultLindskog2006}
+H. Hult and F. Lindskog,
+Regular variation for measures on metric spaces,
+\emph{Publications de l'Institut Mathematique} 80(94) (2006), 121--140.
+DOI: 10.2298/PIM0694121H.
+
+\bibitem{Bolthausen1987}
+E. Bolthausen,
+Laplace approximations for sums of independent random vectors. Part II.
+Degenerate maxima and manifolds of maxima,
+\emph{Probability Theory and Related Fields} 76 (1987), 167--206.
+DOI: 10.1007/BF00319983.
+
+\bibitem{BilodeauTangStringer2023}
+B. Bilodeau, Y. Tang, and A. Stringer,
+On the tightness of the Laplace approximation for statistical inference,
+\emph{Statistics \& Probability Letters} 199 (2023), 109839.
+DOI: 10.1016/j.spl.2023.109839.
+
+\bibitem{Bras2022}
+P. Bras,
+Convergence rates of Gibbs measures with degenerate minimum,
+\emph{Bernoulli} 28 (2022), 2550--2577.
+DOI: 10.3150/21-BEJ1424.
+
+\bibitem{Hwang1980}
+C.-R. Hwang,
+Laplace's method revisited: Weak convergence of probability measures,
+\emph{The Annals of Probability} 8 (1980), 1177--1182.
+DOI: 10.1214/aop/1176994579.
+
+\bibitem{PiterbargFatalov1995}
+{\raggedright
+V. I. Piterbarg and V. R. Fatalov,
+The Laplace method for probability measures in Banach spaces,
+\emph{Russian Mathematical Surveys} 50 (1995), 1151--1239.
+DOI: 10.1070/RM1995v050n06ABEH002635.\par}
+
+\bibitem{Richter1985}
+W.-D. Richter,
+Laplace-Gauss integrals, Gaussian measure asymptotic behaviour and
+probabilities of moderate deviations,
+\emph{Zeitschrift fuer Analysis und ihre Anwendungen} 4 (1985), 257--267.
+DOI: 10.4171/zaa/151.
+
+\bibitem{Fatalov2017}
+V. R. Fatalov,
+Exact Laplace-type asymptotic formulas for the Bogoliubov Gaussian measure:
+The set of minimum points of the action functional,
+\emph{Theoretical and Mathematical Physics} 191 (2017), 870--885.
+DOI: 10.1134/S0040577917060071.
+
+\bibitem{FreireVargas2018}
+R. Freire and V. Vargas,
+Equilibrium states and zero temperature limit on topologically transitive
+countable Markov shifts,
+\emph{Transactions of the American Mathematical Society} 370 (2018),
+8451--8465.
+DOI: 10.1090/tran/7291.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1335 @@
+                                           Recent Advances in Algebraic Geometry and
+                                                      Bayesian Statistics
+
+
+
+
+arXiv:2211.10049v1 [math.ST] 18 Nov 2022
+                                                              Sumio Watanabe
+                                             Department of Mathematical and Computing Science
+                                                        Tokyo Institute of Technology
+                                             2-12-1 Oookayama, Meguro-ku,Tokyo 52-8552 Japan.
+                                                               mailbox W8-42
+                                                       E-mail: swatanab@c.titech.ac.jp
+                                                        ORCID:0000-0001-8341-5639
+
+
+                                                                             Abstract
+                                                 This article is a review of theoretical advances in the research field
+                                             of algebraic geometry and Bayesian statistics in the last two decades.
+                                                 Many statistical models and learning machines which contain hi-
+                                             erarchical structures or latent variables are called nonidentifiable, be-
+                                             cause the map from a parameter to a statistical model is not one-to-
+                                             one. In nonidentifiable models, both the likelihood function and the
+                                             posterior distribution have singularities in general, hence it was dif-
+                                             ficult to analyze their statistical properties. However, from the end
+                                             of the 20th century, new theory and methodology based on algebraic
+                                             geometry have been established which enables us to investigate such
+                                             models and machines in the real world.
+                                                 In this article, the following results in recent advances are reported.
+                                             First, we explain the framework of Bayesian statistics and introduce a
+                                             new perspective from the birational geometry. Second, two mathemat-
+                                             ical solutions are derived based on algebraic geometry. An appropriate
+                                             parameter space can be found by a resolution map, which makes the
+                                             posterior distribution be normal crossing and the log likelihood ratio
+                                             function be well-defined. Third, three applications to statistics are
+                                             introduced. The posterior distribution is represented by the renor-
+                                             malized form, the asymptotic free energy is derived, and the universal
+                                             formula among the generalization loss, the cross validation, and the
+                                             information criterion is established.
+
+
+                                                                                 1
+         Two mathematical solutions and three applications to statistics
+      based on algebraic geometry reported in this article are now being
+      used in many practical fields in data science and artificial intelligence.
+
+
+1     Introduction
+Many statistical models and learning machines which have hierarchical struc-
+ture or latent variables are widely used in data science, artificial intelligence,
+bioinformatics, economics, political science, psychology, and so on. Such
+models and machines are called nonidentifiable, since the map from a param-
+eter to a probability density function is not one-to-one [44]. They are also
+called singular, because both the likelihood function and the posterior distri-
+bution contain singularities which cannot be approximated by any Gaussian
+function. In fact, the Fisher information matrix contains zero eigen values
+and the Laplace approximation does not capture the essential property of
+the posterior distribution. In other words, the classical statistical theory
+which needs the regularity condition does not hold, resulting that hypothesis
+test, model selection, hyperparameter optimization, and learning by gradient
+decent should be studied from new perspective [20, 19, 41, 14, 3].
+    Such nonidentifiable and singular models and machines are not special
+but ubiquitous in modern statistics and machine learning. For example,
+neural networks and deep learning [43, 44, 8] have hierarchical structures,
+normal mixtures [60, 24], Poisson mixtures [35], multinomial mixtures [58],
+and latent Dirichlet allocations [22] have latent or hidden variables, and
+matrix factorizations [6, 21], Boltzmann machines [62, 7], and Markov models
+[61, 67] have both hidden and hierarchical parts. In other words, almost all
+statistical models and learning machines which extract hidden structures or
+hierarchical inferences are nonidentifiable and singular [47].
+    Here let us illustrate the two mathematical problems which are univer-
+sally found in nonidentifiable and singular models and machines. Let X and
+X1 , X2 , ..., Xn be independently and identically distributed RN -valued ran-
+dom variables and let h(x, θ) be a real-valued function on RN × Rd which is
+analytic for θ and satisfies H(θ) ≡ E[h(X, θ)] ≥ 0. In statistics and machine
+learning, a random process Hn (θ) defined on Rd ,
+                                              n
+                                      1X
+                             Hn (θ) =       h(Xi , θ)
+                                      n i=1
+is quite often studied, in fact, the minus log density ratio function is a typical
+example. It can be rewritten as
+                     nHn (θ) = nH(θ) − (nH(θ))1/2 An (θ),
+
+                                          2
+where An (θ) is defined by
+                                  n                          
+                              1 X          H(θ) − h(Xi , θ)
+                    An (θ) = √                                    .
+                               n i=1          H(θ)1/2
+
+Note that E[An (θ)] = 0 for any θ by the definition. If H(θ) = 0 at a unique
+parameter θ0 and the Hessian matrix of H(θ) at θ0 is positive definite, then
+regular statistical theory holds, resulting that the learning curves are deter-
+mined by the dimension of the parameter [4, 5, 29]. However, if otherwise,
+there are two mathematical difficulties.
+    The first mathematical problem in singular statistics is that the set de-
+fined by H(θ) = 0 consists of not a single element but multiple and un-
+countable elements with singularities. Hence the function H(θ) cannot be
+approximated by any quadratic form in neighborhoods of H(θ) = 0, more-
+over, it is difficult to measure the volume of {θ ; H(θ) < t} for t → +0 near
+singularities although it determines the accuracy of Bayesian statistics.
+    The second problem is that the random process An (θ) is not well-defined
+on H(θ) = 0. In the region H(θ) > 0, An (θ) is an empirical process which
+converges to a Guassian process in distribution as n tends to infinity. How-
+ever, H(θ) − h(x, θ) is not divisible by H(θ)1/2 in general, hence in a neigh-
+borhood of H(θ) → +0, the limit process An (θ) → 0/0 cannot be determined
+uniquely.
+    In this paper, we show that algebraic geometry gives a mathematically
+natural solution to the foregoing statistically essential problems. Assume that
+H(θ) is an arbitrary analytic function. Then, based on the resolution theorem
+which was proved by Hironaka [23] and applied by Atiyah and Kashiwara
+[9, 26], there exists an appropriate analytic function from a manifold to the
+parameter space,
+                                    θ = g(u),
+such that H(g(u)) is normal crossing on an arbitrary neighborhood of H(g(u)) =
+0. Here a function H(g(u)) is said to be normal crossing if H(g(u)) is rep-
+resented by a simple direct product of (uj )kj , whose mathematical definition
+is given in Section 3. This theorem enables us to study the function Hn (θ)
+and solves two mathematical problems. First, we can derive that the volume
+of the set {w; H(w) < t} as t → +0 is in proportion to tλ (− log t)m−1 , where
+λ and m are birational invariants called a real log canonical threshold and a
+multiplicity. We show that the accuracy of Bayesian statistics is determined
+by this volume. Second, also we show that An (g(u)) is made to be a well-
+defined function of u because H(g(u)) − h(x, g(u)) is divisible by H(g(u))1/2,
+hence the empirical process theory ensures that An (g(u)) converges to a
+
+
+                                       3
+Gaussian process on u in distribution even in an arbitrary neighborhood of
+H(g(u)) = 0.
+    These two solutions have three applications to statistics. First, the poste-
+rior distribution is represented by the renormalized form, which clarifies the
+scaling law of the posterior distribution. Second, the asymptotic free energy,
+which is equal to the minus log marginal likelihood, is derived. Lastly, the
+universal formula among the generalization loss, the cross validation, and the
+information criterion is proved, by which the generalization loss for unknown
+information source can be estimated.
+    This article consists of six chapters. In Section 2, we explain the frame-
+work of Bayesian statistics and introduce two important random variables,
+the free energy and the generalization loss, which are measures of appropri-
+ateness of a statistical model and a prior distribution. In Section 3, mathe-
+matical description of Hironaka resolution theorem is introduced, by which
+we can represent the average log density ratio function can be made normal
+crossing, and two birational invariants, the real log canonical threshold and
+its multiplicity are defined. In Sections 4 and 5, two mathematical solutions
+and three applications to statistics are explained. Lastly, in Section 6, the
+results of this paper is summarized.
+
+
+2     Framework of Bayesian Statistics
+In this section, we prepare a mathematical framework of Bayesian statistics
+and explain the purpose of this paper.
+    Let p(x|θ) be a conditional probability density function of x ∈ RN for a
+given parameter θ ∈ Θ ⊂ Rd and π(θ) be a probability density function of θ.
+In Bayesian statistics, a candidate pair made by a person
+
+                                 θ ∼ π(θ),                                      (1)
+                                     Yn
+                                Xn ∼    p(xi |θ),                               (2)
+                                       i=1
+
+is investigated, which means X n = {X1 , X2 , ..., Xn } may be subject to a
+statistical model p(x|θ) with a prior distribution π(θ).
+    If X1 , X2 , ..., Xn , ..., are assumed to be subject to some distributions such
+as eqs. (1) and (2), they are called exchangeable. If they are exchangeable,
+
+
+
+
+                                         4
+by de Finetti’s theorem, there exist both Q(q) and q(x) such that
+
+                              q(x) ∼ Q(q),                                (3)
+                                     Yn
+                               Xn ∼     q(xi ),                           (4)
+                                      i=1
+
+where Q(q) is a probability distribution on the set of all probability distri-
+butions on RN and q(x) is a probability density function which is subject
+to Q(q). The general pair Q(q) and q(x) contains a specific pair π(θ) and
+p(x|θ), hence if a person makes a candidate pair π(θ) and p(x|θ) and rejects
+the existence of unknown Q(q) and q(x), it is a mathematical contradiction
+[56, 57].
+    In statistical science of a large world, both Q(q) and q(x) are unknown
+and all models are wrong [11]. A person cannot believe in a specific pair
+of a statistical model and a prior distribution because it is under- or over-
+parametrized in an environment of unknown uncertainty [16, 17, 10, 28]. In
+other words, a person who made p(x|θ) and π(θ) is aware that both are only
+fictional candidates, resulting that it is necessary to check or evaluate its
+appropriateness from a mathematically general viewpoint [1, 2, 57]. In an
+older Bayesian statistics, a person needs to believe that Q(q) = π(θ) and
+q(x) = p(x|θ), whereas in modern Bayesian statistics, a person is aware to
+distinguish the unknown data-generating process from a model and a prior
+[57].
+    In this paper, we explain a role of algebraic geometry in modern Bayesian
+statistics. It is assumed that X n and X are independent and generated from
+the unknown data-generating process q(x) which is subject to Q(q) and that
+a candidate pair, p(x|θ) and π(θ), is prepared by a person. Let E[f (X n )|q]
+                                                                       n
+and EX [f (X)|q] denote
+                      Q the expectation values of given functions f (X ) and
+f (X) according to i q(xi ) and q(x), respectively.
+    The average and empirical log loss functions L(θ) and Ln (θ) are defined
+by
+
+                         L(θ) = −EX [log p(X|θ)|q],                       (5)
+                                      n
+                                   1X
+                        Ln (θ) = −       log p(Xi |θ).                    (6)
+                                   n i=1
+
+The posterior distribution and the posterior predictive distribution using a
+
+
+
+
+                                      5
+candidate pair eqs. (1) and (2) are defined respectively by
+                                               n
+                             n     1          Y
+                       p(θ|X ) =         π(θ)     p(Xi |θ),                (7)
+                                 p(X n )      i=1
+                                 Z
+                       p(x|X ) = p(x|θ)p(θ|X n )dθ,
+                            n
+                                                                           (8)
+
+where                              Z           n
+                                               Y
+                             n
+                         p(X ) =       π(θ)          p(Xi |θ)dθ
+                                               i=1
+
+is the marginal likelihood. The average and variance by using the posterior
+distribution p(θ|X n ) are denoted by Eθ [ ] and Vθ [ ] respectively.
+    The free energy Fn , which is equal to the minus log marginal likelihood,
+and the generalization loss Gn are defined respectively by
+
+                          Fn = − log p(X n ),                             (9)
+                          Gn = −EX [log p(X|X n )|q].                    (10)
+
+Then it follows that
+
+                   E[Fn |q] = KL(q(X n )||p(X n)) + nS(q),               (11)
+                   E[Gn |q] = KL(q(X)||p(X|X n)) + S(q),                 (12)
+
+where KL( || ) is Kullback-Leibler divergence of q1 (x) and q2 (x),
+
+                                                 q1 (x)
+                                      Z
+                 KL(q1 (X)||q2 (X)) = q1 (x) log        dx,
+                                                 q2 (x)
+
+and S(q) is the entropy of q(x),
+                                       Z
+                          S(q) = −         q(x) log q(x)dx.
+
+Note that S(q) does not depend on the candidate pair p(x|θ) and π(θ).
+Therefore, the average free energy and the average generalization loss are
+minimized if and only if q(X n ) = p(X n ) and q(x) = p(x|X n ), respectively.
+These properties show that the free energy and the generalization loss can be
+understood as different measures of appropriateness of the pair p(x|θ) and
+π(θ). By the definition, for an arbitrary positive integer n,
+
+                         E[Gn |q] = E[Fn+1 |q] − E[Fn |q]
+
+
+                                           6
+holds, however, the pair (p(x|θ), π(θ)) that minimizes Fn is different from the
+pair that minimizes Gn [57].
+    Minimizing the free energy, which is equivalent to maximizing the marginal
+likelihood, is often employed in Bayesian model selection and hyperparame-
+ter optimization [2]. It is also known that the difference of the free energies
+between the null hypothesis pair and the alternative pair gives the most
+powerful Bayesian test [24]. Also minimizing the generalization loss is often
+adopted for the purpose of the accurate prediction in statistics and machine
+learning [1, 49]. Hence it is important to clarify the mathematical properties
+of the free energy and the generalization loss.
+    In order to estimate the generalization loss, three random variables are
+defined, the training loss Tn , the leave-one-out cross validation Cn [15, 38, 18],
+and the widely applicable information criterion Wn [49] respectively by
+                                   n
+                               1X
+                        Tn = −       log p(Xi |X n ),                        (13)
+                               n i=1
+                                   n
+                               1X
+                        Cn = −       log p(Xi |X n \ Xi ),                   (14)
+                               n i=1
+                                       n
+                                 1X
+                       Wn = Tn +       Vθ [log p(Xi |θ)],                    (15)
+                                 n i=1
+
+where X n \ Xi is the set leaving Xi out from X n . We define a function Ω(θ)
+on Θ by
+                                           n
+                                           Y
+                            Ω(θ) ≡ π(θ)           p(Xi |θ).                  (16)
+                                            i=1
+
+Then the posterior distribution is represented by
+
+                                               Ω(θ)
+                             p(θ|X n ) = R               ,
+                                               Ω(θ′ )dθ′
+
+and the free energy is given by
+                                           Z
+                             Fn = − log         Ω(θ)dθ.                      (17)
+
+The posterior average Eθ [ ] and the posterior variance Vθ [ ] are also repre-
+
+
+
+
+                                        7
+sented by Ω(θ), hence
+
+                     Gn = −EX [log Eθ [p(X|θ)]|q],                           (18)
+                               n
+                            1X
+                     Tn = −       log Eθ [p(Xi |θ)],                         (19)
+                            n i=1
+                                n
+                           1X
+                      Cn =       log Eθ [1/p(Xi |θ)],                        (20)
+                           n i=1
+                                     n
+                               1X
+                     Wn = Tn +       log Vθ [log p(Xi |θ)],                  (21)
+                               n i=1
+
+are all represented by using Ω(θ). If a statistical model contains hierarchi-
+cal structure or latent variables, then Ω(θ) cannot be approximated by any
+Gaussian function in general, because a statistical model may be under- or
+over-parametrized. The main purpose of this paper is to clarify what math-
+ematical structure determines Ω(θ), the posterior distribution, and the five
+random variables.
+Purpose of this paper. In this paper, we characterize the integration
+Ω(θ)dθ from the algebro-geometric point of view, and derive the probabilistic
+behaviors of five random variables, the free energy Fn , the generalization loss
+Gn , the training loss Tn , the leave-one-out cross validation Cn , and the widely
+applicable information criterion Wn , even if Ω(θ) is far from any Gaussian
+function.
+In this paper, we mainly study the accuracy of the free energy and the
+posterior predictive distribution. Their performance for the case when the
+probabilities distributions are different between training and test are clarified
+[63] and the accuracy of the estimation of the latent variables are also derived
+by [65]. In Bayesian statistics, it is one of the most important researches
+how to approximate the posterior distribution using Markov chain Monte
+Carlo (MCMC). Although the purpose of this paper is not studying MCMC
+methods, an algebro-geometric study of the posterior distribution may be
+useful in the design of MCMC process in singular models and machines.
+For example, the optimal sequence of the inverse temperatures in exchange
+Monte Carlo are clarified by the property of singular posterior distributions
+[30].
+
+
+
+
+                                         8
+3     Algebro-Geometric Foundation
+In this section, we introduce an algebro-geometric foundation on which math-
+ematical and statistical theory is constructed.
+    For simplicity, we assume Θ ⊂ Rd is a compact set whose open kernel
+is not empty and L(θ) is an analytic function of θ in some open set which
+contains Θ. The set of all parameters that make L(θ) minimum is
+
+                      Θ0 = {θ ∈ Θ ; L(θ) is minimum}.
+
+If there exists θ0 ∈ Θ0 such that q(x) = p(x|θ0 ), then q(x) is said to be
+realizable by p(x|θ), or if otherwise it is said unrealizable. If Θ0 consists of a
+single element θ0 and if the Hessian matrix ∇2 L(θ0 ) is positive definite, then
+q(x) is said to be regular for p(x|θ), or if otherwise it is said to be singular.
+     The set Θ0 is called an analytic set because it is the set of all zero points
+of an analytic function L(θ) − L(θ0 ). If L(θ) is a polynomial function, then
+it is called an algebraic set. We assume that p(x|θ0 ) does not depend on the
+choice of θ0 ∈ Θ. If q(x) is realizable by or regular for p(x|θ), then such a
+condition is satisfied [52]. For the case when p(x|θ0 ) depends on θ0 ∈ Θ0 , see
+[31, 50].
+     A log density ratio function f (x, θ) is defined by
+
+                         f (x, θ) = log(p(x|θ0 )/p(x|θ)),                    (22)
+
+which is equivalent to
+
+                         p(x|θ) = p(x|θ0 ) exp(−f (x, θ)).
+
+We define K(θ) and Kn (θ) by
+
+                            K(θ) = EX [f (X, θ)|q],                          (23)
+                                        n
+                                     1X
+                            Kn (θ) =       f (Xi , θ).                       (24)
+                                     n i=1
+
+Then K(θ) is a nonnegative function by the definition and
+
+                             L(θ) = L(θ0 ) + K(θ),                           (25)
+                            Ln (θ) = Ln (θ0 ) + Kn (θ),                      (26)
+
+resulting that
+                           Ω(θ)
+                                       = exp(−nKn (θ)).                      (27)
+                       exp(−nLn (θ0 ))
+
+                                        9
+The set of all optimal parameters is equal to the set of all zero points of an
+analytic function K(θ),
+
+                                  Θ0 = {θ ; K(θ) = 0},
+
+which contains singularities in general. It has been difficult to study statistics
+and machine learning on the original parameter space because of singularities.
+The following theorem is the algebro-geometric foundation on which universal
+statistical theory can be constructed.
+Hironaka Resolution Theorem [23, 9, 26]. There exist both a compact
+subset M of a d-dimensional analytic manifold and a proper analytic function
+from M to Θ
+                         g : M ∋ u 7→ g(u) ∈ Θ
+such that, in each local coordinate of M, K(g(u)) is normal crossing,
+                                                    2kd
+                       K(g(u)) = u2k ≡ u2k 1 2k2
+                                        1 u2 · · · ud ,                            (28)
+                 π(g(u))|g (u)| = b(u)|u | ≡ b(u)|uh1 1 uh2 2 · · · uhd d |,
+                            ′                h
+                                                                                   (29)
+
+where k = (k1 , k2 , ..., kd ) and h = (h1 , h2 , ..., hd ) are multi-indices of nonneg-
+ative integers, in which at least one ki is a positive integer. Here b(u) > 0 is
+a positive analytic function, and |g ′ (u)| is the absolute value of the Jacobian
+determinant of θ = g(u). The correspondence between Θ\Θ0 and g −1(Θ\Θ0)
+is one-to-one in any neighborhood of Θ0 . Note that a function θ = g(u) is
+called proper if the inverse image of a compact set is also compact.
+This is the basic and most important theorem in algebraic geometry. There
+exists an algebraic algorithm by which both M and θ = g(u) can be found
+by finite recursive blow-ups [23] . If Newton diagram of K(θ) is nondegerate,
+they are found by a toric modification, which was applied to statistics and
+machine learning [64]. Even if K(θ) is not an analytic function, if K(θ) =
+K1 (θ)K2 (θ) where K1 (θ) is analytic and K2 (θ) > 0, then the same theory
+can be derived in Bayesian statistics. For concrete examples of this theorem
+in statistics and machine learning, see [48].
+Based on Hironaka resolution theorem, Bayesian statistics of a pair on Θ
+
+                                       (p(x|θ), π(θ))
+
+is equivalent to that of a pair on M
+
+                                (p(x|g(u)), π(g(u))|g ′(u)|).
+
+
+                                             10
+It follows that
+                      Ω(θ)dθ
+                                  = exp(−nKn (g(u)))b(u)|uh|du.               (30)
+                  exp(−nLn (θ0 ))
+Using the resolution theorem eqs. (28) and (29), the real log canonical thresh-
+old (RLCT) λ and multiplicity m are defined by
+                                               
+                                         hj + 1
+                        λ = min min               ,                        (31)
+                            L.C. 1≤j≤d    2kj
+                                                   
+                                        hj + 1
+                        m = max # j;            =λ ,                       (32)
+                            L.C.          2kj
+where minL.C. and maxL.C. show the minimum and maximum values over
+all local coordinates respectively. Here we define (hj + 1)/(2kj ) = ∞ for
+kj = 0, and # means the number of elements of a set. Hence 0 < λ < ∞
+and 1 ≤ m ≤ d. Since Θ is compact and w = g(u) is proper, the number of
+all local coordinates is finite and the integration over u is given by the finite
+sum of integrations of local coordinates. Without loss of generality, each local
+coordinate can be chosen as [0, 1]d by the appropriate preparation of local
+parameter. For a given function K(θ), there are infinitely many pairs M and
+w = g(u) that give the resolution of singularities, however, neither RLCT
+nor its multiplicity depends on the choice of such pairs, in other words, they
+are birational invariants [48].
+    It is well known that the concept of the log canonical threshold plays an
+important role in higher dimensional algebraic geometry [27] and the real log
+canonical threshold is the same concept in the real algebraic geometry [34]. It
+was found in [42] that RLCT determines the accuracy of Bayesian statistics
+and machine learning. In many statistical models and learning machines,
+the common singularities often appear which is called Vandermonde type
+singularities [8]. A concrete method and application to statistics and machine
+learning are introduced in [48, 52].
+    RLCT is determined uniquely for a given pair (K(θ), π(θ)). There are
+several mathematical properties.
+   1. If q(x) is regular for p(x|θ) and π(θ0 ) > 0, then λ = d/2, m = 1.
+   2. If there exists θ0 ∈ Θ0 such that ∇2 L(θ0 ) = 0 and π(θ0 ) > 0, then
+      0 < λ < d/2.
+   3. Note that Jeffreys’ prior is equal to zero at singularities, and if Jeffreys’
+      prior is employed in singular models, then λ ≥ d/2.
+   4. Assume that λj (j = 1, 2) are RLCTs of (Kj (θj ), πj (θj )). Then
+
+                                        11
+                    P           Q                         P
+         • RLCT of ( j Kj (θj ), j πj (θj )) is equal to ( j λj ).
+                    Q           Q
+         • RLCT of ( j Kj (θj ), j πj (θj )) is equal to (minj λj ).
+    5. Assume that λj (j = 1, 2) are RLCTs of (Kj (θ), πj (θ)) and that K1 (θ) ≤
+       c1 K2 (θ) and π1 (θ) ≥ c2 π2 (θ) for some c1 , c2 > 0. Then λ1 ≤ λ2 .
+    These properties are helpful to study RCLTs of statistical models and
+learning machines. In fact, RLCTs of important statistical models and learn-
+ing machines were found by developing resolution procedures in neural net-
+works [44, 8], normal mixtures [60], Poisson mixtures [35], multinomial mix-
+tures [58], general and nonnegative matrix facorizations [6, 21], Boltzmann
+machines [62, 7], hidden and general Markov models [61, 67] and latent
+Dirichlet allocations [22]. Note that singularities in statistical models and
+learning machines make the free energy and the generalization loss smaller
+if Bayesian inferences are employed, hence almost all learning machines are
+singular [47] and that’s good [59]. In mixture models, a Dirichlet distribution
+is often chosen for a prior distribution of the mixture ratio. Then the poste-
+rior distribution has a phase transition according to the hyperparameter of
+Dirichlet distribution [52, 58]. In the different phases, RCLTs are different
+and the supports of asymptotic posterior distributions are different [52].
+
+
+4     Two Mathematical Solutions
+In this section, we show two mathematical problems in Bayesian statistics
+are solved based on resolution theorem.
+
+4.1     Singular Schwartz Distribution
+In this subsection, the first mathematical problem is solved on the resolution
+theorem. A method how to analyze the set {θ ∈ Θ ; K(θ) < ǫ} as ǫ → +0 is
+constructed even when an analytic set K(θ) = 0 contains singularities. The
+mathematical method explained in this subsection is based on the researches
+of singular Schwartz distribution by Gel’fand and Atiyah [9, 26].
+    By the definition of RLCT, without loss of generality, we can assume that
+                           u = (ua , ub ) ∈ Rm × Rd−m ,
+which satisfies
+                               
+                         hj + 1
+                                  = λ (1 ≤ j ≤ m),
+                          2kj
+                               
+                         hj + 1
+                                  > λ (m + 1 ≤ j ≤ d),
+                          2kj
+
+                                       12
+where λ is RLCT. In other words, ua is the part of u which gives λ with
+multiplicity m and ub is the other part of u which does not. A multi-index
+µ ∈ Rd−m is defined by
+
+              µ = {µj = −2λkj + hj ; m + 1 ≤ j ≤ d} ∈ Rd−m .
+
+The zeta function ζ(z) for z ∈ C and the state density function v(t) for t ∈ R
+are defined respectively by
+                               Z
+                        ζ(z) = K(θ)z π(θ)dθ,
+                               Z
+                         v(t) = δ(t − K(θ))π(θ)dθ,                         (33)
+
+where ζ(z) in ℜ(z) > −λ is well-defined by the integration over θ, which can
+be analytically continued to the unique meromorphic function on the entire
+complex plane [48]. Then the zeta function is equal to the Mellin transform
+of the state density function,
+                                   Z
+                             ζ(z) = v(t) tz dt,
+
+therefore, the state density function is equal to the inverse Mellin transform
+of the zeta function. By this correspondence, concrete calculation [48] shows
+that
+                           1
+                                ⇐⇒ c0 tλ−1 (− log t)m−1 ,
+                       (z + λ)m
+where c0 is a constant. By using the resolution map θ = g(u), the zeta
+function is equal to the finite sum of the integrations over u ∈ [0, 1]d in local
+coordinates,
+                       XZ
+               ζ(z) =             K(g(u))z π(g(u))|g ′(u)|du
+                         L.C.   [0,1]d
+                         XZ
+                     =                   u2kz |uh |b(u)du
+                         L.C.   [0,1]d
+                         XZ
+                     =                   u2kz+hb(0, ub )du
+                         L.C.   [0,1]d
+                         XZ
+                     +                   u2kz+h(b(ua , ub) − b(0, ub ))du.   (34)
+                         L.C.   [0,1]d
+
+
+Let the first and second terms of eq.(34) be ζ1 (z) and ζ2 (z) respectively.
+The largest pole of ζ1 (z) is (−λ) with the order m, and the largest pole of
+
+                                              13
+ζ2 (z) is smaller than (−λ) or its order is larger than m, because b(ua , ub) −
+b(0, ub ) is divisible by ua . By using the inverse Mellin transform, the following
+asymptotic expansion of the state density function as t → +0 is derived
+[48, 52],
+
+                  δ(t − u2k )|uh |b(u)du = tλ−1 (− log t)m−1 du∗
+                                              + o(tλ−1 (− log t)m−1 ),        (35)
+
+where du∗ is an integration,
+                                      δ(ua )(ub )µ b(u)
+                         du∗ =                             du.
+                                    2m (m − 1)! m
+                                                 Q
+                                                    j=1 kj
+
+The asymptotic expansion eq.(35) will be employed in the Bayesian theory
+in the following sections. Moreover, Vol(ε), which is the volume of the set of
+almost optimal parameters measured by the prior distribution, is given by
+                      Z              Z ε Z
+             Vol(ε) =        dπ(θ) =     dt δ(t − K(θ))π(θ)dθ,
+                        K(θ)<ε                    0
+
+is given by
+                             XZ ǫ             Z
+                  Vol(ε) =               dt       δ(t − u2k )|uh|b(u)du
+                             L.C.    0
+
+                          ∝ ǫ (− log ǫ)m−1 + small order.
+                              λ
+                                                                              (36)
+
+It follows that
+                                     log Vol(ε)
+                                 λ = lim        .
+                                ε→+0    log ε
+which shows that RLCT can be understood as the generalized dimension of
+the set K(θ) = 0. As is shown in the following sections, RLCT determines
+the accuracy of Bayesian inference.
+
+4.2    Empirical Process and Renormalized Posterior
+In this subsection, the second mathematical problem is solved on the reso-
+lution theorem. It has been difficult to treat the empirical process on the
+original parameter space in the neighborhood of singularities of K(θ) = 0.
+    The function Kn (θ) in eq.(24) is rewritten as
+                                       1
+                      Kn (θ) = K(θ) − √ K(θ)1/2 ξn (θ),                       (37)
+                                        n
+
+                                              14
+where                                     (                       )
+                                     n
+                                1 X           K(θ) − f (Xi , θ)
+                      ξn (θ) = √                 p
+                                 n i=1              K(θ)
+which is not a well-defined function in general at K(θ) = 0.
+   A function f (x, θ) is said to have a relatively finite variance, if there exists
+a constant c0 > 0 such that, for an arbitrary θ ∈ Θ,
+                          Z
+                             q(x)f (x, θ)2 dx ≤ c0 K(θ).                       (38)
+
+Since Θ is a compact set, this inequality holds in K(θ) > 0. If q(x) is regular
+for p(x|θ), then K(θ) is a positive definite quadratic among K(θ) = 0, hence
+eq.(38) holds. If q(x) is realizable by p(x|θ), then also eq.(38) holds. In this
+paper, we study the case when eq.(38) holds. When q(x) is unrealizable by
+and singular for p(x|θ), then eq.(38) does not hod in general, resulting that
+the free energy has the different behavior from this paper [50, 31].
+     Assume that f (x, θ) has a relatively finite variance and that K(g(u)) =
+u is normal crossing. Then by the factor theorem, for each uj , f (x, g(u))2
+  2k
+
+is divisible by u2k                    2
+                 j , hence f (x, g(u)) is divisible by K(g(u)). That is say,
+there exists a function a(x, u) which is analytic for u and
+
+                             f (x, g(u)) = a(x, u)uk .
+
+Then by the definition, EX [a(X, u)|q] = uk . It follows that ξn (u) ≡ ξn (g(u))
+is given by
+                                 n
+                            1 X
+                  ξn (u) = √       {EX [a(X, u)|q] − a(Xi , u)}                (39)
+                             n i=1
+                                 n
+                           1 X k
+                         =√       {u − a(Xi , u)}                              (40)
+                            n i=1
+
+is a well-defined function of u and
+                                            1
+                         Kn (g(u)) = u2k − √ uk ξn (u).                        (41)
+                                             n
+Here ξn (u) is an empirical process which converges to a Gaussian process
+in distribution ξn (u) → ξ(u) on each local coordinate [0, 1]d . The Gaussian
+process ξ(u) is uniquely characterized by the conditions,
+
+           E[ξn (u)|q] = Eξ [ξ(u)] = 0,                                        (42)
+     E[ξn (u)ξn (v)|q] = Eξ [ξ(u)ξ(v)] = EX [a(X, u)a(X, v)|q] − uk v k ,      (43)
+
+                                          15
+where Eξ [ ] shows the expectation value over ξ(u). Note that and ξ(u) and
+ξn (u) have the same expectation and covariance. Since the convergence of
+ξn (u) → ξ(u) is given by the uniform topology on u ∈ M, it follows [48] that
+                       lim E[sup |ξn (u)|2 |q] = Eξ [sup |ξ(u)|2]
+                      n→∞      u                      u
+
+where Eξ [ ] means the average over Gaussian process ξ(u).
+Standard Representation. Let us summarize the two mathematical solu-
+tions in subsections 4.1 and 4.2. Even for nonidentifable and singular statisti-
+cal models and learning machines, there exists an appropriate representation
+of a parameter θ = g(u), such that the average and the log likelihood func-
+tions eq.(6) and eq.(5) can be rewritten as
+                      L(g(u)) = L(θ0 ) + u2k                                 (44)
+                                                   1
+                     Ln (g(u)) = Ln (θ0 ) + u2k − √ uk ξn (u),               (45)
+                                                    n
+in each local coordinate of the manifold M = g −1 (Θ). In other words, for an
+arbitrary triple (q(x), p(x|θ), π(θ)), universal properties of Bayesian statistics
+can be derived from the normal crossing representation eq.(45).
+In this paper, we mainly study Bayesian statistics, however, the standard
+form eq.(45) can be applied to the maximum likelihood and maximum a pos-
+terior methods [48]. For example, let θ̂ be the maximum likelihood estimator.
+If there exists an odd number in k = (k1 , k2 , ..., kd ), then by the compactness
+of Θ,
+                                          1
+                      L(θ̂) = L(θ0 ) +        sup |ξn (u)|2,                  (46)
+                                         2n g(u)∈Θ0
+                                            1
+                     Ln (θ̂) = Ln (θ0 ) −      sup |ξn (u)|2,                 (47)
+                                          2n g(u)∈Θ0
+where    sup      shows the supremum value over all optimal parameters Θ0 .
+        g(u)∈Θ0
+The function Ln (θ̂) is made smaller by the maximum likelihood method than
+by Bayesian method, however, the function L(θ̂) becomes larger. This is a
+reason why Bayesian inference is better than the maximum likelihood method
+in nonidentifiable or singular models.
+
+
+5     Three Applications to Statistics
+In this section, we show that two mathematical solutions in subsections 4.1
+and 4.2 are useful in three applications to statistics. First, the the posterior
+
+                                          16
+distribution is represented by a well-defined renormalized posterior distribu-
+tion in subsection 5.1, second, the asymptotic behavior of the free energy
+and its estimating methods are derived in subsection 5.2, lastly, the univer-
+sal formula among the generalization loss, the cross validation loss, and the
+information criterion are established in subsection 5.3.
+
+5.1    Renormalized Posterior Distribution
+First, the asymptotic behavior of the posterior distribution is represented by
+using the renormalized posterior distribution.
+    By applying eqs. (35) and (45), we can derive the asymptotic behavior
+of singular posterior distribution.
+
+          Ω(θ)dθ
+                      = exp(−nKn (θ))π(θ)dθ
+      exp(−nLn (θ0 ))
+                                      √
+                      = exp(−nu2k + n uk ξn (u))b(u)|uh| du
+                        Z                           √
+                      = dt δ(t − nu2k ) exp(−t + tξn (u))b(u)|uh| du
+                        (log n)m−1                      √
+                                    Z
+                                           λ−1
+                      =               dt  t    exp(−t +   tξn (u)) du∗
+                             nλ
+                             (log n)m−1
+                                       
+                      + op                .                            (48)
+                                 nλ
+
+The renormalized posterior distribution is defined by its expectation value
+hF (t, u)i of a given function F (t, u),
+                                                            √
+                                du dt F (t, u) tλ−1 exp(−t + t ξn (u))
+                       P      R ∗
+                         L.C.
+          hF (t, u)i =    P        R                     √             . (49)
+                              L.C.   du∗ dt tλ−1 exp(−t + t ξn (u))
+
+Also hF (t, u)i∞ is defined by eq.(49) whose ξn (u) is replaced by ξ(u). Then
+the renormalized posterior distribution satisfies
+
+                      lim E[hF (t, u)i|q] = Eξ [hF (t, u)i∞].
+                      n→∞
+
+By using the renormalized posterior distribution, the asymptotic behavior of
+the posterior distribution is derived as follows. By the relation f (x, g(u)) =
+a(x, u)uk and t = n u2k , the correspondence between the posterior distribu-
+tion and the renormalized posterior distribution is derived for α ≥ 0,
+                                    1              √
+               Eθ [f (x, θ)α ] =          h(a(x, u) t)α i + op (1/nα/2 ).   (50)
+                                   nα/2
+
+                                             17
+This equation shows that the log density ration function bas the (1/n1/2 )
+order. Moreover, there exist two equations which hold by the renormalized
+posterior distribution. First, by using a partial integration over t, it follows
+that
+                                               1
+                 htα i = (λ + α − 1)htα−1 i + htα−1/2 ξn (u)i.              (51)
+                                               2
+                                               √
+Second, let us define two random variables h tξn (u)i and
+                                               √
+                 V (ξn ) = EX [hta(X, u)2 i − h ta(X, u)i2 |q].
+
+Then by using the partial integration over the functional space ξ(u), it follows
+that                         √
+                        Eξ [h t ξ(u)i∞ ] = Eξ [V (ξ)].
+By using these properties, the asymptotic values of expectations by the poste-
+rior distribution are represented by the renormalized posterior distributions.
+
+5.2    Asymptotic Free Energy
+Second, the asymptotic free energy, which is equal to the minus log marginal
+likelihood, is derived. By applying eq.(48) to eq.(17), it follows that
+
+                   Fn = nLn (θ0 ) + λ log n − (m − 1) log log n
+                        + χ(ξn ) + op (1),                                  (52)
+               E[Fn |q] = nL(θ0 ) + λ log n − (m − 1) log log n
+                        + Eξ [χ(ξ)] + o(1),                                 (53)
+
+where χ(ξn ) is defined by
+                                                                      !
+                             XZ                        √
+           χ(ξn ) = − log           dt tλ−1 exp(−t +       t ξn (u))du∗ ,
+                             L.C.
+
+which converges to χ(ξ) in distribution.
+    In general, it needs heavy computational costs to calculate the free energy
+Fn , hence alternative methods are desired. The real log canonical threshold
+depends on not only a pair p(x|θ) and π(θ) but also an unknown probability
+distribution q(x). Hence neither eqs. (52) nor (53) can be directly applied
+to numerical calculation of the free energy. Two methods were proposed for
+solving this problem for the case when the posterior distribution cannot be
+
+
+
+                                       18
+approximated by any normal distribution. The first method was proposed
+by [12] that, by using the estimated RLCT λ̂, the singular BIC
+
+                            sBIC = nLn (θ̂) + λ̂ log n
+
+is defined, where θ̂ is the maximum likelihood estimator. This is a generalized
+version of BIC [36] of regular statistical models to general singular models.
+    The second method [51] is as follows. We introduce a partition function
+for an inverse temperature β > 0,
+                                        n
+                                      Z Y
+                      F (β) = − log           p(Xi |θ)β π(θ)dθ
+                                        i=1
+
+Then F (0) = 0 and F (1) = Fn , resulting that there exists 0 < β ∗ < 1 such
+that
+
+            Fn = F ′(β ∗ )
+                   nLn (θ) ni=1 p(Xi |θ)β π(θ)dθ
+                 R           Q              ∗
+
+               =     R Qn
+                                       β∗
+                                                                            (54)
+                           i=1 p(Xi |θ) π(θ)dθ
+                                nKn (θ) ni=1 exp(−nβ ∗ Kn (θ))π(θ)dθ
+                              R           Q
+               = nLn (θ0 ) +      R Qn                               .      (55)
+                                       i=1 exp(−nβ Kn (θ))π(θ)dθ
+                                                  ∗
+
+
+Let the second term of the right hand side of eq.(55) be Rn . Then by the
+same way as the renormalized posterior distribution is derived,
+                               √                              √
+                   du dt (t − tξn (u)) tλ−1 exp(−β ∗ t + β ∗ t ξn (u))
+           P      R ∗
+             L.C.
+     Rn =                R                             √               .
+                           du∗ dt tλ−1 exp(−β ∗ t + β ∗ t ξn (u))
+                   P
+                    L.C.
+
+In this integration, by setting β ∗ = 1/ log n and by replacing t and dt by t/β ∗
+and dt/β ∗ in the integration respectively, it follows that
+
+                            Rn = λ log n + op (log n).
+
+Therefore by the definition
+
+                              WBIC = F ′ (1/ log n),
+
+we obtain
+                    WBIC = nLn (θ0 ) + λ log n + op (log n).
+has the same asymptotic expansion as Fn according to the order log n. In the
+numerical calculation of WBIC, the posterior distribution with the inverse
+
+
+                                       19
+temperature 1/ log n is necessary. An efficient algorithm to generate such
+posterior distribution in mixtures models are proposed [54].
+    In sBIC, no averaging calculation on the parameter set is required, but the
+theoretical results about RLCTs for several models are necessary. In WBIC,
+averaging on the parameter set is necessary, but the theoretical results about
+RLCTs are not required.
+    In the variational Bayes approaches, the Bayesian posterior distribution
+is approximated by an independent distribution r(θ) = r( θ1 )r2 (θ2 ), and the
+variational free energy is defined as the minimization of the functional
+                                         Z                
+                  Fvb = inf      −S(r) − r(θ) log Ω(θ)dθ
+                        r=r1 ·r2
+
+
+where S(r) is the entropy of r(θ) and         inf      is the infimum value overall
+                                            r=r1 ·r2
+probability distributions that are represented by r(θ) = r1 (θ1 )r2 (θ2 ). In
+singular cases, the variational free energy has a different coefficient of the
+log n term from that of Bayesian free energy [40, 66, 32, 25]. The Kullback-
+Leibler divergence between the posterior and approximated distributions is
+equal to the difference between the Bayes and variational free energies, hence
+the accuracy of the variational approximation is clarified by examining both
+free energies.
+
+5.3    Generalization Loss and Its Estimators
+Third, we show that the asymptotic behaviors of generalization loss and its
+estimators are clarified.
+    Let us introduce the functional cumulant generating functions [49] for
+α ∈ R,
+
+                       G(α) = EX [log Eθ [p(X|θ)α ]|q],                        (56)
+                                  n
+                               1X
+                       T (α) =       log Eθ [p(Xi |θ)α ],                      (57)
+                               n i=1
+
+by which random variables Gn , Tn , Cn and Wn are represented,
+
+                             Gn = −G(1),                                       (58)
+                             Tn = −T (1),                                      (59)
+                             Cn = T (−1),                                      (60)
+                             Wn = −T (1) + T ′′ (0).                           (61)
+
+
+
+                                       20
+Note that G(0) = T (0) = 0. It is shown in [49] that E[G(α)|q] = E[T (α)|q]
+and that, for k ≥ 2,
+
+                             G (k) (α) = Op (1/nk/2 ),                     (62)
+                                 (k)               k/2
+                             T         (α) = Op (1/n     ).                (63)
+
+The four random variables are represented by the functional cumulant gen-
+erating functions,
+                                  1
+                   Gn = −G ′ (0) − G ′′ (0) + Op (1/n3/2 ),                (64)
+                                  2
+                                   1
+                   Tn = −T (0) − T ′′ (0) + Op (1/n3/2 ),
+                            ′
+                                                                           (65)
+                                   2
+                                  1 ′′
+                   Cn = −T (0) + T (0) + Op (1/n3/2 ),
+                            ′
+                                                                           (66)
+                                  2
+                                  1 ′′
+                   Wn = −T (0) + T (0) + Op (1/n3/2 ),
+                            ′
+                                                                           (67)
+                                  2
+By the definition of the log density ratio function eq.(22), it follows that
+
+                    −G ′ (0) = L(θ0 ) + EX [Eθ [f (X|θ)]|q],               (68)
+                     G ′′ (0) = EX [Vθ [f (X|θ)]|q],                       (69)
+                                              n
+                        ′                  1X
+                    −T (0) = Ln (θ0 ) +          Eθ [f (Xi |θ)],           (70)
+                                           n i=1
+                                        n
+                       ′′    1X
+                     T (0) =       Vθ [f (Xi |θ)].                         (71)
+                             n i=1
+
+By applying eq.(50) and eq.(51),
+
+                              1 √
+                                                        
+                       1                    1              1
+        Gn = L(θ0 ) +     λ + h t ξn (u)i − V (ξn ) + op       ,           (72)
+                       n      2             2             n
+                                1 √
+                                                         
+                        1                    1               1
+        Tn = Ln (θ0 ) +    λ − h t ξn (u)i − V (ξn ) + op        ,         (73)
+                        n       2            2              n
+                                1 √
+                                                         
+                        1                    1              1
+        Cn = Ln (θ0 ) +    λ − h t ξn (u)i + V (ξn ) + op        ,         (74)
+                        n       2            2              n
+                                1 √
+                                                         
+                        1                    1              1
+       Wn = Ln (θ0 ) +     λ − h t ξn (u)i + V (ξn ) + op        .         (75)
+                        n       2            2              n
+
+
+
+
+                                            21
+Let ν = Eξ [V (ξ)]/2 be the singular fluctuation. It follows that
+                                                 
+                                          λ      1
+                     E[Gn |q] = L(θ0 ) + + o         ,                   (76)
+                                          n      n
+                                                     
+                                          λ − 2ν       1
+                      E[Tn |q] = L(θ0 ) +        +o        ,             (77)
+                                            n          n
+                                                 
+                                          λ      1
+                     E[Cn |q] = L(θ0 ) + + o         ,                   (78)
+                                          n      n
+                                                 
+                                          λ      1
+                     E[Wn |q] = L(θ0 ) + + o         .                   (79)
+                                          n      n
+These results theoretically clarified the asymptotic behaviors of the general-
+ization loss and its estimators, on which we can make Bayesian model eval-
+uation methods. The leave-one-out cross validation (LOOCV) and WAIC
+can be employed even if q(x) is singular for p(x|w), whereas neither AIC [1]
+nor DIC [37]. When a leverage sample point is contained in a sample, the
+importance sampling cross validation eq.(20) becomes unstable [33, 13], and
+the difference between LOOCV and WAIC becomes larger [52, 55]. The im-
+proved version of numerical calculation of the cross validation was proposed
+in [39].
+    If a sample is independent, LOOCV and WAIC are equivalent to each
+other. However, if otherwise, they may not be equivalent. For example, in
+regression problems where the conditional probability distribution q(y|x) of
+an output Y for a given input X, the input samples {Xi } may dependent or
+fixed and {Yi } are conditionally independent. In such cases, LOOCV does
+not estimate the conditional generalization loss, whereas WAIC does [52, 55].
+    From eqs. (72), (73), (74), and (75), it is derived that the leave-one-out
+cross validation and the information criterion have the inverse correlation to
+the generalization loss, [49],
+                                                  2λ       1
+                (Gn − L(θ0 )) + (Cn − Ln (θ0 )) =    + op ( ),           (80)
+                                                  n        n
+                                                  2λ       1
+                (Gn − L(θ0 )) + (Wn − Ln (θ0 )) =    + op ( ).           (81)
+                                                  n        n
+Although the cross validation and the information criterion are useful in
+many statistical applications, these properties clarified a disadvantages of
+them. Improved methods, adjusted cross validation and information criteria,
+combining leave-one-out and hold-out cross validations have been proposed
+[57], which make the variance of the estimators smaller.
+    From the viewpoint of the bias and variance problem, the effect of sin-
+gularities are also studied. The probabilistic behaviors of the generalization
+
+                                      22
+losses when the optimal parameter Θ0 is in a neighborhood of singularities
+were also clarified [43]. In singular models and machines, there are phase
+transitions as sample size increases [46].
+
+
+6    Conclusion
+We have reviewed recent advances in the research filed of algebraic geometry
+and Bayesian statistics. The two mathematical problems caused by singu-
+lar log likelihood function were resolved by an algebro-geomegtric transform.
+There are two birational invariants which determine Bayesian statistics. The
+former is the real log canonical threshold which clarifies the singular di-
+mension of a statistical model and a prior distribution. The latter is the
+singular fluctuation which indicates the functional variance of the log like-
+lihood function. Based on the theoretical properties of these two concepts,
+three statistical problems were overcome. First, the posterior distribution
+was represented by a renormalized posterior distribution defined on a man-
+ifold. Second, the asymptotic behavior of the free energy was clarified and
+its estimation methods were constructed. Lastly, universal formulas between
+generalization loss, cross validation, and information criterion were derived.
+These mathematical and statistical results are now being used in data science
+and artificial intelligence.
+
+
+ Data Availability and Conflict of Interest
+Data Availability
+Data sharing is not applicable to this article as no data sets were generated
+or analyzed during the current study.
+
+Conflict of interest
+The corresponding author states that there is no conflict of interest.
+
+
+References
+ [1] Akaike, H. A new look at the statistical model identification, IEEE
+     Transactions on Automatic Control. Vol.19, No.6, pp.716-723, 1974.
+
+
+
+
+                                     23
+ [2] Akaike, H. On the transition of the paradigm of statistical inference. The
+     proceedings of the Institute of Statistical Mathematics, Vol.27, pp.5-12.
+     1980.
+
+ [3] Amari, S. Differential and algebraic geometry in multilayer perceptrons.
+     IEICE Transactions on Fundamentals, Vol.E84-A, pp.31-38, 2001.
+
+ [4] Amari, S., Fujita, N., Shinomoto,S. Four types of Leaning Curves. Neu-
+     ral Computation, Vol.4, pp.605-618, 1992.
+
+ [5] Amari, S., Murata, N. Statistical theory of learning curves under en-
+     tropic loss criterion. Neural Computation, Vol.5, pp.140-153, Nueral
+     Computation.
+
+ [6] Aoyagi, M., Watanabe, S. Stochastic complexities of reduced rank re-
+     gression in Bayesian estimation. Neural Networks, Vol.18, pp.924-933,
+     2005.
+
+ [7] Aoyagi, M. Stochastic complexity and generalization error of a restricted
+     Boltzmann machine in Bayesian estimation Journal of Machine Learning
+     Research, Vol.11, pp.1243-1272, 2010.
+
+ [8] Aoyagi, M., Nagata, K. Learning coefficient of generalization error in
+     Bayesian estimation and Vandermonde matrix type singularity. Neural
+     Computation, vol. 24, No. 6, pp.1569-1610, 2012.
+
+ [9] Atiyah. M. F. Resolution of singularities and division of distributions
+     communications on pure and applied mathematics. Vol.23, no.2. pp.145-
+     150. 1970.
+
+[10] Binmore, K. On the foundations of decision theory. Homo Oeconomicus,
+     Vol.34, pp.259 -273, 2017.
+
+[11] Box, G. E. P. Science and statistics. Journal of the American Statistics
+     Association. Vol.71, pp.791-799, 1976.
+
+[12] Drton, M., Plummer, M. A Bayesian information criterion for singular
+     models. J. R. Statist. Soc. B., Vol.56, pp.1-38, 2017.
+
+[13] Epifani, I., MacEchern, S. N., Peruggia, M. Case-Deletion importance
+     sampling estimators: Central limit theorems and related results. Electric
+     Journal of Statistics, Vol.2, pp.774-806, 2008.
+
+[14] Fukumizu, K., A regularity condition of the information matrix of a mul-
+     tilayer perceptron network. Neural Networks, Vol.9, pp.871-879, 1996.
+
+                                      24
+[15] Gelfand, A. E., Dey, D. K., Chang, H. Model determination us-
+     ing predictive distributions with implementation via sampling-based
+     method. Technical Report, Department of statistics, Stanford Univer-
+     sity, Vol.462, pp. 147-167, 1992.
+[16] Gelman, A., Carlin, J. B., Stern H.S., Dunson, D.B., Vehtari, A., Rubin
+     D.B. Bayesian data analysis III. CRC Press. 2013.
+[17] Gelman, A., Shalizi, C. S. Philosophy and the practice of Bayesian statis-
+     tics. British Journal of Mathematical and Statistical Psychology. 66,
+     pp.8-38, 2013.
+[18] Gelman, A., Hwang, J., Vehtari, A. Understanding predictive infor-
+     mation criteria for Bayesian models. Statistics and Computing, Vol.24,
+     pp.997–1016, 2014.
+[19] Hagiwara, K., Toda, N., Usui, S. On the problem of applying AIC to
+     determine the structure of a layered feedforward neural network. Proc.
+     of 1993 International Conference on Neural Networks, Vol. 3, pp.2263-
+     2266, 1993.
+[20] Hartigan, J. A. A failure of likelihood asymptotics for normal mixtures.
+     Proc. of Berkeley Conference in Honor of J.Neyman and J.Kiefer, Vol.2,
+     pp.807?810, 1985.
+[21] Hayashi, N., Watanabe, S. Upper bound of Bayesian generalization error
+     in non-negative matrix factorization, Neurocomputing 266, pp.21-28,
+     2017.
+[22] Hayashi, N. The exact asymptotic form of Bayesian generalization er-
+     ror in latent Dirichlet allocation. Neural Networks, Vol.137, pp.127-137,
+     2021.
+[23] Hironaka, H. Resolution of singularities of an algebraic variety over a
+     field of characteristic zero. I,II. Ann. of Math., Vol.79, pp.109-326, 1964.
+[24] Kariya, N. Watanabe, S. Asymptotic analysis of singular likelihood ratio
+     of normal mixture by Bayesian learning theory for testing homogene-
+     ity. Communications in Statistics-Theory and Methods, pp.1-18, Vol.51,
+     2020.
+[25] Kariya, N. Watanabe, S. Testing homogeneity for normal mixture mod-
+     els: variational Bayes approach. IEICE TRANSACTIONS on Fun-
+     damentals of Electronics, Communications and Computer Sciences.
+     Vol.103, pp.1274-1282, 2020.
+
+                                       25
+[26] Kashiwara, M. B-functions and holonomic systems. Rationality of roots
+     of B-functions. Inventiones mathematicae, Vol.38, pp.33-53, 1976.
+
+[27] Kollár, J. Singularities of pairs, Proceedings of Symp. Pure Math.,
+     A.M.S. Vol.62, Part 1, pp. 221-287. 1997.
+
+[28] McElreath, S. Statistical Rethinking: A Bayesian course with examples
+     in R and STAN. 2nd edition. CRC Press, 2020.
+
+[29] Murata, N., Yoshizawa, S., Amari, S. Network information criterion-
+     determining the number of hidden units for an artificial neural network
+     model. IEEE transactions on neural networks, Vol.5 ,pp.865-872, 1995.
+
+[30] Nagata, K. Watanabe, S. Asymptotic behavior of exchange ratio in ex-
+     change Monte Carlo method. Neural Networks, Vol. 21, No. 7, pp. 980-
+     988, 2008.
+
+[31] Nagayasu, S., Watanabe, S. Asymptotic behavior of free energy when op-
+     timal probability distribution is not unique. Neurocomputing, Vol.500,
+     pp.528-536, 2022.
+
+[32] Nakajima, S. Watanake, K. Sugiyama, M. Variational Bayesian Learning
+     Theory, Cambridge University Press, 2019.
+
+[33] Peruggia, M. On the variability of case-detection importance sampling
+     weights in the Bayesian linear model. Journal of American Statistical
+     Association, Vol.92, pp.199-207, 1997.
+
+[34] Saito, M. On real log canonical thresholds, arXiv:0707.2308, 2007.
+
+[35] Sato, K., Watanabe, S. Bayesian generalization error of Poisson mixture
+     and simplex Vandermonde matrix type singularity. arXiv:1912.13289,
+     2019.
+
+[36] Schwarz, G. Estimating the dimension of a model. Vol. 6, Np.2 Annals
+     of Statistics, pp.461-464. 1978.
+
+[37] Spiegelhalter, D. J., Best, N. G., Carlin, B. P., Linde, A. Bayesian mea-
+     sures of model complexity and fit. Journal of Royal Statistical Society,
+     Series B, Vol.64, No.4, pp.583-639, 2002.
+
+[38] Vehtari, A., Lampinen, J. Bayesian model assessment and comparison
+     using cross-validation predictive densities. Neural Computation, Vol.14,
+     no.10, pp.2439–2468, 2002.
+
+
+                                     26
+[39] Vehtari, A., Gelman, A., Gabry, J. Practical Bayesian model evaluation
+     using leave-one-out cross-validation and WAIC. Statistics and comput-
+     ing. Vol. 27, No.5, pp.1413-1432, 2017.
+
+[40] Watanabe, K., Watanabe, S. Stochastic complexities of Gaussian mix-
+     tures in variational Bayesian approximation. Journal of Machine Learn-
+     ing Research Vol.7,pp.625-644, 2006.
+
+[41] Watanabe, S. A generalized Bayesian framework for neural networks
+     with singular Fisher information matrices. Proc. of International Sym-
+     posium on Nonlinear Theory and Its Applications, pp.207-210, 1995.
+
+[42] S.Watanabe, S. Algebraic analysis for singular statistical estimation.
+     Lecture Notes in Computer Sciences, Vol.1720, pp.39-50, 1999.
+
+[43] Watanabe, S. Algebraic geometrical methods for hierarchical learning
+     machines. Neural Networks, Vol.14, pp.1049-1060, 2001.
+
+[44] Watanabe, S. Learning efficiency of redundant neural networks in
+     Bayesian estimation. IEEE Transactions on Neural Networks.Vol.12,
+     pp.1475-1486, 2001.
+
+[45] Watanabe, S. Algebraic analysis for nonidentifiable learning machines.
+     Neural Computation. Vol.13, pp.899-933, 2001.
+
+[46] Watanabe, S., Amari, S. Learning coefficients of layered models when
+     the true distribution mismatches the singularities. Neural Computation,
+     Vol.15, pp. 1013-1033, 2003.
+
+[47] Watanabe, S. Almost all learning machines are singular. IEEE Sympo-
+     sium on Foundations of Computational Intelligence, pp.383-388, 2017.
+
+[48] Watanabe, S. Algebraic geometry and statistical learning theory. Cam-
+     bridge University Press. 2009.
+
+[49] Watanabe, S. Asymptotic equivalence of Bayes cross validation and
+     widely applicable information criterion in singular learning theory. Jour-
+     nal of Machine Learning Research. Vol.11, pp.3571-3594, 2010.
+
+[50] Watanabe, S. Asymptotic learning curve and renormalizable condition
+     in statistical learning theory, Journal of Physics Conference Series, Vol.
+     233, No. 1, 2010.
+
+[51] Watanabe, S. A widely applicable Bayesian information criterion. Jour-
+     nal of Machine Learning Research. Vol. 14, pp.867-897, 2013.
+
+                                      27
+[52] Watanabe, S. Mathematical theory of Bayesian statistics. CRC Press,
+     2018.
+
+[53] Watanabe, S. Higher order equivalence of Bayes cross validation and
+     WAIC. Springer Proceedings in Mathematics and Statistics, Information
+     Geometry and Its Applications, pp.47-73, 2018.
+
+[54] Watanabe, S. WAIC and WBIC for mixture models. Behaviormetrika,
+     doi.org/10.1007/s41237-021-00133-z, 2021.
+
+[55] Watanabe,S. Information criteria and cross validation for Bayesian in-
+     ference in regular and singular cases. Japanese Journal of Statistics and
+     Data Science volume,Vol 4, pp.1-19, 2021.
+
+[56] Watanabe, S. Mathematical theory of Bayesian statistics where all mod-
+     els are wrong. Advancements in Bayesian Methods and Implementations,
+     Handbook of statistics, Vol.47, pp.209-238, Elsevier, 2022.
+
+[57] Watanabe, S. Mathematical theory of Bayesian statistics for unknown
+     information source. to appear in Philosophical Transactions of the Royal
+     Society A, arXiv:2206.05630, 2022.
+
+[58] Watanabe,T., Watanabe, S. Asymptotic behavior of Bayesian general-
+     ization error in multinomial mixtures. arXiv:2203.06884.
+
+[59] Wei, S., Murfet, D., Gong, M., Li, H., Gell-Redman, J., Quella, T. Deep
+     learning is singular, and That’s good. IEEE Transactions on Neural
+     Networks and Learning Systems, Vol.33, pp.1-14, 2022.
+
+[60] Yamazaki, K., Watanabe, S. Singularities in mixture models and upper
+     bounds of stochastic complexity. International Journal of Neural Net-
+     works. Vol.16, No.7, pp.1029-1038, 2003.
+
+[61] Yamazaki, K., Watanabe,S. Algebraic geometry and stochastic complex-
+     ity of hidden Markov models Neurocomputing, Vol.69, pp.62-84, 2005.
+
+[62] Yamazaki, K., Watanabe, S. Singularities in complete bipartite graph-
+     type boltzmann machines and upper bounds of stochastic complexities.
+     IEEE transactions on neural networks, Vol.16, pp.312-324, 2005.
+
+[63] Yamazaki, K., Kawanabe, M., Watanabe, S., Sugiyama, M., Müller,
+     K.-R. Asymptotic bayesian generalization error when training and test
+     distributions are different. Proceedings of the 24th international confer-
+     ence on Machine learning pp. 1079-1086, 2007.
+
+
+                                      28
+[64] Yamazaki, K., Aoyagi, M., Watanabe, S. Asymptotic analysis of
+     Bayesian generalization error with Newton diagram. Neural Networks,
+     Vol.23, pp.35-43, 2010.
+
+[65] Yamazaki, K. Asymptotic accuracy of Bayes estimation for latent vari-
+     ables with redundancy. Machine Learning . vol.102. pp.1-28, 2016.
+
+[66] Yamazaki, K., Kaji, D. Comparing two Bayes methods based on the
+     free energy functions in Bernoulli mixtures. Neural Networks. Vol.44,
+     pp.36-43, 2013.
+
+[67] Zwiernik, P. An asymptotic behavior of the marginal likelihood for gen-
+     eral Markov models. The Journal of Machine Learning Research, vol.12,
+     pp.3283-3310, 2011.
+
+
+
+
+                                    29
+

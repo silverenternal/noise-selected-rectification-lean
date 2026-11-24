@@ -1,0 +1,58 @@
+\begin{proposition}[Critical asymmetric-tail stability]
+\label{prop:critical-asymmetric}
+Let \(c:\R\to(0,\infty)\) be Borel, with
+\(0<c_0\leq c(x)\leq c_1<\infty\), and suppose that
+\(c(x)\to c_+>0\) as \(x\to+\infty\) and
+\(c(x)\to c_->0\) as \(x\to-\infty\). Put
+\(a(x)=e^{-x^2/2}(1+x^2)^{1/2}\), \(F_c(x,y)=a(x)c(x)y\),
+and \(S=c_+^{-1}+c_-^{-1}\). With the critical quantities \(T_L,A_L\)
+of Theorem~\ref{thm:log-tail},
+\[
+ \frac{Z^c(\varepsilon)}{\varepsilon A_L}
+ \longrightarrow\frac{S}{2\sqrt{2\pi}}.
+\]
+Moreover, under the tilted Gaussian-product law,
+\[
+ \left(\operatorname{sgn}X,
+ \frac{\log(1+X^2)}{A_L},\frac{F_c(X,Y)}{\varepsilon}\right)
+ \longrightarrow_{\rm TV}
+ \pi\otimes\operatorname{Unif}(0,1)\otimes\mathcal N(0,1),
+\]
+where \(\pi(\{s\})=c_s^{-1}/S\) for \(s\in\{-1,+1\}\).
+\end{proposition}
+
+\begin{proof}
+Let \(h(u)=(1-e^{-u})^{-1/2}\) and
+\(d_\varepsilon(u)=\exp\{e^u-1-u-2\log(1/\varepsilon)\}\). Integrating
+in \(Y\), then using \(x=s\sqrt{e^u-1}\) on each sign, gives
+\[
+ Z^c(\varepsilon)=\frac{\varepsilon}{\sqrt{2\pi}}K_\varepsilon,
+ \quad K_\varepsilon=\sum_s\int_0^\infty
+ \frac{h(u)}{2\sqrt{c(s\sqrt{e^u-1})^2+d_\varepsilon(u)}}\,du.              \tag{18}
+\]
+For fixed \(b>0\), the corresponding constant-coefficient integral is
+\(A_L/b+o(A_L)\): it is \(b^{-1}\) times the constant-one integral at noise
+\(\varepsilon/b\), whose parameter is \(\log(1/\varepsilon)+\log b\).
+For each sign, squeeze the tail of its summand in (18) between the two
+constant-coefficient integrals with \(b=c_s\pm\delta\). The fixed head is
+\(O(1)\), so its contribution divided by \(A_L\) vanishes. Letting
+\(\varepsilon\downarrow0\) and then \(\delta\downarrow0\) gives
+\(K_{\varepsilon,s}/A_L\to1/(2c_s)\), proving the evidence limit.
+
+In \((s,r,w)=(\operatorname{sgn}x,\log(1+x^2)/A_L,F_c(x,y)/\varepsilon)\),
+the exact normalized density is
+\[
+ \frac{A_Lh(A_Lr)}{2c(s\sqrt{e^{A_Lr}-1})K_\varepsilon}\,
+ \varphi(w)\exp\!\left\{-\frac{d_\varepsilon(A_Lr)w^2}
+ {2c(s\sqrt{e^{A_Lr}-1})^2}\right\}.
+\]
+For \(0<r<1\), it tends to \(\pi(\{s\})\varphi(w)\); for \(r>1\) and
+\(w\ne0\), it tends to zero. The limiting density is
+\(\pi(\{s\})\boldsymbol{1}_{(0,1)}(r)\varphi(w)\), so Scheffe's lemma
+proves the total-variation assertion.
+\end{proof}
+
+\paragraph{Boundary.}
+When \(c_+\ne c_-\), the sign limit is not fair. This proposition does not
+cover coefficients depending on \(\varepsilon\), degenerate tail
+coefficients, or general noncompact fibres.

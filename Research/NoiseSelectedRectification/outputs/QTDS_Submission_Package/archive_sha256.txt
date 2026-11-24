@@ -1,0 +1,26 @@
+Current QTDS article source candidate (article source, figure, editable SVG artwork source, Springer class)
+QTDS_Main_Manuscript_Source_Candidate.zip
+SHA-256: a5a7397371887fa6ef2240a2ecca30f72c2a302f0594be7494ddf6aaad0d9c21
+
+Current QTDS Online Resource 1 Lean source candidate (102 archive members; all 95 project modules declared as build roots)
+QTDS_Online_Resource_1_Lean_Source_Candidate.zip
+SHA-256: ee2b47cde0587a6319fffcae3b510f1aedbe3e81f7d0b9d92ffc3b6bb927278d
+
+Article review rendering (39-page A4 candidate)
+QTDS_Review.pdf
+SHA-256: 92e77c424d7aa301b0d217b24fac361840df51e93c956de5e625fc393e14b7aa
+
+Article source replay: PASS, exact source ZIP rebuilt to 39 A4 pages in three passes. All four authors, corresponding-author email, and corresponding-author ORCID were present in the compiled PDF. See verification/article_source_replay_20261025.log.
+Lean build: PASS, 8,750 jobs. Scoped trusted-boundary check: PASS, 2,369 VPSP declarations. See lean_replay_status.txt and the replay logs in verification/.
+
+Historical no-supplement package — DO NOT UPLOAD
+QTDS_PREVIOUS_NO_SUPPLEMENT_SOURCE_CANDIDATE.zip
+SHA-256: 5f3aff7406f3689a115ac4c16f6c33a11ea33ed7e13cc40597526cd8d25b77cc
+
+Historical mixed review bundle — DO NOT UPLOAD
+QTDS_PREVIOUS_MIXED_REVIEW_BUNDLE_DO_NOT_UPLOAD.zip
+SHA-256: 11b07c51e4ddeaad7b1c5dad32911084b39948d82e72d3f699083ef6f439f5b4
+
+Historical no-supplement review rendering — DO NOT UPLOAD
+QTDS_PREVIOUS_NO_SUPPLEMENT_REVIEW_DO_NOT_UPLOAD.pdf
+SHA-256: 7288be90c70f01f8aa0a908f53438adee09d526b63015ac6eed8bb4f7edd5113

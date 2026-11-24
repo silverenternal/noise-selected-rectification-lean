@@ -1,0 +1,94 @@
+% Standalone proof package. It is not included by log_tail_main.tex.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\TV}{\mathop{\longrightarrow}\limits^{\rm TV}}
+\title{Critical log-tail law with asymmetric normal coefficients}
+\author{Working proof package}
+\date{September 2026}
+\begin{document}
+\maketitle
+
+Let \(X,Y\) be independent standard normal variables, set
+\[
+a(x)=e^{-x^2/2}(1+x^2)^{1/2},\qquad L=\log(1/\varepsilon),
+\]
+and let \(T_L>0\) solve \(T_L-\log(1+T_L)=2L\), with
+\(A_L=\log(1+T_L)\).  Let \(c:\R\to(0,\infty)\) be Borel, with
+\[
+0<c_0\leq c(x)\leq c_1<\infty,\qquad
+\lim_{x\to+\infty}c(x)=c_+>0,\quad \lim_{x\to-\infty}c(x)=c_->0. \tag{1}
+\]
+Put \(F_c(x,y)=a(x)c(x)y\).  Let \(P^c_\varepsilon\) be the
+standard Gaussian-product law tilted by
+\[
+ \exp\{-F_c(X,Y)^2/(2\varepsilon^2)\},
+\]
+and denote its normalizer by \(Z^c(\varepsilon)\).
+
+\begin{proposition}
+With \(R_L=\log(1+X^2)/A_L\), \(W_\varepsilon=F_c(X,Y)/\varepsilon\),
+and \(S=c_+^{-1}+c_-^{-1}\),
+\[
+\frac{Z^c(\varepsilon)}{\varepsilon A_L}\longrightarrow
+ \frac{S}{2\sqrt{2\pi}}. \tag{2}
+\]
+Moreover,
+\[
+(\operatorname{sgn}X,R_L,W_\varepsilon)\ \TV\
+ \pi\otimes\operatorname{Unif}(0,1)\otimes\mathcal N(0,1), \tag{3}
+\]
+where \(\pi(\{s\})=c_s^{-1}/S\) for \(s\in\{-1,+1\}\).
+\end{proposition}
+
+\begin{proof}
+Define \(h(u)=(1-e^{-u})^{-1/2}\) and
+\(d_\varepsilon(u)=\exp\{e^u-1-u-2L\}\).  Integrating first in \(Y\),
+then using \(x=s\sqrt{e^u-1}\) separately on the two signs, gives
+\[
+ Z^c(\varepsilon)=\frac{\varepsilon}{\sqrt{2\pi}}K_\varepsilon,
+ \quad K_\varepsilon=\sum_s\int_0^\infty
+ \frac{h(u)}{2\sqrt{c(s\sqrt{e^u-1})^2+d_\varepsilon(u)}}\,du. \tag{4}
+\]
+For fixed \(b>0\), write
+\[
+ H_{\varepsilon,b}=\int_0^\infty\frac{h(u)}{\sqrt{b^2+d_\varepsilon(u)}}\,du.
+\]
+Then
+\[
+H_{\varepsilon,b}=A_L/b+o(A_L). \tag{5}
+\]
+Indeed it is \(b^{-1}\) times the constant-one integral at noise
+\(\varepsilon/b\).  Splitting that integral at the root of
+\(t-\log(1+t)=2(L+\log b)\), the integrability of \(h-1\) and geometric
+inner-loss and outer-tail estimates give \(A_{L+\log b}+O_b(1)\).
+The root changes by \(O_b(1)\), proving (5).
+
+For a fixed sign \(s\), (1) bounds the signed coefficient outside a fixed
+\(u\)-head between \(c_s-\delta\) and \(c_s+\delta\); the head is \(O(1)\).
+Monotonicity and (5) therefore imply that the signed summand in (4), denoted
+\(K_{\varepsilon,s}\), obeys
+\[
+ K_{\varepsilon,s}/A_L\longrightarrow 1/(2c_s). \tag{6}
+\]
+Thus \(K_\varepsilon/A_L\to S/2\), proving (2).
+
+Away from \(x=0\), use \((s,r,w)=(\operatorname{sgn}x,
+\log(1+x^2)/A_L,F_c(x,y)/\varepsilon)\).  Its normalized density is
+\[
+p_\varepsilon(s,r,w)=\frac{A_Lh(A_Lr)}{2c(s\sqrt{e^{A_Lr}-1})K_\varepsilon}
+ \varphi(w)\exp\!\left\{-\frac{d_\varepsilon(A_Lr)w^2}
+ {2c(s\sqrt{e^{A_Lr}-1})^2}\right\}. \tag{7}
+\]
+For \(0<r<1\), it tends to \(\pi(\{s\})\varphi(w)\); for \(r>1\) and
+\(w\ne0\), it tends to zero.  This is almost-everywhere convergence to
+\(\pi(\{s\})\boldsymbol 1_{(0,1)}(r)\varphi(w)\), a probability density.
+Scheffe's lemma proves (3).
+\end{proof}
+
+\paragraph{Boundary.} Distinct tail constants give the displayed reciprocal
+sign weights, so the sign limit is generally not uniform.  No priority claim
+or general noncompact-fibre theorem is made here.
+\end{document}

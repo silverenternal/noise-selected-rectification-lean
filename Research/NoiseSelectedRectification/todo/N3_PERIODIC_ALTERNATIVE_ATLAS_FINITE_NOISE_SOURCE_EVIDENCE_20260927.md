@@ -1,0 +1,5 @@
+# Concrete finite-noise Gaussian source weight for the alternative atlas
+
+`N3PeriodicAlternativeAtlasFiniteNoiseSource20260927.lean` defines the Gaussian output test for the actual `periodicMixedForward` and multiplies it by the true Gaussian prior. It proves this concrete source weight equals `periodicPosteriorDensity` pointwise, is nonnegative, is bounded by the Gaussian prior density, and is integrable on the full physical plane at every noise level. The alternative root evidence consequently has a genuine `HasSum`, and the alternative sheet-plus-countable-root source evidence decomposes exactly at finite noise.
+
+This discharges the full-root-union integrability premise for the actual finite-noise evidence weight used by the alternative atlas. It does not assert injectivity or one square full-forward COV on the entire sheet, identify the original fixed canonical selected sources, or prove a full-plane posterior limit. Focused Lean compilation and printed-axiom inspection passed; aggregate checks are recorded in `05_execution_ledger.md`.
