@@ -340,3 +340,26 @@ apparent clipping. The previous full visual inspection applies to PDF
 `2fc27b3c95e184cf78abb07d866f0a84e6aa9d112303dd2c4e9ab56d5e5cb272`;
 this revision was not manually re-inspected in full. Independent human
 mathematical review, author and supplement-owner sign-off remain outstanding.
+
+## Figure legibility revision and 46-page review build
+
+The three figures were adjusted for the manuscript's measured 372 TeX pt
+text width; in the preceding version, some Fig. 1 and Fig. 3 labels had
+shrunk to approximately 5 pt. Fig. 1 and Fig. 3 now use vertical panels,
+Fig. 2 has slightly larger notes, and the Fig. 3 caption and generator README
+say upper/lower. The formulas and datasets are unchanged. See
+`QT_FIGURE_READABILITY_20261124.md` for dimensions, font-size estimates,
+figure-scope limits and the page-count tradeoff.
+
+The current `main.tex` SHA-256 is
+`d18ad0c34bb4edc6e86a3bc22866cbffe1d36c19c8f0a3e5b3989b914715c68b`;
+the 46-page PDF SHA-256 is
+`6bebb9fffbec71dc9f3065e6c9b3643c3a355b595db42b1a98aa90656912c828`;
+the 62-entry internal review ZIP SHA-256 is
+`4820f673f76582489b3cdf9b7e98f95ce64d3d46f1ca7953ec119a2a3b865a00`.
+The standalone checker passed eight source and twelve extra asset checksums,
+three LaTeX passes, PDF text, all 46 pages rendered at 85 dpi, both CSV files
+and all three figure renders at 150 dpi on this host. Pages 4, 39, 44 and 45
+were visually inspected at 90 dpi. Earlier full manual-page reviews apply to
+their stated previous hashes; final author approval, high-resolution display
+checks and independent mathematical review remain open.

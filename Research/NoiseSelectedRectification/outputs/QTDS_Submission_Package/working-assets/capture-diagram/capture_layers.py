@@ -109,16 +109,16 @@ def main() -> None:
     for y, label, hit, height in labels:
         ax.plot([y, y], [.04, height-.08], color="0.35", lw=.65)
         ax.text(y, height, label, ha="center", va="center", fontsize=9)
-        ax.text(y, -.29, hit, ha="center", va="top", fontsize=8)
+        ax.text(y, -.29, hit, ha="center", va="top", fontsize=8.5)
 
     ax.text(.5, -.60, r"Initial base coordinate $y_0$", ha="center", va="center")
     fig.text(.5, .16,
              r"$+$/$-$: eventual even-iterate sign on open intervals; $\bullet$: first hit of $0$ at $k$",
-             ha="center", va="center", fontsize=8)
+             ha="center", va="center", fontsize=8.5)
     fig.text(.5, .09, r"$\circ$: excluded basin endpoints; dots: omitted layers",
-             ha="center", va="center", fontsize=8)
+             ha="center", va="center", fontsize=8.5)
     fig.text(.5, .025, r"Shading: scalar strip projections, $\delta=0.18$; not root boxes or posterior contours",
-             ha="center", va="center", fontsize=8)
+             ha="center", va="center", fontsize=8.5)
     fig.savefig(OUT / "capture_layers.pdf", metadata={"Creator": "QTDS scalar capture diagram"})
     fig.savefig(OUT / "capture_layers.svg", metadata={"Creator": "QTDS scalar capture diagram"})
     fig.savefig(OUT / "capture_layers.png", dpi=180)

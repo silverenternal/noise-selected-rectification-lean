@@ -77,14 +77,22 @@ def main():
         writer.writerows((variant, f'{a:.8f}', f'{p:.16g}') for variant, a, p in ref)
     p = np.array([r[2] for r in ref]).reshape(2, -1)
     a = np.array([r[1] for r in ref]).reshape(2, -1)[0]
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.2), layout='constrained')
-    ax.plot(a, p[0], label=r'$g_1(x)=\sin(\pi x)$', lw=2.0, color='#284b80')
-    ax.plot(a, p[1], label=r'$g_2(x)=(1+10\chi(x))g_1(x)$', lw=2.0, color='#bf503a', linestyle='--')
-    ax.set(xlabel=r'Entrance threshold $a$', ylabel=r'Limiting atom $\mathbb{P}(T_a=0)$', xlim=(0,1.5), ylim=(0,1))
-    ax.legend(frameon=False, fontsize=8, loc='lower right')
-    ax2.plot(a, p[1]-p[0], color='#704080', lw=2.0)
-    ax2.axhline(0, color='black', lw=.6)
-    ax2.set(xlabel=r'Entrance threshold $a$', ylabel=r'$\mathbb{P}(T_a^{(2)}=0)-\mathbb{P}(T_a^{(1)}=0)$', xlim=(0,1.5))
+    # Physical figure width matches the 372 TeX pt article text block.
+    # Font sizes thus remain approximately their specified size in the manuscript.
+    with plt.rc_context({'font.size': 10, 'axes.labelsize': 10,
+                         'xtick.labelsize': 9, 'ytick.labelsize': 9}):
+        fig, (ax, ax2) = plt.subplots(2, 1, figsize=(5.15, 6.0),
+                                      sharex=True, layout='constrained')
+        ax.plot(a, p[0], label=r'$g_1(x)=\sin(\pi x)$', lw=2.0, color='#284b80')
+        ax.plot(a, p[1], label=r'$g_2(x)=(1+10\chi(x))g_1(x)$', lw=2.0,
+                color='#bf503a', linestyle='--')
+        ax.set(ylabel=r'Limiting atom $\mathbb{P}(T_a=0)$', xlim=(0, 1.5), ylim=(0, 1))
+        ax.legend(frameon=False, fontsize=10, loc='lower right')
+        ax2.plot(a, p[1]-p[0], color='#704080', lw=2.0)
+        ax2.axhline(0, color='black', lw=.6)
+        ax2.set(xlabel=r'Entrance threshold $a$',
+                ylabel=r'$\mathbb{P}(T_a^{(2)}=0)-\mathbb{P}(T_a^{(1)}=0)$',
+                xlim=(0, 1.5))
     fig.savefig(HERE/'qtds_bump_entrance.pdf', metadata={'Creator': 'qtds_bump_entrance.py'})
     fig.savefig(HERE/'qtds_bump_entrance.png', dpi=150)
     summary = {

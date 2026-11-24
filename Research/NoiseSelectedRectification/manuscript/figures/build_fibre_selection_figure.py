@@ -68,9 +68,9 @@ def geometry(ax: plt.Axes, text: dict[str, str]) -> None:
     roots = np.arange(-2, 3) * np.pi
     ax.scatter(roots, np.ones_like(roots), s=25, marker="o", facecolor="white",
                edgecolor=RUST, linewidth=1.15, zorder=5)
-    ax.text(-1.98 * np.pi, 0.12, text["sheet"], color=BLUE, fontsize=8)
+    ax.text(-1.98 * np.pi, 0.12, text["sheet"], color=BLUE, fontsize=8.5)
     ax.annotate(text["roots"], xy=(np.pi, 1), xytext=(0.35 * np.pi, 1.34),
-                color=RUST, fontsize=8,
+                color=RUST, fontsize=8.5,
                 arrowprops={"arrowstyle": "-", "lw": 0.65, "color": RUST})
     ax.set_xlim(x.min(), x.max())
     ax.set_ylim(y.min(), y.max())
@@ -81,7 +81,7 @@ def geometry(ax: plt.Axes, text: dict[str, str]) -> None:
     ax.set_ylabel(text["y"])
     ax.set_title(text["geometry"], loc="left", pad=8)
     ax.text(0.02, 0.97, r"$g_a(x)=(1+\frac{1}{4}\tanh x)\sin x$",
-            transform=ax.transAxes, ha="left", va="top", fontsize=7.5,
+            transform=ax.transAxes, ha="left", va="top", fontsize=8.5,
             bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9, "pad": 1.5})
 
 
@@ -89,8 +89,8 @@ def orders(ax: plt.Axes, text: dict[str, str]) -> None:
     eps = np.logspace(-3, -1, 200)
     ax.loglog(eps, eps, color=BLUE, lw=1.7)
     ax.loglog(eps, eps**2, color=RUST, lw=1.7)
-    ax.text(1.8e-3, 2.5e-3, text["sheet_order"], color=BLUE, fontsize=8)
-    ax.text(2.1e-3, 6e-6, text["root_order"], color=RUST, fontsize=8)
+    ax.text(1.8e-3, 2.5e-3, text["sheet_order"], color=BLUE, fontsize=8.5)
+    ax.text(0.34, 0.17, text["root_order"], transform=ax.transAxes, color=RUST, fontsize=8.5)
     ax.set_xlim(1e-3, 1e-1)
     ax.set_ylim(1e-6, 2e-1)
     ax.set_xticks((1e-3, 1e-2, 1e-1))
@@ -99,9 +99,6 @@ def orders(ax: plt.Axes, text: dict[str, str]) -> None:
     ax.set_ylabel(text["guide"])
     ax.set_title(text["orders"], loc="left", pad=8)
     ax.grid(True, which="major", lw=0.45, color="#d4d9dc")
-    ax.text(0.03, 0.05, text["order_note"], transform=ax.transAxes,
-            fontsize=7, color=GRAY,
-            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.92, "pad": 1})
 
 
 def dynamics(ax: plt.Axes, text: dict[str, str]) -> None:
@@ -110,7 +107,6 @@ def dynamics(ax: plt.Axes, text: dict[str, str]) -> None:
         value = flow(t, u)
         ax.plot(t, value, color=BLUE, alpha=alpha, lw=1.55)
         ax.plot(t, -value, color=RUST, alpha=alpha, lw=1.3, ls="--")
-        ax.text(0.035, u + 0.07, rf"$u={u:g}$", color=BLUE, fontsize=7.2)
     ax.axhline(0, color="#a6afb5", lw=0.6)
     ax.set_xlim(0, 4)
     ax.set_ylim(-2.2, 2.2)
@@ -118,9 +114,9 @@ def dynamics(ax: plt.Axes, text: dict[str, str]) -> None:
     ax.set_yticks((-2, -1, 0, 1, 2))
     ax.set_xlabel(text["time"])
     ax.set_ylabel(r"$\pm\Phi_t(u)$")
-    ax.set_title(text["dynamics"], loc="left", pad=8)
+    ax.set_title(text["dynamics"] + r" ($u=0.5,1,2$)", loc="left", pad=8)
     ax.text(0.99, 0.94, text["flow_note"], transform=ax.transAxes,
-            ha="right", va="top", fontsize=7.6, color=INK,
+            ha="right", va="top", fontsize=8.5, color=INK,
             bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9, "pad": 1.5})
 
 
@@ -138,22 +134,22 @@ def main() -> None:
     else:
         family = "DejaVu Sans"
     plt.rcParams.update({
-        "font.family": family, "font.size": 8, "mathtext.fontset": "dejavusans",
+        "font.family": family, "font.size": 9, "mathtext.fontset": "dejavusans",
         "axes.linewidth": 0.65, "axes.edgecolor": INK,
         "pdf.fonttype": 42, "ps.fonttype": 42,
         "svg.hashsalt": "noise-selected-rectification-qtds-math-figure-v2",
     })
     text = labels(chinese)
-    fig = plt.figure(figsize=(7.05, 4.9))
-    grid = fig.add_gridspec(2, 2, height_ratios=(1.07, 0.93),
-                           left=0.09, right=0.97, bottom=0.11, top=0.93,
-                           hspace=0.51, wspace=0.36)
+    fig = plt.figure(figsize=(5.15, 6.25))
+    grid = fig.add_gridspec(3, 1, height_ratios=(1, 1, 1),
+                           left=0.16, right=0.97, bottom=0.07, top=0.96,
+                           hspace=0.70)
     geometry(fig.add_subplot(grid[0, 0]), text)
-    orders(fig.add_subplot(grid[0, 1]), text)
-    dynamics(fig.add_subplot(grid[1, :]), text)
+    orders(fig.add_subplot(grid[1, 0]), text)
+    dynamics(fig.add_subplot(grid[2, 0]), text)
     for ax in fig.axes:
         ax.spines[["top", "right"]].set_visible(False)
-        ax.tick_params(direction="out", length=2.5, width=0.6, labelsize=7.5)
+        ax.tick_params(direction="out", length=2.5, width=0.6, labelsize=8.5)
     stem = "fibre_selection_zh" if chinese else "Fig1"
     metadata = {"Creator": "Noise Selected Rectification mathematical figure builder"}
     fig.savefig(OUTPUT_DIR / f"{stem}.pdf", metadata=metadata)
