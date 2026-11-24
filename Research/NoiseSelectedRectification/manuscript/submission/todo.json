@@ -122,7 +122,7 @@
         "为审读稿整理定理依赖和最高风险证明步骤，删减当前引言、结果讨论与结论的重复段落。"
       ],
       "pass_gate": "每条摘要级结果可追溯至证明，已知证明风险有清晰处置，近邻文献比较能说明本稿的全局选择与前向动力学之间的具体联系。",
-      "progress": "已完成作者报告的精确适用性审计，识别紧域、混合秩及随机观测到固定零观测路径的障碍；报告字面秩条件与流形条件疑点留待专家核查，不能断言 2002 发表版有缺陷或声称优先权。 新增定理依赖审计并修复紧域进入依赖循环及盆捕获概率陈述接口；仍须独立人工验证。 已核公开 2002 摘要与 1999 报告摘要一致、19 条文献同序，但发表版正文仍不可获得，不能据此推断定理逐项相同；见 QT_PUBLISHED_VERSION_ACCESS_AUDIT_20261124.md。 超临界轨道和首入时间已分别增加模型辅助对抗审查，覆盖任意对角序列、所有更早奇偶步、零时间原子及条件化，记录于 QT_SUPERCRITICAL_ADVERSARIAL_AUDIT 和 QT_ENTRANCE_TIME_ADVERSARIAL_AUDIT；未替代人工审读。"
+      "progress": "已完成作者报告的精确适用性审计，识别紧域、混合秩及随机观测到固定零观测路径的障碍；报告字面秩条件与流形条件疑点留待专家核查，不能断言 2002 发表版有缺陷或声称优先权。 新增定理依赖审计并修复紧域进入依赖循环及盆捕获概率陈述接口；仍须独立人工验证。 已核公开 2002 摘要与 1999 报告摘要一致、19 条文献同序，但发表版正文仍不可获得，不能据此推断定理逐项相同；见 QT_PUBLISHED_VERSION_ACCESS_AUDIT_20261124.md。 超临界轨道和首入时间已分别增加模型辅助对抗审查，覆盖任意对角序列、所有更早奇偶步、零时间原子及条件化，记录于 QT_SUPERCRITICAL_ADVERSARIAL_AUDIT 和 QT_ENTRANCE_TIME_ADVERSARIAL_AUDIT；未替代人工审读。 额外给出满足 map-side 条件但无界的 g(x)=x²+x：在一开放初态集上基坐标趋零而纤维逃逸，说明不可直接删去二维精确吸引域定理的有界性；此证据不改变当前定理，见 QT_BASIN_UNBOUNDED_COUNTEREXAMPLE_20261124.md。"
     },
     {
       "id": "QT11",
@@ -342,7 +342,7 @@
     "review_pdf": "../../outputs/QTDS_Submission_Package/working-review-draft/QTDS_Working_Review_20261124.pdf",
     "review_pdf_sha256": "45009dddf1b393898f253008ebe4784064a3c7d4e25695387eef89b41c467d51",
     "review_bundle": "../../outputs/QTDS_Submission_Package/QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip",
-    "review_bundle_sha256": "08e64063d7755bff7a1e9c18ca5f5bfa5bf03a961dfc2b84cf5b855dc7058b02",
+    "review_bundle_sha256": "4a6b3bab23082b1ab64765a11439b7e367a84d3d1443073f3d9666217f25935d",
     "review_bundle_scope": "内部审阅包：46 页稿件、同版 TeX、三幅图的可编辑源及生成脚本、审读问题和先例与依赖审计；非最终投稿包，独立审读与作者签核待完成。",
     "novelty_risk": "Martin–Tang–Chialvo (2025) 含完全相同的标量映射与有限时间缩放；Joannides–Le Gland 1999 作者报告含常秩后验/法向极限、不同维数分支讨论及非紧例子。其字面秩条件与所用流形条件有待专家核对的表述疑点；2002 出版版与作者报告的完整对应仍需核查，不得断言发表版有缺陷或本稿优先权。",
     "lean_evidence_review_zip": "../../outputs/QTDS_Submission_Package/QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip",

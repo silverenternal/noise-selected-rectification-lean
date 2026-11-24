@@ -413,3 +413,17 @@ eight source and twenty-two additional asset checksums, three LaTeX passes,
 46 page raster comparisons, both figure CSVs and three figure renders on
 this host. The new parameter-window script was separately rerun from a fresh
 ZIP extraction and reproduced its CSV byte for byte on this host.
+
+## Bounded-profile basin hypothesis: additional review evidence
+
+The internal review bundle adds a source-specific counterexample and a reader
+question concerning the boundedness assumption for the exact planar basin.
+For the unbounded map-side admissible profile `g(x)=x²+x`, an open set has
+scalar base coordinate tending to zero while its fibre diverges. This does
+not contradict the manuscript, which retains boundedness, and the note makes
+no claim of external novelty or positive limiting posterior mass. The
+manuscript and PDF are unchanged. The 75-entry internal review ZIP SHA-256 is
+`4a6b3bab23082b1ab64765a11439b7e367a84d3d1443073f3d9666217f25935d`.
+The standalone checker passed the eight source and twenty-two asset hashes,
+three LaTeX passes, 46 page render comparisons and all figure replays on this
+host. Independent human mathematics review and author approval remain open.
