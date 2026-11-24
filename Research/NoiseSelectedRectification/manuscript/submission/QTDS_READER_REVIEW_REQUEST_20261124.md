@@ -4,7 +4,7 @@
 
 - 审读人：待负责人确认
 - 当前内部审阅快照：`outputs/QTDS_Submission_Package/working-review-draft/`；`main.tex` 的 SHA-256 为 `403bf1ff13879a221af0a3c9bf4882be8bffc70f1d5dec25e37ffeecdf959907`。完整输入哈希见该目录 `SOURCE_SHA256.txt`。
-- 当前审阅 PDF：`QTDS_Working_Review_20261124.pdf`，SHA-256 `22c7438b794410bf09d8a1902bd211b359e647796112d414e86688583a3d9a56`。
+- 当前审阅 PDF：`QTDS_Working_Review_20261124.pdf`，SHA-256 `0db00aa3bf92789105e13d1817ba0a7cabbdf13f7353ae8306755a57014410ce`。
 - 提交审读日期／约定反馈时间：待负责人填写
 - 审读记录／回复及问题关闭记录：待取得
 
