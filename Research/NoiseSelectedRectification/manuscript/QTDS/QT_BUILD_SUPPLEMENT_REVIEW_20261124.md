@@ -257,3 +257,30 @@ hashes, and checks for the relevant README and audit targets. The manuscript,
 PDF, figure-generating code and numerical data were not changed in this
 package-only revision; the preceding build and pixel comparison therefore
 apply to the same checked inputs. The new ZIP remains for internal review.
+
+## Reference-list revision and standalone replay command
+
+The preprint by Leonel, Ferreira and Oliveira is now attributed in the body
+with its arXiv link and is no longer in the numbered reference list; the
+parameter appendix cites the published Martin–Tang–Chialvo article instead.
+This follows the literal reference-list direction in the journal's publicly
+available guidelines, pending any author/editor verification of publication
+status. The institutional 1999 research report remains identified separately;
+whether it meets the journal's use of “published” remains unresolved.
+
+The resulting working `main.tex` SHA-256 is
+`462f9bd6674b697b9ce0fbfd92836edf8c621cff187196eb32733a9b868b1286`;
+the 45-page review PDF SHA-256 is
+`2fc27b3c95e184cf78abb07d866f0a84e6aa9d112303dd2c4e9ab56d5e5cb272`;
+the internal review ZIP SHA-256 is
+`dbb5968e6b11357f5e0878378d157957aed3d7618a687605121907550178f73e`.
+The root-box candidate and its model-assisted audit are included as review
+material only, not in the manuscript or Lean coverage. From the ZIP, the
+repository's `manuscript/submission/check_review_bundle.py` verified eight
+source and twelve asset hashes, three clean LaTeX passes, identical extracted
+PDF text, both regenerated CSV files and 150-dpi pixel equality for all three
+figures on this host. A deliberately incorrect expected ZIP hash was rejected.
+Pages 26, 28, 38 and 45 of this new PDF were rendered at 90 dpi and checked;
+no clipping or overlap was observed. Earlier complete-document inspection
+applies to its explicitly recorded earlier PDF hash. Human mathematical review,
+author confirmations and final release remain outstanding.

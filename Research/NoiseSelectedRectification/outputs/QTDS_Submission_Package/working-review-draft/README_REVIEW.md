@@ -19,3 +19,5 @@ writes files in `figure-source/`; use a copy for replay if the original
 snapshot must remain byte-for-byte unchanged.
 
 If any source or figure changes after review, rebuild the PDF, generate a new full input hash list, and obtain review of the affected claims. The current PDF is 45 pages; it has not yet received final page-by-page high-resolution inspection or final author approval.
+
+The `audit/` directory includes a conditional root-box dynamics proof candidate and its model-assisted audit. This candidate is not part of the manuscript and has not received independent human review.

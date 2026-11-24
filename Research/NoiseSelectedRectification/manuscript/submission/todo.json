@@ -176,7 +176,7 @@
       ],
       "pass_gate": "已有代码或结果的复用边界清楚，图能复现并明确说明所支撑的已证明结果；如采用根分支推论，需有独立的前向动力学内容。",
       "fallback": "只复用计算流程和退化情形校验，现成周期结果作为内部交叉检查。",
-      "progress": "图 1 SVG 与生成器、图 2 捕获层脚本与 CSV、图 3 首入原子概率积分脚本与 CSV 均备有审阅材料；图 2 的 CSV 和 PNG 已独立重放一致。数值误差为估计，待人工审读。 图 3 在 a=0.5 的两条曲线另用 40 位 mpmath 积分实现交叉计算，与 CSV 约在 16 位小数处一致；见 QT03_MPMATH_CROSSCHECK_20261124.md。该计算和 QUADPACK 均非认证区间误差界。 从当前审阅包重跑三幅图生成器，原图与新生成 PDF 均以 150 dpi 栅格化后逐像素一致；该检查限于本机环境。"
+      "progress": "图 1 SVG 与生成器、图 2 捕获层脚本与 CSV、图 3 首入原子概率积分脚本与 CSV 均备有审阅材料；图 2 的 CSV 和 PNG 已独立重放一致。数值误差为估计，待人工审读。 图 3 在 a=0.5 的两条曲线另用 40 位 mpmath 积分实现交叉计算，与 CSV 约在 16 位小数处一致；见 QT03_MPMATH_CROSSCHECK_20261124.md。该计算和 QUADPACK 均非认证区间误差界。 从当前审阅包重跑三幅图生成器，原图与新生成 PDF 均以 150 dpi 栅格化后逐像素一致；该检查限于本机环境。 旧周期数值 10 行临时重放与存档逐字节一致，但原设 5% 复合门槛未通过；更小噪声探索显示偏差下降，计算只对应物理根盒而非整条窄带，见 QT13_ORIGINAL_COORDINATE_REPLAY_20261124.md。条件根盒首次映射/首入动力学有非重复候选，正在补足证明及对抗核查，尚未纳入主稿。 条件根盒候选已写成完整独立 LaTeX 并通过模型辅助对抗核查，仍未进入主稿；见 QT13_CONDITIONAL_ROOT_CANDIDATE 与 QT13_CONDITIONAL_ROOT_ADVERSARIAL_AUDIT。"
     },
     {
       "id": "QT05",
@@ -258,7 +258,7 @@
       ],
       "pass_gate": "每项作者事实和该披露的相关版本均已确认，上传清单能逐项映射到门户。最终文件的全作者批准在 QT10 收口。",
       "external_confirmation": "尚未发出请求。",
-      "progress": "公开作者指南已复核；图 2 与图 3 含生成的数值 CSV，数据及 AI 声明需作者确认。实际门户字段与作者事实仍待核。"
+      "progress": "公开作者指南已复核；图 2 与图 3 含生成的数值 CSV，数据及 AI 声明需作者确认。实际门户字段与作者事实仍待核。 门户映射草案已备：QTDS_PORTAL_FILE_MAPPING_DRAFT_20261124.md。预印本现已从参考文献表移至正文并保留作者与 arXiv 链接；机构公开报告是否符合指南所称 published 尚待核实。"
     },
     {
       "id": "QT09",
@@ -281,7 +281,7 @@
         "记录候选 Git 版本或补丁、构建工具和命令、文件名、SHA-256 与门户槽。H+22 冻结送签版本；之后若有实质修订，重跑受影响检查并用新哈希重新送签。"
       ],
       "pass_gate": "精确拟投源可重建，审阅 PDF 来自同一构建，文件和哈希可复核，所有拟上传项目都有用途。",
-      "progress": "45 页内部审阅包解压后核对 8 项构建输入和 12 项额外图源哈希，三遍编译无 undefined/warning/overfull/error；3 个图源脚本运行成功，两份 CSV 重放逐字节一致。旧版 45 页已逐页渲染检查；新版仅移动图 2 及引导段，重新检查第 37–45 页，图已置于命题证明后；图 3 单独占页且留白较多，最终印刷字号仍须核查。最终声明、独立审读和附件签核仍未完成。 三幅 PDF 图在本机重放后，150 dpi 栅格比较均逐像素一致。"
+      "progress": "45 页内部审阅包解压后核对 8 项构建输入和 12 项额外图源哈希，三遍编译无 undefined/warning/overfull/error；3 个图源脚本运行成功，两份 CSV 重放逐字节一致。旧版 45 页已逐页渲染检查；新版仅移动图 2 及引导段，重新检查第 37–45 页，图已置于命题证明后；图 3 单独占页且留白较多，最终印刷字号仍须核查。最终声明、独立审读和附件签核仍未完成。 三幅 PDF 图在本机重放后，150 dpi 栅格比较均逐像素一致。 参考文献合规修订后再次重建和运行 check_review_bundle.py：核对输入哈希、三遍编译、PDF 文本、两份 CSV 和三图 150 dpi 栅格；第 26、28、38、45 页重看。"
     },
     {
       "id": "QT10",
@@ -339,9 +339,9 @@
     "journal_recheck": "../QTDS/QT_JOURNAL_RECHECK_20261124.md",
     "author_confirmation": "用户负责统筹与 Lean 附件确认；邮箱暂用现稿默认值，后续确认。清单见 QTDS_AUTHOR_MUST_CONFIRM_20261124.md；独立数学审读人和记录仍待落实。",
     "review_pdf": "../../outputs/QTDS_Submission_Package/working-review-draft/QTDS_Working_Review_20261124.pdf",
-    "review_pdf_sha256": "0db00aa3bf92789105e13d1817ba0a7cabbdf13f7353ae8306755a57014410ce",
+    "review_pdf_sha256": "2fc27b3c95e184cf78abb07d866f0a84e6aa9d112303dd2c4e9ab56d5e5cb272",
     "review_bundle": "../../outputs/QTDS_Submission_Package/QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip",
-    "review_bundle_sha256": "ff30375d2850a56bfa9c17f415cb842735ff30e03af934f1f3df5e33ce980ec9",
+    "review_bundle_sha256": "dbb5968e6b11357f5e0878378d157957aed3d7618a687605121907550178f73e",
     "review_bundle_scope": "内部审阅包：45 页稿件、同版 TeX、三幅图的可编辑源及生成脚本、审读问题和先例与依赖审计；非最终投稿包，独立审读与作者签核待完成。",
     "novelty_risk": "Martin–Tang–Chialvo (2025) 含完全相同的标量映射与有限时间缩放；Joannides–Le Gland 1999 作者报告含常秩后验/法向极限、不同维数分支讨论及非紧例子。其字面秩条件与所用流形条件有待专家核对的表述疑点；2002 出版版与作者报告的完整对应仍需核查，不得断言发表版有缺陷或本稿优先权。",
     "lean_evidence_review_zip": "../../outputs/QTDS_Submission_Package/QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip",

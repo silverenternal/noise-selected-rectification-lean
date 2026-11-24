@@ -1,0 +1,147 @@
+% Independent model-assisted proof candidate, 2026-11-24.
+% Not part of the QTDS working manuscript; not independently human-reviewed.
+% Requires amsmath, amssymb, amsthm, and a proposition theorem environment.
+\begin{proposition}[Conditional first image from the physical root union]
+\label{prop:qt13-root-conditioned-candidate}
+Let $g:\mathbb R\to\mathbb R$ be $C^3$ and periodic with period
+$P>0$. Suppose its zero set is
+$\mathcal Z=\{r+nP:r\in\mathcal R,\ n\in\mathbb Z\}$, where the finite
+nonempty set $\mathcal R\subset[0,P)$ is a complete root catalogue and
+$g'(r)\ne0$ at every $r\in\mathcal R$. Let
+\[
+ \begin{aligned}
+ F_g(x,y)&=(yg(x),y(y-1)),\\
+ d\widetilde\mu_\varepsilon(x,y)&=\frac{1}{2\pi}
+ e^{-(x^2+y^2)/2}e^{-|F_g(x,y)|^2/(2\varepsilon^2)}\,dx\,dy.
+ \end{aligned}
+\]
+There exists a common $\rho\in(0,1/4)$ such that the open boxes
+\[
+ C_z=\{(x,y): |x-z|<\rho,\ |y-1|<\rho\},\qquad z\in\mathcal Z,
+\]
+are pairwise disjoint. Fix any such $\rho$ satisfying the lower bound
+constructed in the proof and put $I_\rho=\bigcup_{z\in\mathcal Z}C_z$.
+For every $\varepsilon>0$ let $Q_\varepsilon$ be the probability law
+obtained by conditioning $\widetilde\mu_\varepsilon$ on $I_\rho$;
+let $Z_\varepsilon\in\mathcal Z$ be its unique box label.
+Give $\mathcal Z$ the discrete topology and set
+\[
+ a_z=\frac{e^{-(z^2+1)/2}}{|g'(z)|},\qquad
+ A=\sum_{z\in\mathcal Z}a_z,\qquad w_z=a_z/A.
+\]
+Then $0<A<\infty$ and, under $Q_\varepsilon$,
+\[
+ \left(Z_\varepsilon,\frac{F_g(X_0,Y_0)}{\varepsilon}\right)
+ \Longrightarrow (Z,G),
+\]
+where $\mathbb P(Z=z)=w_z$, $G=(G_1,G_2)$ has the standard Gaussian law
+on $\mathbb R^2$, and $Z$ and $G$ are independent.
+
+For fixed $a>0$, define the base-coordinate first entrance time
+\[
+ T_{\varepsilon,a}=\inf\{n\ge0:
+ |\pi_2(F_g^{\circ n}(X_0,Y_0))|\le a\varepsilon\}.
+\]
+The time is finite $Q_\varepsilon$-almost surely. For all sufficiently
+small $\varepsilon$, $Q_\varepsilon(T_{\varepsilon,a}=0)=0$, whereas
+\[
+ Q_\varepsilon(T_{\varepsilon,a}=1)
+ \longrightarrow \mathbb P(|G_2|\le a).
+\]
+More precisely, for each $z\in\mathcal Z$ the joint probability of
+$Z_\varepsilon=z$ and $T_{\varepsilon,a}=1$ tends to
+$w_z\mathbb P(|G_2|\le a)$.
+\end{proposition}
+
+\begin{proof}
+Because the finite periodic catalogue consists of distinct simple zeros,
+the roots are uniformly separated and
+$\gamma:=\min_{r\in\mathcal R}|g'(r)|>0$. Uniform continuity of $g'$,
+periodicity, and the mean value theorem give a common sufficiently small
+$\rho\in(0,1/4)$ such that the boxes are pairwise disjoint and
+\begin{equation}\label{eq:qt13-common-root-lower-candidate}
+ |g(z+h)|\ge c|h|\quad(z\in\mathcal Z,\ |h|<\rho),
+ \qquad c:=\gamma/2>0.
+\end{equation}
+This lower bound follows because $g'$ keeps the sign of $g'(z)$ on each
+such interval and has magnitude at least $\gamma/2$ there; it applies
+regardless of the sign of $g'(z)$. The sum
+$\sum_{z\in\mathcal Z} e^{-(|z|-\rho)_+^2/2}$ is finite, since
+$\mathcal Z$ is a finite union of translates of $P\mathbb Z$. Hence $A$
+is finite and positive; indeed $|g'(z)|\ge\gamma$ on $\mathcal Z$.
+
+For a bounded continuous test $H$ on the product of the discrete label
+space and $\mathbb R^2$, define the unnormalized weighted integral
+\[
+ N_\varepsilon(H)=\sum_{z\in\mathcal Z}\int_{C_z}
+ H\!\left(z,\frac{F_g(x,y)}{\varepsilon}\right)
+ d\widetilde\mu_\varepsilon(x,y).
+\]
+The conditioning denominator $N_\varepsilon(1)$ is strictly positive
+for every $\varepsilon>0$, since at least one box is nonempty and the
+density is everywhere positive. In the box $C_z$ put
+$x=z+\varepsilon v$, $y=1+\varepsilon w$. The Jacobian is
+$\varepsilon^2$ and, for fixed $(v,w)$ as $\varepsilon\downarrow0$,
+\[
+ \frac{F_g(z+\varepsilon v,1+\varepsilon w)}{\varepsilon}
+ \longrightarrow (g'(z)v,w).
+\]
+Within a transformed box, $y\in(3/4,5/4)$. Thus
+\eqref{eq:qt13-common-root-lower-candidate} gives the uniform bound
+\[
+ \exp\!\left(-\frac{|F_g(z+\varepsilon v,1+\varepsilon w)|^2}
+ {2\varepsilon^2}\right)
+ \le \exp\!\left[-\frac{9}{32}(c^2v^2+w^2)\right].
+\]
+Also $|z+\varepsilon v|\ge (|z|-\rho)_+$ inside that box, while the
+$y$-prior factor is at most one. Extending each transformed integrand
+by zero outside its box, its absolute value after division by
+$\varepsilon^2$ is bounded by
+\[
+ \frac{\|H\|_\infty}{2\pi}
+ e^{-(|z|-\rho)_+^2/2}
+ e^{-9(c^2v^2+w^2)/32}.
+\]
+This is integrable in $(v,w)$ and summable over $z$, uniformly in
+$\varepsilon$. Dominated convergence with counting measure over
+$\mathcal Z$ therefore yields
+\[
+ \lim_{\varepsilon\downarrow0}\frac{N_\varepsilon(H)}{\varepsilon^2}
+ =\sum_{z\in\mathcal Z}\frac{e^{-(z^2+1)/2}}{2\pi}
+ \int_{\mathbb R^2} H\bigl(z,(g'(z)v,w)\bigr)
+ e^{-((g'(z)v)^2+w^2)/2}\,dv\,dw.
+\]
+The linear change of variables $(u_1,u_2)=(g'(z)v,w)$ has absolute
+Jacobian $|g'(z)|$, including when $g'(z)<0$. The last expression equals
+\[
+ \sum_{z\in\mathcal Z}a_z
+ \int_{\mathbb R^2}H(z,u)\,\frac{e^{-|u|^2/2}}{2\pi}\,du.
+\]
+Taking $H=1$ gives $N_\varepsilon(1)/\varepsilon^2\to A$; taking
+quotients proves convergence of every bounded continuous product-space
+test to the stated independent mixture. The same majorant supplies
+uniform tightness of the label: after $\varepsilon$ is small enough
+that $N_\varepsilon(1)/\varepsilon^2\ge A/2$, the probability of a
+label outside any finite $K\subset\mathcal Z$ is bounded by a constant
+times $\sum_{z\notin K}e^{-(|z|-\rho)_+^2/2}$, which tends to zero as
+$K$ exhausts $\mathcal Z$. The Gaussian limit in the second coordinate
+similarly gives tightness there; in particular, no mass is lost through
+infinitely many labels.
+
+Every point of $I_\rho$ has $Y_0\in(3/4,5/4)\subset(-1,2)$.
+For $p(y)=y(y-1)$, the first image of $(3/4,5/4)$ lies in
+$[-3/16,5/16]$. On $|s|<1/2$, the identity
+$p^{\circ2}(s)=s(1-2s^2+s^3)$ has a multiplier in $(0,1)$ whenever
+$s\ne0$, so its iterates tend to zero; the odd iterates do as well.
+Thus $T_{\varepsilon,a}$ is finite. Moreover, if
+$a\varepsilon<3/4$, then $T_{\varepsilon,a}\ne0$ on $I_\rho$ and
+\[
+ \{T_{\varepsilon,a}=1\}
+ =\left\{\left|\frac{\pi_2(F_g(X_0,Y_0))}{\varepsilon}\right|\le a\right\}.
+\]
+The boundary $\{|u_2|=a\}$ has standard Gaussian probability zero, so
+the joint weak limit and the portmanteau theorem give both the marginal
+and fixed-label $T=1$ limits. The full posterior's normalizing constant
+cancels exactly in the conditional law; the statement is conditional on
+this literal physical union and is not an unconditioned atomic limit.
+\end{proof}
