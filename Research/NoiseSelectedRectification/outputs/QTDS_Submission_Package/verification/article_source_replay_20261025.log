@@ -1,0 +1,1200 @@
+Exact source ZIP replay logs — 2026-10-25
+
+===== pass 1 =====
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(./sn-jnl.cls
+Document Class: sn-jnl 2019/11/18 v0.1: An authoring template for Springer Jour
+nal articles
+(/usr/share/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/share/texmf-dist/tex/latex/base/fleqn.clo)
+(/usr/share/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texmf-dist/tex/latex/sttools/cuted.sty)
+(/usr/share/texmf-dist/tex/latex/graphics/rotating.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texmf-dist/tex/latex/threeparttable/threeparttable.sty)
+(/usr/share/texmf-dist/tex/latex/appendix/appendix.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/share/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texmf-dist/tex/latex/wrapfig/wrapfig.sty)
+(/usr/share/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texmf-dist/tex/latex/base/fix-cm.sty
+(/usr/share/texmf-dist/tex/latex/base/ts1enc.def))
+(/usr/share/texmf-dist/tex/latex/natbib/natbib.sty))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+No file main.aux.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd)
+Underfull \hbox (badness 1383) in paragraph at lines 61--61
+ \OT1/cmr/m/n/9.03374 We study the fixed-point hit-ting layer of the pla-nar ma
+p $\OML/cmm/b/it/9.03374 F[]\OT1/cmr/bx/n/9.03374 (\OML/cmm/b/it/9.03374 x; y\O
+T1/cmr/bx/n/9.03374 ) = 
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [1{/var/li
+b/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+LaTeX Warning: Reference `thm:selected-flow-paths' on page 2 undefined on input
+ line 93.
+
+
+LaTeX Warning: Reference `thm:supercritical-paths' on page 2 undefined on input
+ line 96.
+
+
+LaTeX Warning: Reference `thm:supercritical-diagonal' on page 2 undefined on in
+put line 99.
+
+
+Package natbib Warning: Citation `stuart' on page 2 undefined on input line 111
+.
+
+
+Package natbib Warning: Citation `legervialard' on page 2 undefined on input li
+ne 113.
+
+
+LaTeX Warning: Reference `fig:fibre-selection' on page 2 undefined on input lin
+e 121.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [2]
+
+LaTeX Warning: Reference `thm:selected-flow-paths' on page 3 undefined on input
+ line 172.
+
+
+LaTeX Warning: Reference `thm:parabolic-basin' on page 3 undefined on input lin
+e 188.
+
+
+LaTeX Warning: Reference `thm:normal-coordinate-law' on page 3 undefined on inp
+ut line 189.
+
+
+LaTeX Warning: Reference `thm:selected-crossover' on page 3 undefined on input 
+line 192.
+
+
+LaTeX Warning: Reference `thm:shrinking-entrance' on page 3 undefined on input 
+line 193.
+
+
+LaTeX Warning: Reference `thm:subnoise-entrance' on page 3 undefined on input l
+ine 195.
+
+
+LaTeX Warning: Reference `sec:supplementary-basin' on page 3 undefined on input
+ line 199.
+
+
+LaTeX Warning: Reference `cor:eventual-entrance-law' on page 3 undefined on inp
+ut line 200.
+
+
+LaTeX Warning: Reference `tab:selected-orbit-regimes' on page 3 undefined on in
+put line 203.
+
+
+LaTeX Warning: Reference `thm:supercritical-paths' on page 3 undefined on input
+ line 221.
+
+
+LaTeX Warning: Reference `tab:notation-guide' on page 3 undefined on input line
+ 225.
+
+
+LaTeX Warning: Reference `sec:supplementary-basin' on page 3 undefined on input
+ line 240.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [3]
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [4 <./Fig1
+.pdf>]
+
+Package natbib Warning: Citation `katokhasselblatt' on page 5 undefined on inpu
+t line 258.
+
+
+Package natbib Warning: Citation `stark' on page 5 undefined on input line 258.
+
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [5]
+
+LaTeX Warning: Reference `rem:local-rate' on page 6 undefined on input line 359
+.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [6]
+
+LaTeX Warning: Reference `prop:global-basin-strip' on page 7 undefined on input
+ line 442.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [7]
+Underfull \vbox (badness 10000) has occurred while \output is active [8]
+Underfull \hbox (badness 1117) in paragraph at lines 576--583
+\OT1/cmr/m/n/9 By peri-od-ic-ity the same inequal-ity holds at every zero in $\
+OML/cmm/m/it/9 Z[]$\OT1/cmr/m/n/9 . Choose $0 \OML/cmm/m/it/9 < ^^Z <
+
+Underfull \vbox (badness 10000) has occurred while \output is active [9]
+
+LaTeX Warning: Reference `sec:sharpness' on page 10 undefined on input line 685
+.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [10]
+
+LaTeX Warning: Reference `prop:genuinely-aperiodic' on page 11 undefined on inp
+ut line 690.
+
+
+LaTeX Warning: Reference `thm:selected-crossover' on page 11 undefined on input
+ line 730.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [11]
+
+LaTeX Warning: Reference `thm:global-selection' on page 12 undefined on input l
+ine 783.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [12]
+
+LaTeX Warning: Reference `lem:root-cells' on page 13 undefined on input line 81
+8.
+
+
+LaTeX Warning: Reference `lem:exterior-suppression' on page 13 undefined on inp
+ut line 819.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 13 undefined on input l
+ine 823.
+
+
+Underfull \hbox (badness 2035) in paragraph at lines 831--839
+[][]\OT1/cmr/m/it/9 Remark 3 \OT1/cmr/m/n/9 (Qual-i-ta-tive bound-ed-Lip-s-chit
+z con-ver-gence) []The theorem gives bounded-
+
+LaTeX Warning: Reference `thm:global-selection' on page 13 undefined on input l
+ine 843.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 13 undefined on input l
+ine 869.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 13 undefined on input l
+ine 879.
+
+
+LaTeX Warning: Reference `thm:parabolic-basin' on page 13 undefined on input li
+ne 883.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [13]
+
+LaTeX Warning: Reference `thm:selected-crossover' on page 14 undefined on input
+ line 908.
+
+
+LaTeX Warning: Reference `thm:parabolic-basin' on page 14 undefined on input li
+ne 917.
+
+
+LaTeX Warning: Reference `lem:sheet-scaling' on page 14 undefined on input line
+ 925.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 14 undefined on input l
+ine 942.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 14 undefined on input l
+ine 958.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [14]
+
+LaTeX Warning: Reference `thm:parabolic-crossover' on page 15 undefined on inpu
+t line 991.
+
+
+LaTeX Warning: Reference `thm:normal-coordinate-law' on page 15 undefined on in
+put line 1020.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 15 undefined on input l
+ine 1033.
+
+
+LaTeX Warning: Reference `thm:supercritical-diagonal' on page 15 undefined on i
+nput line 1057.
+
+
+LaTeX Warning: Reference `thm:selected-flow-paths' on page 15 undefined on inpu
+t line 1063.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [15]
+
+LaTeX Warning: Reference `thm:selected-flow-paths' on page 16 undefined on inpu
+t line 1077.
+
+
+LaTeX Warning: Reference `thm:selected-parabolic-laws' on page 16 undefined on 
+input line 1095.
+
+
+LaTeX Warning: Reference `thm:normal-coordinate-law' on page 16 undefined on in
+put line 1134.
+
+
+LaTeX Warning: Reference `thm:selected-flow-paths' on page 16 undefined on inpu
+t line 1151.
+
+
+Underfull \hbox (badness 2662) in paragraph at lines 1151--1155
+[][]\OT1/cmr/m/n/10 Theorem 9 (Super-crit-i-cal two--par-ity orbit paths). []\O
+T1/cmr/m/it/10.03749 Assume the hypothe-ses of
+
+Underfull \vbox (badness 10000) has occurred while \output is active [16]
+
+LaTeX Warning: Reference `thm:selected-flow-paths' on page 17 undefined on inpu
+t line 1180.
+
+
+LaTeX Warning: Reference `thm:supercritical-diagonal' on page 17 undefined on i
+nput line 1190.
+
+
+LaTeX Warning: Reference `thm:normal-coordinate-law' on page 17 undefined on in
+put line 1221.
+
+
+LaTeX Warning: Reference `thm:selected-flow-paths' on page 17 undefined on inpu
+t line 1235.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [17]
+
+LaTeX Warning: Reference `thm:shrinking-entrance' on page 18 undefined on input
+ line 1249.
+
+
+LaTeX Warning: Reference `thm:supercritical-diagonal' on page 18 undefined on i
+nput line 1261.
+
+
+LaTeX Warning: Reference `thm:selected-crossover' on page 18 undefined on input
+ line 1297.
+
+
+LaTeX Warning: Reference `thm:parabolic-crossover' on page 18 undefined on inpu
+t line 1319.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [18]
+
+LaTeX Warning: Reference `thm:normal-coordinate-law' on page 19 undefined on in
+put line 1336.
+
+
+LaTeX Warning: Reference `eq:sheet-limit' on page 19 undefined on input line 13
+45.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 19 undefined on input l
+ine 1367.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 19 undefined on input l
+ine 1377.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [19]
+
+LaTeX Warning: Reference `thm:global-selection' on page 20 undefined on input l
+ine 1389.
+
+
+LaTeX Warning: Reference `eq:sheetenergy' on page 20 undefined on input line 14
+11.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 20 undefined on input l
+ine 1425.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [20]
+
+LaTeX Warning: Reference `prop:escaping-sharpness' on page 21 undefined on inpu
+t line 1465.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 21 undefined on input l
+ine 1472.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [21]
+
+LaTeX Warning: Reference `lem:geometry' on page 22 undefined on input line 1524
+.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 22 undefined on input l
+ine 1530.
+
+
+LaTeX Warning: Reference `prop:posterior-assembly' on page 22 undefined on inpu
+t line 1547.
+
+
+LaTeX Warning: Reference `lem:geometry' on page 22 undefined on input line 1558
+.
+
+
+LaTeX Warning: Reference `lem:sheet-scaling' on page 22 undefined on input line
+ 1561.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [22]
+
+LaTeX Warning: Reference `eq:sheet-limit' on page 23 undefined on input line 15
+88.
+
+
+LaTeX Warning: Reference `lem:root-cells' on page 23 undefined on input line 15
+92.
+
+
+LaTeX Warning: Reference `eq:rootenergy' on page 23 undefined on input line 159
+5.
+
+
+LaTeX Warning: Reference `lem:geometry' on page 23 undefined on input line 1615
+.
+
+
+LaTeX Warning: Reference `lem:exterior-suppression' on page 23 undefined on inp
+ut line 1620.
+
+
+LaTeX Warning: Reference `lem:geometry' on page 23 undefined on input line 1621
+.
+
+
+LaTeX Warning: Reference `prop:posterior-assembly' on page 23 undefined on inpu
+t line 1632.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 23 undefined on input l
+ine 1632.
+
+
+LaTeX Warning: Reference `eq:sheet-limit' on page 23 undefined on input line 16
+33.
+
+
+LaTeX Warning: Reference `eq:exterior-bound' on page 23 undefined on input line
+ 1633.
+
+
+LaTeX Warning: Reference `eq:evidence-asymptotic' on page 23 undefined on input
+ line 1640.
+
+
+LaTeX Warning: Reference `eq:root-cell-bound' on page 23 undefined on input lin
+e 1646.
+
+
+LaTeX Warning: Reference `eq:evidence-asymptotic' on page 23 undefined on input
+ line 1647.
+
+
+LaTeX Warning: Reference `eq:evidence-asymptotic' on page 23 undefined on input
+ line 1655.
+
+
+LaTeX Warning: Reference `eq:exterior-bound' on page 23 undefined on input line
+ 1657.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 23 undefined on input l
+ine 1661.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [23]
+
+LaTeX Warning: Reference `lem:sheet-scaling' on page 24 undefined on input line
+ 1674.
+
+
+LaTeX Warning: Reference `eq:sheet-tail' on page 24 undefined on input line 169
+8.
+
+
+LaTeX Warning: Reference `eq:root-tail' on page 24 undefined on input line 1699
+.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 24 undefined on input l
+ine 1705.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [24]
+
+LaTeX Warning: Reference `eq:sheet-tail' on page 25 undefined on input line 172
+6.
+
+
+LaTeX Warning: Reference `eq:root-tail' on page 25 undefined on input line 1730
+.
+
+
+LaTeX Warning: Reference `eq:evidence-lower' on page 25 undefined on input line
+ 1730.
+
+
+LaTeX Warning: Reference `eq:evidence-lower' on page 25 undefined on input line
+ 1732.
+
+
+LaTeX Warning: Reference `lem:sheet-scaling' on page 25 undefined on input line
+ 1747.
+
+
+LaTeX Warning: Reference `lem:root-cells' on page 25 undefined on input line 17
+49.
+
+
+LaTeX Warning: Reference `lem:exterior-suppression' on page 25 undefined on inp
+ut line 1749.
+
+
+LaTeX Warning: Reference `prop:compact-containment' on page 25 undefined on inp
+ut line 1759.
+
+
+LaTeX Warning: Reference `prop:escaping-sharpness' on page 25 undefined on inpu
+t line 1782.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [25]
+
+LaTeX Warning: Reference `lem:exterior-suppression' on page 26 undefined on inp
+ut line 1791.
+
+
+LaTeX Warning: Reference `prop:aperiodic-family' on page 26 undefined on input 
+line 1801.
+
+
+LaTeX Warning: Reference `eq:sheet-limit' on page 26 undefined on input line 18
+21.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [26]
+
+LaTeX Warning: Reference `eq:sheet-tail' on page 27 undefined on input line 186
+0.
+
+
+LaTeX Warning: Reference `eq:root-tail' on page 27 undefined on input line 1860
+.
+
+
+Package natbib Warning: Citation `yangdeng' on page 27 undefined on input line 
+1879.
+
+
+Package natbib Warning: Citation `rabieeghanezaj' on page 27 undefined on input
+ line 1885.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [27]
+
+Package natbib Warning: Citation `stuart' on page 28 undefined on input line 18
+90.
+
+
+Package natbib Warning: Citation `legervialard' on page 28 undefined on input l
+ine 1891.
+
+
+Package natbib Warning: Citation `mineapaltanea' on page 28 undefined on input 
+line 1892.
+
+
+Package natbib Warning: Citation `manifoldlifting' on page 28 undefined on inpu
+t line 1894.
+
+
+Package natbib Warning: Citation `mohr' on page 28 undefined on input line 1895
+.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 28 undefined on input l
+ine 1898.
+
+
+LaTeX Warning: Reference `thm:selected-flow-paths' on page 28 undefined on inpu
+t line 1907.
+
+
+LaTeX Warning: Reference `thm:supercritical-paths' on page 28 undefined on inpu
+t line 1909.
+
+
+LaTeX Warning: Reference `sec:sharpness' on page 28 undefined on input line 191
+7.
+
+
+LaTeX Warning: Reference `lem:sheet-scaling' on page 28 undefined on input line
+ 1946.
+
+
+LaTeX Warning: Reference `cor:finite-time-forward-selection' on page 28 undefin
+ed on input line 1949.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [28]
+Underfull \vbox (badness 10000) has occurred while \output is active [29]
+
+LaTeX Warning: Reference `prop:global-basin-strip' on page 30 undefined on inpu
+t line 2034.
+
+
+LaTeX Warning: Reference `prop:uniform-bounded-family' on page 30 undefined on 
+input line 2042.
+
+
+LaTeX Warning: Reference `cor:global-selected-basin' on page 30 undefined on in
+put line 2076.
+
+
+LaTeX Warning: Reference `prop:compact-base-entry' on page 30 undefined on inpu
+t line 2088.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [30]
+
+LaTeX Warning: Reference `prop:compact-base-entry' on page 31 undefined on inpu
+t line 2113.
+
+
+LaTeX Warning: Reference `prop:compact-base-boundary' on page 31 undefined on i
+nput line 2117.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [31]
+
+LaTeX Warning: Reference `prop:compact-base-entry' on page 32 undefined on inpu
+t line 2172.
+
+
+LaTeX Warning: Reference `prop:compact-base-boundary' on page 32 undefined on i
+nput line 2189.
+
+
+LaTeX Warning: Reference `prop:compact-base-entry' on page 32 undefined on inpu
+t line 2205.
+
+
+LaTeX Warning: Reference `cor:selected-finite-entry' on page 32 undefined on in
+put line 2210.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [32]
+
+LaTeX Warning: Reference `cor:eventual-entrance-law' on page 33 undefined on in
+put line 2251.
+
+
+LaTeX Warning: Reference `prop:global-basin-strip' on page 33 undefined on inpu
+t line 2262.
+
+
+LaTeX Warning: Reference `prop:global-basin-strip' on page 33 undefined on inpu
+t line 2277.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 33 undefined on input l
+ine 2314.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [33]
+
+LaTeX Warning: Reference `prop:uniform-bounded-family' on page 34 undefined on 
+input line 2318.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 34 undefined on input l
+ine 2332.
+
+
+LaTeX Warning: Reference `prop:local-stability' on page 34 undefined on input l
+ine 2362.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 34 undefined on input l
+ine 2367.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 34 undefined on input l
+ine 2377.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [34]
+
+LaTeX Warning: Reference `prop:local-stability' on page 35 undefined on input l
+ine 2417.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 35 undefined on input l
+ine 2426.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 35 undefined on input l
+ine 2449.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [35]
+
+LaTeX Warning: Reference `cor:basin-capture' on page 36 undefined on input line
+ 2478.
+
+
+LaTeX Warning: Reference `rem:local-rate' on page 36 undefined on input line 24
+88.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 36 undefined on input l
+ine 2508.
+
+
+LaTeX Warning: Reference `cor:basin-capture' on page 36 undefined on input line
+ 2524.
+
+
+LaTeX Warning: Reference `prop:uniform-rectangle-convergence' on page 36 undefi
+ned on input line 2526.
+
+
+LaTeX Warning: Reference `cor:uniform-post-entrance' on page 36 undefined on in
+put line 2551.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [36]
+
+LaTeX Warning: Reference `prop:escaping-sharpness' on page 37 undefined on inpu
+t line 2585.
+
+
+LaTeX Warning: Reference `thm:global-selection' on page 37 undefined on input l
+ine 2601.
+
+
+Underfull \hbox (badness 5637) in paragraph at lines 2606--2608
+[][]\OT1/cmr/m/n/10 Proposition 11 (Local reg-u-lar-ity ver-sus pos-te-rior tig
+ht-ness). []\OT1/cmr/m/it/10.03749 Let $\OML/cmm/m/it/10.03749 H\OT1/cmr/m/n/10
+ (\OML/cmm/m/it/10.03749 x\OT1/cmr/m/n/10 ) =
+
+Underfull \vbox (badness 10000) has occurred while \output is active [37]
+
+LaTeX Warning: Reference `thm:global-selection' on page 38 undefined on input l
+ine 2654.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [38]
+Underfull \vbox (badness 10000) has occurred while \output is active [39]
+
+Package natbib Warning: There were undefined citations.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [40]
+(./main.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)</usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmbsy10.pfb></usr/share/texmf-dist/fonts/type1/publi
+c/amsfonts/cmextra/cmbsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmbx10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pf
+b></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx5.pfb></usr/share/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmbx6.pfb></usr/share/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmbx9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex
+10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></u
+sr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
+i7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/sh
+are/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texmf-dist/fonts/type1/p
+ublic/amsfonts/cmextra/cmmib7.pfb></usr/share/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.
+pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmr7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.
+pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+sy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/s
+hare/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texmf-dist/fonts/type1/p
+ublic/amsfonts/symbols/msam10.pfb></usr/share/texmf-dist/fonts/type1/public/ams
+fonts/symbols/msbm10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msbm7.pfb>
+Output written on main.pdf (40 pages, 684484 bytes).
+Transcript written on main.log.
+
+
+===== pass 2 =====
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(./sn-jnl.cls
+Document Class: sn-jnl 2019/11/18 v0.1: An authoring template for Springer Jour
+nal articles
+(/usr/share/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/share/texmf-dist/tex/latex/base/fleqn.clo)
+(/usr/share/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texmf-dist/tex/latex/sttools/cuted.sty)
+(/usr/share/texmf-dist/tex/latex/graphics/rotating.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texmf-dist/tex/latex/threeparttable/threeparttable.sty)
+(/usr/share/texmf-dist/tex/latex/appendix/appendix.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/share/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texmf-dist/tex/latex/wrapfig/wrapfig.sty)
+(/usr/share/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texmf-dist/tex/latex/base/fix-cm.sty
+(/usr/share/texmf-dist/tex/latex/base/ts1enc.def))
+(/usr/share/texmf-dist/tex/latex/natbib/natbib.sty))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (./main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (./main.out)
+(./main.out) (/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd)
+Underfull \hbox (badness 1383) in paragraph at lines 61--61
+ \OT1/cmr/m/n/9.03374 We study the fixed-point hit-ting layer of the pla-nar ma
+p $\OML/cmm/b/it/9.03374 F[]\OT1/cmr/bx/n/9.03374 (\OML/cmm/b/it/9.03374 x; y\O
+T1/cmr/bx/n/9.03374 ) = 
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [1{/var/li
+b/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \vbox (badness 10000) has occurred while \output is active [2]
+Underfull \vbox (badness 10000) has occurred while \output is active [3]
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [4 <./Fig1
+.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active [5]
+Underfull \vbox (badness 10000) has occurred while \output is active [6]
+Underfull \vbox (badness 10000) has occurred while \output is active [7]
+Underfull \vbox (badness 10000) has occurred while \output is active [8]
+Underfull \hbox (badness 1117) in paragraph at lines 576--583
+\OT1/cmr/m/n/9 By peri-od-ic-ity the same inequal-ity holds at every zero in $\
+OML/cmm/m/it/9 Z[]$\OT1/cmr/m/n/9 . Choose $0 \OML/cmm/m/it/9 < ^^Z <
+
+Underfull \vbox (badness 10000) has occurred while \output is active [9]
+Underfull \vbox (badness 10000) has occurred while \output is active [10]
+Underfull \vbox (badness 10000) has occurred while \output is active [11]
+Underfull \vbox (badness 10000) has occurred while \output is active [12]
+Underfull \hbox (badness 2035) in paragraph at lines 831--839
+[][]\OT1/cmr/m/it/9 Remark 3 \OT1/cmr/m/n/9 (Qual-i-ta-tive bound-ed-Lip-s-chit
+z con-ver-gence) []The theorem gives bounded-
+
+Underfull \vbox (badness 10000) has occurred while \output is active [13]
+Underfull \vbox (badness 10000) has occurred while \output is active [14]
+Underfull \vbox (badness 10000) has occurred while \output is active [15]
+Underfull \hbox (badness 2662) in paragraph at lines 1151--1155
+[][]\OT1/cmr/m/n/10 Theorem 9 (Super-crit-i-cal two--par-ity orbit paths). []\O
+T1/cmr/m/it/10.03749 Assume the hypothe-ses of
+
+Underfull \vbox (badness 10000) has occurred while \output is active [16]
+Underfull \vbox (badness 10000) has occurred while \output is active [17]
+Underfull \vbox (badness 10000) has occurred while \output is active [18]
+Underfull \vbox (badness 10000) has occurred while \output is active [19]
+Underfull \vbox (badness 10000) has occurred while \output is active [20]
+Underfull \vbox (badness 10000) has occurred while \output is active [21]
+Underfull \vbox (badness 10000) has occurred while \output is active [22]
+Underfull \vbox (badness 10000) has occurred while \output is active [23]
+Underfull \vbox (badness 10000) has occurred while \output is active [24]
+Underfull \vbox (badness 10000) has occurred while \output is active [25]
+Underfull \vbox (badness 10000) has occurred while \output is active [26]
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [27]
+Underfull \vbox (badness 10000) has occurred while \output is active [28]
+Underfull \vbox (badness 10000) has occurred while \output is active [29]
+Underfull \vbox (badness 10000) has occurred while \output is active [30]
+Underfull \vbox (badness 10000) has occurred while \output is active [31]
+Underfull \vbox (badness 10000) has occurred while \output is active [32]
+Underfull \vbox (badness 10000) has occurred while \output is active [33]
+Underfull \vbox (badness 10000) has occurred while \output is active [34]
+Underfull \vbox (badness 10000) has occurred while \output is active [35]
+Underfull \vbox (badness 10000) has occurred while \output is active [36]
+Underfull \hbox (badness 5637) in paragraph at lines 2606--2608
+[][]\OT1/cmr/m/n/10 Proposition 11 (Local reg-u-lar-ity ver-sus pos-te-rior tig
+ht-ness). []\OT1/cmr/m/it/10.03749 Let $\OML/cmm/m/it/10.03749 H\OT1/cmr/m/n/10
+ (\OML/cmm/m/it/10.03749 x\OT1/cmr/m/n/10 ) =
+
+Underfull \vbox (badness 10000) has occurred while \output is active [37]
+Underfull \vbox (badness 10000) has occurred while \output is active [38]
+Underfull \vbox (badness 10000) has occurred while \output is active [39]
+(./main.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)</usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmbsy10.pfb></usr/share/texmf-dist/fonts/type1/publi
+c/amsfonts/cmextra/cmbsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmbx10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pf
+b></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx5.pfb></usr/share/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmbx6.pfb></usr/share/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmbx9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex
+10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></u
+sr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
+i7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/sh
+are/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texmf-dist/fonts/type1/p
+ublic/amsfonts/cmextra/cmmib7.pfb></usr/share/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.
+pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmr7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.
+pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+sy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/s
+hare/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texmf-dist/fonts/type1/p
+ublic/amsfonts/symbols/msam10.pfb></usr/share/texmf-dist/fonts/type1/public/ams
+fonts/symbols/msbm10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msbm7.pfb>
+Output written on main.pdf (39 pages, 692012 bytes).
+Transcript written on main.log.
+
+
+===== pass 3 =====
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(./sn-jnl.cls
+Document Class: sn-jnl 2019/11/18 v0.1: An authoring template for Springer Jour
+nal articles
+(/usr/share/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/share/texmf-dist/tex/latex/base/fleqn.clo)
+(/usr/share/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texmf-dist/tex/latex/sttools/cuted.sty)
+(/usr/share/texmf-dist/tex/latex/graphics/rotating.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texmf-dist/tex/latex/threeparttable/threeparttable.sty)
+(/usr/share/texmf-dist/tex/latex/appendix/appendix.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/share/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texmf-dist/tex/latex/wrapfig/wrapfig.sty)
+(/usr/share/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texmf-dist/tex/latex/base/fix-cm.sty
+(/usr/share/texmf-dist/tex/latex/base/ts1enc.def))
+(/usr/share/texmf-dist/tex/latex/natbib/natbib.sty))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (./main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (./main.out)
+(./main.out) (/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd)
+Underfull \hbox (badness 1383) in paragraph at lines 61--61
+ \OT1/cmr/m/n/9.03374 We study the fixed-point hit-ting layer of the pla-nar ma
+p $\OML/cmm/b/it/9.03374 F[]\OT1/cmr/bx/n/9.03374 (\OML/cmm/b/it/9.03374 x; y\O
+T1/cmr/bx/n/9.03374 ) = 
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [1{/var/li
+b/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \vbox (badness 10000) has occurred while \output is active [2]
+Underfull \vbox (badness 10000) has occurred while \output is active [3]
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [4 <./Fig1
+.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active [5]
+Underfull \vbox (badness 10000) has occurred while \output is active [6]
+Underfull \vbox (badness 10000) has occurred while \output is active [7]
+Underfull \vbox (badness 10000) has occurred while \output is active [8]
+Underfull \hbox (badness 1117) in paragraph at lines 576--583
+\OT1/cmr/m/n/9 By peri-od-ic-ity the same inequal-ity holds at every zero in $\
+OML/cmm/m/it/9 Z[]$\OT1/cmr/m/n/9 . Choose $0 \OML/cmm/m/it/9 < ^^Z <
+
+Underfull \vbox (badness 10000) has occurred while \output is active [9]
+Underfull \vbox (badness 10000) has occurred while \output is active [10]
+Underfull \vbox (badness 10000) has occurred while \output is active [11]
+Underfull \vbox (badness 10000) has occurred while \output is active [12]
+Underfull \hbox (badness 2035) in paragraph at lines 831--839
+[][]\OT1/cmr/m/it/9 Remark 3 \OT1/cmr/m/n/9 (Qual-i-ta-tive bound-ed-Lip-s-chit
+z con-ver-gence) []The theorem gives bounded-
+
+Underfull \vbox (badness 10000) has occurred while \output is active [13]
+Underfull \vbox (badness 10000) has occurred while \output is active [14]
+Underfull \vbox (badness 10000) has occurred while \output is active [15]
+Underfull \hbox (badness 2662) in paragraph at lines 1151--1155
+[][]\OT1/cmr/m/n/10 Theorem 9 (Super-crit-i-cal two--par-ity orbit paths). []\O
+T1/cmr/m/it/10.03749 Assume the hypothe-ses of
+
+Underfull \vbox (badness 10000) has occurred while \output is active [16]
+Underfull \vbox (badness 10000) has occurred while \output is active [17]
+Underfull \vbox (badness 10000) has occurred while \output is active [18]
+Underfull \vbox (badness 10000) has occurred while \output is active [19]
+Underfull \vbox (badness 10000) has occurred while \output is active [20]
+Underfull \vbox (badness 10000) has occurred while \output is active [21]
+Underfull \vbox (badness 10000) has occurred while \output is active [22]
+Underfull \vbox (badness 10000) has occurred while \output is active [23]
+Underfull \vbox (badness 10000) has occurred while \output is active [24]
+Underfull \vbox (badness 10000) has occurred while \output is active [25]
+Underfull \vbox (badness 10000) has occurred while \output is active [26]
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [27]
+Underfull \vbox (badness 10000) has occurred while \output is active [28]
+Underfull \vbox (badness 10000) has occurred while \output is active [29]
+Underfull \vbox (badness 10000) has occurred while \output is active [30]
+Underfull \vbox (badness 10000) has occurred while \output is active [31]
+Underfull \vbox (badness 10000) has occurred while \output is active [32]
+Underfull \vbox (badness 10000) has occurred while \output is active [33]
+Underfull \vbox (badness 10000) has occurred while \output is active [34]
+Underfull \vbox (badness 10000) has occurred while \output is active [35]
+Underfull \vbox (badness 10000) has occurred while \output is active [36]
+Underfull \hbox (badness 5637) in paragraph at lines 2606--2608
+[][]\OT1/cmr/m/n/10 Proposition 11 (Local reg-u-lar-ity ver-sus pos-te-rior tig
+ht-ness). []\OT1/cmr/m/it/10.03749 Let $\OML/cmm/m/it/10.03749 H\OT1/cmr/m/n/10
+ (\OML/cmm/m/it/10.03749 x\OT1/cmr/m/n/10 ) =
+
+Underfull \vbox (badness 10000) has occurred while \output is active [37]
+Underfull \vbox (badness 10000) has occurred while \output is active [38]
+Underfull \vbox (badness 10000) has occurred while \output is active [39]
+(./main.aux) )
+(see the transcript file for additional information)</usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmbsy10.pfb></usr/share/texmf-dist/fonts/type1/publi
+c/amsfonts/cmextra/cmbsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmbx10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pf
+b></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx5.pfb></usr/share/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmbx6.pfb></usr/share/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmbx9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex
+10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></u
+sr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
+i7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/sh
+are/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texmf-dist/fonts/type1/p
+ublic/amsfonts/cmextra/cmmib7.pfb></usr/share/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.
+pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmr7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.
+pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+sy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/s
+hare/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texmf-dist/fonts/type1/p
+ublic/amsfonts/symbols/msam10.pfb></usr/share/texmf-dist/fonts/type1/public/ams
+fonts/symbols/msbm10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/sym
+bols/msbm7.pfb>
+Output written on main.pdf (39 pages, 692012 bytes).
+Transcript written on main.log.

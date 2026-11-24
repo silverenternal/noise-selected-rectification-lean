@@ -312,3 +312,31 @@ and twelve asset hashes, three LaTeX passes, PDF text and all 45 page renders
 at 85 dpi, both CSV files and the three figure renders at 150 dpi on this
 host. The reader handoff refers only to paths present in the ZIP; this is not
 independent human review or author approval.
+
+## Lean coverage wording and current review build
+
+The frozen companion's checked declarations include selected dominated
+convergence, whole-space evidence and posterior interfaces in its own
+conventions. The working manuscript now reflects these actual theorems while
+still excluding a claim of verbatim coverage of every analytic derivation,
+constant or one-dimensional coefficient and retaining the stated dynamical
+and new-result exclusions. The original frozen coverage note uses broader
+exclusion wording, so harmonization and owner sign-off remain open; see
+`QT_LEAN_MANUSCRIPT_INTERFACE_AUDIT_20261124.md`. No frozen archive was
+changed. The scalar stopping-time sentence was also prevented from splitting
+after its first word across pages 37–38.
+
+The new `main.tex` SHA-256 is
+`4b116b3fa7771200ec36b354b0fe4ac9ec0396d96c59b54d347c5f92aa8a2f90`;
+the 45-page review PDF SHA-256 is
+`fd0b5483b765c7073a16911ca6854dfd6c9eeb057c6f379c1137d31c781e9c7e`;
+the internal review ZIP SHA-256 is
+`e23f46e1ece1b775081d714a40c7fad3f75d6120fb2b1575f695ddcb4970462b`.
+The standalone checker passed all eight source and twelve asset checksums,
+three LaTeX passes, PDF text and all 45 85-dpi page renders, two CSV files
+and the three 150-dpi figure renders on this host. Pages 37, 38, 44 and 45
+were rendered at 90 dpi; pages 37 and 44 were visually inspected with no
+apparent clipping. The previous full visual inspection applies to PDF
+`2fc27b3c95e184cf78abb07d866f0a84e6aa9d112303dd2c4e9ab56d5e5cb272`;
+this revision was not manually re-inspected in full. Independent human
+mathematical review, author and supplement-owner sign-off remain outstanding.

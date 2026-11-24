@@ -24,17 +24,17 @@
 
 保留已准确对应冻结附件的基本范围，以下文字需以最终选定附件和作者审定后的表述替换现稿相应段落；若选择方案 A，另需按下文增加 Online Resource 2 的正文引用和图注。
 
-> **Online Resource 1.** Lean 4 source companion checking selected exact fibre and residual identities, profile-cell geometry, Gaussian root-packing bounds, and posterior-law interfaces. The companion supports only the explicitly documented statements; it is not a formalization of the full article. Global analytical integration and the basin, scalar capture, parabolic path, crossover, entrance-time, branch-criterion, and parameter-window results are outside its stated coverage. Consult the archive README, module map, and coverage notes for exact statements and differences in conventions.
+> **Online Resource 1.** Lean 4 source companion checking selected exact fibre and residual identities, profile-cell geometry, Gaussian root-packing bounds, and posterior-law interfaces. The companion includes selected dominated-convergence, whole-space evidence and posterior interfaces in the archive’s stated conventions; it does not claim a verbatim formalization of all analytic derivations, displayed constants or one-dimensional coefficient formulas in this article. The basin, scalar capture, parabolic path, crossover, entrance-time, branch-criterion, and parameter-window results are outside its stated coverage. Consult the archive README, module map, and coverage notes for exact statements and differences in conventions.
 
 上述图注不声称补充附件中含现有缺失的日志，也不把后续条件根盒候选当成已被附件覆盖。附件内有些常数、管域约定和高斯归一化约定与主稿显示形式不同，最终图注与 Code Availability 均须保留必要限制。源附件 README 现有图注比上文简短，最终仍须逐项核对两处措辞是否准确相容。
 
 ## 方案 A：单独准备日志作为 Online Resource 2
 
-**可执行草案，尚未获得负责人、作者或期刊门户确认：** 保留源候选作为 Online Resource 1，另从四份已核对的日志制作新的、明确标识 Online Resource 2 的最终证据 ZIP。该新包需要一份新 README，含最终核定的文章标题、目标期刊、完整作者、通讯作者单位和真实邮箱，以及：所伴随的 Online Resource 1 的文件名和 SHA-256、四份日志各自的日期/命令/哈希、两次运行的区别、覆盖限制和下面的解压说明。不能把当前内部审阅 ZIP 改名后直接当作已批准文件；新 ZIP 的 SHA-256 须在准备后重新计算。
+**可执行草案，尚未获得负责人、作者或期刊门户确认：** 保留源候选作为 Online Resource 1，另从六份已核对的日志制作新的、明确标识 Online Resource 2 的最终证据 ZIP。该新包需要一份新 README，含最终核定的文章标题、目标期刊、完整作者、通讯作者单位和真实邮箱，以及：所伴随的 Online Resource 1 的文件名和 SHA-256、六份日志各自可核实的日期/命令/哈希、历史归属歧义和各次重放的区别、覆盖限制和下面的解压说明。不能把当前内部审阅 ZIP 改名后直接当作已批准文件；新 ZIP 的 SHA-256 须在准备后重新计算。
 
 正文中仅在两件资源都获得批准且门户接受这种安排时，加入：
 
-> The source companion is provided in Online Resource 1. Its associated replay logs, including the historical files named in the source archive README, are supplied separately in Online Resource 2. To reconstruct the paths mentioned in that README, extract Online Resource 1 and then copy only the `verification/` directory from Online Resource 2 into the same directory.
+> The source companion is provided in Online Resource 1. Its associated replay logs, including the historical files named in the source archive README and coverage note, are supplied separately in Online Resource 2. To reconstruct the paths mentioned in those source notes, extract Online Resource 1 and then copy only the `verification/` directory from Online Resource 2 into the same directory.
 
 拟用第二份图注：
 
@@ -53,7 +53,7 @@ unzip -q QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip 'verification/*' -d "$rev
 
 ## 方案 B：在经批准的持久公开位置提供日志
 
-**可执行草案，尚无已批准公开位置：** 保留源候选作为 Online Resource 1，由负责人选择可长期访问的公开归档位置，上传四份核对后的日志及明确的元数据/关联说明，记录持久 URL、版本、每文件 SHA-256 和访问日期。当前 GitHub 仓库为私有，不能作为公众已可访问的地址。实际上传或公开均未发生。
+**可执行草案，尚无已批准公开位置：** 保留源候选作为 Online Resource 1，由负责人选择可长期访问的公开归档位置，上传六份核对后的日志及明确的元数据/关联说明，记录持久 URL、版本、每文件 SHA-256 和访问日期。当前 GitHub 仓库为私有，不能作为公众已可访问的地址。实际上传或公开均未发生。
 
 只有 URL 和访问方式真实建立、验证并获准后，正文/Code Availability 才可使用下列句式，且须替换方括号：
 
@@ -67,3 +67,11 @@ unzip -q QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip 'verification/*' -d "$rev
 2. 核对作者对新增判据、参数窗和捕获层等结果的范围表述；现有附件不覆盖这些新内容。代码与数据可用性声明、正文引用、图注及投稿信应与实际选定方案一致。
 3. 核实登录后的门户是否接受所选附件数量、文件类型及名称；逐个核对最终文件的文章及通讯元数据，并从实际拟上传文件检查读取、哈希和说明。根据 [QTDS 官方投稿指南](https://link.springer.com/journal/12346/submission-guidelines)，每份补充文件需含指定文章与通讯信息、在正文编号引用并有简明图注，且按收到版本发布。公开指南不证明本账户的实际门户槽位。
 4. 取得用户对确切文件、范围及日志访问方式的签核，和全体作者对最终稿、声明与投稿的批准。没有这些记录时，继续标为待完成；不得对外发布或提交。
+
+## 补充核查：覆盖说明还引用两条路径
+
+冻结源 ZIP 的覆盖说明对解析积分覆盖的笼统排除与此次源码核查并不完全吻合，需由附件负责人核对并同步最终说明。冻结源 ZIP 的 `COVERAGE_AND_LIMITS.md` 还引用 `verification/lean_build.log`（其文字描述为 2026-10-23 构建）及 `verification/trusted_boundary.log`（其文字描述为 2026-10-25 scoped 检查）。先前四日志审阅 ZIP **不含这两个文件**，因此方案 A 或 B 必须也为这两条路径提供原始文件，并逐项核实日期与内容，不能用后续重放日志冒充历史构建。详见 [补充材料交接记录](../QTDS/QT_SUPPLEMENT_HANDOFF_20261124.md)。两条路径均存在于本机项目的 `verification/` 目录；关于最终访问位置及元数据，仍待负责人选择和作者签核。
+
+特别是通用 `trusted_boundary.log` 的本机修改时间为 2026-10-23，而冻结覆盖说明将该路径关联至 2026-10-25；三个 checker 文件字节相同且正文无时间戳，修改时间本身可变，现有证据不能确定通用文件属于哪次运行。应保留为待核查的历史归属差异。
+
+现已备好包含六份日志的 **未签核审阅候选** `../../outputs/QTDS_Submission_Package/QTDS_ONLINE_RESOURCE_2_LOGS_REVIEW_CANDIDATE_20261124.zip`，SHA-256 `6e434b541504fcbc179adef68c9947a7ede2a110b6ef53af00c52d139eac91a2`；其仅供比较，不代表已选择方案或获准上传。组合解压与六份原件字节比较见 [候选交接记录](../QTDS/QT_RESOURCE2_LOG_CANDIDATE_REVIEW_20261124.md)。

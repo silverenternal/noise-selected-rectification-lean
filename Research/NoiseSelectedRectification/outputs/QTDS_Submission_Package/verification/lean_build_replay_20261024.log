@@ -1,0 +1,1503 @@
+ℹ [8654/8750] Built Research.NoiseSelectedRectification.CausticGaussianTail (1.1s)
+info: Research/NoiseSelectedRectification/CausticGaussianTail.lean:86:0: 'VPSP.CausticGaussianTail.tendsto_pow_mul_exp_neg_mul_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/CausticGaussianTail.lean:87:0: 'VPSP.CausticGaussianTail.tendsto_normalizedTail_nhdsGT_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/CausticGaussianTail.lean:88:0: 'VPSP.CausticGaussianTail.tail_isLittleO_power_nhdsGT_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/CausticGaussianTail.lean:89:0: 'VPSP.CausticGaussianTail.tendsto_radialTwistNormalizedTail_nhdsGT_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CausticGaussianTail.lean:90:0: 'VPSP.CausticGaussianTail.radialTwistTail_isLittleO_power_nhdsGT_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8656/8750] Built Research.NoiseSelectedRectification.GaussianRadialTwist (1.9s)
+info: Research/NoiseSelectedRectification/GaussianRadialTwist.lean:123:0: 'VPSP.GaussianRadialTwist.radiusSquared_radialTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwist.lean:124:0: 'VPSP.GaussianRadialTwist.radialTwist_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwist.lean:125:0: 'VPSP.GaussianRadialTwist.radialTwist_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwist.lean:126:0: 'VPSP.GaussianRadialTwist.cubicTwistField_eq_pureThirdHermiteTwist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwist.lean:127:0: 'VPSP.GaussianRadialTwist.radialTwist_candidateJacobian_det_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8657/8750] Built Research.NoiseSelectedRectification.P1FiniteDimensionalTubeJacobian (1.8s)
+info: Research/NoiseSelectedRectification/P1FiniteDimensionalTubeJacobian.lean:64:0: 'VPSP.P1FiniteDimensionalTubeJacobian.integralOn_image_eq_integralOn_abs_det_fderiv_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1FiniteDimensionalTubeJacobian.lean:65:0: 'VPSP.P1FiniteDimensionalTubeJacobian.integrableOn_image_iff_integrableOn_abs_det_fderiv_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8658/8750] Built Research.NoiseSelectedRectification.P1AllocationTracePartition (1.0s)
+info: Research/NoiseSelectedRectification/P1AllocationTracePartition.lean:108:0: 'VPSP.P1AllocationTracePartition.BaseTracePartition.trace_le_one_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1AllocationTracePartition.lean:109:0: 'VPSP.P1AllocationTracePartition.BaseTracePartition.integrable_trace_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1AllocationTracePartition.lean:110:0: 'VPSP.P1AllocationTracePartition.BaseTracePartition.hasSum_integral_trace_mul_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1AllocationTracePartition.lean:111:0: 'VPSP.P1AllocationTracePartition.BaseTracePartition.tsum_integral_trace_mul_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8659/8750] Built Research.NoiseSelectedRectification.PosteriorMultibranchQuotient (2.3s)
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:381:0: 'VPSP.PosteriorMultibranchQuotient.fullVelocity_eq_weighted_branches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:382:0: 'VPSP.PosteriorMultibranchQuotient.fullVelocity_sub_coreVelocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:383:0: 'VPSP.PosteriorMultibranchQuotient.norm_fullVelocity_sub_coreVelocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:384:0: 'VPSP.PosteriorMultibranchQuotient.outsidePosteriorWeight_le_outside_div_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:385:0: 'VPSP.PosteriorMultibranchQuotient.norm_branchVelocity_sub_branchVelocity_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:386:0: 'VPSP.PosteriorMultibranchQuotient.norm_fullVelocity_sub_coreVelocity_le_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:387:0: 'VPSP.PosteriorMultibranchQuotient.branchVelocity_sub_reference_eq_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:388:0: 'VPSP.PosteriorMultibranchQuotient.fullVelocity_sub_reference_eq_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:389:0: 'VPSP.PosteriorMultibranchQuotient.norm_fullVelocity_sub_reference_le_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:390:0: 'VPSP.PosteriorMultibranchQuotient.norm_outside_centered_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:391:0: 'VPSP.PosteriorMultibranchQuotient.fullVelocity_sub_reference_eq_coreNormalized_add_outsideCentered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:392:0: 'VPSP.PosteriorMultibranchQuotient.norm_fullVelocity_sub_reference_le_coreNormalized_add_outsideCentered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PosteriorMultibranchQuotient.lean:393:0: 'VPSP.PosteriorMultibranchQuotient.amplifiedOutsidePosteriorWeight_ge_four_fifths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8660/8750] Built Research.NoiseSelectedRectification.P1QuadraticNormalEnvelope (2.3s)
+info: Research/NoiseSelectedRectification/P1QuadraticNormalEnvelope.lean:156:0: 'VPSP.P1QuadraticNormalEnvelope.norm_lower_of_linear_scale_and_quadratic_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1QuadraticNormalEnvelope.lean:157:0: 'VPSP.P1QuadraticNormalEnvelope.gaussian_likelihood_le_of_linear_scale_and_quadratic_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1QuadraticNormalEnvelope.lean:158:0: 'VPSP.P1QuadraticNormalEnvelope.effectiveNormalRadius_inv_le_coupledCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1QuadraticNormalEnvelope.lean:159:0: 'VPSP.P1QuadraticNormalEnvelope.effectiveNormalRadius_inv_pow_le_coupledCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8661/8750] Built Research.NoiseSelectedRectification.RegularFlowTangentDomain (2.4s)
+info: Research/NoiseSelectedRectification/RegularFlowTangentDomain.lean:210:0: 'VPSP.RegularFlowTangentDomain.lpComposition_independent_of_ae_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowTangentDomain.lean:211:0: 'VPSP.RegularFlowTangentDomain.pushforward_independent_of_ae_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowTangentDomain.lean:212:0: 'VPSP.RegularFlowTangentDomain.graphCoupling_independent_of_ae_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowTangentDomain.lean:213:0: 'VPSP.RegularFlowTangentDomain.lpComposition_tendsto_identity_on_classical_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowTangentDomain.lean:214:0: 'VPSP.RegularFlowTangentDomain.lpComposition_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowTangentDomain.lean:215:0: 'VPSP.RegularFlowTangentDomain.eLpNorm_comp_tendsto_of_ae_flow_tendsto_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowTangentDomain.lean:216:0: 'VPSP.RegularFlowTangentDomain.eLpNorm_comp_tendsto_right_of_ae_flow_tendsto_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowTangentDomain.lean:217:0: 'VPSP.RegularFlowTangentDomain.lp_comp_tendsto_right_of_ae_flow_tendsto_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8662/8750] Built Research.NoiseSelectedRectification.P1EnergyGapComplement (2.3s)
+info: Research/NoiseSelectedRectification/P1EnergyGapComplement.lean:85:0: 'VPSP.P1EnergyGapComplement.energyGapLikelihood_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1EnergyGapComplement.lean:86:0: 'VPSP.P1EnergyGapComplement.rescaled_energyGap_tail_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8663/8750] Built Research.NoiseSelectedRectification.HermiteHodgeSpectrum (2.5s)
+info: Research/NoiseSelectedRectification/HermiteHodgeSpectrum.lean:135:0: 'VPSP.HermiteHodgeSpectrum.integral_infinitesimalIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/HermiteHodgeSpectrum.lean:136:0: 'VPSP.HermiteHodgeSpectrum.spectralRate_eq_hodgeKodairaEigenvalue_div_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/HermiteHodgeSpectrum.lean:137:0: 'VPSP.HermiteHodgeSpectrum.spectralRate_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/HermiteHodgeSpectrum.lean:138:0: 'VPSP.HermiteHodgeSpectrum.spectralRate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/HermiteHodgeSpectrum.lean:139:0: 'VPSP.HermiteHodgeSpectrum.spectralRate_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/HermiteHodgeSpectrum.lean:140:0: 'VPSP.HermiteHodgeSpectrum.modeAmplitude_strictly_orders_degrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/HermiteHodgeSpectrum.lean:141:0: 'VPSP.HermiteHodgeSpectrum.modeAmplitude_tendsto_zero_of_accumulated_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8664/8750] Built Research.NoiseSelectedRectification.P1UniformlySeparatedCleanFibreClass (2.9s)
+info: Research/NoiseSelectedRectification/P1UniformlySeparatedCleanFibreClass.lean:209:0: 'VPSP.P1UniformlySeparatedCleanFibreClass.UniformlySeparatedSimpleRootProfile.forward_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1UniformlySeparatedCleanFibreClass.lean:210:0: 'VPSP.P1UniformlySeparatedCleanFibreClass.UniformlySeparatedSimpleRootProfile.isolated_energy_lower_of_local_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8665/8750] Built Research.NoiseSelectedRectification.PlanarEnergyNormBridge (1.8s)
+info: Research/NoiseSelectedRectification/PlanarEnergyNormBridge.lean:53:0: 'VPSP.PlanarEnergyNormBridge.productNormSq_le_radiusSquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/PlanarEnergyNormBridge.lean:54:0: 'VPSP.PlanarEnergyNormBridge.radiusSquared_le_two_productNormSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/PlanarEnergyNormBridge.lean:55:0: 'VPSP.PlanarEnergyNormBridge.planarEnergy_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8666/8750] Built Research.NoiseSelectedRectification.P1TwoVariableTubeJacobian (1.9s)
+info: Research/NoiseSelectedRectification/P1TwoVariableTubeJacobian.lean:106:0: 'VPSP.P1TwoVariableTubeJacobian.integral_eq_integral_abs_det_fderiv_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoVariableTubeJacobian.lean:107:0: 'VPSP.P1TwoVariableTubeJacobian.integrable_iff_integrable_abs_det_fderiv_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoVariableTubeJacobian.lean:108:0: 'VPSP.P1TwoVariableTubeJacobian.integralOn_image_eq_integralOn_abs_det_fderiv_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoVariableTubeJacobian.lean:109:0: 'VPSP.P1TwoVariableTubeJacobian.integrableOn_image_iff_integrableOn_abs_det_fderiv_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8667/8750] Built Research.NoiseSelectedRectification.P1EnergyGapPosteriorTail (1.9s)
+info: Research/NoiseSelectedRectification/P1EnergyGapPosteriorTail.lean:234:0: 'VPSP.P1EnergyGapPosteriorTail.setIntegral_energyGapLikelihood_le_gapExponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1EnergyGapPosteriorTail.lean:236:0: 'VPSP.P1EnergyGapPosteriorTail.energyGapPosteriorRegionWeight_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1EnergyGapPosteriorTail.lean:238:0: 'VPSP.P1EnergyGapPosteriorTail.energyGapPosteriorRegionWeight_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1EnergyGapPosteriorTail.lean:240:0: 'VPSP.P1EnergyGapPosteriorTail.energyGapPosteriorRegionWeight_tendsto_zero_of_eventual_evidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8668/8750] Built Research.NoiseSelectedRectification.P2UniformlySeparatedSheetRescaling (1.5s)
+info: Research/NoiseSelectedRectification/P2UniformlySeparatedSheetRescaling.lean:55:0: 'VPSP.P2UniformlySeparatedSheetRescaling.energy_sheetRescaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2UniformlySeparatedSheetRescaling.lean:56:0: 'VPSP.P2UniformlySeparatedSheetRescaling.rescaled_sheet_exponent_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8669/8750] Built Research.NoiseSelectedRectification.FiniteStratifiedGaussianPosteriorSelection (4.1s)
+info: Research/NoiseSelectedRectification/FiniteStratifiedGaussianPosteriorSelection.lean:308:0: 'VPSP.FiniteStratifiedGaussianPosteriorSelection.posteriorWeight_tendsto_selectedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/FiniteStratifiedGaussianPosteriorSelection.lean:309:0: 'VPSP.FiniteStratifiedGaussianPosteriorSelection.sum_selectedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/FiniteStratifiedGaussianPosteriorSelection.lean:310:0: 'VPSP.FiniteStratifiedGaussianPosteriorSelection.circle_dominates_regular_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/FiniteStratifiedGaussianPosteriorSelection.lean:311:0: 'VPSP.FiniteStratifiedGaussianPosteriorSelection.zero_leading_coefficient_allows_higher_codimension_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8670/8750] Built Research.NoiseSelectedRectification.P2StrictProfileTubeGeometry (1.7s)
+info: Research/NoiseSelectedRectification/P2StrictProfileTubeGeometry.lean:100:0: 'VPSP.P2StrictProfileTubeGeometry.strictProfileSheetTube_disjoint_rootTube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2StrictProfileTubeGeometry.lean:101:0: 'VPSP.P2StrictProfileTubeGeometry.strictProfileRootTube_disjoint_of_center_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2StrictProfileTubeGeometry.lean:102:0: 'VPSP.P2StrictProfileTubeGeometry.exists_strictProfileTube_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8671/8750] Built Research.NoiseSelectedRectification.RegularFlowCesaroTangent (2.4s)
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:325:0: 'VPSP.RegularFlowCesaroTangent.eLpNorm_comp_tendsto_of_ae_flow_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:326:0: 'VPSP.RegularFlowCesaroTangent.boundedContinuous_koopmanOrbit_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:327:0: 'VPSP.RegularFlowCesaroTangent.koopmanOrbit_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:328:0: 'VPSP.RegularFlowCesaroTangent.koopmanOrbit_stronglyMeasurableAtFilter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:329:0: 'VPSP.RegularFlowCesaroTangent.bochner_cesaro_tendsto_right_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:330:0: 'VPSP.RegularFlowCesaroTangent.bochner_cesaro_tendsto_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:331:0: 'VPSP.RegularFlowCesaroTangent.trajectory_secant_tendsto_of_integral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:332:0: 'VPSP.RegularFlowCesaroTangent.measurePreserving_l2_regularFlow_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RegularFlowCesaroTangent.lean:333:0: 'VPSP.RegularFlowCesaroTangent.continuous_measurePreserving_l2_regularFlow_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8672/8750] Built Research.NoiseSelectedRectification.P2ProfileSheetDerivative (2.3s)
+info: Research/NoiseSelectedRectification/P2ProfileSheetDerivative.lean:212:0: 'VPSP.P2ProfileSheetDerivative.hasFDerivAt_profile_forward_on_sheet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetDerivative.lean:213:0: 'VPSP.P2ProfileSheetDerivative.fderiv_profile_forward_on_sheet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetDerivative.lean:214:0: 'VPSP.P2ProfileSheetDerivative.profileSheetDerivative_apply_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetDerivative.lean:215:0: 'VPSP.P2ProfileSheetDerivative.hasFDerivAt_profile_forward_on_isolatedRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetDerivative.lean:216:0: 'VPSP.P2ProfileSheetDerivative.deriv_profile_ne_zero_of_uniform_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetDerivative.lean:217:0: 'VPSP.P2ProfileSheetDerivative.fderiv_profile_forward_on_isolatedRoot_surjective_of_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetDerivative.lean:218:0: 'VPSP.P2ProfileSheetDerivative.fderiv_profile_forward_on_isolatedRoot_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8673/8750] Built Research.NoiseSelectedRectification.P2ProfileRootCountability (2.0s)
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:341:0: 'VPSP.P2ProfileRootCountability.root_set_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:342:0: 'VPSP.P2ProfileRootCountability.isClosed_root_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:343:0: 'VPSP.P2ProfileRootCountability.isDiscrete_root_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:344:0: 'VPSP.P2ProfileRootCountability.finite_isBounded_inter_root_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:345:0: 'VPSP.P2ProfileRootCountability.rootPackingInterval_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:346:0: 'VPSP.P2ProfileRootCountability.gaussian_root_weight_le_packing_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:347:0: 'VPSP.P2ProfileRootCountability.volume_rootPackingInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:348:0: 'VPSP.P2ProfileRootCountability.integral_const_rootPackingInterval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:349:0: 'VPSP.P2ProfileRootCountability.root_weight_length_le_packingGaussianIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:350:0: 'VPSP.P2ProfileRootCountability.finite_root_packing_sum_le_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:351:0: 'VPSP.P2ProfileRootCountability.summable_scaled_rootGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileRootCountability.lean:352:0: 'VPSP.P2ProfileRootCountability.summable_rootGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8674/8750] Built Research.NoiseSelectedRectification.GaussianRadialTwistDifferential (7.1s)
+info: Research/NoiseSelectedRectification/GaussianRadialTwistDifferential.lean:171:0: 'VPSP.GaussianRadialTwistDifferential.hasFDerivAt_affineRadialTwist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistDifferential.lean:172:0: 'VPSP.GaussianRadialTwistDifferential.affineRadialTwistDerivative_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistDifferential.lean:173:0: 'VPSP.GaussianRadialTwistDifferential.affineRadialTwist_map_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistDifferential.lean:174:0: 'VPSP.GaussianRadialTwistDifferential.affineRadialTwist_measurePreserving_radialGaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistDifferential.lean:175:0: 'VPSP.GaussianRadialTwistDifferential.affineRadialTwist_measurePreserving_standardGaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8675/8750] Built Research.NoiseSelectedRectification.P2ProfileLiteralComplementGap (2.3s)
+info: Research/NoiseSelectedRectification/P2ProfileLiteralComplementGap.lean:134:0: 'VPSP.P2ProfileLiteralComplementGap.energy_lower_bound_outside_strictProfileTubeUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileLiteralComplementGap.lean:135:0: 'VPSP.P2ProfileLiteralComplementGap.exists_lowEnergy_covered_by_strictProfileTubeUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8676/8750] Built Research.NoiseSelectedRectification.RadialTwistCoreBounds (1.5s)
+info: Research/NoiseSelectedRectification/RadialTwistCoreBounds.lean:74:0: 'VPSP.RadialTwistCoreBounds.affineProfile_abs_le_on_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreBounds.lean:75:0: 'VPSP.RadialTwistCoreBounds.radialDerivativeCoefficient_le_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreBounds.lean:76:0: 'VPSP.RadialTwistCoreBounds.combinedCoreBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8677/8750] Built Research.NoiseSelectedRectification.GaussianRadialTwistProbability (1.4s)
+info: Research/NoiseSelectedRectification/GaussianRadialTwistProbability.lean:51:0: 'VPSP.GaussianRadialTwistProbability.standardGaussianMeasure_eq_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8678/8750] Built Research.NoiseSelectedRectification.P2ProfileIsolatedRescaling (1.6s)
+info: Research/NoiseSelectedRectification/P2ProfileIsolatedRescaling.lean:67:0: 'VPSP.P2ProfileIsolatedRescaling.energy_isolatedRescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileIsolatedRescaling.lean:68:0: 'VPSP.P2ProfileIsolatedRescaling.exists_rescaled_isolated_exponent_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8679/8750] Built Research.NoiseSelectedRectification.RadialTwistCoreJacobian (2.5s)
+info: Research/NoiseSelectedRectification/RadialTwistCoreJacobian.lean:192:0: 'VPSP.RadialTwistCoreJacobian.hasFDerivAt_straightInterpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreJacobian.lean:193:0: 'VPSP.RadialTwistCoreJacobian.straightInterpolationDerivative_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreJacobian.lean:194:0: 'VPSP.RadialTwistCoreJacobian.affineJacobianTrace_sub_two_abs_le_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreJacobian.lean:195:0: 'VPSP.RadialTwistCoreJacobian.straightInterpolationDerivative_det_sub_one_abs_le_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreJacobian.lean:196:0: 'VPSP.RadialTwistCoreJacobian.straightInterpolationDerivative_det_pos_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreJacobian.lean:197:0: 'VPSP.RadialTwistCoreJacobian.straightInterpolationDerivative_det_ne_zero_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8680/8750] Built Research.NoiseSelectedRectification.GaussianMomentClosure (2.5s)
+info: Research/NoiseSelectedRectification/GaussianMomentClosure.lean:286:0: 'VPSP.GaussianMomentClosure.standardGaussianMoment_eq_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianMomentClosure.lean:287:0: 'VPSP.GaussianMomentClosure.standardGaussianMoment_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianMomentClosure.lean:288:0: 'VPSP.GaussianMomentClosure.radialMoment_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianMomentClosure.lean:289:0: 'VPSP.GaussianMomentClosure.radialMoment_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianMomentClosure.lean:290:0: 'VPSP.GaussianMomentClosure.twistTangent_radialMoment_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianMomentClosure.lean:291:0: 'VPSP.GaussianMomentClosure.twistMapRemainder_radialMoment_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8681/8750] Built Research.NoiseSelectedRectification.RadialTwistOUContractedMap (1.6s)
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedMap.lean:125:0: 'VPSP.RadialTwistOUContractedMap.ouContractedInterpolation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedMap.lean:126:0: 'VPSP.RadialTwistOUContractedMap.ouContractedInterpolation_sub_straightInterpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedMap.lean:127:0: 'VPSP.RadialTwistOUContractedMap.ouInterpolationObservation_eq_center_add_noise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedMap.lean:128:0: 'VPSP.RadialTwistOUContractedMap.ouPosteriorVariance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedMap.lean:129:0: 'VPSP.RadialTwistOUContractedMap.conditional_displacement_eq_inv_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8682/8750] Built Research.NoiseSelectedRectification.RadialTwistDissipation (1.0s)
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:263:0: 'VPSP.RadialTwistDissipation.twistTangent_radialMoment_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:264:0: 'VPSP.RadialTwistDissipation.twistTangentEuclideanEnergy_eq_actualGaussianIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:265:0: 'VPSP.RadialTwistDissipation.twistMapRemainder_actualGaussianIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:266:0: 'VPSP.RadialTwistDissipation.thirdChaos_candidateRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:267:0: 'VPSP.RadialTwistDissipation.leadingEnergyDissipation_eq_actualGaussianPairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:268:0: 'VPSP.RadialTwistDissipation.strict_dissipation_of_cubic_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:269:0: 'VPSP.RadialTwistDissipation.positive_twist_caustic_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:270:0: 'VPSP.RadialTwistDissipation.negative_twist_caustic_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:271:0: 'VPSP.RadialTwistDissipation.positive_twist_midpoint_collapses_circle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:272:0: 'VPSP.RadialTwistDissipation.negative_twist_midpoint_collapses_circle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:273:0: 'VPSP.RadialTwistDissipation.midpointInterpolation_not_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistDissipation.lean:274:0: 'VPSP.RadialTwistDissipation.midpointInterpolation_no_global_leftInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8683/8750] Built Research.NoiseSelectedRectification.P2ProfileGaussianDensity (4.5s)
+info: Research/NoiseSelectedRectification/P2ProfileGaussianDensity.lean:252:0: 'VPSP.P2ProfileGaussianDensity.gaussianPrior_isolatedRescaling_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileGaussianDensity.lean:253:0: 'VPSP.P2ProfileGaussianDensity.exists_isolated_profileLikelihood_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileGaussianDensity.lean:254:0: 'VPSP.P2ProfileGaussianDensity.exists_isolated_profileDensity_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileGaussianDensity.lean:255:0: 'VPSP.P2ProfileGaussianDensity.exists_isolated_profileDensity_le_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8684/8750] Built Research.NoiseSelectedRectification.RadialTwistCoreInjectivity (2.6s)
+info: Research/NoiseSelectedRectification/RadialTwistCoreInjectivity.lean:342:0: 'VPSP.RadialTwistCoreInjectivity.finTwo_opNorm_le_of_entrywise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInjectivity.lean:343:0: 'VPSP.RadialTwistCoreInjectivity.affineDerivativeDeviation_opNorm_le_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInjectivity.lean:344:0: 'VPSP.RadialTwistCoreInjectivity.convex_radialCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInjectivity.lean:345:0: 'VPSP.RadialTwistCoreInjectivity.affineDisplacement_lipschitz_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInjectivity.lean:346:0: 'VPSP.RadialTwistCoreInjectivity.straightInterpolation_lower_lipschitz_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInjectivity.lean:347:0: 'VPSP.RadialTwistCoreInjectivity.straightInterpolation_injectiveOn_radialCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8685/8750] Built Research.NoiseSelectedRectification.RadialTwistPreterminalRefreshLimitAtom (1.9s)
+info: Research/NoiseSelectedRectification/RadialTwistPreterminalRefreshLimitAtom.lean:132:0: 'VPSP.RadialTwistPreterminalRefreshLimitAtom.radiusSquared_contracted_sub_straight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPreterminalRefreshLimitAtom.lean:133:0: 'VPSP.RadialTwistPreterminalRefreshLimitAtom.standardized_contracted_shift_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPreterminalRefreshLimitAtom.lean:134:0: 'VPSP.RadialTwistPreterminalRefreshLimitAtom.standardized_contracted_shift_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8686/8750] Built Research.NoiseSelectedRectification.RadialTwistOUContractedCoercivity (2.0s)
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedCoercivity.lean:179:0: 'VPSP.RadialTwistOUContractedCoercivity.radiusSquared_ouContractedInterpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedCoercivity.lean:180:0: 'VPSP.RadialTwistOUContractedCoercivity.explicit_physical_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedCoercivity.lean:181:0: 'VPSP.RadialTwistOUContractedCoercivity.half_coercivity_tail_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8687/8750] Built Research.NoiseSelectedRectification.P2ProfileIsolatedChangeOfVariables (2.4s)
+info: Research/NoiseSelectedRectification/P2ProfileIsolatedChangeOfVariables.lean:94:0: 'VPSP.P2ProfileIsolatedChangeOfVariables.hasFDerivAt_isolatedRescaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileIsolatedChangeOfVariables.lean:95:0: 'VPSP.P2ProfileIsolatedChangeOfVariables.integralOn_image_isolatedRescaling_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8688/8750] Built Research.NoiseSelectedRectification.RadialTwistCoreInverse (2.0s)
+info: Research/NoiseSelectedRectification/RadialTwistCoreInverse.lean:136:0: 'VPSP.RadialTwistCoreInverse.straightInterpolationCoreInverse_invOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInverse.lean:137:0: 'VPSP.RadialTwistCoreInverse.straightInterpolationCoreInverse_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInverse.lean:138:0: 'VPSP.RadialTwistCoreInverse.straightInterpolationCoreInverse_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInverse.lean:139:0: 'VPSP.RadialTwistCoreInverse.straightInterpolationCoreInverse_lipschitz_on_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreInverse.lean:140:0: 'VPSP.RadialTwistCoreInverse.straightInterpolationCoreInverse_composition_stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8689/8750] Built Research.NoiseSelectedRectification.P2ProfileSheetEvidence (2.6s)
+info: Research/NoiseSelectedRectification/P2ProfileSheetEvidence.lean:222:0: 'VPSP.P2ProfileSheetEvidence.profileSheetRescaledDensity_le_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetEvidence.lean:223:0: 'VPSP.P2ProfileSheetEvidence.profileSheetRescaledLimitDensity_integral_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetEvidence.lean:224:0: 'VPSP.P2ProfileSheetEvidence.profileSheetRescaledDensity_integral_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8690/8750] Built Research.NoiseSelectedRectification.RadialTwistCausticLaw (2.8s)
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:367:0: 'VPSP.RadialTwistCausticLaw.finite_verticalSection_radialLevelSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:368:0: 'VPSP.RadialTwistCausticLaw.volume_radialLevelSet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:369:0: 'VPSP.RadialTwistCausticLaw.standardGaussianMeasure_absolutelyContinuous_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:370:0: 'VPSP.RadialTwistCausticLaw.causticCircle_standardGaussian_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:371:0: 'VPSP.RadialTwistCausticLaw.ae_radiusSquared_ne_causticRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:372:0: 'VPSP.RadialTwistCausticLaw.radialGaussianIntegral_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:373:0: 'VPSP.RadialTwistCausticLaw.standardGaussianMeasure_openRadialTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:374:0: 'VPSP.RadialTwistCausticLaw.standardGaussianMeasure_closedRadialTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:375:0: 'VPSP.RadialTwistCausticLaw.coreTailMass_isLittleO_power_nhdsGT_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCausticLaw.lean:376:0: 'VPSP.RadialTwistCausticLaw.causticTailMass_isLittleO_power_nhdsGT_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8691/8750] Built Research.NoiseSelectedRectification.RadialTwistOUContractedInjectivity (2.5s)
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:326:0: 'VPSP.RadialTwistOUContractedInjectivity.hasFDerivAt_ouContractedInterpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:327:0: 'VPSP.RadialTwistOUContractedInjectivity.ouDerivative_sub_straightDerivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:328:0: 'VPSP.RadialTwistOUContractedInjectivity.norm_ouDerivative_sub_straightDerivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:329:0: 'VPSP.RadialTwistOUContractedInjectivity.ouContractedInterpolation_lower_lipschitz_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:330:0: 'VPSP.RadialTwistOUContractedInjectivity.ouContractedInterpolation_lower_lipschitz_via_straight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:331:0: 'VPSP.RadialTwistOUContractedInjectivity.ouContractedInterpolation_lower_lipschitz_noise_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:332:0: 'VPSP.RadialTwistOUContractedInjectivity.ouContractedInterpolation_injectiveOn_radialCore_of_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:333:0: 'VPSP.RadialTwistOUContractedInjectivity.ouContractedInterpolation_injectiveOn_radialCore_of_noise_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:334:0: 'VPSP.RadialTwistOUContractedInjectivity.ouContractedInterpolation_c_one_injectiveOn_radialCore_of_t_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedInjectivity.lean:335:0: 'VPSP.RadialTwistOUContractedInjectivity.ouContractedInterpolation_c_one_t_zero_not_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8692/8750] Built Research.NoiseSelectedRectification.RadialTwistOUContractedRadialSurjectivity (1.0s)
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedRadialSurjectivity.lean:147:0: 'VPSP.RadialTwistOUContractedRadialSurjectivity.abs_gap_mul_le_contractedRadialOutputModulus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedRadialSurjectivity.lean:148:0: 'VPSP.RadialTwistOUContractedRadialSurjectivity.exists_radius_le_of_off_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedRadialSurjectivity.lean:149:0: 'VPSP.RadialTwistOUContractedRadialSurjectivity.explicit_balanced_radial_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8693/8750] Built Research.NoiseSelectedRectification.RadialTwistCorePosteriorGate (2.1s)
+info: Research/NoiseSelectedRectification/RadialTwistCorePosteriorGate.lean:159:0: 'VPSP.RadialTwistCorePosteriorGate.map_core_withDensity_abs_det_eq_restrict_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCorePosteriorGate.lean:160:0: 'VPSP.RadialTwistCorePosteriorGate.lintegral_core_image_eq_lintegral_abs_det_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCorePosteriorGate.lean:161:0: 'VPSP.RadialTwistCorePosteriorGate.coreJacobianDenominator_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCorePosteriorGate.lean:162:0: 'VPSP.RadialTwistCorePosteriorGate.abs_div_coreJacobianDenominator_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8694/8750] Built Research.NoiseSelectedRectification.P2ProfileSheetChangeOfVariables (2.0s)
+info: Research/NoiseSelectedRectification/P2ProfileSheetChangeOfVariables.lean:195:0: 'VPSP.P2ProfileSheetChangeOfVariables.integralOn_image_sheetRescaling_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetChangeOfVariables.lean:196:0: 'VPSP.P2ProfileSheetChangeOfVariables.closedProfileSheetTube_integral_eq_epsilon_mul_rescaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetChangeOfVariables.lean:197:0: 'VPSP.P2ProfileSheetChangeOfVariables.eventually_fullEvidence_ge_sheet_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8695/8750] Built Research.NoiseSelectedRectification.RadialTwistOUCoreBoundaryLayer (1.8s)
+info: Research/NoiseSelectedRectification/RadialTwistOUCoreBoundaryLayer.lean:278:0: 'VPSP.RadialTwistOUCoreBoundaryLayer.affineRadialTwist_lipschitz_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUCoreBoundaryLayer.lean:279:0: 'VPSP.RadialTwistOUCoreBoundaryLayer.ouContractedInterpolation_upper_lipschitz_on_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUCoreBoundaryLayer.lean:280:0: 'VPSP.RadialTwistOUCoreBoundaryLayer.ouContractedInterpolation_boundaryLayer_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUCoreBoundaryLayer.lean:281:0: 'VPSP.RadialTwistOUCoreBoundaryLayer.ouContractedInterpolation_boundaryLayer_two_sided' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUCoreBoundaryLayer.lean:282:0: 'VPSP.RadialTwistOUCoreBoundaryLayer.norm_target_sub_rootCenter_boundaryLayer_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUCoreBoundaryLayer.lean:283:0: 'VPSP.RadialTwistOUCoreBoundaryLayer.norm_normalized_target_sub_rootCenter_boundaryLayer_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8696/8750] Built Research.NoiseSelectedRectification.RadialTwistOUContractedSurjectivity (1.7s)
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedSurjectivity.lean:186:0: 'VPSP.RadialTwistOUContractedSurjectivity.ouContractedInterpolation_rotate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedSurjectivity.lean:187:0: 'VPSP.RadialTwistOUContractedSurjectivity.exists_preimage_with_radius_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistOUContractedSurjectivity.lean:188:0: 'VPSP.RadialTwistOUContractedSurjectivity.ouContractedInterpolation_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8697/8750] Built Research.NoiseSelectedRectification.P2ProfileSheetObservable (1.6s)
+info: Research/NoiseSelectedRectification/P2ProfileSheetObservable.lean:169:0: 'VPSP.P2ProfileSheetObservable.profileAmbientObservableRescaledDensity_integral_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetObservable.lean:170:0: 'VPSP.P2ProfileSheetObservable.inv_mul_closedProfileSheetTube_ambientObservable_numerator_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8698/8750] Built Research.NoiseSelectedRectification.RadialTwistCorePushforward (1.9s)
+info: Research/NoiseSelectedRectification/RadialTwistCorePushforward.lean:230:0: 'VPSP.RadialTwistCorePushforward.measurableSet_radialCoreImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCorePushforward.lean:231:0: 'VPSP.RadialTwistCorePushforward.coreGaussianPushforwardDensity_aemeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCorePushforward.lean:232:0: 'VPSP.RadialTwistCorePushforward.lintegral_coreGaussianPushforwardDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCorePushforward.lean:233:0: 'VPSP.RadialTwistCorePushforward.map_restrict_standardGaussian_eq_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8699/8750] Built Research.NoiseSelectedRectification.P2ProfileComplementRemainder (1.0s)
+info: Research/NoiseSelectedRectification/P2ProfileComplementRemainder.lean:185:0: 'VPSP.P2ProfileComplementRemainder.exists_profileComplement_density_pointwise_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileComplementRemainder.lean:186:0: 'VPSP.P2ProfileComplementRemainder.exists_profileComplement_mass_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileComplementRemainder.lean:187:0: 'VPSP.P2ProfileComplementRemainder.profileComplement_gap_scaled_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileComplementRemainder.lean:188:0: 'VPSP.P2ProfileComplementRemainder.exists_profileComplement_posteriorWeight_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8700/8750] Built Research.NoiseSelectedRectification.TranslatedDilatedGaussianMass (2.3s)
+info: Research/NoiseSelectedRectification/TranslatedDilatedGaussianMass.lean:244:0: 'VPSP.TranslatedDilatedGaussianMass.add_smul_mem_localBox_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/TranslatedDilatedGaussianMass.lean:245:0: 'VPSP.TranslatedDilatedGaussianMass.volume_localBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/TranslatedDilatedGaussianMass.lean:246:0: 'VPSP.TranslatedDilatedGaussianMass.standardGaussianMeasure_localBox_epsilon_sq_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/TranslatedDilatedGaussianMass.lean:247:0: 'VPSP.TranslatedDilatedGaussianMass.localMassLowerConstant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8701/8750] Built Research.NoiseSelectedRectification.P2ProfileSheetBoundary (1.6s)
+info: Research/NoiseSelectedRectification/P2ProfileSheetBoundary.lean:110:0: 'VPSP.P2ProfileSheetBoundary.closedProfileSheetTube_ae_eq_strictProfileSheetTube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetBoundary.lean:111:0: 'VPSP.P2ProfileSheetBoundary.setIntegral_closedProfileSheetTube_eq_strictProfileSheetTube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetBoundary.lean:112:0: 'VPSP.P2ProfileSheetBoundary.inv_mul_strictProfileSheetTube_evidence_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSheetBoundary.lean:113:0: 'VPSP.P2ProfileSheetBoundary.inv_mul_strictProfileSheetTube_ambientObservable_numerator_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8702/8750] Built Research.NoiseSelectedRectification.RadialTwistFullPushforwardDecomposition (1.6s)
+info: Research/NoiseSelectedRectification/RadialTwistFullPushforwardDecomposition.lean:166:0: 'VPSP.RadialTwistFullPushforwardDecomposition.full_pushforward_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistFullPushforwardDecomposition.lean:167:0: 'VPSP.RadialTwistFullPushforwardDecomposition.outsideCoreContribution_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistFullPushforwardDecomposition.lean:168:0: 'VPSP.RadialTwistFullPushforwardDecomposition.lintegral_coreContribution_le_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistFullPushforwardDecomposition.lean:169:0: 'VPSP.RadialTwistFullPushforwardDecomposition.positiveKernelTransform_core_le_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8703/8750] Built Research.NoiseSelectedRectification.GaussianRadialTwistFlow (13s)
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:691:0: 'VPSP.GaussianRadialTwistFlow.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:692:0: 'VPSP.GaussianRadialTwistFlow.flow_measurePreserving_standardGaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:693:0: 'VPSP.GaussianRadialTwistFlow.hasDerivAt_flow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:694:0: 'VPSP.GaussianRadialTwistFlow.hasDerivAt_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:695:0: 'VPSP.GaussianRadialTwistFlow.flow_integral_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:696:0: 'VPSP.GaussianRadialTwistFlow.flow_secant_tendsto_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:697:0: 'VPSP.GaussianRadialTwistFlow.norm_flow_secant_le_two_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:698:0: 'VPSP.GaussianRadialTwistFlow.velocity_memLp_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:699:0: 'VPSP.GaussianRadialTwistFlow.integral_sq_norm_secantError_tendsto_zero_nhdsNE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:700:0: 'VPSP.GaussianRadialTwistFlow.continuous_geometricTrajectoryLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:701:0: 'VPSP.GaussianRadialTwistFlow.geometricTrajectoryLp_difference_eq_pointwiseIntegratedVelocityLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:702:0: 'VPSP.GaussianRadialTwistFlow.geometricTrajectoryLp_secant_tendsto_velocityLp_nhdsNE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:703:0: 'VPSP.GaussianRadialTwistFlow.hasDerivAt_geometricTrajectoryLp_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:704:0: 'VPSP.GaussianRadialTwistFlow.hasDerivAt_primitiveTrajectoryLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/GaussianRadialTwistFlow.lean:705:0: 'VPSP.GaussianRadialTwistFlow.primitiveTrajectoryLp_cesaro_tendsto_velocityLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8704/8750] Built Research.NoiseSelectedRectification.TranslatedDilatedIntegral (1.8s)
+info: Research/NoiseSelectedRectification/TranslatedDilatedIntegral.lean:87:0: 'VPSP.TranslatedDilatedIntegral.integral_localBox_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/TranslatedDilatedIntegral.lean:88:0: 'VPSP.TranslatedDilatedIntegral.integral_localBox_standardGaussian_eq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8705/8750] Built Research.NoiseSelectedRectification.RadialTwistCoreOverlap (3.1s)
+info: Research/NoiseSelectedRectification/RadialTwistCoreOverlap.lean:383:0: 'VPSP.RadialTwistCoreOverlap.exists_outside_core_preimage_in_exact_core_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreOverlap.lean:384:0: 'VPSP.RadialTwistCoreOverlap.exists_distinct_core_and_outside_preimages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreOverlap.lean:385:0: 'VPSP.RadialTwistCoreOverlap.straightInterpolationDerivative_det_zero_on_positive_caustic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreOverlap.lean:386:0: 'VPSP.RadialTwistCoreOverlap.radialCoreImage_mem_nhds_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreOverlap.lean:387:0: 'VPSP.RadialTwistCoreOverlap.standardGaussianMeasure_outsideCoreOverlapSource_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreOverlap.lean:388:0: 'VPSP.RadialTwistCoreOverlap.midpointGaussianPushforward_eq_core_add_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCoreOverlap.lean:389:0: 'VPSP.RadialTwistCoreOverlap.outside_pushforward_coreImage_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8706/8750] Built Research.NoiseSelectedRectification.PlanarMehlerKernel (1.6s)
+info: Research/NoiseSelectedRectification/PlanarMehlerKernel.lean:194:0: 'VPSP.PlanarMehlerKernel.lebesgueMehlerKernel_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/PlanarMehlerKernel.lean:195:0: 'VPSP.PlanarMehlerKernel.compactLebesgueLowerBound_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/PlanarMehlerKernel.lean:196:0: 'VPSP.PlanarMehlerKernel.gaussianMehlerKernel_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/PlanarMehlerKernel.lean:197:0: 'VPSP.PlanarMehlerKernel.compactGaussianLowerBound_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/PlanarMehlerKernel.lean:198:0: 'VPSP.PlanarMehlerKernel.gaussian_normalization_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8707/8750] Built Research.NoiseSelectedRectification.RadialTwistPositiveNoisePosterior (1.6s)
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoisePosterior.lean:263:0: 'VPSP.RadialTwistPositiveNoisePosterior.posteriorAdditiveKernel_eq_lebesgueMehlerKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoisePosterior.lean:264:0: 'VPSP.RadialTwistPositiveNoisePosterior.posteriorAdditiveKernel_eq_gaussianMehlerKernel_mul_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoisePosterior.lean:265:0: 'VPSP.RadialTwistPositiveNoisePosterior.posteriorDenominator_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoisePosterior.lean:266:0: 'VPSP.RadialTwistPositiveNoisePosterior.posteriorDenominator_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoisePosterior.lean:267:0: 'VPSP.RadialTwistPositiveNoisePosterior.posteriorDenominator_lt_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8708/8750] Built Research.NoiseSelectedRectification.RadialTwistPositiveNoiseNumerator (1.6s)
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseNumerator.lean:204:0: 'VPSP.RadialTwistPositiveNoiseNumerator.posteriorNumeratorIntegrand_stronglyMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseNumerator.lean:205:0: 'VPSP.RadialTwistPositiveNoiseNumerator.norm_affineRadialTwist_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseNumerator.lean:206:0: 'VPSP.RadialTwistPositiveNoiseNumerator.posteriorNumeratorIntegrand_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseNumerator.lean:207:0: 'VPSP.RadialTwistPositiveNoiseNumerator.posteriorNumerator_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8709/8750] Built Research.NoiseSelectedRectification.RadialTwistPositiveNoiseVelocity (1.5s)
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseVelocity.lean:274:0: 'VPSP.RadialTwistPositiveNoiseVelocity.posteriorDenominatorReal_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseVelocity.lean:275:0: 'VPSP.RadialTwistPositiveNoiseVelocity.posteriorDenominatorReal_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseVelocity.lean:276:0: 'VPSP.RadialTwistPositiveNoiseVelocity.posteriorVelocity_eq_weighted_branches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseVelocity.lean:277:0: 'VPSP.RadialTwistPositiveNoiseVelocity.posteriorVelocity_sub_corePosteriorVelocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseVelocity.lean:278:0: 'VPSP.RadialTwistPositiveNoiseVelocity.posteriorVelocity_eq_weighted_branches_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseVelocity.lean:279:0: 'VPSP.RadialTwistPositiveNoiseVelocity.norm_posteriorVelocity_sub_corePosteriorVelocity_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseVelocity.lean:280:0: 'VPSP.RadialTwistPositiveNoiseVelocity.outsidePosteriorWeight_le_denominator_ratio_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPositiveNoiseVelocity.lean:281:0: 'VPSP.RadialTwistPositiveNoiseVelocity.norm_posteriorVelocity_sub_corePosteriorVelocity_le_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8710/8750] Built Research.NoiseSelectedRectification.RadialTwistMidpointOddNumeratorCancellation (1.6s)
+info: Research/NoiseSelectedRectification/RadialTwistMidpointOddNumeratorCancellation.lean:157:0: 'VPSP.RadialTwistMidpointOddNumeratorCancellation.affineRadialTwist_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointOddNumeratorCancellation.lean:158:0: 'VPSP.RadialTwistMidpointOddNumeratorCancellation.ouContractedInterpolation_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointOddNumeratorCancellation.lean:159:0: 'VPSP.RadialTwistMidpointOddNumeratorCancellation.posteriorNumeratorIntegrand_zero_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointOddNumeratorCancellation.lean:160:0: 'VPSP.RadialTwistMidpointOddNumeratorCancellation.standardGaussianMeasure_measurePreserving_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointOddNumeratorCancellation.lean:161:0: 'VPSP.RadialTwistMidpointOddNumeratorCancellation.integral_posteriorNumeratorIntegrand_zero_comp_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointOddNumeratorCancellation.lean:162:0: 'VPSP.RadialTwistMidpointOddNumeratorCancellation.posteriorNumerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointOddNumeratorCancellation.lean:163:0: 'VPSP.RadialTwistMidpointOddNumeratorCancellation.midpoint_posteriorNumerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8711/8750] Built Research.NoiseSelectedRectification.RadialTwistCountableRegularBranchQuotient (1.6s)
+info: Research/NoiseSelectedRectification/RadialTwistCountableRegularBranchQuotient.lean:146:0: 'VPSP.RadialTwistCountableRegularBranchQuotient.totalCountableRegularBranchWeight_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistCountableRegularBranchQuotient.lean:147:0: 'VPSP.RadialTwistCountableRegularBranchQuotient.countableRegularBranchVelocity_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8712/8750] Built Research.NoiseSelectedRectification.RadialTwistMidpointPosteriorVelocity (1.6s)
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPosteriorVelocity.lean:170:0: 'VPSP.RadialTwistMidpointPosteriorVelocity.midpoint_denominator_pos_and_velocity_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPosteriorVelocity.lean:171:0: 'VPSP.RadialTwistMidpointPosteriorVelocity.midpoint_posteriorVelocity_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPosteriorVelocity.lean:172:0: 'VPSP.RadialTwistMidpointPosteriorVelocity.tendsto_midpoint_posteriorVelocity_nhdsGT_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPosteriorVelocity.lean:173:0: 'VPSP.RadialTwistMidpointPosteriorVelocity.midpointInterpolation_eq_zero_of_radiusSq_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPosteriorVelocity.lean:174:0: 'VPSP.RadialTwistMidpointPosteriorVelocity.hasDerivAt_midpointAxisOrientedNormalTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPosteriorVelocity.lean:175:0: 'VPSP.RadialTwistMidpointPosteriorVelocity.hasDerivAt_midpointAxisOrientedNormalTrace_of_caustic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8713/8750] Built Research.NoiseSelectedRectification.RadialTwistPosteriorSpatialModulus (1.8s)
+info: Research/NoiseSelectedRectification/RadialTwistPosteriorSpatialModulus.lean:245:0: 'VPSP.RadialTwistPosteriorSpatialModulus.abs_additiveGaussianKernelReal_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPosteriorSpatialModulus.lean:246:0: 'VPSP.RadialTwistPosteriorSpatialModulus.norm_posteriorVelocity_sub_posteriorVelocity_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8714/8750] Built Research.NoiseSelectedRectification.RadialTwistPosteriorDenominatorSpatialModulus (2.1s)
+info: Research/NoiseSelectedRectification/RadialTwistPosteriorDenominatorSpatialModulus.lean:246:0: 'VPSP.RadialTwistPosteriorDenominatorSpatialModulus.posteriorDenominatorReal_eq_source_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistPosteriorDenominatorSpatialModulus.lean:247:0: 'VPSP.RadialTwistPosteriorDenominatorSpatialModulus.abs_posteriorDenominatorReal_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8715/8750] Built Research.NoiseSelectedRectification.RadialTwistMidpointInfiniteRadialFibers (10s)
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2038:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.continuous_midpointRadialAmplitudeSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2039:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.radiusSquared_midpointInterpolation_pi_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2040:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.exists_unique_midpointRadialEnergy_eq_one_in_rising_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2041:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.exists_unique_midpointRadialEnergy_eq_one_in_descending_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2042:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.midpointRadialEnergy_full_period_ncard_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2043:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.exists_midpointRadialAmplitudeSq_eq_one_in_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2044:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.exists_injective_midpointRadialAmplitudeSq_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2045:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.one_lt_abs_midpoint_pi_jacobian_det_of_amplitude_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2046:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.midpoint_pi_jacobian_det_ne_zero_of_amplitude_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2047:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.isDiscrete_remoteMidpointPiFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2048:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.finite_remoteMidpointPiFiber_inter_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2049:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.countable_remoteMidpointPiFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2050:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.midpoint_pi_jacobian_det_ne_zero_of_energy_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2051:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.midpointPiFiber_eq_of_radiusSquared_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2052:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.finite_lowMidpointPiFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2053:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.remote_midpointPiFiber_complete_two_branch_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2054:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.summable_midpointRemoteBranchWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2055:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.summable_midpointRemoteBranchNumerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2056:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.summable_completeMidpointPiRegularBranchWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2057:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.summable_completeMidpointPiRegularBranchNumerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2058:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.completeMidpointPiRegularVelocity_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2059:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.summable_midpointSelectedRegularBranchWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2060:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.summable_midpointSelectedRegularBranchNumerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2061:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.exists_injective_regular_midpoint_pi_preimages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2062:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.exists_injective_midpoint_pi_preimages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2063:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.midpoint_pi_fiber_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointInfiniteRadialFibers.lean:2064:0: 'VPSP.RadialTwistMidpointInfiniteRadialFibers.midpoint_pi_regular_fiber_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8716/8750] Built Research.NoiseSelectedRectification.RadialTwistMidpointPositiveNoiseRootTannery (1.7s)
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPositiveNoiseRootTannery.lean:357:0: 'VPSP.RadialTwistMidpointPositiveNoiseRootTannery.normalizedMidpointRootLikelihood_eq_attenuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPositiveNoiseRootTannery.lean:358:0: 'VPSP.RadialTwistMidpointPositiveNoiseRootTannery.exists_midpointPiFiber_localInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPositiveNoiseRootTannery.lean:359:0: 'VPSP.RadialTwistMidpointPositiveNoiseRootTannery.eventually_midpointPositiveNoiseRootDenominator_le_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointPositiveNoiseRootTannery.lean:360:0: 'VPSP.RadialTwistMidpointPositiveNoiseRootTannery.completeMidpointPiRootLikelihoodVelocity_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8717/8750] Built Research.NoiseSelectedRectification.RadialTwistMidpointRegularLocalChart (3.0s)
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalChart.lean:287:0: 'VPSP.RadialTwistMidpointRegularLocalChart.exists_midpointRegularTargetBox' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalChart.lean:288:0: 'VPSP.RadialTwistMidpointRegularLocalChart.midpointRegularLocalSourceIntegral_cov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8718/8750] Built Research.NoiseSelectedRectification.RadialTwistMidpointRegularLocalLaplace (2.9s)
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalLaplace.lean:649:0: 'VPSP.RadialTwistMidpointRegularLocalLaplace.midpointRegularLocalSourceIntegral_eq_rescaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalLaplace.lean:650:0: 'VPSP.RadialTwistMidpointRegularLocalLaplace.exists_midpointRegularChartBounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalLaplace.lean:651:0: 'VPSP.RadialTwistMidpointRegularLocalLaplace.midpointRegularLocalSourceIntegral_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8719/8750] Built Research.NoiseSelectedRectification.RadialTwistMidpointRegularLocalNumerator (3.3s)
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalNumerator.lean:736:0: 'VPSP.RadialTwistMidpointRegularLocalNumerator.midpointRegularLocalSourceNumerator_cov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalNumerator.lean:737:0: 'VPSP.RadialTwistMidpointRegularLocalNumerator.midpointRegularLocalSourceNumerator_eq_rescaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalNumerator.lean:738:0: 'VPSP.RadialTwistMidpointRegularLocalNumerator.midpointRegularLocalSourceNumerator_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8720/8750] Built Research.NoiseSelectedRectification.RadialTwistMidpointRegularLocalFamily (1.7s)
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalFamily.lean:583:0: 'VPSP.RadialTwistMidpointRegularLocalFamily.midpointRemoteLocalSourceIntegral_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalFamily.lean:584:0: 'VPSP.RadialTwistMidpointRegularLocalFamily.midpointRemoteLocalSourceNumerator_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalFamily.lean:585:0: 'VPSP.RadialTwistMidpointRegularLocalFamily.midpointFiniteRemoteLocalSourceIntegral_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalFamily.lean:586:0: 'VPSP.RadialTwistMidpointRegularLocalFamily.eventually_midpointFiniteRemoteLocal_scalar_vector_le_sharedMajorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalFamily.lean:587:0: 'VPSP.RadialTwistMidpointRegularLocalFamily.midpointCompleteSourceIntegral_eq_finiteChartUnion_add_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalFamily.lean:588:0: 'VPSP.RadialTwistMidpointRegularLocalFamily.midpointCompleteSourceNumerator_eq_finiteChartUnion_add_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/RadialTwistMidpointRegularLocalFamily.lean:589:0: 'VPSP.RadialTwistMidpointRegularLocalFamily.pointwise_and_summable_limits_do_not_imply_tsum_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8721/8750] Built Research.NoiseSelectedRectification.CountableStratifiedGaussianPosteriorSelection (3.3s)
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:617:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.leadingCoefficient_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:618:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.tsum_selectedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:619:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.exactPosteriorWeight_tendsto_selectedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:620:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.minimumLayerPosteriorMass_tendsto_one_of_tannery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:621:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.higherLayerPosteriorMass_tendsto_zero_of_tannery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:622:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.posteriorWeight_tendsto_selectedWeight_of_controlled_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:623:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.posteriorBarycenter_tendsto_selectedBarycenter_of_tannery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:624:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.circlePointPosteriorBarycenter_tendsto_circleVelocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:625:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.countableRegularBranchPosteriorWeight_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CountableStratifiedGaussianPosteriorSelection.lean:626:0: 'VPSP.CountableStratifiedGaussianPosteriorSelection.no_countable_selection_without_uniform_tightness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8722/8750] Built Research.NoiseSelectedRectification.CleanStratumGaussianLocalization (3.2s)
+info: Research/NoiseSelectedRectification/CleanStratumGaussianLocalization.lean:383:0: 'VPSP.CleanStratumGaussianLocalization.cleanProductProfile_localizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CleanStratumGaussianLocalization.lean:384:0: 'VPSP.CleanStratumGaussianLocalization.integral_oneNormalGaussianProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CleanStratumGaussianLocalization.lean:385:0: 'VPSP.CleanStratumGaussianLocalization.cleanOneNormalGaussianProfile_localizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CleanStratumGaussianLocalization.lean:386:0: 'VPSP.CleanStratumGaussianLocalization.pointwise_localization_does_not_control_countable_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CleanStratumGaussianLocalization.lean:387:0: 'VPSP.CleanStratumGaussianLocalization.chartIntegral_tendsto_chartCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CleanStratumGaussianLocalization.lean:388:0: 'VPSP.CleanStratumGaussianLocalization.eventually_localizedContribution_le_chartEnvelopeMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/CleanStratumGaussianLocalization.lean:389:0: 'VPSP.CleanStratumGaussianLocalization.posteriorWeight_tendsto_selectedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8723/8750] Built Research.NoiseSelectedRectification.P1IntrinsicTubeBudget (3.0s)
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:379:0: 'VPSP.P1IntrinsicTubeBudget.gaussianTubeBudget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:380:0: 'VPSP.P1IntrinsicTubeBudget.gaussianTubeBudget_summable_of_exponentialExhaustion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:381:0: 'VPSP.P1IntrinsicTubeBudget.uniformTubeRegime_budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:382:0: 'VPSP.P1IntrinsicTubeBudget.GaussianTubeCertificate.ofUniformTubeGeometryRegime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:383:0: 'VPSP.P1IntrinsicTubeBudget.PointwiseGaussianEnvelope.chartEnvelopeMass_le_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:384:0: 'VPSP.P1IntrinsicTubeBudget.GaussianTubeCertificate.ofPointwiseGaussianEnvelopeAndUniformRegime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:385:0: 'VPSP.P1IntrinsicTubeBudget.summable_chartEnvelopeMass_of_gaussianTubeCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:386:0: 'VPSP.P1IntrinsicTubeBudget.localizedContribution_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1IntrinsicTubeBudget.lean:387:0: 'VPSP.P1IntrinsicTubeBudget.posteriorWeight_tendsto_selectedWeight_of_gaussianTubeCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8724/8750] Built Research.NoiseSelectedRectification.P1GaussianNormalProfile (2.9s)
+info: Research/NoiseSelectedRectification/P1GaussianNormalProfile.lean:120:0: 'VPSP.P1GaussianNormalProfile.integral_normalizedGaussianProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GaussianNormalProfile.lean:121:0: 'VPSP.P1GaussianNormalProfile.setIntegral_le_gaussianMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1GaussianNormalProfile.lean:122:0: 'VPSP.P1GaussianNormalProfile.gaussianMass_halfLinearScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1GaussianNormalProfile.lean:123:0: 'VPSP.P1GaussianNormalProfile.chartEnvelopeMass_le_budget_of_normalizedGaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8725/8750] Built Research.NoiseSelectedRectification.P1CountablePosteriorLaw (3.2s)
+info: Research/NoiseSelectedRectification/P1CountablePosteriorLaw.lean:217:0: 'VPSP.P1CountablePosteriorLaw.branchLawL1_tendsto_zero_of_dominated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePosteriorLaw.lean:218:0: 'VPSP.P1CountablePosteriorLaw.branchTotalVariation_tendsto_zero_of_dominated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePosteriorLaw.lean:219:0: 'VPSP.P1CountablePosteriorLaw.posteriorWeight_domination_of_tannery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePosteriorLaw.lean:220:0: 'VPSP.P1CountablePosteriorLaw.posteriorWeight_totalVariation_tendsto_zero_of_tannery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePosteriorLaw.lean:221:0: 'VPSP.P1CountablePosteriorLaw.boundedObservableDifference_tendsto_zero_of_dominated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8726/8750] Built Research.NoiseSelectedRectification.P1FiniteNormalGaussianMass (3.4s)
+info: Research/NoiseSelectedRectification/P1FiniteNormalGaussianMass.lean:158:0: 'VPSP.P1FiniteNormalGaussianMass.integral_finiteNormalGaussianProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1FiniteNormalGaussianMass.lean:159:0: 'VPSP.P1FiniteNormalGaussianMass.gaussianLikelihood_le_of_finiteNormalEnergyLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1FiniteNormalGaussianMass.lean:160:0: 'VPSP.P1FiniteNormalGaussianMass.gaussianSetMass_of_finiteNormalEnergyLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8727/8750] Built Research.NoiseSelectedRectification.P1TwoNormalGaussianMass (3.3s)
+info: Research/NoiseSelectedRectification/P1TwoNormalGaussianMass.lean:149:0: 'VPSP.P1TwoNormalGaussianMass.integral_twoNormalGaussianProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoNormalGaussianMass.lean:150:0: 'VPSP.P1TwoNormalGaussianMass.gaussianLikelihood_le_of_twoNormalEnergyLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoNormalGaussianMass.lean:151:0: 'VPSP.P1TwoNormalGaussianMass.gaussianRectangleMass_of_twoNormalEnergyLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8728/8750] Built Research.NoiseSelectedRectification.P1GqIntrinsicCellTail (3.2s)
+info: Research/NoiseSelectedRectification/P1GqIntrinsicCellTail.lean:206:0: 'VPSP.P1GqIntrinsicCellTail.hasSum_intrinsicGqCellMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1GqIntrinsicCellTail.lean:207:0: 'VPSP.P1GqIntrinsicCellTail.summable_intrinsicGqCellMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1GqIntrinsicCellTail.lean:208:0: 'VPSP.P1GqIntrinsicCellTail.tendsto_intrinsicGqCellMass_tail_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GqIntrinsicCellTail.lean:209:0: 'VPSP.P1GqIntrinsicCellTail.intrinsicGqCellMass_tail_eventually_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GqIntrinsicCellTail.lean:210:0: 'VPSP.P1GqIntrinsicCellTail.uniformTail_of_intrinsicGqCellMass_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GqIntrinsicCellTail.lean:211:0: 'VPSP.P1GqIntrinsicCellTail.posteriorWeight_totalVariation_tendsto_zero_of_intrinsicGq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8729/8750] Built Research.NoiseSelectedRectification.P1OneDimensionalNormalMass (4.7s)
+info: Research/NoiseSelectedRectification/P1OneDimensionalNormalMass.lean:247:0: 'VPSP.P1OneDimensionalNormalMass.gaussianLikelihood_le_of_normalLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1OneDimensionalNormalMass.lean:248:0: 'VPSP.P1OneDimensionalNormalMass.gaussianWindowMass_of_normalLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1OneDimensionalNormalMass.lean:249:0: 'VPSP.P1OneDimensionalNormalMass.gaussianWindowMass_of_offsetNormalLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1OneDimensionalNormalMass.lean:250:0: 'VPSP.P1OneDimensionalNormalMass.gaussianWindowMass_of_quadraticNormalForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8730/8750] Built Research.NoiseSelectedRectification.P1FiniteNormalAnisotropicQuadraticEnvelope (3.8s)
+info: Research/NoiseSelectedRectification/P1FiniteNormalAnisotropicQuadraticEnvelope.lean:144:0: 'VPSP.P1FiniteNormalAnisotropicQuadraticEnvelope.floor_times_finiteNormalRadius_le_weightedRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1FiniteNormalAnisotropicQuadraticEnvelope.lean:145:0: 'VPSP.P1FiniteNormalAnisotropicQuadraticEnvelope.anisotropic_energy_lower_of_linear_scale_and_quadratic_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1FiniteNormalAnisotropicQuadraticEnvelope.lean:146:0: 'VPSP.P1FiniteNormalAnisotropicQuadraticEnvelope.anisotropic_gaussianSetMass_of_linear_scale_and_quadratic_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8731/8750] Built Research.NoiseSelectedRectification.P2ProfileIsolatedTubeMass (4.1s)
+info: Research/NoiseSelectedRectification/P2ProfileIsolatedTubeMass.lean:349:0: 'VPSP.P2ProfileIsolatedTubeMass.image_isolatedDensity_le_epsilon_sq_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileIsolatedTubeMass.lean:350:0: 'VPSP.P2ProfileIsolatedTubeMass.strictProfileRootTube_mass_le_rankTwoGaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileIsolatedTubeMass.lean:351:0: 'VPSP.P2ProfileIsolatedTubeMass.exists_summable_literal_isolatedTube_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8732/8750] Built Research.NoiseSelectedRectification.P1TwoVariableTubeNormalEnvelope (3.0s)
+info: Research/NoiseSelectedRectification/P1TwoVariableTubeNormalEnvelope.lean:323:0: 'VPSP.P1TwoVariableTubeNormalEnvelope.integralOn_chartImage_le_of_actual_normalLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoVariableTubeNormalEnvelope.lean:325:0: 'VPSP.P1TwoVariableTubeNormalEnvelope.integralOn_chartImage_le_gaussianTubeBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoVariableTubeNormalEnvelope.lean:327:0: 'VPSP.P1TwoVariableTubeNormalEnvelope.integralOn_chartImage_le_of_actual_normalLower_on_tangentSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoVariableTubeNormalEnvelope.lean:329:0: 'VPSP.P1TwoVariableTubeNormalEnvelope.integralOn_chartImage_le_gaussianTubeBudget_on_tangentSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8733/8750] Built Research.NoiseSelectedRectification.P1GeneralFiniteNormalTube (3.8s)
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalTube.lean:199:0: 'VPSP.P1GeneralFiniteNormalTube.integralOn_generalFiniteNormalChartImage_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalTube.lean:200:0: 'VPSP.P1GeneralFiniteNormalTube.integralOn_generalFiniteNormalChartImage_le_of_anisotropicQuadraticNormalForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8734/8750] Built Research.NoiseSelectedRectification.P2ProfileRootPosteriorRemainder (3.8s)
+info: Research/NoiseSelectedRectification/P2ProfileRootPosteriorRemainder.lean:100:0: 'VPSP.P2ProfileRootPosteriorRemainder.exists_profileRootUnion_posteriorWeight_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8735/8750] Built Research.NoiseSelectedRectification.P2ProfileSharedAllocation (4.4s)
+info: Research/NoiseSelectedRectification/P2ProfileSharedAllocation.lean:247:0: 'VPSP.P2ProfileSharedAllocation.energy_lower_bound_outside_sharedProfileTubeUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSharedAllocation.lean:248:0: 'VPSP.P2ProfileSharedAllocation.exists_sharedProfileTube_allocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSharedAllocation.lean:249:0: 'VPSP.P2ProfileSharedAllocation.exists_sharedProfileComplement_mass_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8736/8750] Built Research.NoiseSelectedRectification.P1CountablePlanarTubeMass (4.1s)
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:906:0: 'VPSP.P1CountablePlanarTubeMass.tubeMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:907:0: 'VPSP.P1CountablePlanarTubeMass.tubeMass_le_gaussianTubeBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:908:0: 'VPSP.P1CountablePlanarTubeMass.summable_tubeMass_of_gaussianTubeCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:909:0: 'VPSP.P1CountablePlanarTubeMass.rescaledTubeMass_le_gaussianTubeBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:910:0: 'VPSP.P1CountablePlanarTubeMass.summable_rescaledTubeMass_of_gaussianTubeCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:911:0: 'VPSP.P1CountablePlanarTubeMass.tsum_rescaledTubeMass_le_gaussianTubeBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:912:0: 'VPSP.P1CountablePlanarTubeMass.rescaledTubeMass_tail_le_geometricTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:913:0: 'VPSP.P1CountablePlanarTubeMass.rescaledAllocatedTubeMass_tail_le_geometricTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:914:0: 'VPSP.P1CountablePlanarTubeMass.rescaledAllocatedTail_le_gaussianTubeBudgetTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:915:0: 'VPSP.P1CountablePlanarTubeMass.gaussianTubeBudgetTail_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:916:0: 'VPSP.P1CountablePlanarTubeMass.tendsto_geometricTail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:917:0: 'VPSP.P1CountablePlanarTubeMass.integralOn_iUnion_tubeImage_eq_tsum_tubeMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:918:0: 'VPSP.P1CountablePlanarTubeMass.integralOn_iUnion_tubeImage_le_gaussianTubeBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:919:0: 'VPSP.P1CountablePlanarTubeMass.integralOn_iUnion_tubeImage_eq_tsum_allocatedTubeMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:920:0: 'VPSP.P1CountablePlanarTubeMass.integralOn_iUnion_tubeImage_le_gaussianTubeBudget_of_measurableAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:921:0: 'VPSP.P1CountablePlanarTubeMass.rescaled_integralOn_iUnion_tubeImage_le_gaussianTubeBudget_of_measurableAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:922:0: 'VPSP.P1CountablePlanarTubeMass.QuadraticPlanarTubeRefinement.gaussianTubeBudget_effective_le_coupledBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountablePlanarTubeMass.lean:923:0: 'VPSP.P1CountablePlanarTubeMass.QuadraticPlanarTubeRefinement.summable_effectiveBudget_of_summableCoupledBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8737/8750] Built Research.NoiseSelectedRectification.P1CountableGeneralFiniteNormalTubeMass (3.8s)
+info: Research/NoiseSelectedRectification/P1CountableGeneralFiniteNormalTubeMass.lean:362:0: 'VPSP.P1CountableGeneralFiniteNormalTubeMass.QuadraticCountableGeneralFiniteNormalTubeRefinement.toGeneralFiniteNormalTubeData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountableGeneralFiniteNormalTubeMass.lean:363:0: 'VPSP.P1CountableGeneralFiniteNormalTubeMass.chartMass_le_normalNoiseScale_mul_scaleFreeChartBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountableGeneralFiniteNormalTubeMass.lean:364:0: 'VPSP.P1CountableGeneralFiniteNormalTubeMass.integralOn_iUnion_chartImage_eq_tsum_allocatedChartMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1CountableGeneralFiniteNormalTubeMass.lean:365:0: 'VPSP.P1CountableGeneralFiniteNormalTubeMass.rescaled_integralOn_iUnion_chartImage_le_tsum_scaleFreeChartBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8738/8750] Built Research.NoiseSelectedRectification.P2ProfileFullPhysicalAssembly (3.1s)
+info: Research/NoiseSelectedRectification/P2ProfileFullPhysicalAssembly.lean:178:0: 'VPSP.P2ProfileFullPhysicalAssembly.fullProfileEvidence_eq_sheet_add_root_add_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileFullPhysicalAssembly.lean:179:0: 'VPSP.P2ProfileFullPhysicalAssembly.fullProfileObservable_eq_sheet_add_root_add_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileFullPhysicalAssembly.lean:180:0: 'VPSP.P2ProfileFullPhysicalAssembly.abs_setIntegral_profileObservable_le_bound_mul_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8739/8750] Built Research.NoiseSelectedRectification.P1ActualPosteriorAssembly (4.9s)
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1686:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableNumerator_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1687:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableBanachNumerator_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1688:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableHeadTailReassembly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1689:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableHeadTailReassembly_eventuallySummable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1690:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableBanachHeadTailReassembly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1691:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableBanachHeadTailReassembly_eventuallySummable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1692:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableHeadTail_error_bound_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1693:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableHeadTail_error_bound_eventually_eventuallySummable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1694:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableHeadTail_tsum_error_bound_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1695:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableHeadTail_tsum_error_bound_eventually_eventuallySummable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1696:0: 'VPSP.P1ActualPosteriorAssembly.limitTail_abs_le_majorant_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1697:0: 'VPSP.P1ActualPosteriorAssembly.limitTail_norm_le_majorant_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1698:0: 'VPSP.P1ActualPosteriorAssembly.tendsto_majorant_tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1699:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableHeadTail_tsum_error_bound_eventually_of_limit_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1700:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableHeadTail_tsum_error_bound_eventually_of_limit_majorant_eventuallySummable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1701:0: 'VPSP.P1ActualPosteriorAssembly.exists_head_actualCountableHeadTail_tsum_error_bound_eventually_of_limit_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1702:0: 'VPSP.P1ActualPosteriorAssembly.exists_head_actualCountableHeadTail_tsum_error_bound_eventually_of_limit_majorant_eventuallySummable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1703:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableNumerator_tendsto_of_head_tail_errors_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1704:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableNumerator_tendsto_of_head_tail_errors_majorant_eventuallySummable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1705:0: 'VPSP.P1ActualPosteriorAssembly.actualCountablePosteriorObservable_tendsto_of_head_tail_errors_majorant_eventuallySummable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1706:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableBanachHeadTail_tsum_error_bound_eventually_of_limit_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1707:0: 'VPSP.P1ActualPosteriorAssembly.exists_head_actualCountableBanachHeadTail_tsum_error_bound_eventually_of_limit_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1708:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableBanachNumerator_tendsto_of_head_tail_errors_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1709:0: 'VPSP.P1ActualPosteriorAssembly.norm_setIntegral_test_mul_le_scalarComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1710:0: 'VPSP.P1ActualPosteriorAssembly.setIntegral_test_mul_tendsto_zero_of_scalarComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1711:0: 'VPSP.P1ActualPosteriorAssembly.norm_setIntegral_smul_test_le_scalarComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1712:0: 'VPSP.P1ActualPosteriorAssembly.setIntegral_smul_test_tendsto_zero_of_scalarComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1713:0: 'VPSP.P1ActualPosteriorAssembly.actualNormalizedObservable_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1714:0: 'VPSP.P1ActualPosteriorAssembly.actualNormalizedBanachObservable_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1715:0: 'VPSP.P1ActualPosteriorAssembly.normalizedObservable_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1716:0: 'VPSP.P1ActualPosteriorAssembly.normalizedObservable_error_bound_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1717:0: 'VPSP.P1ActualPosteriorAssembly.normalizedObservable_tendsto_of_eventual_error_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1718:0: 'VPSP.P1ActualPosteriorAssembly.actualCountablePosteriorObservable_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1719:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableBanachPosteriorObservable_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1720:0: 'VPSP.P1ActualPosteriorAssembly.actualCountableBanachPosteriorObservable_tendsto_of_head_tail_errors_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualPosteriorAssembly.lean:1721:0: 'VPSP.P1ActualPosteriorAssembly.actualCountablePosteriorObservable_tendsto_of_head_tail_errors_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8740/8750] Built Research.NoiseSelectedRectification.P1GeneralFiniteNormalIntrinsicBudget (3.2s)
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalIntrinsicBudget.lean:195:0: 'VPSP.P1GeneralFiniteNormalIntrinsicBudget.scaleFreeChartBudget_le_uniformExponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalIntrinsicBudget.lean:196:0: 'VPSP.P1GeneralFiniteNormalIntrinsicBudget.summable_scaleFreeChartBudget_of_uniformGeneralFiniteNormalGeometryRegime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalIntrinsicBudget.lean:197:0: 'VPSP.P1GeneralFiniteNormalIntrinsicBudget.scaleFreeChartBudget_le_spectralExponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalIntrinsicBudget.lean:198:0: 'VPSP.P1GeneralFiniteNormalIntrinsicBudget.summable_scaleFreeChartBudget_of_spectralGeneralFiniteNormalGeometryRegime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8741/8750] Built Research.NoiseSelectedRectification.P2ProfileSharedRemainders (3.8s)
+info: Research/NoiseSelectedRectification/P2ProfileSharedRemainders.lean:198:0: 'VPSP.P2ProfileSharedRemainders.exists_sharedProfileRemainders_scaled_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileSharedRemainders.lean:199:0: 'VPSP.P2ProfileSharedRemainders.exists_sharedProfileObservableRemainders_scaled_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8742/8750] Built Research.NoiseSelectedRectification.P1TwoScalePosteriorAssembly (3.5s)
+info: Research/NoiseSelectedRectification/P1TwoScalePosteriorAssembly.lean:406:0: 'VPSP.P1TwoScalePosteriorAssembly.twoScaleNumerator_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoScalePosteriorAssembly.lean:407:0: 'VPSP.P1TwoScalePosteriorAssembly.twoScaleNumerator_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoScalePosteriorAssembly.lean:408:0: 'VPSP.P1TwoScalePosteriorAssembly.twoScaleNumerator_tendsto_of_allocatedTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoScalePosteriorAssembly.lean:409:0: 'VPSP.P1TwoScalePosteriorAssembly.twoScaleBanachNumerator_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoScalePosteriorAssembly.lean:410:0: 'VPSP.P1TwoScalePosteriorAssembly.twoScaleBanachPosteriorObservable_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1TwoScalePosteriorAssembly.lean:411:0: 'VPSP.P1TwoScalePosteriorAssembly.twoScalePosteriorObservable_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8743/8750] Built Research.NoiseSelectedRectification.P2ProfileFullEvidence (3.3s)
+info: Research/NoiseSelectedRectification/P2ProfileFullEvidence.lean:57:0: 'VPSP.P2ProfileFullEvidence.fullProfileEvidence_scaled_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8744/8750] Built Research.NoiseSelectedRectification.P1GeneralFiniteNormalTwoScaleAssembly (2.9s)
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalTwoScaleAssembly.lean:144:0: 'VPSP.P1GeneralFiniteNormalTwoScaleAssembly.rescaledAllocatedChartTail_le_scaleFreeChartBudgetTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalTwoScaleAssembly.lean:145:0: 'VPSP.P1GeneralFiniteNormalTwoScaleAssembly.twoScaleNumerator_tendsto_of_generalFiniteNormalAllocatedTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalTwoScaleAssembly.lean:146:0: 'VPSP.P1GeneralFiniteNormalTwoScaleAssembly.twoScaleNumerator_tendsto_of_uniformGeneralFiniteNormalGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1GeneralFiniteNormalTwoScaleAssembly.lean:147:0: 'VPSP.P1GeneralFiniteNormalTwoScaleAssembly.twoScaleNumerator_tendsto_of_spectralGeneralFiniteNormalGeometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8745/8750] Built Research.NoiseSelectedRectification.P2ProfileFullObservable (3.2s)
+info: Research/NoiseSelectedRectification/P2ProfileFullObservable.lean:112:0: 'VPSP.P2ProfileFullObservable.fullProfileObservable_scaled_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileFullObservable.lean:113:0: 'VPSP.P2ProfileFullObservable.profilePosteriorExpectation_tendsto_sheetLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfileFullObservable.lean:114:0: 'VPSP.P2ProfileFullObservable.profilePosteriorExpectation_tendsto_sheetLimit_of_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8746/8750] Built Research.NoiseSelectedRectification.P1ActualEnergyAtlasReassembly (3.0s)
+info: Research/NoiseSelectedRectification/P1ActualEnergyAtlasReassembly.lean:329:0: 'VPSP.P1ActualEnergyAtlasReassembly.iUnion_allocatedAtlasCell_eq_atlasUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualEnergyAtlasReassembly.lean:330:0: 'VPSP.P1ActualEnergyAtlasReassembly.energyGapEvidence_eq_tsum_allocated_add_atlasOutside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualEnergyAtlasReassembly.lean:331:0: 'VPSP.P1ActualEnergyAtlasReassembly.rescaledAtlasOutsideLikelihoodMass_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualEnergyAtlasReassembly.lean:332:0: 'VPSP.P1ActualEnergyAtlasReassembly.atlasOutside_posteriorWeight_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualEnergyAtlasReassembly.lean:333:0: 'VPSP.P1ActualEnergyAtlasReassembly.generalFiniteNormal_energyGapEvidence_eq_tsum_allocatedChartImage_add_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1ActualEnergyAtlasReassembly.lean:334:0: 'VPSP.P1ActualEnergyAtlasReassembly.generalFiniteNormal_rescaledOutside_twoScale_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8747/8750] Built Research.NoiseSelectedRectification.P1SingleIntegralEnergyAtlasBridge (2.9s)
+info: Research/NoiseSelectedRectification/P1SingleIntegralEnergyAtlasBridge.lean:233:0: 'VPSP.P1SingleIntegralEnergyAtlasBridge.SingleIntegralEnergyAtlasCertificate.allocatedGeometricMass_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1SingleIntegralEnergyAtlasBridge.lean:234:0: 'VPSP.P1SingleIntegralEnergyAtlasBridge.SingleIntegralEnergyAtlasCertificate.allocatedGeometricMass_tail_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1SingleIntegralEnergyAtlasBridge.lean:235:0: 'VPSP.P1SingleIntegralEnergyAtlasBridge.SingleIntegralEnergyAtlasCertificate.uniformTail_of_local_coarea_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1SingleIntegralEnergyAtlasBridge.lean:236:0: 'VPSP.P1SingleIntegralEnergyAtlasBridge.SingleIntegralEnergyAtlasCertificate.tail_le_allocatedGeometricMassTail_of_local_coarea_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1SingleIntegralEnergyAtlasBridge.lean:237:0: 'VPSP.P1SingleIntegralEnergyAtlasBridge.SingleIntegralEnergyAtlasCertificate.rescaled_literalComplement_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1SingleIntegralEnergyAtlasBridge.lean:238:0: 'VPSP.P1SingleIntegralEnergyAtlasBridge.SingleIntegralEnergyAtlasCertificate.derivedTail_and_literalComplement_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8748/8750] Built Research.NoiseSelectedRectification.P1StratifiedTaggedPosteriorLaw (2.0s)
+info: Research/NoiseSelectedRectification/P1StratifiedTaggedPosteriorLaw.lean:329:0: 'VPSP.P1StratifiedTaggedPosteriorLaw.eventual_stratifiedFiniteTailReassembly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1StratifiedTaggedPosteriorLaw.lean:330:0: 'VPSP.P1StratifiedTaggedPosteriorLaw.stratifiedTagged_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Research/NoiseSelectedRectification/P1StratifiedTaggedPosteriorLaw.lean:331:0: 'VPSP.P1StratifiedTaggedPosteriorLaw.IsUnitBoundedLipschitz.measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1StratifiedTaggedPosteriorLaw.lean:332:0: 'VPSP.P1StratifiedTaggedPosteriorLaw.boundedLipschitzConverges_of_stratifiedTubeUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1StratifiedTaggedPosteriorLaw.lean:333:0: 'VPSP.P1StratifiedTaggedPosteriorLaw.boundedLipschitzConverges_of_singleIntegralStratifiedTubeUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1StratifiedTaggedPosteriorLaw.lean:334:0: 'VPSP.P1StratifiedTaggedPosteriorLaw.tsum_chartNumeratorLimit_eq_baseCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P1StratifiedTaggedPosteriorLaw.lean:335:0: 'VPSP.P1StratifiedTaggedPosteriorLaw.boundedLipschitzConverges_of_tracePartitionedSingleIntegralTubeUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8749/8750] Built Research.NoiseSelectedRectification.P2ProfilePosteriorMeasure (2.9s)
+info: Research/NoiseSelectedRectification/P2ProfilePosteriorMeasure.lean:248:0: 'VPSP.P2ProfilePosteriorMeasure.profilePosteriorMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfilePosteriorMeasure.lean:249:0: 'VPSP.P2ProfilePosteriorMeasure.profileAmbientLimitMeasure_isProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfilePosteriorMeasure.lean:250:0: 'VPSP.P2ProfilePosteriorMeasure.profilePosteriorMeasure_test_tendsto_profileAmbientLimitMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Research/NoiseSelectedRectification/P2ProfilePosteriorMeasure.lean:251:0: 'VPSP.P2ProfilePosteriorMeasure.profilePosteriorMeasure_boundedLipschitzConverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8750 jobs).

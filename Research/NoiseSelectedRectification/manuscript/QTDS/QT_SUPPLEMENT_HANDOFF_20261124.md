@@ -111,3 +111,26 @@ slots, acceptability of a proposed exact file arrangement, or whether a
 separate logs ZIP will be accepted; check those at submission. If metadata,
 coverage, archive content or the manuscript changes after sign-off, issue
 new hashes and repeat the affected verification and approvals.
+
+## Additional paths in the frozen coverage note
+
+A further 2026-11-24 inspection found that `COVERAGE_AND_LIMITS.md` also
+names `verification/lean_build.log` for the reported 2026-10-23 build and
+`verification/trusted_boundary.log` for the reported scoped check. These
+are additional paths beyond the two 2026-10-25 replay files named by the
+source README. The earlier four-log review bundle and overlay procedure
+above **do not supply these two paths**. Both historical files exist in
+`outputs/QTDS_Submission_Package/verification/`; they must be preserved as
+their own bytes rather than replacing the 2026-10-23 build log with a
+later replay. Their SHA-256 values are respectively
+`50a7d9cdc8f4b870546e418396bb3dfb150181d2e74ce9837e0879213ac36e45`
+and `655c613fe0edc5d0a2af8753b913ac8aca56b08af2e33bb9db3f5db3f13e5a79`.
+The latter's content is byte-identical to the separately named scoped-check
+replay output; content identity alone does not prove the invocation date.
+Any final access route should account for **all four paths named across**
+the frozen README and coverage note and distinguish each execution by its
+actual provenance. Neither the frozen source ZIP nor the earlier four-log
+review ZIP was silently changed. Attachment owner and author approval remain
+pending.
+
+The generic `verification/trusted_boundary.log` has local mtime 2026-10-23, while the frozen coverage note associates that path with its 2026-10-25 replay. Because its single output line is byte-identical to later checker outputs and carries no timestamp, neither the content nor the mutable mtime conclusively identifies the run. Retain the discrepancy for the owner to resolve; the independent 2026-11-24 replay is separately recorded.

@@ -1,0 +1,15 @@
+# Current 45-page working PDF: full visual layout inspection
+
+Date: 2026-11-24. Inspected `outputs/QTDS_Submission_Package/working-review-draft/QTDS_Working_Review_20261124.pdf`, SHA-256 `2fc27b3c95e184cf78abb07d866f0a84e6aa9d112303dd2c4e9ab56d5e5cb272`. It is an **internal working review PDF**, not a submission-ready artifact or author approval. Its declarations and author facts remain pending.
+
+## Method and findings
+
+All 45 A4 pages were rendered with `pdftoppm -r 85 -png` and inspected visually through twelve four-page contact sheets. Pages 4, 38, 43, 44 and 45 were also rendered and examined individually at 150 dpi. The exact rendered pages and contact sheets were kept temporarily at `/tmp/qtds-final-layout-2fc27/`. This is a human-visible model-assisted layout inspection at those resolutions, not independent mathematical proof review or a guarantee of print quality at a different final size.
+
+- No evident clipping or overlap of text, displayed equations, table material, figure panels/captions or page footers was observed across the contact sheets. References on pages 44–45 are within the text block; the revised arXiv attribution on page 26 is visible and its long link wraps across lines.
+- The text extracted with `pdftotext -layout` has 45 nonempty pages, each with its matching sequential footer 1–45. A literal scan found no `??` reference markers or Unicode replacement glyphs. `pdffonts` listed 47 font entries and all had `emb=yes`. These checks do not validate citation targets or mathematical claims.
+- **Page-break polish:** Proposition 13's last line on page 37 ends with the single word “These”; its sentence continues “are scalar stopping times…” at the top of page 38. The statement remains readable but the cross-page sentence is awkward. Consider keeping that short concluding sentence together, then rebuild and recheck affected pages. Page 38 otherwise places Figure 2 after the relevant proof, with caption and following Appendix D heading within margins.
+- **Figure whitespace and legibility:** Page 42 has substantial whitespace after the last text paragraph, and Figure 3 and its caption float alone on page 43, leaving most of the page blank. The two panels are visible and fully within the page at 150 dpi, but the plot legend and Figure 1's fine annotations are small at displayed size; check actual submission/print dimensions before final approval. This check does not certify accessibility or contrast at a different physical size.
+- **Pending editorial material:** Appendix C and D headings explicitly say “working”; page 44 contains author-contribution, funding, interest, data and AI-disclosure placeholders. These are intentional review markers, not verified author facts, and must be resolved after author confirmation before a release version.
+
+The review PDF and source were not altered. If the PDF changes, this full-document result remains evidence only for the exact hash above; re-render and inspect changed pages and any reflowed neighbors. Actual independent mathematical review, final author and Lean-owner sign-off, and the portal-specific upload check remain open.

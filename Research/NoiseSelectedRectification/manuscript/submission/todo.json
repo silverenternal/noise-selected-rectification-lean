@@ -239,7 +239,7 @@
         "取得 Lean 工作线负责人对精确附件哈希和覆盖措辞的确认。"
       ],
       "pass_gate": "附件身份、覆盖、构建证据及负责人确认全部可追溯。缺件在 H+18 升为明确阻塞，沿用现有含附件投稿路线。",
-      "progress": "冻结附件精确源码构建和可信边界重放通过；外置日志审阅包已修正解压说明，避免覆盖附件 README，实际解压与四份日志字节对照通过。公开存放方式与用户对确切哈希、覆盖的签核仍待完成。 已准备 QTDS_LEAN_CAPTION_AND_LOG_ACCESS_DRAFT_20261124.md，具体列出待审批的单独日志附件与持久公开位置两种安排；尚未选择或发布。"
+      "progress": "冻结附件精确源码构建和可信边界重放通过；外置日志审阅包已修正解压说明，避免覆盖附件 README，实际解压与四份日志字节对照通过。公开存放方式与用户对确切哈希、覆盖的签核仍待完成。 已准备 QTDS_LEAN_CAPTION_AND_LOG_ACCESS_DRAFT_20261124.md，具体列出待审批的单独日志附件与持久公开位置两种安排；尚未选择或发布。 冻结附件 README 与覆盖说明共引四条外置历史日志路径，原四日志审阅包漏其中两条；另制六日志候选并实测覆盖全部路径、保持源 README，未批准上传。通用 trusted_boundary.log 的本机修改时间与冻结覆盖说明的日期归属不一致，内容无时间戳，须负责人核实。源码另证明部分支配收敛及全空间证据，主稿已细化覆盖措辞；冻结包旧说法需协调并签核。"
     },
     {
       "id": "QT08",
@@ -281,7 +281,7 @@
         "记录候选 Git 版本或补丁、构建工具和命令、文件名、SHA-256 与门户槽。H+22 冻结送签版本；之后若有实质修订，重跑受影响检查并用新哈希重新送签。"
       ],
       "pass_gate": "精确拟投源可重建，审阅 PDF 来自同一构建，文件和哈希可复核，所有拟上传项目都有用途。",
-      "progress": "45 页内部审阅包解压后核对 8 项构建输入和 12 项额外图源哈希，三遍编译无 undefined/warning/overfull/error；3 个图源脚本运行成功，两份 CSV 重放逐字节一致。旧版 45 页已逐页渲染检查；新版仅移动图 2 及引导段，重新检查第 37–45 页，图已置于命题证明后；图 3 单独占页且留白较多，最终印刷字号仍须核查。最终声明、独立审读和附件签核仍未完成。 三幅 PDF 图在本机重放后，150 dpi 栅格比较均逐像素一致。 参考文献合规修订后再次重建和运行 check_review_bundle.py：核对输入哈希、三遍编译、PDF 文本、两份 CSV 和三图 150 dpi 栅格；第 26、28、38、45 页重看。 自动复验还将重建 PDF 与包内 PDF 的 45 页以 85 dpi 逐像素比较，本机全部一致；不构成跨环境字节一致或数学证明。"
+      "progress": "45 页内部审阅包解压后核对 8 项构建输入和 12 项额外图源哈希，三遍编译无 undefined/warning/overfull/error；3 个图源脚本运行成功，两份 CSV 重放逐字节一致。旧版 45 页已逐页渲染检查；新版仅移动图 2 及引导段，重新检查第 37–45 页，图已置于命题证明后；图 3 单独占页且留白较多，最终印刷字号仍须核查。最终声明、独立审读和附件签核仍未完成。 三幅 PDF 图在本机重放后，150 dpi 栅格比较均逐像素一致。 参考文献合规修订后再次重建和运行 check_review_bundle.py：核对输入哈希、三遍编译、PDF 文本、两份 CSV 和三图 150 dpi 栅格；第 26、28、38、45 页重看。 自动复验还将重建 PDF 与包内 PDF 的 45 页以 85 dpi 逐像素比较，本机全部一致；不构成跨环境字节一致或数学证明。 最新覆盖措辞与跨页断句修正后的 45 页审阅包再次通过 8+12 输入哈希、三遍构建、45 页 85 dpi 像素和两份 CSV、三图 150 dpi 重放；该检查不取代签核。"
     },
     {
       "id": "QT10",
@@ -339,12 +339,14 @@
     "journal_recheck": "../QTDS/QT_JOURNAL_RECHECK_20261124.md",
     "author_confirmation": "用户负责统筹与 Lean 附件确认；邮箱暂用现稿默认值，后续确认。清单见 QTDS_AUTHOR_MUST_CONFIRM_20261124.md；独立数学审读人和记录仍待落实。",
     "review_pdf": "../../outputs/QTDS_Submission_Package/working-review-draft/QTDS_Working_Review_20261124.pdf",
-    "review_pdf_sha256": "2fc27b3c95e184cf78abb07d866f0a84e6aa9d112303dd2c4e9ab56d5e5cb272",
+    "review_pdf_sha256": "fd0b5483b765c7073a16911ca6854dfd6c9eeb057c6f379c1137d31c781e9c7e",
     "review_bundle": "../../outputs/QTDS_Submission_Package/QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip",
-    "review_bundle_sha256": "8a18d8c74db74aba7c322d0c5dbe075baf14bca44806df9b9da7033a6c3a357b",
+    "review_bundle_sha256": "e23f46e1ece1b775081d714a40c7fad3f75d6120fb2b1575f695ddcb4970462b",
     "review_bundle_scope": "内部审阅包：45 页稿件、同版 TeX、三幅图的可编辑源及生成脚本、审读问题和先例与依赖审计；非最终投稿包，独立审读与作者签核待完成。",
     "novelty_risk": "Martin–Tang–Chialvo (2025) 含完全相同的标量映射与有限时间缩放；Joannides–Le Gland 1999 作者报告含常秩后验/法向极限、不同维数分支讨论及非紧例子。其字面秩条件与所用流形条件有待专家核对的表述疑点；2002 出版版与作者报告的完整对应仍需核查，不得断言发表版有缺陷或本稿优先权。",
     "lean_evidence_review_zip": "../../outputs/QTDS_Submission_Package/QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip",
-    "lean_evidence_review_sha256": "cada1f66a938000deb9220fcb14813c2f508f367133bb38f967202fb37523cd7"
+    "lean_evidence_review_sha256": "cada1f66a938000deb9220fcb14813c2f508f367133bb38f967202fb37523cd7",
+    "lean_resource2_review_candidate": "../../outputs/QTDS_Submission_Package/QTDS_ONLINE_RESOURCE_2_LOGS_REVIEW_CANDIDATE_20261124.zip",
+    "lean_resource2_review_sha256": "6e434b541504fcbc179adef68c9947a7ede2a110b6ef53af00c52d139eac91a2"
   }
 }
