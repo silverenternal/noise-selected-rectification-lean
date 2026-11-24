@@ -2,7 +2,9 @@
 
 2026-11-24 23:32（香港时间）依据现有任务表和工作区制作。本记录为**供负责人审核的决策准备**；不是 H+6 最终决定、独立人工数学审读、作者批准或投稿放行。当前距离 2026-11-25 02:18:33 的 H+6 闸门仍有时间。已经获得的模型辅助审查、编译与数值重放不能替代实际独立读者的审读。
 
-## 可追溯的当前版本
+## 记录建立时的历史版本快照
+
+以下哈希是 2026-11-24 23:32 的记录，不是最新工作版本；最新版本见 `../submission/todo.json` 的 `current_execution`。发送或选择版本前须重新核算实际文件哈希。
 
 - `working-review-draft/main.tex` SHA-256 `d18ad0c34bb4edc6e86a3bc22866cbffe1d36c19c8f0a3e5b3989b914715c68b`；对应 46 页审阅 PDF SHA-256 `6bebb9fffbec71dc9f3065e6c9b3643c3a355b595db42b1a98aa90656912c828`。准确的八项构建输入另见 `working-review-draft/SOURCE_SHA256.txt`。
 - QT12 `parameter-window-review.tex` SHA-256 `db2106ab4981913034038277d6f26ff7ff904f6e7e4856e9492c885cbc9f8c27`；QT11 `scalar-capture-review.tex` SHA-256 `b71058590fab7778f3435fee3c637c0b6a3b4498baca10b452e58ed54d25cd97`。

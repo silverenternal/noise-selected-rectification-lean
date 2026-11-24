@@ -32,6 +32,18 @@ identity; the discrepancy is preserved for owner review. Adding the logs
 restores the paths mentioned by the original README and coverage note without
 renaming one run to impersonate another.
 
+A further history check found that `formal-companion/COVERAGE_AND_LIMITS.md`
+associates the generic path with the 2026-10-23 check, while the later
+`formal-companion/standalone/COVERAGE_AND_LIMITS.md` associates the same
+path with 2026-10-25. `lean_replay_status.txt` instead identifies the dated
+`trusted_boundary_replay_20261025.log` for the later replay. Those logs and
+the fresh 2026-11-24 checker output have identical timestamp-free content;
+the visible Git history first records these files on 2026-11-24. The older
+note is supporting context, not conclusive independent dating. Use the dated
+path to describe the documented 2026-10-25 replay, without assigning a
+definitive historical execution date to the generic file; the exact revised
+archive and its earlier claims remain subject to owner review.
+
 ## Fresh-extraction replay of the exact revised archive
 
 The exact `d769f2...18b8f717` ZIP was freshly extracted to

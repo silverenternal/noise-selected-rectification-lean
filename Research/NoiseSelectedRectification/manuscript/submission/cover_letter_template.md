@@ -1,4 +1,10 @@
-# Cover letter — author confirmation required before use
+# Historical cover letter template — do not use for the current manuscript
+
+This is an earlier-scope template and does not describe the current working
+manuscript. For the current internal review version, see the
+[working cover letter](../../outputs/QTDS_Submission_Package/working-review-draft/cover-letter-review.md).
+That letter also requires revision for the finally selected manuscript and
+author confirmation before use. The names and email below are unconfirmed.
 
 **To:** Editor, *Qualitative Theory of Dynamical Systems*
 **Re:** “Preimage Selection and Parabolic Dynamics on a Noncompact Hitting Layer”

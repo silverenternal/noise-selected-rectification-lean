@@ -1,4 +1,9 @@
-# arXiv preflight
+# Historical arXiv preflight — not a current source manifest
+
+The source paths and build instructions below describe an earlier manuscript,
+not the current multi-file, three-figure QTDS working draft. Do not use this
+file as an upload list. Any preprint remains an author decision and requires
+a newly verified bundle and policy check. See the [current QTDS task table](todo.json).
 
 ## Optional preprint route
 

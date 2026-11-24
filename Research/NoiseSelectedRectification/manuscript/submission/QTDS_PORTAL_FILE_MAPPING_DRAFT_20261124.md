@@ -25,7 +25,7 @@
 | `QTDS_Main_Manuscript_Source_Candidate.zip` | 先前冻结的底稿，仅供历史比较。 | SHA-256 `a5a7397371887fa6ef2240a2ecca30f72c2a302f0594be7494ddf6aaad0d9c21`，只对应旧稿及旧图；不可冒充当前三图工作稿源包。 |
 | `QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip` | 版本固定的内部审读材料，包含审计和图源。 | 当次检查 SHA-256 `2ace968eabe0c65376696757546c8d0ac9496809f0aab2aa20075baffeee6f00`；其中有内部审计、作者未确认稿件等，**不作为拟投文件上传**。新的修改可改变哈希，应以交接时实测与任务表为准。 |
 | `manuscript/submission/AUTHOR_METADATA_AND_DECLARATIONS_FORM.md`、`QTDS_AUTHOR_MUST_CONFIRM_20261124.md` | 供负责人填妥作者事实、声明及确认事项。 | 位于项目 `manuscript/submission/`；为内部表格，不自动上传或对外发布。现有默认邮箱与作者信息均未经最终确认。最终标题页、主稿声明及界面字段须与作者批准的事实一致。 |
-| `manuscript/submission/QTDS_READER_REVIEW_REQUEST_20261124.md` | 向独立数学读者提供的审读问题、版本信息和反馈交接。 | 尚未证明已发送或收到实质反馈；提交人须针对拟投版本闭环审读意见。用户已承担统筹，不因此替代独立读者。 |
+| `manuscript/submission/QTDS_READER_REVIEW_REQUEST_EN_20261125.md`（英文）、`QTDS_READER_REVIEW_REQUEST_20261124.md`（中文） | 向独立数学读者提供的审读问题、版本信息和反馈交接；英文请求位于审阅 ZIP 之外并列明精确哈希。 | 尚未证明已发送或收到实质反馈；提交人须针对拟投版本闭环审读意见。用户已承担统筹，不因此替代独立读者。 |
 
 ## 新增待作者核对的草稿
 
