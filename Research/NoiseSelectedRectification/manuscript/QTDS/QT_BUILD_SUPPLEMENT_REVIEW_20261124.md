@@ -389,3 +389,27 @@ run failed its stated 5% composite criterion. This is post-hoc exploratory
 corroboration, not a retroactive pass of the original criterion, an
 independently registered confirmation, a certified error bound, or proof.
 Independent human mathematics review and author approval remain outstanding.
+
+## Current full-layout reviews and parameter-window numerical check
+
+The current working PDF SHA-256
+`45009dddf1b393898f253008ebe4784064a3c7d4e25695387eef89b41c467d51`
+was visually reviewed page by page at 85 dpi, with selected figure and
+statement pages at 150 dpi; see `QT_FULL_LAYOUT_45009_REVIEW_20261124.md`.
+The distinct 44-page fallback PDF was also reviewed page by page; see
+`QT_FULL_LAYOUT_FALLBACK_44_20261124.md`. Both reviews record remaining
+final-size and author-confirmation limitations; neither is mathematical or
+author approval.
+
+A finite-grid direct-iteration check for the QT12 candidate is included in
+`numerics/parameter-window/` in the updated working-review ZIP. It compares
+the original two-dimensional map with the stated closed-form flow at
+negative, zero and positive theta, including nonzero `g(0)` and even/odd
+paths. It is not a proof, a check of the random initial law, or a uniform
+error certificate. The ZIP now has 74 entries and SHA-256
+`08e64063d7755bff7a1e9c18ca5f5bfa5bf03a961dfc2b84cf5b855dc7058b02`;
+its manuscript and PDF were not changed. The standalone checker passed
+eight source and twenty-two additional asset checksums, three LaTeX passes,
+46 page raster comparisons, both figure CSVs and three figure renders on
+this host. The new parameter-window script was separately rerun from a fresh
+ZIP extraction and reproduced its CSV byte for byte on this host.

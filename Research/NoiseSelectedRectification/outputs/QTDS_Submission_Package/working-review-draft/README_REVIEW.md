@@ -23,3 +23,5 @@ If any source or figure changes after review, rebuild the PDF, generate a new fu
 The `audit/` directory includes a conditional root-box dynamics proof candidate and its model-assisted audit. This candidate is not part of the manuscript and has not received independent human review.
 
 The optional `numerics/posthoc-periodic/` directory contains a separately labelled post-hoc smaller-noise quadrature exploration, not a proof or a passed original experiment. Its README explains scope and reproduction.
+
+The optional `numerics/parameter-window/` directory checks direct deterministic iterates against the candidate flow on a finite grid; it does not verify the random initial law, prove a uniform bound, or replace human review.
