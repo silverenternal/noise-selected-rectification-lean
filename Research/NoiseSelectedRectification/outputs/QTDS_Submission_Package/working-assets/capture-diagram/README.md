@@ -1,9 +1,7 @@
 # Scalar capture-layer diagram — internal review asset
 
 This figure illustrates the **scalar** map `p(y)=y(y-1)` and the
-classification in `working-review-draft/scalar-capture-review.tex`. It is
-not an independent proof, an approved figure, or a complete planar
-first-hitting classification.
+classification in `Research/NoiseSelectedRectification/outputs/QTDS_Submission_Package/working-review-draft/scalar-capture-review.tex` (from the repository root), or `../../review/scalar-capture-review.tex` (from the extracted review ZIP's `figure-source/capture-diagram/` directory). It is not an independent proof, an approved figure, or a complete planar first-hitting classification.
 
 Run from this directory:
 

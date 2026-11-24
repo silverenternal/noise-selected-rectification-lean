@@ -15,7 +15,7 @@ python3 qtds_bump_entrance.py
 
 Outputs: `qtds_bump_entrance.pdf` (vector figure), `qtds_bump_entrance.png` (inspection preview), `qtds_bump_entrance.csv` (61 thresholds per profile), and `qtds_bump_entrance_metadata.json` (parameters, estimates, and versions). The `.py` file is the editable figure source. This figure is included in the internal working review manuscript; it has not received independent human review or author approval.
 
-We use `g1(x)=sin(pi*x)` and `g2(x)=(1+10χ(x))g1(x)`, where `χ(x)=exp(1−1/(1−z²))` for `|z|<1`, zero otherwise, and `z=(x−7/24)/(1/24)`. Thus χ has support `[1/4,1/3]`, is `C∞`, and the profiles agree near zero and all their roots. See `manuscript/QTDS/QT_BRANCH_REVIEW_20261124.md` for the mathematical comparison and its proof boundary.
+We use `g1(x)=sin(pi*x)` and `g2(x)=(1+10χ(x))g1(x)`, where `χ(x)=exp(1−1/(1−z²))` for `|z|<1`, zero otherwise, and `z=(x−7/24)/(1/24)`. Thus χ has support `[1/4,1/3]`, is `C∞`, and the profiles agree near zero and all their roots. For the mathematical comparison and its proof boundary, see `Research/NoiseSelectedRectification/manuscript/QTDS/QT_BRANCH_REVIEW_20261124.md` from the repository root, or `../audit/QT_BRANCH_REVIEW_20261124.md` from the extracted review ZIP's `figure-source/` directory.
 
 The figure uses the existing manuscript's *limiting* scaled entrance time `T_a=h_a(U)`, where `h_a(u)=0` exactly for `|u|≤a`. It displays the exact formula for the atom at zero, numerically integrated:
 
