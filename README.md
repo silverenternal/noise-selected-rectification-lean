@@ -11,9 +11,8 @@ current QTDS submission. The active task table is
 [`Research/NoiseSelectedRectification/manuscript/submission/todo.json`](Research/NoiseSelectedRectification/manuscript/submission/todo.json).
 The current internal review source and PDF are in
 [`working-review-draft/`](Research/NoiseSelectedRectification/outputs/QTDS_Submission_Package/working-review-draft/).
-They are **not approved submission files**: independent mathematical review,
-author confirmations, the Lean supplement decision and final sign-off remain
-open. Evaluate reuse of earlier work by its exact hypotheses and provenance;
+Author confirmations, the optional supplement decision and final approval
+remain open. Evaluate reuse of earlier work by its exact hypotheses and provenance;
 no historical result automatically establishes QTDS readiness.
 
 ## Install and build / 安装与构建

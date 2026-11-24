@@ -12,11 +12,11 @@ Dear Editors,
 
 Please consider our manuscript, “Preimage Selection and Parabolic Dynamics on a Noncompact Hitting Layer,” for publication in *Qualitative Theory of Dynamical Systems*.
 
-We study the planar discrete skew product \(F_g(x,y)=(y g(x),y(y-1))\), whose one-step preimage of the origin contains a noncompact line and a finite or countable family of isolated points. For an explicit class of profiles, we show how a small-noise residual weighting selects a probability law on the noncompact component. Our analysis controls the noncompact tails and the aggregate contribution of the isolated preimages before normalization.
+Can two maps with identical dynamics near a neutral fixed point have different small-noise orbit laws? We show that they can, even when they have the same entire one-step preimage of the fixed point. The difference comes from how the full map selects initial conditions before deterministic iteration. In our example, it appears both in the rescaled trajectories and in the mass at zero of the limiting first-entrance law.
 
-We then follow initial conditions selected by this law under deterministic iteration. For bounded admissible profiles, we obtain even- and odd-iterate path limits on the parabolic time scale, supercritical path laws, and first-entrance results. The manuscript also gives a branch-selection criterion, examples with identical local dynamics but different selected orbit laws, and a joint parameter–noise window. In each case the probabilistic law describes selected initial conditions for a deterministic map.
+We establish this result for a planar skew product with a noncompact line of preimages and a finite or countable family of isolated preimages. Controlling both contributions in the full plane gives the joint limiting law of the tangential location and the scaled normal displacement. This law supplies the initial value for paired even and odd path limits. We also derive a direct supercritical path limit and describe first entrance at two target scales.
 
-The scalar map family and its finite-time scaling have been studied previously. Our contribution is the connection between global selection on a noncompact hitting layer and the ensuing orbit and entrance-time laws. We believe this direct connection to finite-dimensional discrete dynamics makes the paper suitable for the journal.
+Small-noise concentration along minima and finite-time flip scaling have established precedents. The contribution here is to derive the initial law globally and show how it determines the dependence of the ensuing planar dynamics on the full map. This connection between the geometry of preimages and forward iterates fits the journal's focus on finite-dimensional discrete dynamical systems.
 
 [Authors: insert confirmed statements on originality, absence of concurrent submission, and all-author approval, together with any applicable disclosure of prior versions, related manuscripts, or reused material.]
 
@@ -24,7 +24,10 @@ Thank you for considering our manuscript.
 
 Sincerely,
 
-Jiabin Yu  
-Corresponding author  
-China Jiliang University  
+Jiabin Yu
+
+Corresponding author
+
+China Jiliang University
+
 Email: justin@cjlu.edu.cn

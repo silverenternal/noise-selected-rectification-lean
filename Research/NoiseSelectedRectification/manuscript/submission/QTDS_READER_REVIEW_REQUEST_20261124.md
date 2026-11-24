@@ -1,5 +1,7 @@
 # QTDS 数学审读交接稿（待确定审读版本）
 
+> Historical optional request for the 46-page snapshot. The current 43-page revision and its archive are listed in [the task table](todo.json).
+
 用途：供负责人转交实际的独立数学读者。此文件不是已发送的请求，也不是已完成的独立审读。工作稿仍可能修改；发送前请填写确切文件及 SHA-256，并附上对应的完整 TeX、图、参考文献和 PDF。
 
 - 审读人：待负责人确认

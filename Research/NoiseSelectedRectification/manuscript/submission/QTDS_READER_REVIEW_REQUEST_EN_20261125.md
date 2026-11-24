@@ -1,5 +1,7 @@
 # Request for independent mathematical review — draft for the coordinating author
 
+> Historical optional request for the 46-page snapshot. The current 43-page revision and its archive are listed in [the task table](todo.json).
+
 **Preparation only: this request has not been sent, and no review has been
 received.** The coordinator should identify an independent reader, supply the
 exact files, agree a response date, and send the request personally if

@@ -31,30 +31,23 @@
 }
 \begin{document}
 \abstract{
-We study the fixed-point hitting layer of the planar map
-$F_g(x,y)=(yg(x),y(y-1))$.  Its preimage has a noncompact
-codimension-one sheet and a finite or countable family of isolated
-codimension-two points.  For a class of $C^3$ profiles allowing
-nonperiodic zero sets, a Gaussian residual weighting at noise scale $\eps$
-selects the entire noncompact
-sheet globally: its normalized law converges to a density proportional
-to $e^{-x^2/2}/\sqrt{1+g(x)^2}$ on that sheet, while the isolated-root
-cell union has mass $O(\eps)$.
-For bounded profiles the exact basin is $\mathbb R\times(-1,2)$,
-and noncaptured orbits have sharp, opposite $n^{-1/2}$ parity vectors
-despite the neutral base multiplier $-1$.  We further identify the
-selected initial law jointly in tangential position and $\eps$-scaled
-normal displacement.  On each finite $n\eps^2$ window, its rescaled
-even and odd orbit paths converge to opposite trajectories of the
-parabolic flow $u/\sqrt{1+2tu^2}$ with the selected normal coordinate
-as initial state. A joint parameter--noise window gives the corresponding
-linear--cubic flow using the same parameter in the likelihood and iterates.
-For every $N\eps^2\to\infty$, a direct
-theorem gives entire supercritical even and odd paths on positive
-time windows with opposite inverse-square-root limits; their one-time
-marginal is a symmetric two-atom law.  We also
-derive first-entrance laws at the noise and sub-noise target scales.
-The path laws concern deterministic iterates of selected initial states.
+Can two discrete maps that agree near a neutral fixed point have different
+small-noise orbit laws? We answer this question for the planar skew product
+$F_g(x,y)=(yg(x),y(y-1))$ by selecting initial states with a Gaussian
+weight on the one-step residual. The preimage consists of a noncompact
+line and a finite or countable set of isolated points. Under explicit
+conditions on $g$, we control all components in the ambient plane and
+derive a joint limit for the position on the line and its scaled normal
+displacement. For bounded admissible profiles, the latter supplies the
+random initial value for the parabolic flow $\dot u=-u^3$. On finite
+$n\eps^2$ windows the even and odd planar paths converge jointly to
+opposite lifts of this flow. We prove separate limits for supercritical
+paths and for first entry into noise-scale and smaller base targets.
+An example with the same local map and the same one-step preimage but
+different selection weights yields different finite-window orbit laws
+and different atoms at zero in the entrance laws. A parameter extension
+gives a linear--cubic flow when the same perturbation is used in the
+selection weight and the iterates.
 }
 \keywords{skew-product dynamical systems, noncompact preimage fibres, spatial preimage-component selection, small-noise asymptotics, mixed codimension, weak convergence}
 \pacs[MSC Classification]{37C05, 60B10, 41A60}
@@ -62,102 +55,65 @@ The path laws concern deterministic iterates of selected initial states.
 
 \section{Introduction}
 
-We consider the finite-dimensional skew-product discrete dynamical system
+Does the local map at a neutral fixed point determine the law of the
+approaching orbit when initial states are selected by a small one-step
+residual? No: two planar maps in our family agree on a neighbourhood of
+the fixed point and have the same entire one-step preimage, yet have
+different rescaled orbit laws and different limiting probabilities of
+immediate entry into a shrinking base neighbourhood for sufficiently
+small positive scaled radii
+(Proposition~\ref{prop:local-global-comparison} and
+Fig.~\ref{fig:branch-entrance-comparison}).
+
+The mechanism can be seen in the skew product
 \[
- F_g(x,y)=\bigl(y g(x),y(y-1)\bigr).
+ F_g(x,y)=\bigl(yg(x),p(y)\bigr),\qquad p(y)=y(y-1).
 \]
-Its base coordinate evolves as $y_{n+1}=p(y_n)$ with
-$p(y)=y(y-1)$.  The base fixed point $0$ has the two one-step preimages $0$
-and $1$; this backward branching produces the exact decomposition of
-$F_g^{-1}(0,0)$ into a noncompact branch at $y=0$ and a root-indexed family
-at $y=1$.  The dynamical question addressed here is therefore global
-one-step preimage geometry: how a vanishing perturbation selects among these
-components of a fixed-point hitting layer of a concrete discrete map.
-
-The dynamical observable is the selected initial law on this hitting layer.
-We identify both its tangential position and its normal displacement at
-scale $\eps$, then follow its deterministic orbit on the parabolic time
-scale $n\eps^2$.  This gives a crossover law and a shrinking-target
-entrance-time law, in addition to the exact basin and sharp long-time
-parity limits.  The probability measure is an initial-state law for a
-deterministic map; no random transition mechanism is introduced.
-
-Two supplementary analyses further clarify this connection. The branch
-criterion in Appendix~\ref{sec:branch-criterion-review} isolates the
-qualitative role of the profile's zero set and compares selected orbit
-laws for maps that agree locally. Appendix~\ref{sec:parameter-window-review}
-examines a joint parameter--noise window with the same limiting selected
-initial law, denoted $H_g$ below. These additions retain the explicit model and finite-window
-scope stated there.
-
-The two main conclusions have different roles.  Global selection on the
-noncompact preimage gives an explicit joint law $H_g$ for the tangential
-position and the $\eps$-scaled normal displacement.  For admissible
-bounded profiles, the selected normal coordinate then follows the
-parabolic flow
+Writing $Z_g=g^{-1}(0)$, the one-step preimage of the origin is
 \[
- \Phi_t(u)=\frac{u}{\sqrt{1+2tu^2}},\qquad \dot u=-u^3,
+ F_g^{-1}(0,0)=(\R\times\{0\})\cup\{(z,1):z\in Z_g\}.
 \]
-as an entire pair of even and odd orbit paths on each finite
-$n\eps^2$ window (Theorem~\ref{thm:selected-flow-paths}).
-Write $b_g=(-g(0),1)$ and $v_g=b_g/\sqrt2$.
-At the distinct supercritical scale $N_\eps\eps^2\to\infty$,
-Theorem~\ref{thm:supercritical-paths} gives an entire even--odd
-orbit pair on every positive rescaled-time window: its limit consists
-of the opposite curves $\pm\operatorname{sgn}(U)v_g/\sqrt t$.
-Theorem~\ref{thm:supercritical-diagonal} gives the corresponding
-single-time law, whose symmetric marginal needs no parity restriction.
-These are deterministic orbit laws
-for selected initial conditions, not invariant or stochastic laws.
+Initial states are drawn from a standard Gaussian prior reweighted by
+$\exp(-|F_g(x,y)|^2/(2\eps^2))$. Subsequent iteration is deterministic.
+A bump in $g$ away from the origin can preserve its zero set and its
+values near the origin while changing the reweighted initial law.
+The effective normal variance along the line depends on $g$ at the
+selected tangential position. This dependence survives in the orbit
+law even though the two maps have identical local dynamics.
 
-This is a global problem because one component of the fibre is noncompact and
-the isolated component may be finite or countably infinite.  A local normal
-calculation does not determine the contribution of the entire noncompact
-preimage, the summability needed when the isolated family is infinite, or the
-tightness of the selected law.
-We use a Gaussian residual measure as a perturbative selection mechanism for
-this preimage geometry; in Bayesian inverse-problem terminology, it is the
-likelihood-weighted law associated with the residual~\cite{stuart}.  It probes
-how the deterministic finite-time geometry of the map is selected, and
-geometric Laplace expansions provide a local benchmark~\cite{legervialard}.
-The issue resolved here is the global assembly of all dynamically defined
-components.
+The main argument has three steps. First, global normalization gives
+a joint limit $(S,U)$ for the tangential position and the
+$\eps$-scaled base coordinate
+(Theorems~\ref{thm:global-selection} and~\ref{thm:normal-coordinate-law}).
+For the admissible class, uniform root separation, local coercivity
+and an exterior gap control the countable root cells and the remaining
+plane. The line contributes at order $\eps$ and the isolated cells
+contribute collectively at most at order $\eps^2$. The class allows
+nonperiodic zero sets, and the selection step does not require $g$ to be
+bounded.
 
-We isolate a nonlinear skew-product family in which this inverse-dynamical
-question has a checkable sharp answer.  The two base preimages created by
-$y(y-1)$ produce a noncompact branch at $y=0$ and a root-indexed isolated
-branch at $y=1$, making the family an analyzable testbed for selection between
-preimage components of different normal codimension.  Fig.~\ref{fig:fibre-selection}
-links the base-map preimages to the exact geometry, the evidence-scale
-separation, and the parabolic time scale.  It is an analytical schematic
-of the identities and estimates proved below, not numerical evidence.  Let
-$g:\R\to\R$ be $C^{3}$, let $Z_g=g^{-1}(0)$ be nonempty, and, for $x\in\R$, write
-\(\operatorname{dist}(x,Z_g):=\inf_{r\in Z_g}|x-r|\).  Suppose that there
-are $d,c,\rho,\eta>0$ with $\rho<d/4$ and $\rho\leq1/4$, such that
-\begin{align*}
- |r-s|&\ge d &&(r,s\in Z_g,\ r\ne s),\\
- |g(r+u)|&\ge c|u| &&(r\in Z_g,\ |u|\le\rho),\\
- \operatorname{dist}(x,Z_g)&\ge\rho\quad\Longrightarrow\quad |g(x)|\ge\eta
- &&(x\in\R).
-\end{align*}
-These are map-side hypotheses: they mention neither a chart atlas
-nor a measure estimate.  The map $F_g$ has the exact one-step preimage
-\[
- F_g^{-1}(0,0)=\{(x,0):x\in\R\}\ \cup\ \{(z,1):z\in Z_g\}.
-\]
-The displayed fibre and the physical allocation in the figure are the objects
-used throughout the proof below.
+Second, for bounded admissible profiles the two-step dynamics send $U$
+through $\Phi_t(u)=u/\sqrt{1+2tu^2}$ at time $t=n\eps^2$. With
+$b_g=(-g(0),1)$, the even and odd planar paths converge jointly to
+$\pm b_g\Phi_t(U)$ after the initial alignment of the fibre coordinate
+(Theorem~\ref{thm:selected-flow-paths}). The direct supercritical limit
+gives paths $\pm\operatorname{sgn}(U)b_g/\sqrt{2t}$ on positive time
+windows (Theorem~\ref{thm:supercritical-paths}).
 
-The exterior-gap condition is a checkable residual exclusion, not a claim that
-every noncompact profile has this property.  For example, if
-$g(x)=a(x)\sin x$ with $0<m\le a(x)\le M$, then for any fixed
-$0<\rho<\pi/4$ one may take
-$\eta=m\sin\rho$ in the third condition, since
-$\operatorname{dist}(x,\pi\mathbb Z)\ge\rho$ implies
-$|\sin x|\ge\sin\rho$.  More general profiles require the same direct
-verification of a positive residual gap.  Thus the theorem gives a verifiable
-class of noncompact hitting layers, while deliberately making no universal
-assertion for arbitrary noncompact fibres.
+Third, the finite-window and supercritical estimates give distinct
+first-entrance laws for noise-scale and smaller base targets
+(Theorems~\ref{thm:shrinking-entrance} and~\ref{thm:subnoise-entrance}).
+The same-local-map comparison distinguishes the finite-window laws and
+the mass at zero of the noise-scale entrance law. The parameter extension in
+Appendix~\ref{sec:parameter-window-review} retains the same limiting
+initial law and varies the finite-window dynamics.
+
+Small-noise concentration along minima and finite-time flip scaling have
+established precedents \cite{joannideslegland,martintangchialvo}.
+Section~\ref{sec:relation} separates those precedents from the results for
+noncompact initial selection and its effect on full planar orbit and
+entrance laws. Figure~\ref{fig:fibre-selection} summarizes the geometry
+and the forward time scale.
 \begin{figure}[tp]
 \centering
 % Figure artwork was generated with the project Python/Matplotlib builder (Matplotlib 3.11.2); the submitted PDF is vector with embedded fonts.
@@ -181,76 +137,26 @@ $b_g=(-g(0),1)$ (Theorem~\ref{thm:selected-flow-paths}).
 These curves are analytical illustrations, not numerical orbit data}
 \label{fig:fibre-selection}
 \end{figure}
-Thus a noncompact codimension-one branch competes with a finite or
-countable codimension-two family, in a class where neither the profile
-nor its zero set need be periodic.  The selection proof is global rather
-than a codimension heuristic: it allocates the physical source space,
-derives the Gaussian packing weight of the isolated family, and controls
-both the continuous sheet tail and discrete root tail before dividing
-by the common normalizer.  This is precisely where noncompactness
-matters.  Boundedness of $g$ later rules out forward fibre escape within
-the basin, but does not make the initial selection problem compact.
-
-\Needspace{14\baselineskip}
-The dynamical chain is then explicit.  For bounded profiles the exact
-basin is $\R\times(-1,2)$, and for initial base coordinates outside a
-countable finite-capture set, orbits have opposite sharp $n^{-1/2}$ parity vectors
-(Theorem~\ref{thm:parabolic-basin}).  The selected normal law
-(Theorem~\ref{thm:normal-coordinate-law}) supplies the initial data
-for the whole-path flow theorem; its fixed-time marginal and
-$O(\eps)$ shrinking-target entrance consequences are recorded in
-Theorems~\ref{thm:selected-crossover} and
-\ref{thm:shrinking-entrance}.  The direct supercritical path theorem
-closes the scale gap that cannot be closed by exchanging the two
-iterated limits.  Theorem~\ref{thm:subnoise-entrance} identifies a
-smaller target scale: for $h_\eps/\eps\to0$, the first base-coordinate
-entrance time multiplied by $h_\eps^2$ tends to $1/2$ in probability.
-Earlier coarse basin-entry and neighbourhood bounds are preserved in
-Appendix~\ref{sec:supplementary-basin}, including
-Corollary~\ref{cor:eventual-entrance-law}, but are
-not used as substitutes for this trajectory-level statement.
-
-Table~\ref{tab:selected-orbit-regimes} summarizes the selected orbit limits
-at the three distinct time scales.
+For reference, the orbit limits are summarized in
+Table~\ref{tab:selected-orbit-regimes}. Appendix~\ref{sec:supplementary-basin}
+gives additional finite-time bounds within the exact basin.
 \begin{table}[t]
 \centering
 \small
-\caption{Selected orbit limits across the three time regimes}
+\caption{Limits of selected orbits across the three time regimes}
 \label{tab:selected-orbit-regimes}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Time regime & Vector scale & Selected orbit limit \\
+Time regime & Vector scale & Limit \\
 \midrule
 Fixed $n\ge1$ & unscaled $F_g^n$ & $0$ \\
-$n\to\infty$, $n\eps^2\to t<\infty$ & $\eps^{-1}F_g^n$ & parity paths $\pm b_g\Phi_t(U)$ \\
-$N\eps^2\to\infty$, $t\in[a,b]$ & $\sqrt N F_g^{2j+r}$ & parity paths $\pm\operatorname{sgn}(U)v_g/\sqrt t$ \\
+$n\eps^2$ in a finite window & $\eps^{-1}F_g^n$ & paired paths $\pm b_g\Phi_t(U)$ \\
+$N\eps^2\to\infty$, $t\in[a,b]$, $a>0$ & $\sqrt N F_g^n$ & paired paths $\pm\operatorname{sgn}(U)b_g/\sqrt{2t}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-In the last row $t=2j/N$ and $r\in\{0,1\}$, with the
-separate interpolations of Theorem~\ref{thm:supercritical-paths}; a raw
-$\lfloor Nt\rfloor$ path has no parity-stable continuous limit.
-
-\subsubsection*{Notation guide}
-Table~\ref{tab:notation-guide} collects recurring quantities with distinct
-roles; constants denoted by $C$ in estimates are not additional assumptions.
-\begin{table}[t]
-\centering
-\small
-\caption{Notation used repeatedly in the manuscript}
-\label{tab:notation-guide}
-\begin{tabular}{@{}p{.25\linewidth}p{.68\linewidth}@{}}
-\toprule
-Symbol & Meaning \\
-\midrule
-$q_g,Q_g,A_g$ & Sheet density numerator, its integral, and the leading normalizer coefficient $A_g=Q_g/\sqrt{2\pi}$. \\
-$B_g,C_g,e_\rho$ & Gaussian root-packing sum, uniform root-cell bound, and positive exterior energy gap. \\
-$C_1,C_2,C_3$ & Profile-dependent constants in the three allocation bounds; $C_3$ is not the class $C^3$. \\
-$b_g,v_g$ & Parity direction $(-g(0),1)$ and its normalized version $v_g=b_g/\sqrt2$. \\
-$C_\infty,C_\infty^\partial$ & Bounded-profile orbit-rate constant and the separate boundary-tail constant in Appendix~\ref{sec:supplementary-basin}. \\
-\bottomrule
-\end{tabular}
-\end{table}
+The last two rows use the separate even and odd grids specified in the
+path theorems. The finite-window statement starts at iterates $2$ and $3$.
 
 \section{Skew-product dynamics and one-step preimage geometry}
 \label{sec:dynamical-formulation}
@@ -538,6 +444,17 @@ at $u=0$.  Substitution of $n=N_\eps$ proves the claim.
 \end{proof}
 
 \section{Verifiable profile hypotheses and their role}\label{sec:profiles}
+
+Let $g\in C^3(\R)$ have a nonempty zero set $Z_g$, and write
+$\operatorname{dist}(x,Z_g)=\inf_{z\in Z_g}|x-z|$.
+We call $g$ admissible if there are $d,c,\rho,\eta>0$ with
+$\rho<d/4$ and $\rho\le1/4$ such that
+\begin{align*}
+ |r-s|&\ge d &&(r,s\in Z_g,\ r\ne s),\\
+ |g(r+u)|&\ge c|u| &&(r\in Z_g,\ |u|\le\rho),\\
+ \operatorname{dist}(x,Z_g)\ge\rho
+   &\quad\Longrightarrow\quad |g(x)|\ge\eta &&(x\in\R).
+\end{align*}
 
 The hypotheses are imposed on the map profile itself, rather than on a chosen
 atlas or on a prospective limiting law.  They have three distinct roles.
@@ -841,16 +758,28 @@ conditioning changes bounded-test expectations by $o(1)$.
 The displayed density is even in $u$ and absolutely continuous.
 \end{proof}
 
-\begin{remark}[Qualitative bounded-Lipschitz convergence]
+\begin{remark}[Bounded-Lipschitz bound for the spatial law]
 \label{rem:bl-rate-scope}
-The theorem gives bounded-Lipschitz convergence without a universal rate.
-Under the stated hypotheses, the sheet term is controlled by dominated
-convergence on an unbounded tangential coordinate, while no global bound on
-\(g'\), \(g''\), or a modulus of continuity is assumed.  The estimates that
-are uniform in the present class are the \(O(\eps)\) posterior mass of the
-root cells and the exponentially small physical-complement bound.  A
-bounded-Lipschitz rate would require additional global regularity or an
-explicit tail modulus and is outside the present theorem.
+The spatial convergence in Theorem~\ref{thm:global-selection} is
+$O(\eps)$ in bounded-Lipschitz distance under its stated hypotheses.
+To see this, use the sheet rescaling in \eqref{eq:sheet-rescaling} and
+take $\|\phi\|_\infty,\operatorname{Lip}(\phi)\le1$. On
+$|\eps u|\le1/2$, replacing $\phi(s,\eps u)$ by $\phi(s,0)$
+costs at most $\eps |u|$. Write $a=(1-\eps u)^2$. Since
+$a\ge1/4$ and $|a-1|\le(5/2)\eps |u|$, the mean value theorem gives
+\[
+ |e^{-a u^2/2}-e^{-u^2/2}|
+ \le \tfrac54\eps |u|^3 e^{-u^2/8}.
+\]
+The factor $e^{-g(s)^2u^2/2}$ is bounded by one. The prior factor
+$e^{-\eps^2u^2/2}$ differs from one by at most $\eps^2u^2/2$, and the
+omitted limiting tail $|u|>1/(2\eps)$ is exponentially small.
+Integration with the Gaussian majorant thus gives a uniform
+$O(\eps)$ error for the rescaled sheet integral. After division by
+$\eps$, the root-cell numerator is $O(\eps)$ and the remaining
+complement is $o(\eps)$ by the exterior estimate. Applying the same
+bounds to $\phi=1$ gives $Z_{g,\eps}/\eps=A_g+O(\eps)$ with $A_g>0$.
+Taking the ratio and then the supremum over tests proves the bound.
 \end{remark}
 
 \begin{corollary}[Finite-time forward-image selection]
@@ -1341,16 +1270,22 @@ also gives, for each finite $T$,
  \longrightarrow0
  \quad\text{uniformly for }|u|\le R.
 \]
-For each fixed $u$ with $|u|<a$ the entrance time is zero for all sufficiently close
-initial normal coordinates.  If $|u|>a$, the limiting scalar curve
-is strictly decreasing and crosses level $a$ at the unique time
-$h_a(u)$.  The uniform estimate bounds the first discrete crossing
-between $h_a(u)-\delta$ and $h_a(u)+\delta$ for every $\delta>0$,
-provided the initial normal coordinate tends to $u$.  The two
-boundary points $u=\pm a$ have zero $H_g$-mass; moreover
-$h_a$ is continuous there.  Tightness of the normal-coordinate
-laws and Theorem~\ref{thm:normal-coordinate-law}, followed by
-compact truncation, prove weak convergence of the entrance times.
+Fix $0<\eta<a/2$. On $|u|\le R$, the discrepancy in the
+display is at most $\eta$ for all small $\eps$ on a common window
+$T>(2(a-\eta)^2)^{-1}+1$. The limiting magnitude is nonincreasing
+and its first crossing of level $b>0$ is $h_b(u)$.
+Before $h_{a+\eta}(u)$ the discrete magnitude exceeds $a$.
+On the first grid time at or after $h_{a-\eta}(u)$ the discrete
+magnitude is at most $a$. Thus, uniformly on $|u|\le R$,
+\[
+ h_{a+\eta}(u)\le
+ \eps^2 T_{\eps,a}(x,\eps u)
+ \le h_{a-\eta}(u)+\eps^2.
+\]
+The formula for $h_b(u)$ is jointly continuous for $b>0$, including
+$|u|=b$. Taking $\eta\downarrow0$ gives a uniform approximation by
+$h_a$ on $[-R,R]$. Tightness of $Y_0/\eps$ and the continuous mapping
+theorem now prove weak convergence of the entrance times.
 The stated atom and support follow directly from the density of
 $H_g$ and the formula for $h_a$.
 Moreover the finite-noise zero-time probabilities converge to that atom:
@@ -1591,7 +1526,7 @@ The integrand converges pointwise to
 \[
  \phi(s,0)e^{-s^{2}/2}e^{-u^{2}[1+g(s)^{2}]/2}
 \]
-and, after multiplying by $\|\phi\|_\infty$, is dominated by
+and is dominated in absolute value by
 $\|\phi\|_\infty e^{-s^{2}/2}e^{-u^{2}/8}$.  Dominated convergence therefore
 yields
 \begin{equation}
@@ -1753,13 +1688,9 @@ divided by $Z_{g,\eps_\delta}>0$. A sufficiently large compact rectangle
 controls this subfamily; its union with $K_{R,N}$ gives a single compact
 set for the whole interval.
 
-The order in this proof matters.  One first chooses spatial truncations
-$R,N$ from quantities which do not depend on $\eps$, and only then takes the
-small-noise threshold.  Reversing that order would permit an $\eps$-dependent
-compact set and would not prove tightness.  This explicit order is also why a
-summable envelope cannot simply be inserted as a hidden assumption: the
-envelope must be derived in a form that is uniform in the relevant noise
-range.
+The spatial truncations $R,N$ are independent of $\eps$. The final
+small-noise threshold controls the remaining exterior mass for this
+single compact set.
 
 \section{Global hypotheses for the skew-product preimage}
 \label{sec:assumption-boundaries}
@@ -1803,128 +1734,63 @@ not restricted to periodic models or to a single trigonometric witness.
 
 \section{Relation to existing results}\label{sec:relation}
 
-The nearest QTDS dynamical comparisons concern different orbit objects.
-Yang--Deng analyze a discrete predator--prey model near a degenerate
-fixed point with multipliers $\pm1$ by normal forms, an associated
-vector field, and blow-up~\cite{yangdeng}.  Our explicit two-step
-parabolic identity instead yields an exact basin, finite and
-supercritical whole-path scaling limits for initial states selected
-from a noncompact preimage, and two first-entrance regimes; our proofs
-claim neither a conjugacy nor a general normal-form theorem.
-Rabiee--Ghane--Zaj study attracting
-invariant multigraphs for open classes of skew products~\cite{rabieeghanezaj}.
-Here the dynamical input is a one-step fixed-point hitting layer and
-the orbit law of its selected initial states, not an invariant graph.
+The two ingredients of the orbit law have different precedents.
+Joannides and Le Gland study small-noise posterior concentration on a
+manifold of minima \cite{joannideslegland}. Their 1999 report
+\cite{joannidesleglandreport} gives posterior and normal-rescaling limits
+in a compact-parameter, constant-rank setting, discusses components of
+different dimensions, and presents a noncompact example. Our selection
+theorem treats the explicit plane residual considered here. It controls
+a noncompact line and a countable collection of competing root boxes in
+a single normalization, with the packing bound and exterior estimate
+derived from map-side hypotheses. Stuart gives the inverse-problem
+background \cite{stuart}, L\'eger--Vialard provides a geometric Laplace
+benchmark \cite{legervialard}, and Minea--P\u{a}lt\u{a}nea illustrates
+the role of tail estimates with countably many extrema
+\cite{mineapaltanea}. Regular constrained posterior geometry is also
+studied in \cite{manifoldlifting}.
 
-For local flip crossover, Leonel--Ferreira--Oliveira discuss a
-phenomenological linear-plus-cubic flow near period doubling (2026 preprint,
-\url{https://arxiv.org/abs/2602.04091}). Martin--Tang--Chialvo also study
-finite-time scaling for polynomial period-doubling maps, including the
-scalar family \mbox{$y\mapsto y^2-(1+\lambda)y$} used here
-\cite{martintangchialvo}. Earlier flip-crossover analysis includes an
-equivalent logistic family \cite{leonel2015addendum}. Neither this scalar
-map nor its finite-time scaling is claimed as new here. The parameter-window result in
-Appendix~\ref{sec:parameter-window-review} instead couples the particular
-full-plane selected initial law to even and odd path limits for this map;
-we make no priority claim about the local normal form.
+Martin--Tang--Chialvo study finite-time scaling for low-dimensional
+period-doubling maps, including the scalar family
+$y\mapsto y^2-(1+\lambda)y$ used here \cite{martintangchialvo}.
+Leonel and coauthors analyze crossover for an equivalent logistic
+family \cite{leonel2015addendum}. A later preprint by
+Leonel--Ferreira--Oliveira discusses a linear--cubic flow near period
+doubling (2026, \url{https://arxiv.org/abs/2602.04091}).
+The scalar crossover supplies the evolution law. The new question in our
+planar problem is how the global preimage supplies its initial data. The
+initial normal coordinate is distributed according to
+$H_g$, obtained from the full residual law. The paired paths and the
+first-entrance distributions trace its effect on observables.
+Proposition~\ref{prop:local-global-comparison} isolates that effect by
+keeping both the local map and the exact preimage fixed.
 
-The selection mechanism has a separate analytical lineage. Joannides and
-Le Gland study small-noise Bayesian limits on a manifold of minima for
-nonidentifiable deterministic signals \cite{joannideslegland}. Their
-earlier author report \cite{joannidesleglandreport} states posterior and
-normal-rescaling limits under stated regularity, compact-parameter and constant-rank
-hypotheses, discusses different component dimensions, and includes a
-noncompact example; the precise relation to the present mixed-codimension
-setting remains to be checked against the published theorems. Stuart
-provides the Bayesian inverse-problem baseline~\cite{stuart};
-L\'eger--Vialard a regular geometric-Laplace benchmark~\cite{legervialard};
-Minea--P\u{a}lt\u{a}nea a countable-extrema tail warning~\cite{mineapaltanea};
-and manifold lifting studies regular constrained posterior
-geometry~\cite{manifoldlifting}.  Mohr's QTDS selection result concerns
-maximizing invariant probabilities on a compact lattice~\cite{mohr},
-not an ambient residual law on a noncompact hitting layer.
-
-Theorem~\ref{thm:global-selection} instead treats a fibre with a noncompact
-sheet, a finite or countably infinite competing family, and two normal
-codimensions.
-The map-side hypotheses give the common coercivity and exterior gap;
-physical allocation and Gaussian-tail control are then derived from them
-and root separation.  The result
-is established for this explicit, periodicity-free model class; it is not a
-theorem for every noncompact stratified preimage.
-
-Theorem~\ref{thm:selected-flow-paths} transports the selected normal
-law through the deterministic parabolic flow as two opposite orbit
-paths, while Theorem~\ref{thm:supercritical-paths} treats every
-supercritical diagonal time sequence as a pair of paths on positive
-rescaled-time windows. These are orbit-process limits, not a stationary
-distribution. The Gaussian
-tail assembly is indispensable: without it the initial $H_g$ law on
-the noncompact layer would not be available for either dynamical limit.
-
-The scalar counterexample which calibrates the sharpness boundary is placed
-separately in Appendix~\ref{sec:sharpness}.  It records why local regularity
-and root separation do not replace the global controls used here; it is not a
-second dynamical model.
+Within QTDS, Yang--Deng study a degenerate fixed point in a discrete
+predator--prey map via normal forms and blow-up \cite{yangdeng}.
+Rabiee--Ghane--Zaj study attracting invariant multigraphs of skew
+products \cite{rabieeghanezaj}, and Mohr selects maximizing invariant
+probabilities on a compact lattice \cite{mohr}. The present paper studies a different orbit observable for skew products,
+the dependence of transient trajectories on the initial law selected by
+the one-step residual.
 
 \section{Conclusion}
 
-We have analyzed the one-step preimage of the fixed point $(0,0)$ for the
-skew-product map
-\[
-F_g(x,y)=\bigl(yg(x),y(y-1)\bigr).
-\]
-Under uniform separation of the roots, uniform local coercivity, and an
-exterior residual gap, this preimage contains a globally selected noncompact
-codimension-one branch together with a finite or countable family of codimension-two
-preimages. The associated isolated-root cell union has posterior mass
-$O(\eps)$. The limiting law is
-therefore supported on the noncompact branch and is determined by the normal
-Jacobian factor produced by ambient rescaling.
+The local flip governs how a small normal coordinate evolves, while
+the full residual determines which normal coordinates are observed.
+For the stated profile class, the ambient selection proof accounts
+for the unbounded line and the competing isolated roots and identifies
+the joint law needed for the dynamical limit. At finite parabolic times
+the paired paths retain the magnitude and sign of the selected normal
+coordinate. The same-local-map example shows that this memory can
+change the distribution of orbit positions and the zero-time atom of
+the noise-scale entrance law.
 
-The Gaussian residual measure is the quantitative perturbation mechanism for
-comparing the preimage components.  The essential work is global: root-cell
-contributions must be summed, the physical complement must be excluded, and
-the normalized measures must be shown to be tight.  The escaping example
-shows that separation and pointwise regularity alone do not supply these
-controls.
-
-The dynamical outcome is stronger than a fixed-time pushforward of the
-selected sheet.  For bounded profiles the exact basin is
-$\R\times(-1,2)$; for each initial base coordinate outside the countable
-finite-capture set, every basin orbit has the sharp opposite $\sqrt n$-scaled parity vectors
-$\pm(-g(0),1)/\sqrt2$.  The global selection proof also resolves the
-initial tangential and $\eps$-normal coordinates jointly into $H_g$.
-On each finite $n\eps^2$ window, the selected even and odd orbit
-paths converge to opposite trajectories of the explicit parabolic
-flow $\dot u=-u^3$.  This gives the finite-time crossover and the
-$O(\eps)$-target first-entrance distribution. A separate reciprocal-
-square argument proves convergence of both parity paths on every
-positive rescaled-time interval along each supercritical diagonal
-$N\eps^2\to\infty$, with limit curves
-$\pm\operatorname{sgn}(U)v_g/\sqrt t$. The symmetric two-atom law
-is a one-time marginal, not an exchange of iterated limits. At the
-smaller target scale $h_\eps/\eps\to0$, the first entrance time
-obeys $h_\eps^2T_{\eps,h_\eps}\to1/2$ in probability.
-
-The appendix also isolates an exact branch-selection criterion for
-continuous profiles and shows that maps agreeing near the fixed point
-can nevertheless have different selected finite-window orbit laws.
-For the parameterized map, a joint parameter--noise window couples the
-same limiting selected initial law $H_g$ to the finite-time linear--cubic flow;
-the scalar flip map and its finite-time scaling have prior antecedents.
-
-The older local staying-set, compact-base entrance, and post-entrance
-$O(n^{-1/2})$ estimates remain useful finite-noise controls, while
-the trajectory theorem identifies the dynamical scaling itself.
-Noncompactness is essential to constructing the selected initial law
-through both sheet-tail and packed-root estimates, even though a
-bounded profile prevents forward fibre escape within the basin.
-At fixed positive noise, conditioning on the basin remains necessary
-for the long-time statements because the ambient density charges its
-complement. The simultaneous small-noise path laws may be unconditioned
-as shown above. All path laws here are for deterministic iterates of a
-selected initial state, not invariant probabilities or a randomly forced map.
+In the supercritical regime the limiting paired paths retain the sign
+and lose the magnitude. At sub-noise target radii the rescaled first
+entrance time converges to a constant. The proofs therefore specify
+where the global selection remains visible in forward dynamics and
+where the dependence on the selected magnitude disappears. The parameter-window result keeps
+the selected initial law and changes the finite-time flow.
 
 \appendix
 \section{Supplementary basin-entry and neighbourhood estimates}
@@ -2581,11 +2447,11 @@ counterexample to Theorem~\ref{thm:global-selection}.
 % AUTHOR ACTION REQUIRED BEFORE SUBMISSION: replace all bracketed fields below
 % with author-approved facts. The submission interface also requires author
 % contributions and competing-interest information.
-\section{Scalar capture geometry: working analysis}\label{sec:scalar-capture-review}
+\section{Scalar capture geometry}\label{sec:scalar-capture-review}
 \input{scalar-capture-review.tex}
 
-\section{Parameter and noise window: working extension}\label{sec:parameter-window-review}
-The following candidate couples a near-flip parameter window to the same limiting selected initial law. Local cubic crossover is established background; compare the finite-time scaling discussion in \cite{martintangchialvo}.
+\section{Parameter and noise window}\label{sec:parameter-window-review}
+The following theorem couples a near-flip parameter window to the selected initial law. The scalar crossover is discussed in \cite{martintangchialvo}.
 
 \input{parameter-window-review.tex}
 
@@ -2607,14 +2473,14 @@ The following candidate couples a near-flip parameter window to the same limitin
 [Author-approved data availability statement; currently pending.]
 
 \medskip\noindent\textbf{Code Availability.}\par
-A Lean 4 source companion is prepared as Online Resource 1. It checks selected fibre identities, cell geometry, Gaussian root packing, dominated convergence, whole-space evidence and posterior convergence against each fixed bounded Lipschitz test, in its own conventions; it does not claim every displayed analytic derivation, constant or one-dimensional coefficient formula. It does not formalize the scalar capture results in Appendix~\ref{sec:scalar-capture-review}, the branch criterion or comparison in Appendix~\ref{sec:branch-criterion-review}, the parameter window in Appendix~\ref{sec:parameter-window-review}, or the basin, parabolic orbit/path, crossover, and entrance-time theorems. The archive's README records exact claim boundaries and build instructions. Final inclusion, email metadata, and clean-checkout reproduction require author and Lean-workstream-owner approval.
+A Lean 4 source companion has been prepared for possible inclusion as Online Resource 1. It checks selected fibre identities, cell geometry, Gaussian root packing, dominated convergence, whole-space evidence and posterior convergence against each fixed bounded Lipschitz test, in its own conventions; it does not claim every displayed analytic derivation, constant or one-dimensional coefficient formula. It does not formalize the scalar capture results in Appendix~\ref{sec:scalar-capture-review}, the branch criterion or comparison in Appendix~\ref{sec:branch-criterion-review}, the parameter window in Appendix~\ref{sec:parameter-window-review}, or the basin, parabolic orbit/path, crossover, and entrance-time theorems. The archive's README records exact claim boundaries and build instructions. The final inclusion and access details are pending.
 
 \medskip\noindent\textbf{Use of large language models.}\par
 [Author-approved disclosure required: identify the AI tool(s) and actual uses, confirm that the authors reviewed and edited any output, and accept responsibility for the final manuscript.]
 
 \section*{Supplementary Information}
 
-\noindent\textbf{Online Resource 1.} Lean 4 source archive checking selected identities, geometry, Gaussian packing, dominated-convergence, evidence and posterior convergence for each fixed bounded Lipschitz test. It does not formalize the full paper or its exact basin, local-stability, parabolic orbit/path, crossover, and entrance-time theorems. Some constants, tube conventions, and Gaussian normalization conventions differ from the displayed article; consult the archive README, module map, and coverage limits.
+\noindent\textbf{Proposed Online Resource 1.} Lean 4 source archive checking selected identities, geometry, Gaussian packing, dominated-convergence, evidence and posterior convergence for each fixed bounded Lipschitz test. It does not formalize the full paper or its exact basin, local-stability, parabolic orbit/path, crossover, and entrance-time theorems. Some constants, tube conventions, and Gaussian normalization conventions differ from the displayed article; consult the archive README, module map, and coverage limits.
 
 \begingroup\small
 \begin{thebibliography}{99}

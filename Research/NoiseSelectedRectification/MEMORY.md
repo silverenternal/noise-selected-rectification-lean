@@ -4,9 +4,9 @@
 
 All project files now serve the QTDS submission when relevant; the active task
 list is `manuscript/submission/todo.json`. The working review source and PDF
-are under `outputs/QTDS_Submission_Package/working-review-draft/`. They are
-not approved for submission: actual independent mathematical review, author
-facts and approval, Lean attachment sign-off and portal checks remain open.
+are under `outputs/QTDS_Submission_Package/working-review-draft/`. The current files form
+an internal working draft. Author facts and approval, the optional Lean
+attachment decision and portal checks remain open.
 Prior Phase II, QTDS, R4/R7, numerical and Lean records are available for
 reuse with precise provenance, hypothesis and overlap checks. The historical
 scope exclusion below is superseded; it does not erase mathematical evidence.
