@@ -32,7 +32,18 @@ and record precisely what was sent. If the manuscript, figures or scope
 change, rebuild and identify the revised snapshot for review. Author details,
 email and several declarations remain unconfirmed; the PDF is not an approved
 submission version. The optional Lean archive is a separate artifact and its
-final inclusion and identity have not been approved.
+final inclusion and identity have not been approved. If Lean coverage is
+part of the requested review, the coordinator may supply the separately
+prepared `QTDS_LEAN_REVISED_COVERAGE_LOGS_REVIEW_NOT_FOR_UPLOAD_20261124.zip`
+with SHA-256
+`d769f2b40065c0631e2618c9e6874ca0498a3081484fe865d32c150316b8f717`.
+This source-and-logs candidate is for review only, is not contained in the
+manuscript review ZIP, and has not been chosen or approved for submission.
+The earlier frozen source archive is a distinct alternative with SHA-256
+`ee2b47cde0587a6319fffcae3b510f1aedbe3e81f7d0b9d92ffc3b6bb927278d`;
+it does not itself contain the referenced logs. The coordinator should
+identify exactly which artifact is provided, if any. Purely mathematical
+review of the manuscript does not depend on receiving a Lean archive.
 
 ## Proposed message to the reader
 
