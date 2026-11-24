@@ -77,7 +77,21 @@ def main() -> None:
         if original_text != rebuilt_text:
             raise ValueError('Rebuilt PDF text differs from bundled review PDF')
         print('Three LaTeX passes succeeded; bundled and rebuilt PDF text match.', flush=True)
-        source = root / 'figure-source'
+        # PDFs need not be byte-identical (e.g. creation timestamps), so also
+        # check every rendered page, including plots not visible to pdftotext.
+        from PIL import Image, ImageChops
+        run(['pdftoppm', '-r', '85', '-png', str(original_pdf), str(root/'old-page')], root)
+        run(['pdftoppm', '-r', '85', '-png', str(review/'main.pdf'), str(root/'new-page')], root)
+        old_pages, new_pages = sorted(root.glob('old-page-*.png')), sorted(root.glob('new-page-*.png'))
+        if not old_pages or len(old_pages) != len(new_pages):
+            raise ValueError('Bundled and rebuilt PDFs have different rendered page counts')
+        for old_page, new_page in zip(old_pages, new_pages):
+            with Image.open(old_page) as a, Image.open(new_page) as b:
+                aa, bb = a.convert('RGB'), b.convert('RGB')
+                if aa.size != bb.size or ImageChops.difference(aa, bb).getbbox() is not None:
+                    raise ValueError(f'Bundled and rebuilt PDF page render differs: {old_page.name}')
+        print(f'All {len(old_pages)} rebuilt pages match at 85 dpi on this host.', flush=True)
+        source = root / 'figure-source' 
         csvs = [source/'capture-diagram/capture_layers.csv', source/'qtds_bump_entrance.csv']
         originals = [p.read_bytes() for p in csvs]
         for script, args in [('build_fibre_selection_figure.py', ['--language', 'en']),
@@ -86,7 +100,6 @@ def main() -> None:
             run([sys.executable, str(source/script), *args], root)
         if originals != [p.read_bytes() for p in csvs]:
             raise ValueError('Regenerated CSV differs from bundled CSV')
-        from PIL import Image, ImageChops
         generated = [source/'Fig1.pdf', source/'capture-diagram/capture_layers.pdf',
                      source/'qtds_bump_entrance.pdf']
         for i, pdf in enumerate(generated, 1):

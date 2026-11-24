@@ -284,3 +284,15 @@ Pages 26, 28, 38 and 45 of this new PDF were rendered at 90 dpi and checked;
 no clipping or overlap was observed. Earlier complete-document inspection
 applies to its explicitly recorded earlier PDF hash. Human mathematical review,
 author confirmations and final release remain outstanding.
+
+## Full review-PDF replay comparison
+
+The reusable `manuscript/submission/check_review_bundle.py` now also renders
+both the bundled PDF and the PDF built from the extracted exact sources using
+`pdftoppm -r 85 -png` and compares every page as RGB pixels. On this host,
+for review ZIP SHA-256
+`dbb5968e6b11357f5e0878378d157957aed3d7618a687605121907550178f73e`,
+all 45 page pairs matched; the preceding checksum, three-pass compilation,
+PDF text, two CSV and three 150-dpi figure checks also passed. This covers
+rendered page content in this environment, not cross-environment binary
+identity, mathematical correctness, or author approval.

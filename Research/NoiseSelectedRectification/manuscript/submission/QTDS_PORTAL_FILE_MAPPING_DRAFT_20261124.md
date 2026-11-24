@@ -25,6 +25,12 @@
 | `manuscript/submission/AUTHOR_METADATA_AND_DECLARATIONS_FORM.md`、`QTDS_AUTHOR_MUST_CONFIRM_20261124.md` | 供负责人填妥作者事实、声明及确认事项。 | 位于项目 `manuscript/submission/`；为内部表格，不自动上传或对外发布。现有默认邮箱与作者信息均未经最终确认。最终标题页、主稿声明及界面字段须与作者批准的事实一致。 |
 | `manuscript/submission/QTDS_READER_REVIEW_REQUEST_20261124.md` | 向独立数学读者提供的审读问题、版本信息和反馈交接。 | 尚未证明已发送或收到实质反馈；提交人须针对拟投版本闭环审读意见。用户已承担统筹，不因此替代独立读者。 |
 
+## 新增待作者核对的草稿
+
+- `manuscript/submission/QTDS_WORKING_TITLE_PAGE_20261124.tex` 及对应 PDF 是有明显待确认标记的标题页草稿；邮箱暂用现稿默认值，并非上传版本。实际门户是否要求独立标题页仍未知。
+- `manuscript/submission/QTDS_LEAN_CAPTION_AND_LOG_ACCESS_DRAFT_20261124.md` 给出 Lean 附件图注及日志访问方案，尚待负责人选择、作者批准和门户核查；不改变或批准任何附件。
+- `manuscript/submission/check_review_bundle.py` 供内部重建及核对当前审阅包，不是投稿文件，也不能替代数学审读和签核。
+
 ## 正式提交前的界面核对记录（待填写）
 
 1. 日期、提交人、访问的期刊及登录后界面：`[待填写；不要记录密码或令牌]`。
