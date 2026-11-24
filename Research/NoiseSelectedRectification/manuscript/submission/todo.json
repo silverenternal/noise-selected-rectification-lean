@@ -158,7 +158,7 @@
       ],
       "pass_gate": "H+6 前有自洽的完整候选证明，且论证、图和独立审读可在当前稿件时间窗内收口。",
       "fallback": "保留原模型和已通过的核心补强；参数展开仅记入内部记录。",
-      "progress": "参数窗候选证明和紧参数/全空间移动似然核查已纳入工作审阅稿；数学模型辅助复核通过，定向近邻文献对照完成，独立人工审读及最终取舍待完成。 补充对参数窗全空间似然、Euler、纤维对齐与量词的模型辅助核查；g≡0 反例说明随机结论不能省去原全局选择假设，见 QT12_WINDOW_QUANTIFIER_AUDIT_20261124.md。 已另备不含 QT12 的 44 页内部备用稿和带图源审阅包，独立解压重建通过；此备用稿尚未选用，当前主稿及范围未变，详见 QT12_FALLBACK_WORKING_DRAFT_20261124.md。 已加入直接二维迭代的有限网格交叉检查，含 θ=−2,0,2、奇偶路径及非零 g(0) 的纤维对齐；抽样误差随 ε 细化下降，但不能验证随机初值、证明统一界或替代人工审读。 备用稿基线先于当前主稿的 Lean fixed-test 文案澄清；若选用须先同步覆盖说明并重建重审。"
+      "progress": "参数窗候选证明和紧参数/全空间移动似然核查已纳入工作审阅稿；数学模型辅助复核通过，定向近邻文献对照完成，独立人工审读及最终取舍待完成。 补充对参数窗全空间似然、Euler、纤维对齐与量词的模型辅助核查；g≡0 反例说明随机结论不能省去原全局选择假设，见 QT12_WINDOW_QUANTIFIER_AUDIT_20261124.md。 已另备不含 QT12 的 44 页内部备用稿和带图源审阅包，独立解压重建通过；此备用稿尚未选用，当前主稿及范围未变，详见 QT12_FALLBACK_WORKING_DRAFT_20261124.md。 已加入直接二维迭代的有限网格交叉检查，含 θ=−2,0,2、奇偶路径及非零 g(0) 的纤维对齐；抽样误差随 ε 细化下降，但不能验证随机初值、证明统一界或替代人工审读。 备用稿已同步 Lean fixed-test 文案并以精确新包重建、逐页渲染比较及图表重放；备用稿未选用、仍须人工审读及签核。"
     },
     {
       "id": "QT13",
@@ -221,7 +221,7 @@
       ],
       "pass_gate": "实际的独立审读记录可追溯到稿件版本，实质问题已解决或从候选稿移除。",
       "external_confirmation": "尚未发出请求。",
-      "progress": "已准备 QTDS_READER_REVIEW_REQUEST_20261124.md；独立读者身份、实际发送、反馈及问题闭环尚未完成。"
+      "progress": "已准备 QTDS_READER_REVIEW_REQUEST_20261124.md；独立读者身份、实际发送、反馈及问题闭环尚未完成。 已准备英文审读请求草稿（含当前源码、PDF 和 ZIP 哈希），保存在 ZIP 外避免自引用；尚未发送。"
     },
     {
       "id": "QT07",
@@ -350,8 +350,9 @@
     "lean_resource2_review_candidate": "../../outputs/QTDS_Submission_Package/QTDS_ONLINE_RESOURCE_2_LOGS_REVIEW_CANDIDATE_20261124.zip",
     "lean_resource2_review_sha256": "6e434b541504fcbc179adef68c9947a7ede2a110b6ef53af00c52d139eac91a2",
     "qt12_fallback_review_zip": "../../outputs/QTDS_Submission_Package/QTDS_QT12_FALLBACK_WORKING_NOT_FOR_SUBMISSION_20261124.zip",
-    "qt12_fallback_review_sha256": "0aa84a03fa91b8adc7cd0be271f0b5ce7c6744300719030196c4ecd4b835cdba",
+    "qt12_fallback_review_sha256": "c87afb6f4cf500002ad3d8ad90a0f17cc9ee15ef6ccb7661d982212f4849f06b",
     "lean_revised_review_candidate": "../../outputs/QTDS_Submission_Package/QTDS_LEAN_REVISED_COVERAGE_LOGS_REVIEW_NOT_FOR_UPLOAD_20261124.zip",
-    "lean_revised_review_sha256": "d769f2b40065c0631e2618c9e6874ca0498a3081484fe865d32c150316b8f717"
+    "lean_revised_review_sha256": "d769f2b40065c0631e2618c9e6874ca0498a3081484fe865d32c150316b8f717",
+    "english_review_request": "QTDS_READER_REVIEW_REQUEST_EN_20261125.md"
   }
 }

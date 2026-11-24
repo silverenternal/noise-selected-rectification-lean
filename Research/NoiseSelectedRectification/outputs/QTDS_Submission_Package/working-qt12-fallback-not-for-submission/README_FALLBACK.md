@@ -39,3 +39,5 @@ data, and the post-hoc numerical exploration are carried over for review.
 This version cannot be submitted without an actual scope decision, updated
 review/author/Lean sign-offs, confirmed declarations, the user-selected
 supplement arrangement and a fresh final bundle and checks.
+
+The Lean description is synchronized with the current main review wording: posterior convergence is asserted for each fixed bounded Lipschitz test, without claiming a formalized supremum BL metric. This alternative remains unselected and not for submission.

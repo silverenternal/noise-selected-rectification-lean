@@ -77,3 +77,28 @@ an approved upload.
 ## Subsequent coverage-wording change
 
 The live manuscript was subsequently clarified to say Lean proves posterior convergence against each fixed bounded Lipschitz test; the archive's `BoundedLipschitzConverges` definition does not itself state convergence of a supremum BL metric. The backup predates this clarification. If it is selected, synchronize the affected Code Availability and caption wording, rebuild, obtain new hashes, and recheck; this backup has not silently become the current submission draft.
+
+## 2026-11-25 fixed-test wording resynchronization
+
+The fallback remains an unselected internal review alternative. Its Code
+Availability and Online Resource 1 caption now align with the latest working
+main source `2df40f3e5428de646e6433b1646357b52062a8697a5c5727fa160de6eabec7f2`:
+the companion's posterior limit is described for each fixed bounded
+Lipschitz test, without asserting that the supremum BL metric itself is
+formalized. The live source was not changed. The preceding SHA-256 values
+above identify the earlier fallback snapshot; the current alternative is:
+
+- `main.tex`: `503ad30017d7692cb42bade7ae0e0e23909d352e9b04b15b3e1380efe7efe4e2`.
+- 44-page fallback PDF: `8725038bb64d1ddc8fc06d83a4c09b99e90b61286689cd832757ec397a536526`.
+- 70-entry internal fallback ZIP: `c87afb6f4cf500002ad3d8ad90a0f17cc9ee15ef6ccb7661d982212f4849f06b`.
+
+From that exact ZIP, `check_review_bundle.py` verified seven build and
+nineteen extra asset hashes, three LaTeX passes, PDF text, 44 rendered pages
+at 85 dpi, both figure CSV files and all three figure renders at 150 dpi on
+this host. Pages 1, 43 and 44 were rendered and visually inspected at 100 dpi;
+the `not for submission` notice remains on page 1, and no obvious clipping
+or overlap appeared on those pages. The earlier complete 44-page visual
+inspection applies to its earlier PDF hash, not this revised one. No author,
+Lean-owner or independent mathematics-reader approval was obtained. Any
+selection, metadata revision or mathematical change still requires the
+appropriate rebuild, review and sign-off.
