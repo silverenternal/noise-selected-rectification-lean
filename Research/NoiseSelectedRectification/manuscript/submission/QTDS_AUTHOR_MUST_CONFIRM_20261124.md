@@ -21,6 +21,7 @@
 - 标题页待核对草稿：[LaTeX](QTDS_WORKING_TITLE_PAGE_20261124.tex) / [PDF](QTDS_WORKING_TITLE_PAGE_20261124.pdf)；作者信息和默认邮箱均未签核。
 - Lean 附件图注和日志访问选项：[待确认方案](QTDS_LEAN_CAPTION_AND_LOG_ACCESS_DRAFT_20261124.md)。
 
+- 声明英文工作草稿：[待作者核实和选择的表述](QTDS_DECLARATIONS_WORKING_DRAFT_20261125.md)，不代表相关事实已确认。
 - 现有作者资料表：[AUTHOR_METADATA_AND_DECLARATIONS_FORM.md](AUTHOR_METADATA_AND_DECLARATIONS_FORM.md)。其中现有信息是转录和待核对信息，不代表最终批准。
 - 投稿指南复核：[QT_JOURNAL_RECHECK_20261124.md](../QTDS/QT_JOURNAL_RECHECK_20261124.md)。实际门户文件槽及匿名审稿设置仍须在提交时核查。
 - 已备好可供选择的独立重放日志审阅包 `../../outputs/QTDS_Submission_Package/QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip`；它没有改变冻结的 Lean 源码附件，也尚未被批准为上传文件。

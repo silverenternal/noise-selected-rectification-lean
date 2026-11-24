@@ -6,11 +6,11 @@ in the uploaded package and do not use this form to infer or assign facts.
 
 ## Corresponding author and authorship
 
-- Corresponding author (full name): Jiabin Yu
-- Active institutional email: justin@cjlu.edu.cn
-- Affiliation(s): Department of Artificial Intelligence, College of Information Engineering, China Jiliang University
-- Postal address for publication: No. 258, Xueyuan Street, Qiantang District, Hangzhou, 310018, Zhejiang, China
-- Final author list and order (transcribed from the user-provided original submission PDF; obtain final approval from all authors): Yuguo Li; Geng Bo; Jiajun Xu; Jiabin Yu
+- Proposed corresponding author (full name; awaiting confirmation): Jiabin Yu
+- Provisional institutional email (existing manuscript default; awaiting confirmation): justin@cjlu.edu.cn
+- Proposed affiliation(s), awaiting confirmation: Department of Artificial Intelligence, College of Information Engineering, China Jiliang University
+- Proposed postal address for publication, awaiting confirmation: No. 258, Xueyuan Street, Qiantang District, Hangzhou, 310018, Zhejiang, China
+- Proposed author list and order (transcribed from the user-provided original submission PDF; obtain final approval from all authors): Yuguo Li; Geng Bo; Jiajun Xu; Jiabin Yu
 - ORCID(s), where provided: Jiabin Yu — 0009-0009-9074-1665
 - Every author has approved the submitted version: [ ] yes
 - The manuscript is original and not under review elsewhere: [ ] yes
@@ -71,6 +71,8 @@ statement about external empirical data.
 - Final author who checked the complete source bundle and PDF:
 - Date of final guideline recheck:
 
-The current official requirements are tracked in
-`../QTDS/QTDS_JOURNAL_FIT_AND_COMPLIANCE_AUDIT.md` and
-`../QTDS/QTDS_UPLOAD_MANIFEST.md`.
+Current guidance and submission-field preparation are tracked in
+[the journal recheck](../QTDS/QT_JOURNAL_RECHECK_20261124.md) and
+[the portal mapping draft](QTDS_PORTAL_FILE_MAPPING_DRAFT_20261124.md).
+An [internal declarations working draft](QTDS_DECLARATIONS_WORKING_DRAFT_20261125.md)
+sets out conditional wording and outstanding decisions; it is not approved for upload.

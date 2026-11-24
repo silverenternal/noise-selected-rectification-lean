@@ -258,7 +258,7 @@
       ],
       "pass_gate": "每项作者事实和该披露的相关版本均已确认，上传清单能逐项映射到门户。最终文件的全作者批准在 QT10 收口。",
       "external_confirmation": "尚未发出请求。",
-      "progress": "公开作者指南已复核；图 2 与图 3 含生成的数值 CSV，数据及 AI 声明需作者确认。实际门户字段与作者事实仍待核。 门户映射草案已备：QTDS_PORTAL_FILE_MAPPING_DRAFT_20261124.md。预印本现已从参考文献表移至正文并保留作者与 arXiv 链接；机构公开报告是否符合指南所称 published 尚待核实。 未签核标题页已根据当前稿生成并检查，邮箱和所有声明仍待作者确认，见 QTDS_WORKING_TITLE_PAGE_NOTES_20261124.md。"
+      "progress": "公开作者指南已复核；图 2 与图 3 含生成的数值 CSV，数据及 AI 声明需作者确认。实际门户字段与作者事实仍待核。 门户映射草案已备：QTDS_PORTAL_FILE_MAPPING_DRAFT_20261124.md。预印本现已从参考文献表移至正文并保留作者与 arXiv 链接；机构公开报告是否符合指南所称 published 尚待核实。 未签核标题页已根据当前稿生成并检查，邮箱和所有声明仍待作者确认，见 QTDS_WORKING_TITLE_PAGE_NOTES_20261124.md。 作者声明英文工作草稿已备 QTDS_DECLARATIONS_WORKING_DRAFT_20261125.md；资助、利益冲突、作者贡献、数据与代码实际访问方式及 AI 用途和作者审阅均未获确认。默认邮箱仅为待确认占位。"
     },
     {
       "id": "QT09",
