@@ -427,3 +427,32 @@ manuscript and PDF are unchanged. The 75-entry internal review ZIP SHA-256 is
 The standalone checker passed the eight source and twenty-two asset hashes,
 three LaTeX passes, 46 page render comparisons and all figure replays on this
 host. Independent human mathematics review and author approval remain open.
+
+## Lean fixed-test scope and current review version
+
+The companion's `BoundedLipschitzConverges` quantifies a limit for each fixed
+unit-bounded Lipschitz test; its definition does not itself put a supremum
+across tests inside the limit. The working manuscript's Code Availability and
+resource caption now state fixed-test posterior convergence explicitly; this
+is a scope clarification and does not alter the independently argued
+mathematical BL theorem. See `QT_LEAN_BL_TEST_SCOPE_20261124.md`.
+
+Current main source SHA-256:
+`2df40f3e5428de646e6433b1646357b52062a8697a5c5727fa160de6eabec7f2`.
+Current 46-page working PDF SHA-256:
+`a0489d0e205a0794d81843331258345f8267b7cc155a245782f92790e84f7efb`.
+Current 76-entry internal review ZIP SHA-256:
+`2ace968eabe0c65376696757546c8d0ac9496809f0aab2aa20075baffeee6f00`.
+The standard checker passed eight source and twenty-two additional assets,
+three LaTeX passes, 46 page render comparisons, two CSVs and three figure
+renders on this host. Page 45 was also rendered and visually inspected at
+100 dpi. The earlier full visual inspection applies to the previous PDF hash.
+All author and independent-human-review gates remain open.
+
+An alternative single ZIP with three corrected explanation files and six
+historical logs was prepared without altering the original archive. Fresh
+source extraction with the nine manifest-matched local dependency caches
+passed `lake build` (8750 jobs) and the scoped checker (2369 declarations);
+full evidence and exact hashes are in `QT_LEAN_REVISED_CANDIDATE_REPLAY_20261125.md`.
+Neither candidate is approved for upload, and the historic generic checker
+log's date attribution remains unresolved.

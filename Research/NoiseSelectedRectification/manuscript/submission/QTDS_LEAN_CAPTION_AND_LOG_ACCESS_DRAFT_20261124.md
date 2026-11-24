@@ -24,7 +24,7 @@
 
 保留已准确对应冻结附件的基本范围，以下文字需以最终选定附件和作者审定后的表述替换现稿相应段落；若选择方案 A，另需按下文增加 Online Resource 2 的正文引用和图注。
 
-> **Online Resource 1.** Lean 4 source companion checking selected exact fibre and residual identities, profile-cell geometry, Gaussian root-packing bounds, and posterior-law interfaces. The companion includes selected dominated-convergence, whole-space evidence and posterior interfaces in the archive’s stated conventions; it does not claim a verbatim formalization of all analytic derivations, displayed constants or one-dimensional coefficient formulas in this article. The basin, scalar capture, parabolic path, crossover, entrance-time, branch-criterion, and parameter-window results are outside its stated coverage. Consult the archive README, module map, and coverage notes for exact statements and differences in conventions.
+> **Online Resource 1.** Lean 4 source companion checking selected exact fibre and residual identities, profile-cell geometry, Gaussian root-packing bounds, and posterior-law interfaces. The companion includes selected dominated-convergence, whole-space evidence and posterior convergence against each fixed bounded Lipschitz test, in the archive’s stated conventions; it does not claim a verbatim formalization of all analytic derivations, displayed constants or one-dimensional coefficient formulas in this article. The basin, scalar capture, parabolic path, crossover, entrance-time, branch-criterion, and parameter-window results are outside its stated coverage. Consult the archive README, module map, and coverage notes for exact statements and differences in conventions.
 
 上述图注不声称补充附件中含现有缺失的日志，也不把后续条件根盒候选当成已被附件覆盖。附件内有些常数、管域约定和高斯归一化约定与主稿显示形式不同，最终图注与 Code Availability 均须保留必要限制。源附件 README 现有图注比上文简短，最终仍须逐项核对两处措辞是否准确相容。
 
@@ -75,3 +75,9 @@ unzip -q QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip 'verification/*' -d "$rev
 特别是通用 `trusted_boundary.log` 的本机修改时间为 2026-10-23，而冻结覆盖说明将该路径关联至 2026-10-25；三个 checker 文件字节相同且正文无时间戳，修改时间本身可变，现有证据不能确定通用文件属于哪次运行。应保留为待核查的历史归属差异。
 
 现已备好包含六份日志的 **未签核审阅候选** `../../outputs/QTDS_Submission_Package/QTDS_ONLINE_RESOURCE_2_LOGS_REVIEW_CANDIDATE_20261124.zip`，SHA-256 `6e434b541504fcbc179adef68c9947a7ede2a110b6ef53af00c52d139eac91a2`；其仅供比较，不代表已选择方案或获准上传。组合解压与六份原件字节比较见 [候选交接记录](../QTDS/QT_RESOURCE2_LOG_CANDIDATE_REVIEW_20261124.md)。
+
+补充量词核查：附件所称 `BoundedLipschitzConverges` 逐个固定测试函数给出积分收敛，不能仅凭该定义声称附件证明了测试类上确界形式的 BL 距离收敛。主稿的数学结论与 Lean 附件覆盖是不同问题；最终说明须由负责人核实。
+
+## 方案 C：单个修订源码与日志包（未选用）
+
+已备独立的 [修订 Lean 审阅候选](../../outputs/QTDS_Submission_Package/QTDS_LEAN_REVISED_COVERAGE_LOGS_REVIEW_NOT_FOR_UPLOAD_20261124.zip)，SHA-256 `d769f2b40065c0631e2618c9e6874ca0498a3081484fe865d32c150316b8f717`；它保留原冻结包不变、仅修订三份说明并加入六份原始日志，原有 95 个项目 Lean 源及其他原文件逐字节一致。精确新包已 fresh-source、使用九项核对过的本地固定依赖缓存重建并通过 scoped checker，见 [重放记录](../QTDS/QT_LEAN_REVISED_CANDIDATE_REPLAY_20261125.md)。该文件明确标记仅供审阅，邮箱和元数据未签核；用户须决定是否采用、核查历史日志归属并批准确切最终包。选用或更改元数据后需重新计算哈希并复核受影响证据，不能直接上传当前候选。

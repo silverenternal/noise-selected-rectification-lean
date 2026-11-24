@@ -28,7 +28,7 @@ frozen Lean source archive were not modified by preparing this alternative.
   `review/QTDS_Working_Review_20261124.pdf`; that PDF itself bears the
   fallback/not-for-submission notice. Historical audit records retain their
   original stated versions and may discuss the omitted QT12 result.
-- The source baseline remains the live working `main.tex` SHA-256
+- The source baseline at preparation was the then-live working `main.tex` SHA-256
   `83c24c608c5ae7b89bc17df60c4dd6e34bfe6720397ee56d0cecd69cfa256c71` and
   live review ZIP SHA-256
   `75863012c9ac417e0d19319de22c42bcca8c0711e5d7c6de567f6f4376a41c8d`;
@@ -73,3 +73,7 @@ supplement/log route and final version remain outstanding. If the fallback
 is selected or any input changes, perform the prescribed affected rechecks
 and obtain sign-off on the new exact files; do not present this review ZIP as
 an approved upload.
+
+## Subsequent coverage-wording change
+
+The live manuscript was subsequently clarified to say Lean proves posterior convergence against each fixed bounded Lipschitz test; the archive's `BoundedLipschitzConverges` definition does not itself state convergence of a supremum BL metric. The backup predates this clarification. If it is selected, synchronize the affected Code Availability and caption wording, rebuild, obtain new hashes, and recheck; this backup has not silently become the current submission draft.

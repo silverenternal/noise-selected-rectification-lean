@@ -15,14 +15,15 @@
 | 材料 / 实际位置 | 计划用途和公开指南关联 | 当前状态、放行前要做的事 |
 | --- | --- | --- |
 | `working-review-draft/main.tex`、`branch-criterion-review.tex`、`parameter-window-review.tex`、`scalar-capture-review.tex`、`sn-jnl.cls`、`Fig1.pdf`–`Fig3.pdf` | 组成数学主稿的可编辑 LaTeX 源及构建依赖；正文中包含图和图注。 | 目前是内部审阅源，含声明占位及工作标识；独立读者反馈、作者确认后生成明确命名的**新拟投源码包**，从该包重新解压编译并记录哈希。不可把现有旧稿源码 ZIP 当作当前稿。 |
-| `working-review-draft/QTDS_Working_Review_20261124.pdf` | 供作者、独立数学读者和排版核验；只有门户要求或允许时提交相应最终版 PDF。 | 目前 46 页内部审阅稿，SHA-256 `45009dddf1b393898f253008ebe4784064a3c7d4e25695387eef89b41c467d51`；并非最终批准版本。任何源或图修改后重建并重新签核。 |
+| `working-review-draft/QTDS_Working_Review_20261124.pdf` | 供作者、独立数学读者和排版核验；只有门户要求或允许时提交相应最终版 PDF。 | 目前 46 页内部审阅稿，SHA-256 `a0489d0e205a0794d81843331258345f8267b7cc155a245782f92790e84f7efb`；并非最终批准版本。任何源或图修改后重建并重新签核。 |
 | `working-review-draft/Fig1.pdf`、`Fig2.pdf`、`Fig3.pdf` 及 `working-assets/` 中对应生成器、SVG、CSV | 稿件图件及可编辑/可重放来源；同时准备图中使用软件、最终显示尺寸和权属信息。 | 已有现有版本；须对最终审阅稿的图号、脚本、字体、可读性及可访问性逐项核对。图 2、3 有生成数据，不可声称没有生成数据。若门户或制作要求其他格式，在确定尺寸与字体后生成、检查并与稿件一致。 |
 | `working-review-draft/cover-letter-review.md` | 供作者准备致编辑的投稿信、期刊适配理由及必要的相关版本/重用披露。 | 当前为内部草稿，不是最终投稿信；作者须核实事实、日期和附件表述。按实际门户要求填写或上传，勿将假定的文件格式或槽名当既定事实。 |
 | `QTDS_Online_Resource_1_Lean_Source_Candidate.zip` | 计划作为 Online Resource 1；正文相应引用及简明说明应与最终批准内容一致。 | 候选 SHA-256 `ee2b47cde0587a6319fffcae3b510f1aedbe3e81f7d0b9d92ffc3b6bb927278d`；选定的 Lean 证明覆盖范围有限，并非全文形式化。用户须核定精确附件、元数据（特别是邮箱）、范围、署名、日志访问方式并签核；修改附件必须重算哈希并重跑受影响验证。实际文件名/编号以投稿门户和指南为准。 |
 | `QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip` | 内部核验记录和可选交接证据。 | SHA-256 `cada1f66a938000deb9220fcb14813c2f508f367133bb38f967202fb37523cd7`；尚未获准作为投稿文件。冻结附件 README 所引日志不在源 ZIP 内；须由负责人选择并确认可长期访问的方案，不能把内部审阅 ZIP 自动当成已获准公开的补充材料。 |
 | `QTDS_ONLINE_RESOURCE_2_LOGS_REVIEW_CANDIDATE_20261124.zip` | 含六份日志的另一种内部证据候选，补齐冻结附件两个说明共四条历史路径。 | SHA-256 `6e434b541504fcbc179adef68c9947a7ede2a110b6ef53af00c52d139eac91a2`；未批准上传，通用 checker 日志日期归属有歧义，须由负责人核查并决定最终方案。 |
+| `QTDS_LEAN_REVISED_COVERAGE_LOGS_REVIEW_NOT_FOR_UPLOAD_20261124.zip` | 单包修订审阅备选：更准确覆盖说明及六份日志，源码与依赖锁保持原样。 | SHA-256 `d769f2b40065c0631e2618c9e6874ca0498a3081484fe865d32c150316b8f717`；精确新包已用固定依赖缓存重建并通过 scoped checker；尚未获选、签核或批准上传，历史日志日期歧义仍待核实。 |
 | `QTDS_Main_Manuscript_Source_Candidate.zip` | 先前冻结的底稿，仅供历史比较。 | SHA-256 `a5a7397371887fa6ef2240a2ecca30f72c2a302f0594be7494ddf6aaad0d9c21`，只对应旧稿及旧图；不可冒充当前三图工作稿源包。 |
-| `QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip` | 版本固定的内部审读材料，包含审计和图源。 | 当次检查 SHA-256 `4a6b3bab23082b1ab64765a11439b7e367a84d3d1443073f3d9666217f25935d`；其中有内部审计、作者未确认稿件等，**不作为拟投文件上传**。新的修改可改变哈希，应以交接时实测与任务表为准。 |
+| `QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip` | 版本固定的内部审读材料，包含审计和图源。 | 当次检查 SHA-256 `2ace968eabe0c65376696757546c8d0ac9496809f0aab2aa20075baffeee6f00`；其中有内部审计、作者未确认稿件等，**不作为拟投文件上传**。新的修改可改变哈希，应以交接时实测与任务表为准。 |
 | `manuscript/submission/AUTHOR_METADATA_AND_DECLARATIONS_FORM.md`、`QTDS_AUTHOR_MUST_CONFIRM_20261124.md` | 供负责人填妥作者事实、声明及确认事项。 | 位于项目 `manuscript/submission/`；为内部表格，不自动上传或对外发布。现有默认邮箱与作者信息均未经最终确认。最终标题页、主稿声明及界面字段须与作者批准的事实一致。 |
 | `manuscript/submission/QTDS_READER_REVIEW_REQUEST_20261124.md` | 向独立数学读者提供的审读问题、版本信息和反馈交接。 | 尚未证明已发送或收到实质反馈；提交人须针对拟投版本闭环审读意见。用户已承担统筹，不因此替代独立读者。 |
 

@@ -95,3 +95,16 @@ ambiguity, and verify extraction into the source tree without overwriting the
 source README. Whether and how these logs become publicly accessible remains
 an author/Lean-owner and portal decision. Both the original frozen source
 hash and any revised candidate's distinct hash must remain traceable.
+
+## Quantifier clarification from later source inspection
+
+The archived `P1StratifiedTaggedPosteriorLaw.BoundedLipschitzConverges`
+definition is `∀ test, IsUnitBoundedLipschitz test → Tendsto ...`: the
+limit is asserted separately for each fixed test. Its displayed definition
+does not itself quantify a supremum over the test class or state convergence
+of that supremum metric. The companion also has a theorem for each fixed
+bounded continuous test. Standard equivalences may be available elsewhere,
+but are not claimed as having been established in this archive by this audit.
+See `QT_LEAN_BL_TEST_SCOPE_20261124.md` for exact paths and caveats. This
+clarification concerns what is directly formalized; it does not refute the
+article's independently argued mathematical BL convergence statement.
