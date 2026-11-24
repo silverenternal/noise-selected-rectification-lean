@@ -1,0 +1,17 @@
+# QTDS journal and submission recheck — 2026-11-24
+
+Source checked: [QTDS submission guidelines](https://link.springer.com/journal/12346/submission-guidelines) and [aims and scope](https://link.springer.com/journal/12346/aims-and-scope), retrieved 2026-11-24. This is a public-guideline review, not a review of authenticated submission-portal fields.
+
+- The scope emphasizes discrete and continuous dynamical systems, particularly ODEs and discrete dynamics; papers from related areas need a strong direct connection to finite-dimensional dynamics. The selected-initial-condition orbit results are therefore central to positioning, but journal fit is an editorial judgment.
+- Abstract: 150–250 words, without undefined abbreviations or unspecified references. Keywords: 4–6. Mathematical manuscripts may be submitted in LaTeX; the Springer Nature template is recommended. After the later parameter-window and clarity edits, PDF text extraction gives approximately 235 whitespace-separated tokens, including fragmented mathematical expressions, and the manuscript has six keyword entries. This is an approximate count, not final publisher validation. Recheck on the final compiled source.
+- The title page requires author names, affiliations, a corresponding author and active email, and ORCIDs if available. Existing entries are transcribed, not final author confirmations.
+- The journal requires the applicable Statements and Declarations including competing interests; funding and other applicable declarations must be accurate and author-confirmed.
+- The guidelines say LLM use should be documented in Methods or an appropriate alternative section, while narrowly defined AI-assisted copy editing need not be declared. This workflow has included substantive mathematical drafting/checking and editorial generation, so treating the use as solely copy editing is unsupported. Prepare a truthful disclosure covering actual use and obtain author review; an LLM cannot be an author. Do not assert that authors have reviewed outputs until confirmed.
+- Supplementary files may be bundled in ZIP; each should contain title, journal, author and corresponding-author information, have a concise caption, and be cited in the manuscript as an Online Resource. They are published as received. The exact Lean attachment, its scope, and its metadata require final review and owner sign-off.
+- The journal requires disclosure of relevant prior versions and prohibits simultaneous submission. Actual status remains an author-confirmed fact. Portal file slots and anonymity settings remain unverified until checked in the actual submission process.
+
+## Baseline identity
+
+At inspection, `upload-candidate/main.tex` and `source/main.tex` both have SHA-256 `a61299d237e473122f876178efe7ac6cad232f2a74c26d5c1314bad028aae925`. The manuscript-source candidate ZIP has SHA-256 `a5a7397371887fa6ef2240a2ecca30f72c2a302f0594be7494ddf6aaad0d9c21`; the Lean source candidate ZIP has SHA-256 `ee2b47cde0587a6319fffcae3b510f1aedbe3e81f7d0b9d92ffc3b6bb927278d`. These identify files, not their current mathematical approval or reproducibility.
+
+The task table refers to `working-review-draft/main.tex`, but that path was absent on inspection. The frozen candidate is therefore the available baseline; the table's claims about an integrated working draft, prepared new proofs, and generated comparison figure require artifact recovery or independent reconstruction.

@@ -1,151 +1,350 @@
 {
-  "schema": "qtds_dynamical_strengthening_plan_v7",
-  "status": "implemented_internal_external_pending",
-  "last_updated": "2026-09-27",
-  "source_of_truth": "../en/main.tex",
-  "purpose": "Track the selective, proof-first strengthening of the QTDS paper as a dynamical-systems article. The v7 arguments are written and internally checked, but this record is not an independent human proof review, author approval, or submission claim.",
-  "baseline_v6_completed": {
-    "source": "The frozen 31-page v6 manuscript proved global noncompact preimage selection, the joint selected normal law H_g, exact bounded-profile basin and sharp parity asymptotics, finite-window even/odd parabolic-flow convergence, a direct one-time supercritical diagonal law, and a shrinking-target first-entrance law.",
-    "location": "In the compiled v6 PDF, global selection first appears on page 16, the selected path theorem on page 18, and the direct supercritical theorem on page 19. The abstract is 188 words, there are six keywords and nine cited references.",
-    "completed_plan": "The v6 TR0-TR5 internal work was completed; TR6 passed internal compilation and proof preflight but independent mathematical review and author-only submission fields remain pending. The v6 trajectory audit is ../QTDS/QTDS_TRAJECTORY_PROOF_AUDIT.md.",
-    "editorial_diagnosis": "At the v6 baseline, QTDS fit was weakened by late presentation of the main theorem chain. The v7 mathematical strengthening and subsequent structure pass moved the main results forward, but a referee may still view the forward results as consequences of a specially chosen base map. The noncompact selection-to-orbit coupling must remain the precise novelty claim.",
-    "official_aims": "https://link.springer.com/journal/12346/aims-and-scope",
-    "official_guidelines": "https://link.springer.com/journal/12346/submission-guidelines"
+  "schema": "qtds_pre_submission_24h_v1",
+  "status": "in_progress",
+  "objective": "用 24 小时完成《Preimage Selection and Parabolic Dynamics on a Noncompact Hitting Layer》的唯一一次 QTDS 初投准备。以证明可核查、动力学贡献清楚、上传文件一致为优先。",
+  "timebox": {
+    "timezone": "Asia/Shanghai",
+    "start_at": "2026-11-24T20:18:33+08:00",
+    "deadline_at": "2026-11-25T20:18:33+08:00",
+    "duration_hours": 24,
+    "submission_target": "Qualitative Theory of Dynamical Systems",
+    "initial_submission_limit": 1,
+    "deadline_outcomes": [
+      "ready_for_single_submission",
+      "blocked_with_handoff"
+    ],
+    "submit_authority": "计划到投稿前为止。由通讯作者或已获明确授权的人在最终放行后提交一次。若截止前存在未解决的实质问题或缺少所需确认，记录阻塞和可用成品，暂停提交。"
   },
-  "scope_and_ownership": {
-    "first_stage_only": "Use only the pre-2026-08-24 first-stage manuscript mathematics and direct elementary deductions proved self-contained in the QTDS paper. Do not read, import, cite, or consume proofs reserved for the second paper.",
-    "lean_policy": "Do not edit Lean, Lean scripts, configuration, or formal proof records; another Codex owns that workstream.",
-    "shared_workspace": "Before each edit, inspect git status and the exact target region. Preserve changes by other contributors; limit edits to the QTDS manuscript, its analytical figure, and associated QTDS/submission records.",
-    "truthfulness": "Do not claim a stochastic process, invariant measure, random dynamical system, general parabolic normal-form theorem, or 98-percent acceptance probability. A random initial condition evolved by a deterministic map remains the precise object.",
-    "external_gates": "Independent human mathematical review and author-confirmed declarations, data availability, corresponding email, accurate AI-use disclosure, and final upload approval cannot be marked complete by internal checks."
+  "baseline": {
+    "commit": "8d88efd9e6c0838c2a6dda7c793056d1b350be0d",
+    "repository_relative_paths": true,
+    "working_source": "Research/NoiseSelectedRectification/outputs/QTDS_Submission_Package/upload-candidate/main.tex",
+    "staging_directory": "Research/NoiseSelectedRectification/outputs/QTDS_Submission_Package",
+    "manuscript_source_baseline": "以投稿候选 ZIP 中的 main.tex 为底稿。基线时它与 upload-candidate/main.tex、source/main.tex 字节一致。",
+    "article_review_baseline": "39 页 A4 审阅 PDF。以最终稿可读性和论证完整性为准。",
+    "lean_source_commit": "690d2458396f120725b139c5a317c2731fa7aecf",
+    "lean_archive_sha256": "ee2b47cde0587a6319fffcae3b510f1aedbe3e81f7d0b9d92ffc3b6bb927278d",
+    "prior_plan": "使用 git show 8d88efd:Research/NoiseSelectedRectification/manuscript/submission/todo.json 查阅原有 v7 计划与完成记录。",
+    "checkout_note": "现有 tmp/Check.lean 的工作区状态由大小写冲突引起，避开该文件。",
+    "journal_sources": {
+      "aims": "https://link.springer.com/journal/12346/aims-and-scope",
+      "guidelines": "https://link.springer.com/journal/12346/submission-guidelines",
+      "yang_deng": "https://doi.org/10.1007/s12346-024-01052-6",
+      "leger_vialard": "https://doi.org/10.2140/paa.2023.5.1041",
+      "cima_gasull_manosa_manosas": "https://doi.org/10.1007/s12346-025-01221-1"
+    },
+    "asset_sources": {
+      "existing_basin_and_entry": "Research/NoiseSelectedRectification/outputs/QTDS_Submission_Package/upload-candidate/main.tex",
+      "parabolic_proof_audit": "Research/NoiseSelectedRectification/manuscript/QTDS/QTDS_PARABOLIC_PROOF_AUDIT.md",
+      "trajectory_proof_audit": "Research/NoiseSelectedRectification/manuscript/QTDS/QTDS_TRAJECTORY_PROOF_AUDIT.md",
+      "direct_quadrature": "Research/NoiseSelectedRectification/outputs/periodic_profile_numerics/2026-10-08/run_001/numerical_check.py",
+      "direct_quadrature_results": "Research/NoiseSelectedRectification/outputs/periodic_profile_numerics/2026-10-08/run_001/results.csv",
+      "existing_conditional_root_law": "Research/NoiseSelectedRectification/todo/N3_PROFILE_ROOT_UNION_CONDITIONAL_ATOMIC_LAW_EVIDENCE_20260927.md",
+      "second_stage_overlap_reference": "Research/NoiseSelectedRectification/manuscript/second_stage_periodic/main.tex"
+    }
   },
-  "work_packages": [
+  "execution_rules": [
+    "核心补强仍为分支选择与速率判据，以及同一局部动力学产生不同临界轨道律的例子。同时筛选可复用的入盆、两步迭代和数值资产。H+6 从额外候选中最多选一项作为新增主定理：优先考虑倍周期临界参数窗，有限步捕获几何可作为短命题或图注。进入摘要、图、结论和投稿信的新增数学主张须先通过证明审查。",
+    "以现稿的有限与超临界轨道路径、首次进入律为动力学主线。精简重复叙述和重复结论，保留证明所需的估计与量词。",
+    "独立审读、作者声明和附件负责人签核要有实际记录。需要联系他人时，由有授权的作者发送；计划本身不构成对外发送或投稿授权。",
+    "根据用户 2026-11-24 的明确指示，整个项目的文件和成果均服务于当前 QTDS 投稿；可按相关性复用或核查，保留准确来源、重合披露和原有历史版本，不以旧阶段划分排除有价值的证据。",
+    "状态按证据更新。H+6 决定数学范围，H+12 冻结首个完整审阅稿，H+18 处置反馈，H+22 冻结拟投文件，H+24 给出最终结论。影响数学内容的修订须重新验证受影响文件与审批对象。",
+    "额外候选的到期成果是证明及取舍记录。核算 H+12 编译、独立审读和最终打包所需时间，避免把未通过的扩展变成投稿关键路径。"
+  ],
+  "status_values": [
+    "planned",
+    "in_progress",
+    "waiting_external",
+    "passed",
+    "fallback_applied",
+    "blocked"
+  ],
+  "tasks": [
     {
-      "id": "DY0",
-      "priority": "critical",
-      "status": "implemented_internal_external_pending",
-      "title": "Lock a theorem-dependency map and independent-review questions",
+      "id": "QT01",
+      "title": "锁定底稿、确认工具，并启动外部事项",
+      "owner": "执行者与通讯作者",
+      "start_hour": 0,
+      "due_hour": 2,
+      "depends_on": [],
+      "status": "in_progress",
       "actions": [
-        "Map each proposed v7 claim to exact existing labels: thm:global-selection, thm:normal-coordinate-law, thm:parabolic-crossover, thm:selected-flow-paths, and thm:supercritical-diagonal. Record each new argument separately from inherited first-stage inputs.",
-        "Check the global normalization, half-tube normal law, compact truncation in path space, and the all-diagonals reciprocal-square estimate before using them as black boxes.",
-        "Prepare a short human-review packet with the exact theorem statements, assumptions, parity conventions, proof dependencies, and three highest-risk steps. Request an independent mathematician's review; record the result only when it actually occurs."
+        "保存当前提交、候选文件哈希、已知本地改动和三份 main.tex 的对应关系。用临时目录烟测现有 Tectonic 或可用 TeX 引擎，以及是否具备 Lean 锁定依赖和离线缓存。若本机构建缺依赖，尽早安排用已具备依赖的环境进行复现。",
+        "准备给作者、独立数学读者与 Lean 负责人的材料。由有授权的作者尽早发出，约定 H+12 提供完整稿、H+18 返回关键意见，查清谁负责最后确认。"
       ],
-      "pass_gate": "A complete dependency map exists, no second-stage proof is used, and the external review request is documented without implying that review has occurred."
+      "pass_gate": "底稿、工具路径或备选构建环境、外部事项负责人和时间窗口都有记录。",
+      "progress": "基线与工具已经核查，冻结稿源包本机重建成功；已制作作者确认清单和独立读者交接稿，未对外发送。"
     },
     {
-      "id": "DY1",
-      "priority": "critical",
-      "status": "implemented",
-      "title": "Test and, if valid, prove a supercritical two-parity functional orbit law",
-      "candidate_statement": "For any integer N_epsilon with N_epsilon*epsilon^2 -> infinity and every 0<a<b<infinity, linearly interpolate the even and odd vectors sqrt(N_epsilon)*F_g^(2j)(X_0,Y_0) and sqrt(N_epsilon)*F_g^(2j+1)(X_0,Y_0) on the grid t_j=2j/N_epsilon restricted to [a,b]. Jointly with (X_0,Y_0/epsilon), seek convergence in R^2 x C([a,b],R^2)^2 to (S,U,(sgn(U)*v_g/sqrt(t))_t,(-sgn(U)*v_g/sqrt(t))_t), where (S,U) has law H_g and v_g=(-g(0),1)/sqrt(2). State the exact interpolation and endpoint convention before proving anything.",
-      "proof_route": [
-        "Restrict initially to delta<=|u|<=R and t in [a,b]. The reciprocal-square identity in the existing direct diagonal proof gives z_j^(-2)=epsilon^(-2)u^(-2)+4j+O_R(j*epsilon), uniformly for j of order N_epsilon.",
-        "After division by N_epsilon, bound the initial term by 1/(N_epsilon*epsilon^2*delta^2), the accumulated error by O_R(epsilon), and the grid error by O(1/N_epsilon). Obtain the scalar limit uniformly on [a,b], not only at each fixed t.",
-        "Use the exact odd-step identity, the bounded-profile fibre ratio, and interpolation to identify the two vector curves; establish a uniform bound on adjacent mesh increments. Do not attempt t=0, where 1/sqrt(t) is singular.",
-        "Remove the annulus restriction using H_g's continuous even normal density and tightness. Distinguish the signed joint law, which uses separate even/odd paths, from the parity-free one-time marginal. Check whether vanishing basin-exterior mass permits the same simultaneous small-noise limit without conditioning."
-      ],
-      "pass_gate": "A complete proof establishes tightness and convergence in the stated path topology for every supercritical diagonal, with correct constants, signs, endpoints, and conditioning. The result must add a genuine time-dependent orbit object beyond the v6 one-time atoms.",
-      "fallback": "If uniformity, interpolation, or a measure-theoretic step fails, retain the v6 one-time theorem and record the exact obstruction; do not place the functional claim in the abstract, figure, or cover letter."
-    },
-    {
-      "id": "DY2",
-      "priority": "medium",
-      "status": "implemented",
-      "title": "Test one complementary dynamical consequence, with a strict value-versus-length gate",
-      "candidate_statement": "For a shrinking base target radius h_epsilon>0 satisfying h_epsilon/epsilon -> 0, test whether the first-entrance time T_epsilon(h_epsilon)=inf{n>=0: |y_n|<=h_epsilon} obeys h_epsilon^2*T_epsilon(h_epsilon) -> 1/2 in probability under the selected initial law, conditional on the exact basin and, in the simultaneous small-noise limit, unconditionally.",
-      "proof_route": [
-        "On delta<=|Y_0|/epsilon<=R, use the same reciprocal-square estimate up to the first threshold crossing. Control the even/odd discrepancy and the one-step overshoot uniformly; do not infer the result merely from pointwise n*y_n^2 -> 1/2.",
-        "Show that the initial inverse-square contribution is negligible after multiplication by h_epsilon^2 because h_epsilon/epsilon -> 0. Truncate the small-|U| and large-|U| sets using H_g and check finite-capture null sets.",
-        "Compare the theorem's scientific value with the existing O(epsilon) target first-passage law and DY1. Include it only if it clarifies a distinct sub-noise dynamical regime without materially inflating the paper."
-      ],
-      "pass_gate": "Either a fully proved, nonredundant new target-scale statement with a concise proof is accepted into the manuscript, or the candidate is rejected with a documented reason. A routine occupation-measure or finite-dimensional-distribution corollary alone does not count as a major new theorem.",
-      "fallback": "If the assertion fails or reads as theorem padding, omit it and preserve the verified v6 first-entrance result."
-    },
-    {
-      "id": "DY3",
-      "priority": "critical",
-      "status": "implemented",
-      "title": "Rebuild the manuscript around a compact dynamical theorem hierarchy",
+      "id": "QT02",
+      "title": "证明分支选择与消失速率的判据",
+      "owner": "执行者",
+      "start_hour": 0,
+      "due_hour": 6,
+      "depends_on": [],
+      "status": "in_progress",
       "actions": [
-        "Put a precise main-result roadmap and the strongest proved dynamical statement within the opening pages. Move lengthy preliminary orbit estimates or repeated explanatory sections after the principal theorem statements or into an appendix without deleting their mathematics.",
-        "Present one causal chain: noncompact preimage selection gives H_g; H_g initializes the finite parabolic-time path flow; the direct supercritical estimate gives the distant-time path law if DY1 passes; first-passage statements are consequences with distinct target scales.",
-        "Make the three normalizations visibly different: unscaled fixed-time images, epsilon^(-1) on finite n*epsilon^2 windows, and sqrt(N_epsilon) on supercritical windows. Give a small regime table only if it reduces ambiguity.",
-        "Audit the current sections on dynamics, proof architecture, global hypotheses, analytical position, and conclusion for repetition. Aim for a shorter and earlier theorem-led narrative, but do not impose an arbitrary page limit or weaken proof completeness."
+        "固定 y=0 与 y=1 两个不相交窄带。分别做法向缩放，证明支配收敛、外部残差界和证据主阶。给出 y=0 独占弱极限当且仅当 P(g(X)=0)=0，并写出零集有正高斯测度时的两条分支权重。",
+        "在 y=1 窄带用限制 |y-1|<=epsilon 得到质量下界，再用高斯包络积分与分层积分得到上界。检查归一化和两个方向，证明该窄带质量 O(epsilon) 当且仅当 P(|g(X)|<=t)=O(t)。区分整条窄带和现稿的孤立根小格。",
+        "用 g(x)=x^k/sqrt(1+x^(2k))（整数 k>=2）检验 Theta(epsilon^(1/k))，并说明现稿的几何条件如何推出线性衰减。明确新命题所需正则性，以及可传递给既有动力学定理的范围。"
       ],
-      "pass_gate": "A QTDS editor can identify the map, the main orbit-space result, the noncompact contribution, and the limits of scope from the first few pages. No unproved candidate is advertised."
+      "pass_gate": "逐式复核两条分支、正的归一化常数、零集边界情形和速率两个方向，形成可直接审读的完整证明。",
+      "fallback": "H+6 无法证明的部分从新增主张移除，使用已能严谨闭合的更窄表述或保留经审读的原定理。记录具体失败点。",
+      "progress": "一般连续 g 的分支及全窄带速率判据已纳入工作稿，并针对正测度零集、无界与无限根等情形做模型辅助对抗性审查；修正正文把充分条件误读为必要条件的措辞，仍待独立人工审读。"
     },
     {
-      "id": "DY4",
-      "priority": "high",
-      "status": "implemented_internal_external_pending",
-      "title": "Validate dynamical novelty against theorem-level literature",
+      "id": "QT03",
+      "title": "证明同一局部动力学产生不同的临界轨道律",
+      "owner": "执行者",
+      "start_hour": 1,
+      "due_hour": 6,
+      "depends_on": [],
+      "status": "in_progress",
       "actions": [
-        "Search QTDS and adjacent rigorous dynamics journals for discrete neutral or parabolic fixed-point orbit scaling, functional time rescaling, reciprocal-square asymptotics, and first-passage limits. Read the closest sources beyond abstract level where accessible.",
-        "For each close paper, compare map hypotheses, initial-data mechanism, process topology, time/noise quantifiers, and conclusion. Determine whether the new value lies in the orbit limit, the global noncompact selection that initializes it, or their coupling.",
-        "Retain the verified Yang--Deng, Rabiee--Ghane--Zaj, and relevant selection comparisons only where mathematically informative. Add citations only after metadata and exact comparison are verified; avoid a priority claim that the search cannot support."
+        "用 g2=(1+chi)g1，选非负、非零、支撑远离原点和零集的光滑 chi。核对两映射的局部一致性、相同固定点预像和现有定理假设。",
+        "从 A_g 与 f_U(0) 的严格差异推出任意固定有限缩放时间的法向边际差异，并证明足够小的固定入口阈值 a 对应不同的零点原子权重。根据解析公式或可复现积分准备一幅对照图。"
       ],
-      "pass_gate": "A concise source-by-source record supports every novelty sentence and explains the manuscript's actual relation to QTDS dynamical work."
+      "pass_gate": "能用明确的同一观测量证实轨道律不同，图中使用可复现的公式和参数。",
+      "fallback": "证明通过而图无法按时复现时，正文保留公式和具体对照，原图只作必要更新。证明不全时仅保留已证明的结论。",
+      "progress": "同局部映射对照、图和证明已纳入工作稿；图与证明的 bump 支持条件统一为闭区间，独立模型审查无反例，仍待人工审读。"
     },
     {
-      "id": "DY5",
-      "priority": "high",
-      "status": "implemented",
-      "title": "Synchronize the figure and submission-facing documents after proof gates",
+      "id": "QT04",
+      "title": "复核现有主定理、近邻文献与稿件结构",
+      "owner": "执行者",
+      "start_hour": 0,
+      "due_hour": 10,
+      "depends_on": [],
+      "status": "in_progress",
       "actions": [
-        "If DY1 passes, update the analytical figure to distinguish finite-window parabolic curves from supercritical t^(-1/2) curves and show the noncompact selection law feeding both. If it fails, keep the verified v6 diagram.",
-        "Only after accepted proofs and DY4 comparison, update title if needed, abstract, introduction, related-work section, conclusion, cover letter, reviewer-risk matrix, scope audit, upload manifest, and this todo's actual statuses.",
-        "Keep 150-250 abstract words and 4-6 keywords; compile editable LaTeX and figure source into a clean minimal staging package. Preserve the no-Lean-supplement decision unless authors explicitly change it."
+        "复核全局归一化、精确吸引域、奇偶路径的起点和插值、任意超临界对角序列的一致误差、首次进入对所有更早步数的控制、条件律与无条件律的转换。",
+        "按定理对照局部正规形论文、几何 Laplace 渐近和可数极值文献，注明实际读到的层级。引用只支持能核实的比较，全文不可得时收窄表述。",
+        "为审读稿整理定理依赖和最高风险证明步骤，删减当前引言、结果讨论与结论的重复段落。"
       ],
-      "pass_gate": "Every prominent figure arrow and submission claim points to an exact proved statement; source, PDF, cover letter, and audit records agree."
+      "pass_gate": "每条摘要级结果可追溯至证明，已知证明风险有清晰处置，近邻文献比较能说明本稿的全局选择与前向动力学之间的具体联系。",
+      "progress": "已完成作者报告的精确适用性审计，识别紧域、混合秩及随机观测到固定零观测路径的障碍；报告字面秩条件与流形条件疑点留待专家核查，不能断言 2002 发表版有缺陷或声称优先权。 新增定理依赖审计并修复紧域进入依赖循环及盆捕获概率陈述接口；仍须独立人工验证。"
     },
     {
-      "id": "DY6",
-      "priority": "critical",
-      "status": "implemented_internal_external_pending",
-      "title": "Final mathematical, visual, compliance, and author gates",
-      "checks": [
-        "Independently rederive any new constants and quantifiers; test u near zero, exact finite capture, arbitrary N_epsilon, path interpolation, and the conditioning-to-unconditioning step. Preserve a written proof audit separate from editorial claims.",
-        "Run two-pass source and clean-staging compilation, check references, abstract, figure rendering, mathematical symbols, and git diff --check. Confirm no Lean or second-stage material changed in this work.",
-        "Obtain a real independent human mathematical reading of the final manuscript, including the earlier noncompact normalization. Resolve comments before marking this gate complete.",
-        "Leave corresponding email, author order, funding, competing interests, data availability, accurate AI-use disclosure, final archive approval, and permission to submit for the authors to confirm. Recheck live QTDS rules on the actual submission day."
+      "id": "QT11",
+      "title": "把现有入盆估计用于精确捕获层与奇偶分区",
+      "owner": "执行者",
+      "start_hour": 1,
+      "due_hour": 5,
+      "depends_on": [],
+      "status": "in_progress",
+      "editorial_role": "斜积模型节的短命题或一幅带标注的基坐标动力学图。",
+      "actions": [
+        "从 p(y)=y(y-1)、p(1-y)=p(y) 和现稿的精确吸引域推出有限捕获基坐标全集。核对 r_0=1，r_(j+1)=(1+sqrt(1+4r_j))/2，捕获层 {r_j,1-r_j}，以及两端的重复点和实际捕获时刻。",
+        "识别相邻捕获层之间的最终偶迭代符号，区分基坐标先命中与全平面映射命中。用现有紧内域统一入盆估计补足边界一侧的 log_3 延迟；先核对 2-r_j 的指数级和取整误差。",
+        "将捕获层、奇偶方向和 y=0、y=1 两个选择窄带放进同一示意图。区分基坐标的完整分类与二维边界纤维可能依赖 g 的行为。"
       ],
-      "pass_gate": "Internal mathematical and technical checks pass, and every outstanding external or author-only requirement remains visibly pending until it is genuinely completed."
+      "pass_gate": "递推、符号与延迟的证明齐全，能压缩成短命题或合并进现有图，且能解释现稿的有限捕获例外。",
+      "fallback": "保留已证明的捕获层和符号分类；延迟界或图无法及时核实时省去对应部分。",
+      "progress": "捕获层、开区间奇偶符号、标量/平面命中区别与边界 log_3 延迟已纳入工作稿；新图 2 将捕获层、奇偶方向及两个选择窄带放在同一图中，图源和数据可重放。仍待独立人工审读。"
+    },
+    {
+      "id": "QT12",
+      "title": "筛选倍周期临界参数与噪声的联合窗口定理",
+      "owner": "执行者",
+      "start_hour": 1,
+      "due_hour": 6,
+      "depends_on": [],
+      "status": "in_progress",
+      "editorial_role": "优先筛选的新增动力学主定理。",
+      "actions": [
+        "令 F_(g,lambda)(x,y)=(y*g(x),y*(y-1-lambda)) 与 lambda=theta*epsilon^2。从两步迭代直接得到步长 2*epsilon^2 对应的极限 du/dt=theta*u-u^3。用正、零、负 theta 检查展开、奇偶方向与时间常数。",
+        "沿用现稿分支估计，证明移动的第二命中高度下所选初值仍有 H_g 极限。在参数与初值紧集内给出 Euler 误差、路径紧性和纤维对齐；明确有限时间窗、参数范围和无条件律的适用范围。",
+        "把经典倍周期分岔作为文献背景，精确界定稿件的贡献为全局选取初值后的联合参数、时间与噪声轨道极限。对 theta>0 若加入二周期示意，先核查精确二周期点和局部稳定性。"
+      ],
+      "pass_gate": "H+6 前有自洽的完整候选证明，且论证、图和独立审读可在当前稿件时间窗内收口。",
+      "fallback": "保留原模型和已通过的核心补强；参数展开仅记入内部记录。",
+      "progress": "参数窗候选证明和紧参数/全空间移动似然核查已纳入工作审阅稿；数学模型辅助复核通过，定向近邻文献对照完成，独立人工审读及最终取舍待完成。"
+    },
+    {
+      "id": "QT13",
+      "title": "复用原坐标积分与既有根分支证据",
+      "owner": "执行者",
+      "start_hour": 2,
+      "due_hour": 6,
+      "depends_on": [],
+      "status": "in_progress",
+      "editorial_role": "优先用于公式校验和可复现图。是否进入正文由其对前向动力学的增益决定。",
+      "actions": [
+        "核对仓库已有正弦及正弦加三次方积分和细化误差。脚本会向同目录写结果，在临时副本复现。当前脚本积分的是物理根盒；若图展示整条 y=1 窄带或不同 g，按正文定义重算并给出截断误差。",
+        "对照第二阶段的两项证据和条件根标签律。若有清楚且无重复的动力学增量，核查本模型内条件在孤立根盒时 (根标签,F_g/epsilon) 的联合极限，以及第一次落入 y=0 附近的观测。区分在根盒内的条件律和全局弱极限。",
+        "优先把可复现积分用于同局部例子的临界轨道或首次进入 CDF。仅使用核对过的解析公式、图例、事件、归一化和参数。"
+      ],
+      "pass_gate": "已有代码或结果的复用边界清楚，图能复现并明确说明所支撑的已证明结果；如采用根分支推论，需有独立的前向动力学内容。",
+      "fallback": "只复用计算流程和退化情形校验，现成周期结果作为内部交叉检查。",
+      "progress": "图 1 SVG 与生成器、图 2 捕获层脚本与 CSV、图 3 首入原子概率积分脚本与 CSV 均备有审阅材料；图 2 的 CSV 和 PNG 已独立重放一致。数值误差为估计，待人工审读。"
+    },
+    {
+      "id": "QT05",
+      "title": "整合主稿、可复现图和对外文案",
+      "owner": "执行者",
+      "start_hour": 6,
+      "due_hour": 12,
+      "depends_on": [
+        "QT02",
+        "QT03",
+        "QT11",
+        "QT12",
+        "QT13"
+      ],
+      "parallel_review_with": [
+        "QT04"
+      ],
+      "status": "in_progress",
+      "actions": [
+        "按 H+6 的取舍，将通过证明门槛的核心补强和至多一个额外主定理合入候选稿。同步摘要、引言、结论、关键词、文献比较、图题、交叉引用和投稿信。",
+        "在引言前部串起固定点预像、所选法向初值与奇偶轨道。维持时间尺度表，使正文与附录分工清楚。",
+        "图保留可编辑源和矢量 PDF，核对符号、尺度、图例、字体及生成命令。编译出供独立读者和作者使用的带版本标识审阅稿。",
+        "额外结果优先替换已有重复内容。捕获层图用于交代全局进入机制，原坐标积分用于直观呈现已证明的观测量。"
+      ],
+      "pass_gate": "H+12 可交付完整审阅 PDF、对应 TeX、图源和审读问题。正文、图与投稿信中的主张一致。",
+      "progress": "45 页工作审阅稿整合 3 幅图和对应图源；修正紧域进入证明的依赖循环、盆捕获概率的陈述接口、参数窗初始极限措辞和 Lean 覆盖界限。作者及独立人工审读仍待完成。"
+    },
+    {
+      "id": "QT06",
+      "title": "独立数学审读与反馈闭环",
+      "owner": "独立数学读者与执行者",
+      "start_hour": 12,
+      "due_hour": 20,
+      "depends_on": [
+        "QT04",
+        "QT05"
+      ],
+      "status": "waiting_external",
+      "actions": [
+        "H+12 交完整审阅稿，突出分支判据、同局部例子、超临界全路径和首次进入证明。若参数窗通过 H+6 门槛，再审移动命中层、统一 Euler 界和路径结论。目标 H+18 收到实质反馈。",
+        "逐条记录意见、修改位置和是否需要复核。收窄或撤除未能修复的数学主张，并同步摘要、图及投稿信。"
+      ],
+      "pass_gate": "实际的独立审读记录可追溯到稿件版本，实质问题已解决或从候选稿移除。",
+      "external_confirmation": "尚未发出请求。",
+      "progress": "已准备 QTDS_READER_REVIEW_REQUEST_20261124.md；独立读者身份、实际发送、反馈及问题闭环尚未完成。"
+    },
+    {
+      "id": "QT07",
+      "title": "核对 Lean 附件、锁定构建证据与签核",
+      "owner": "执行者与 Lean 工作线负责人",
+      "start_hour": 2,
+      "due_hour": 18,
+      "depends_on": [
+        "QT01"
+      ],
+      "status": "blocked",
+      "actions": [
+        "对冻结 ZIP 检查完整性、SHA-256、模块表、覆盖说明与作者元数据。区分已记录的历史构建与本轮实测，并定位原日志。",
+        "如原日志拿不到，安排在有锁定依赖的环境从精确 ZIP 解压，执行 lake build 与 lake env lean scripts/QTDSCompanionTrustedBoundary.lean，留存命令、退出码和日志。同步附件措辞，说明正文新判据和轨道定理的覆盖范围。",
+        "取得 Lean 工作线负责人对精确附件哈希和覆盖措辞的确认。"
+      ],
+      "pass_gate": "附件身份、覆盖、构建证据及负责人确认全部可追溯。缺件在 H+18 升为明确阻塞，沿用现有含附件投稿路线。",
+      "progress": "冻结附件精确源码构建和可信边界重放通过；外置日志审阅包已修正解压说明，避免覆盖附件 README，实际解压与四份日志字节对照通过。公开存放方式与用户对确切哈希、覆盖的签核仍待完成。"
+    },
+    {
+      "id": "QT08",
+      "title": "核实 QTDS 投稿规则和作者事实",
+      "owner": "通讯作者与执行者",
+      "start_hour": 2,
+      "due_hour": 18,
+      "depends_on": [
+        "QT01"
+      ],
+      "status": "waiting_external",
+      "actions": [
+        "复核官方指南和实际门户的文件槽、盲审要求（如适用）、格式、摘要关键词、图表、补充材料、声明和 AI 披露要求。记录核对日期和出处。",
+        "请作者确认署名顺序、单位、通讯作者、邮箱、ORCID、贡献、经费及资助方角色、利益冲突、数据和代码可用性、准确的 AI 使用披露、图权属、原创性、同期投稿状态，以及既往相关版本的披露。",
+        "填齐主稿声明、标题页、投稿信与门户元数据草稿。事实缺失时保留在私有待确认记录，放行稿不带占位符。"
+      ],
+      "pass_gate": "每项作者事实和该披露的相关版本均已确认，上传清单能逐项映射到门户。最终文件的全作者批准在 QT10 收口。",
+      "external_confirmation": "尚未发出请求。",
+      "progress": "公开作者指南已复核；图 2 与图 3 含生成的数值 CSV，数据及 AI 声明需作者确认。实际门户字段与作者事实仍待核。"
+    },
+    {
+      "id": "QT09",
+      "title": "清洁构建、逐页核验与拟投包冻结",
+      "owner": "执行者",
+      "start_hour": 12,
+      "due_hour": 22,
+      "depends_on": [
+        "QT05"
+      ],
+      "required_before_freeze": [
+        "QT06",
+        "QT07",
+        "QT08"
+      ],
+      "status": "blocked",
+      "actions": [
+        "H+12 起先做技术预检。吸收反馈后同步两处候选 TeX 与 ZIP 内容，备齐最终主稿源、图、审阅 PDF、标题页、投稿信、Online Resource 1 和门户清单。",
+        "从拟投源 ZIP 重新解压并编译到交叉引用稳定。核查缺失依赖、未定义引用、重要排版警告、逐页 PDF、公式与图版、参考文献、声明与元数据。核对 ZIP 和 PDF 哈希并检查禁止上传的旧包未混入。",
+        "记录候选 Git 版本或补丁、构建工具和命令、文件名、SHA-256 与门户槽。H+22 冻结送签版本；之后若有实质修订，重跑受影响检查并用新哈希重新送签。"
+      ],
+      "pass_gate": "精确拟投源可重建，审阅 PDF 来自同一构建，文件和哈希可复核，所有拟上传项目都有用途。",
+      "progress": "45 页内部审阅包解压后核对 8 项构建输入和 12 项额外图源哈希；三遍编译无 undefined/warning/overfull/error，3 个图源脚本运行成功，两份 CSV 重放逐字节一致；受影响页面已渲染检查。重生成矢量文件未作字节一致性断言。最终声明、独立审读和附件签核仍未完成。"
+    },
+    {
+      "id": "QT10",
+      "title": "最终签核与唯一一次 QTDS 初投交接",
+      "owner": "通讯作者、全体作者与执行者",
+      "start_hour": 22,
+      "due_hour": 24,
+      "depends_on": [
+        "QT09"
+      ],
+      "status": "planned",
+      "actions": [
+        "取得全体作者对确切稿件、署名和投稿的批准，确认补充材料及其覆盖措辞获批，并再次确认版本哈希和门户映射。",
+        "截止时记下 ready_for_single_submission 或 blocked_with_handoff。前者交给通讯作者按清单提交一次，后者列明阻塞、负责人和已就绪文件。若最终执行投稿，由提交人保管系统回执和稿号。"
+      ],
+      "pass_gate": "作者和数学、技术、附件、门户各项记录与最终文件一致，或提交维持暂停并交付明确的阻塞包。"
     }
   ],
-  "execution_order": ["DY0", "DY1", "DY2", "DY4", "DY3", "DY5", "DY6"],
-  "implementation_record_v7": {
-    "date": "2026-09-26",
-    "mathematics": "The exact source now proves supercritical even/odd orbit-path convergence in C([a,b],R^2)^2 for every N_epsilon*epsilon^2 -> infinity and 0<a<b, jointly with the selected initial coordinates. It also proves h_epsilon^2 times the first entrance into |y|<=h_epsilon tends to 1/2 in probability when h_epsilon/epsilon -> 0. Both are direct first-stage deductions; neither asserts a stochastic or invariant process.",
-    "proof_record": "../QTDS/QTDS_V7_DYNAMICAL_PROOF_AUDIT.md contains the dependency map, constants, parity and interpolation checks, first-crossing bracket, and questions for a real external reader. The packet is prepared but has not been sent or independently reviewed.",
-    "editorial_record": "The first three pages now present the noncompact selection-to-orbit chain and a three-regime table. Repeated late analytical positioning was compressed without removing proof steps. The abstract, conclusion, related-work text, cover letter, reviewer matrix, and vector figure reflect the two new proved dynamical claims.",
-    "literature_record": "../QTDS/QTDS_LITERATURE_SCREEN.md records Springer page rechecks and noisy Crossref/OpenAlex searches. No new source was cited merely for a lexical match. Full-text theorem-level priority assessment by a subject expert remains pending.",
-    "technical_record": "The v7 source and clean two-file staging initially compiled to 32 A4 pages. A later presentation-only pass moved the complete secondary basin-entry and neighbourhood material to Appendix A and trimmed repeated discussion without changing proofs or results. The revised source compiles to 31 A4 pages; its global-selection, finite-window path, and supercritical path theorems now start on pages 9, 11, and 13 rather than 16, 18, and 20. Final clean staging and visual checks are recorded in the submission checklist. The abstract has 203 words and all nine bibliography entries are cited.",
-    "external_pending": "Independent human mathematical and priority review; author-confirmed declarations, data availability, corresponding email, accurate AI-use disclosure, and approval of the exact final upload bundle."
+  "deliverables": [
+    "可编辑 LaTeX 主稿及精确源 ZIP",
+    "由该源 ZIP 构建的最终审阅 PDF",
+    "图的矢量 PDF、可编辑源及生成参数",
+    "标题页、投稿信和经确认的声明与门户字段",
+    "经签核的 Online Resource 1 及范围说明",
+    "主要定理证明与独立审读记录",
+    "构建和页面检验记录、最终哈希清单、门户文件映射与放行记录"
+  ],
+  "must_close_before_submission": [
+    "QT04",
+    "QT06",
+    "QT07",
+    "QT08",
+    "QT09",
+    "QT10"
+  ],
+  "asset_driven_decision": {
+    "decision_hour": 6,
+    "primary_extension": "QT12",
+    "compact_structural_asset": "QT11",
+    "reproducibility_and_overlap_check": "QT13",
+    "end_state_for_each": [
+      "passed",
+      "fallback_applied"
+    ],
+    "selection_rule": "以证明完整度、动力学增量、现稿可读性和外审剩余时间排序。正文以选取初值与轨道律为单一主线。另稿中的高阶静态 Laplace 和尾部模型只有在提供当前模型的明确前向动力学推论时才考虑。",
+    "working_review_decision": "QT12 暂选为唯一额外候选主定理，QT11 为短篇辅助命题，QT13 为图与可复现资产；仅供内部审读，不是投稿定稿。先例已包含同一标量映射和有限时间缩放，不声称这些内容新颖。见 ../QTDS/QT_SCOPE_DECISION_REVIEW_20261124.md。"
   },
-  "internal_recheck_2026_09_27": {
-    "status": "completed_internal_external_pending",
-    "proof": "Rechecked unnormalised noncompact allocation, reciprocal-square estimates for both signs, path interpolation, and every-earlier-step control in sub-noise first entrance. The latter argument and the scalar sharpness proof wording were made explicit in the manuscript; the targeted audit is in ../QTDS/QTDS_V7_DYNAMICAL_PROOF_AUDIT.md.",
-    "literature": "DOI metadata was checked for the seven cited DOI-bearing references. The three nearest cited QTDS comparison papers are closed-access in OpenAlex and the Springer route for Yang--Deng is a preview; theorem-level priority comparison remains an external/full-text-access gate. See ../QTDS/QTDS_LITERATURE_SCREEN.md.",
-    "package": "The source and Fig1.pdf compiled twice in a clean two-file staging directory to 31 A4 pages with no second-pass citation, reference, or box warnings; all pages were screened, with the opening, figure, proof, and reference pages inspected at higher resolution. Repeat after author approval of the exact archive.",
-    "consistency": "PDF metadata keywords now match the six printed keywords; the stale unproved-purpose sentence was replaced. The first-stage and no-Lean boundaries remain unchanged."
-  },
-  "full_manuscript_consistency_2026_09_27": {
-    "status": "completed_internal_external_pending",
-    "record": "../QTDS/QTDS_FULL_MANUSCRIPT_CONSISTENCY_AUDIT.md",
-    "completed": "Formal-statement assumption, parameter-domain, notation, figure/table, related-work, conclusion, reference-key, bibliographic-metadata, and PDF-layout checks. The Au--Graham--Thiery page range was corrected against Crossref and OpenAlex, the invalid uniform-in-time implication was clarified, and the minimal package remains 31 A4 pages.",
-    "external_pending": "User has no full-text copies of the three closest QTDS comparators and has not yet confirmed author metadata or declarations. Theorem-level priority review, independent human proof review, and final author-approved package checks remain open."
-  },
-  "decision_rules": {
-    "proof_before_promotion": "No candidate theorem enters the title, abstract, introduction, figure, related-work novelty claim, or cover letter before its exact proof passes and is internally audited.",
-    "priority": "The supercritical functional path law is the only proposed major theorem. DY2 is optional and may be dropped if it adds length without a distinct dynamical insight.",
-    "external_review": "An independent human read is a submission gate, not an internal status checkbox. If it discovers a genuine mathematical gap, correct the theorem or withdraw the claim before finalizing the package.",
-    "no_acceptance_target": "Success means a rigorous, well-positioned dynamical paper and a compliant author-approved package, not a numerical acceptance-rate guarantee."
-  },
-  "status_legend": {
-    "planned": "Proposal only; no v7 theorem or editorial change has been implemented.",
-    "in_progress": "The exact candidate or manuscript change is under active verification.",
-    "implemented": "The exact proof or editorial task is integrated and internally verified.",
-    "implemented_internal_external_pending": "Internal work passes, but independent human or author-only requirements remain pending.",
-    "rejected": "The candidate was not promoted; a concrete proof failure, redundancy, or scope conflict is recorded."
+  "current_execution": {
+    "status": "in_progress",
+    "last_updated": "2026-11-24",
+    "integrated_working_draft": "working-review-draft/main.tex 由冻结稿重建，加入连续 profile 分支判据、同局部轨道对照图、参数窗候选与标量捕获层；均待独立人工审读和作者批准，审阅 PDF 每次修改后重新构建。",
+    "submission_candidate": "以 upload-candidate/main.tex 及冻结候选 ZIP 为实际基线，尚未完成本轮数学审读与放行。",
+    "external_requests": "未向外部人员发送；已收到用户关于负责人和默认邮箱的指示。",
+    "scope": "所有项目文件均服务 QTDS 投稿；此前第二阶段排除规则由用户明确纠正。",
+    "journal_recheck": "../QTDS/QT_JOURNAL_RECHECK_20261124.md",
+    "author_confirmation": "用户负责统筹与 Lean 附件确认；邮箱暂用现稿默认值，后续确认。清单见 QTDS_AUTHOR_MUST_CONFIRM_20261124.md；独立数学审读人和记录仍待落实。",
+    "review_pdf": "../../outputs/QTDS_Submission_Package/working-review-draft/QTDS_Working_Review_20261124.pdf",
+    "review_pdf_sha256": "22c7438b794410bf09d8a1902bd211b359e647796112d414e86688583a3d9a56",
+    "review_bundle": "../../outputs/QTDS_Submission_Package/QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip",
+    "review_bundle_sha256": "40247c41ad5efd70d190f17fcbec3280a9477ea1b41d480896da688b159bea0d",
+    "review_bundle_scope": "内部审阅包：45 页稿件、同版 TeX、三幅图的可编辑源及生成脚本、审读问题和先例与依赖审计；非最终投稿包，独立审读与作者签核待完成。",
+    "novelty_risk": "Martin–Tang–Chialvo (2025) 含完全相同的标量映射与有限时间缩放；Joannides–Le Gland 1999 作者报告含常秩后验/法向极限、不同维数分支讨论及非紧例子。其字面秩条件与所用流形条件有待专家核对的表述疑点；2002 出版版与作者报告的完整对应仍需核查，不得断言发表版有缺陷或本稿优先权。",
+    "lean_evidence_review_zip": "../../outputs/QTDS_Submission_Package/QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip",
+    "lean_evidence_review_sha256": "cada1f66a938000deb9220fcb14813c2f508f367133bb38f967202fb37523cd7"
   }
 }

@@ -1,0 +1,24 @@
+{
+  "profiles": "g1=sin(pi*x), g2=(1+10*chi)*g1",
+  "bump": "chi=exp(1-1/(1-z*z)) for |z|<1; 0 otherwise; z=(x-7/24)/(1/24)",
+  "event": "T_a=h_a(U), h_a(u)=0 iff |u|<=a; values are the limiting atom, not finite-noise probabilities",
+  "formula": "P(|U|<=a)=E[erf(a*sqrt(1+g(X)^2)/sqrt(2))/sqrt(1+g(X)^2)]/E[(1+g(X)^2)^(-1/2)]",
+  "normalizers_reference": {
+    "1": 0.8346268420586036,
+    "2": 0.8182571748070175
+  },
+  "normalizer_max_refinement_difference": 6.661338147750939e-16,
+  "probability_max_refinement_difference": 3.205213872092827e-13,
+  "largest_quad_absolute_error_estimate_reference": 2.2743162489030686e-12,
+  "largest_quad_absolute_error_estimate_check": 3.878210606749068e-10,
+  "gaussian_tail_mass_bound_beyond_R": 1.523970604832094e-23,
+  "truncation_note": "Both normalizer and numerator omitted absolute tail <= gaussian_tail_mass_bound_beyond_R; quad errors are estimates, not certified interval bounds.",
+  "threshold_at_0_5": {
+    "1": 0.4498042927035947,
+    "2": 0.4520897434623351
+  },
+  "python": "3.14.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+}

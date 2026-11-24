@@ -1,0 +1,157 @@
+% QT12 review fragment, incorporated in working review only; external review pending.
+% Requires amsmath, amssymb, amsthm and the manuscript macros \R and \eps.
+% The labels thm:global-selection and thm:normal-coordinate-law refer to
+% the frozen article's existing theorems.
+\begin{theorem}[Parameter--noise window for selected orbit paths]
+\label{thm:parameter-noise-window-review}
+Suppose that $g$ satisfies the hypotheses of
+Theorem~\ref{thm:global-selection} and is globally bounded. Let
+$\theta_\eps\to\theta\in\R$, set $\lambda_\eps=\theta_\eps\eps^2$, and write
+\[
+ F_{g,\lambda}(x,y)=\bigl(yg(x),y(y-1-\lambda)\bigr),\qquad
+ p_\lambda(y)=y(y-1-\lambda).
+\]
+Let $(X_0^\eps,Y_0^\eps)$ have the probability law on the \emph{whole}
+plane with density
+\[
+ Z_{\eps,\lambda_\eps}^{-1}\frac{e^{-(x^2+y^2)/2}}{2\pi}
+ \exp\!\left[-\frac{y^2g(x)^2+p_{\lambda_\eps}(y)^2}{2\eps^2}\right].
+\]
+In particular, the parameter in the likelihood is the same parameter used
+in the subsequent iterates. Fix $T>0$ and put
+$U_\eps=Y_0^\eps/\eps$. Define continuous paths
+$\mathcal E_\eps,\mathcal O_\eps\in C([0,T],\R^2)$ by linear
+interpolation on the mesh $t_j=2j\eps^2$ of
+\[
+ \mathcal E_\eps(t_j)=\eps^{-1}
+ F_{g,\lambda_\eps}^{2j+2}(X_0^\eps,Y_0^\eps),\quad
+ \mathcal O_\eps(t_j)=\eps^{-1}
+ F_{g,\lambda_\eps}^{2j+3}(X_0^\eps,Y_0^\eps),
+\]
+using one further mesh value beyond $T$ when needed. Let $(S,U)$ have
+law $H_g$ from Theorem~\ref{thm:normal-coordinate-law}, and let
+$\Phi_t^\theta(u)$ solve
+\[
+ \partial_t\Phi_t^\theta(u)=\theta\Phi_t^\theta(u)
+                 -\bigl(\Phi_t^\theta(u)\bigr)^3,
+ \qquad \Phi_0^\theta(u)=u.
+\]
+Then, jointly in $\R^2\times C([0,T],\R^2)^2$,
+\[
+ (X_0^\eps,U_\eps,\mathcal E_\eps,\mathcal O_\eps)
+ \Longrightarrow
+ \left(S,U,\bigl(b_g\Phi_t^\theta(U)\bigr)_{0\le t\le T},
+              \bigl(-b_g\Phi_t^\theta(U)\bigr)_{0\le t\le T}\right),
+\]
+where $b_g=(-g(0),1)$.
+The convergence is unconditioned; no global basin assertion is made for
+the perturbed maps. For $\theta\ne0$ the scalar flow is
+\[
+ \Phi_t^\theta(u)=
+ \frac{ue^{\theta t}}{\sqrt{1+(u^2/\theta)(e^{2\theta t}-1)}},
+ \qquad
+ \Phi_t^0(u)=\frac{u}{\sqrt{1+2tu^2}}.
+\]
+The deterministic path estimates below are uniform for initial $u$ and
+parameter $\theta$ in arbitrary fixed compact intervals. The local cubic
+flip normal form and its associated crossover are classical background;
+the assertion here couples this concrete parameter window to the selected
+initial law.
+\end{theorem}
+
+\begin{proof}
+Fix $M,R,T>0$. First let $|\theta|\le M$, put
+$\lambda=\theta\eps^2$, take any $x_0\in\R$ and $y_0=\eps u$ with
+$|u|\le R$, and define $u_j=\eps^{-1}p_\lambda^{2j}(\eps u)$.
+A direct polynomial expansion gives the exact recursion
+\begin{align*}
+ u_{j+1}={}&u_j+2\eps^2(\theta u_j-u_j^3)
+ +\eps^3(\theta u_j^2+u_j^4)\\
+ &+\eps^4(\theta^2u_j-2\theta u_j^3)+\eps^5\theta^2u_j^2.
+\end{align*}
+The ODE vector field points inwards outside a bounded interval depending
+only on $M$; hence its solutions from $[-R,R]$ remain in a common bounded
+interval on $[0,T+1]$, uniformly for $|\theta|\le M$. On a slightly larger
+compact interval the one-step difference between the recursion and Euler's
+method with step $2\eps^2$ for $\dot v=\theta v-v^3$ is
+$O_{M,R,T}(\eps^3)$, while the local Euler truncation error is
+$O_{M,R,T}(\eps^4)$. Stopping at the first exit from that larger interval,
+discrete Gronwall and a bootstrap show that no exit occurs for sufficiently
+small $\eps$, and that
+\[
+ \sup_{|\theta|\le M,\ |u|\le R}
+ \max_{0\le 2j\eps^2\le T+1}
+ |u_j-\Phi_{2j\eps^2}^{\theta}(u)|
+ \le C_{M,R,T}\eps.
+\]
+The exact identity
+$\eps^{-1}p_\lambda(\eps u_j)=-u_j+\eps u_j^2-\theta\eps^2u_j$
+gives the corresponding negative limit for odd base iterates. The stated
+closed form follows by solving the scalar ODE; its denominator is positive
+for all $t\ge0$, including negative $\theta$.
+
+It remains to align the fibre coordinate. Write $(x_n,y_n)$ for the
+perturbed orbit. The base estimates give $|y_n|\le C\eps$ in the stated
+window. Boundedness of $g$ therefore gives $|x_n|\le C\eps$ for every
+$n\ge1$, uniformly even in $x_0$. For $n\ge2$,
+\[
+ \frac{x_n+g(0)y_n}{\eps}
+ =\frac{y_{n-1}}{\eps}\bigl(g(x_{n-1})-g(0)\bigr)
+  +g(0)\frac{y_{n-1}+y_n}{\eps}.
+\]
+The first term tends uniformly to zero by continuity of $g$ at zero;
+the second is uniformly $O(\eps)$ because
+$y_{n-1}+y_n=y_{n-1}^2-\lambda y_{n-1}$. Consequently the shifted even
+and odd path values converge uniformly on $|u|\le R$, $|\theta|\le M$
+to $b_g\Phi_t^\theta(u)$ and $-b_g\Phi_t^\theta(u)$, respectively.
+The shift by two or three iterates changes time by $O(\eps^2)$, and
+linear interpolation preserves uniform convergence because the limiting
+flows are uniformly Lipschitz in time on these compact data sets. The
+two-step burn-in is needed: the unscaled $x_0$ is unrestricted, and
+$x_0/\eps$ need not be tight.
+
+We next compare the two full-plane initial measures. Let
+$Q_{\eps,\lambda}$ be the unnormalized measure in the theorem, and
+$Z_{\eps,\lambda}=Q_{\eps,\lambda}(\R^2)$. Since
+$|d(e^{-z^2/2})/dz|\le C e^{-z^2/4}$, the mean value theorem and
+$p_\lambda(y)-p_0(y)=-\lambda y$ yield, for $|\lambda|\le M\eps^2$,
+\[
+ \bigl|e^{-p_\lambda(y)^2/(2\eps^2)}
+       -e^{-p_0(y)^2/(2\eps^2)}\bigr|
+ \le C\frac{|\lambda y|}{\eps}
+       \sup_{|a|\le M\eps^2}e^{-p_a(y)^2/(4\eps^2)}.
+\]
+After dropping the common first-component likelihood, the Gaussian
+$x$-integral equals one. We claim that
+\[
+ \int_{\R}\frac{e^{-y^2/2}}{\sqrt{2\pi}}|y|
+       \sup_{|a|\le M\eps^2}e^{-p_a(y)^2/(4\eps^2)}\,dy
+ \le C_M\eps.
+\]
+Indeed, use fixed disjoint neighborhoods of $0$ and $1$. In the first,
+$|y-1-a|$ is uniformly bounded below; in the second,
+$|y|$ is uniformly bounded below and
+$|y-1-a|\ge (|y-1|-M\eps^2)_+$. Thus each integral is $O_M(\eps)$
+by Gaussian rescaling. On the complement, $|p_a(y)|$ has a uniform positive
+lower bound for small $\eps$; the Gaussian prior makes the resulting
+integral exponentially small. The claim follows, and hence the total
+variation \emph{norm of the difference of finite measures} satisfies
+\[
+ \|Q_{\eps,\lambda}-Q_{\eps,0}\|_{\mathrm{var}}
+ \le C_M\eps^2.
+\]
+The existing normal-coordinate proof gives
+$Z_{\eps,0}/\eps\to A_g>0$. The preceding bound therefore also gives
+$Z_{\eps,\lambda}\ge A_g\eps/2$ for all sufficiently small $\eps$,
+uniformly over $|\lambda|\le M\eps^2$. It follows that the normalized full-plane
+laws have total variation distance $O_M(\eps)$. In particular their
+pushforwards under $(x,y)\mapsto(x,y/\eps)$ differ by at most this amount.
+Theorem~\ref{thm:normal-coordinate-law} therefore gives
+$(X_0^\eps,U_\eps)\Rightarrow(S,U)$ for the moving likelihood.
+
+Finally, $\theta_\eps\to\theta$ puts all parameters in some compact
+interval and makes $\Phi_t^{\theta_\eps}(u)\to\Phi_t^\theta(u)$
+uniformly on compact $u$-sets and $[0,T]$. Apply the deterministic
+estimates, tightness of $(X_0^\eps,U_\eps)$, and the continuous mapping
+theorem with compact truncation to obtain the stated joint law.
+\end{proof}

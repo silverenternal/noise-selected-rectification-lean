@@ -1,0 +1,126 @@
+% Working-review material: mathematical and author review remain outstanding.
+\section{Branch selection and a dynamical comparison}\label{sec:branch-criterion-review}
+
+The next proposition separates the qualitative selection mechanism from the
+uniform root assumptions used for the quantitative estimates in the main text.
+Let $X$ be standard Gaussian and let $\varphi$ denote its density. For
+continuous $g:\R\to\R$, set
+\[
+ A_g=\mathbb E(1+g(X)^2)^{-1/2},\qquad
+ B_g^{\mathrm{br}}=e^{-1/2}\mathbb P(g(X)=0).
+\]
+
+\begin{proposition}[Branch law and second-band rate]\label{prop:branch-criterion}
+Let $g:\R\to\R$ be continuous and $0<\delta<1/2$. With the untruncated
+normalizer and probability law defined in Section~\ref{sec:theorem},
+\[
+ Z_{g,\eps}/\eps\to A_g+B_g^{\mathrm{br}}>0,
+\]
+and
+\[
+ \mu_{g,\eps}\Longrightarrow\frac{1}{A_g+B_g^{\mathrm{br}}}\left[
+ \varphi(x)(1+g(x)^2)^{-1/2}\,dx\,\delta_0(dy)
+ +e^{-1/2}\mathbf1_{\{g(x)=0\}}\varphi(x)\,dx\,\delta_1(dy)\right].
+\]
+Consequently the $y=0$ branch is selected exclusively if and only if
+$\mathbb P(g(X)=0)=0$. Moreover, for the entire band
+$T_1=\{|y-1|<\delta\}$,
+\[
+ \mu_{g,\eps}(T_1)=O(\eps)
+ \quad\Longleftrightarrow\quad
+ \mathbb P(|g(X)|\le t)=O(t)\quad(t\downarrow0).
+\]
+The second statement concerns the whole band, not just the isolated-root
+cells of Theorem~\ref{thm:global-selection}.
+\end{proposition}
+
+\begin{proof}
+In $T_0=\{|y|<\delta\}$, substitute $y=\eps u$. The scaled integrand
+is dominated by a constant times $\varphi(x)e^{-(1-\delta)^2u^2/2}$.
+Dominated convergence gives the first term and coefficient $A_g$. In
+$T_1$, set $y=1+\eps v$. The scaled integrand has the analogous
+Gaussian bound in $v$, and its factor
+$e^{-(1+\eps v)^2g(x)^2/(2\eps^2)}$ converges to
+$\mathbf1_{\{g(x)=0\}}$. This gives the second term and coefficient
+$B_g^{\mathrm{br}}$. Outside both bands $|y(y-1)|$ is bounded away from zero, so the
+remaining mass is exponentially small. The same bounds apply to bounded
+continuous tests, yielding the probability limit after division by $Z$.
+
+Write $G=|g(X)|$ and $I_\eps$ for the unnormalised mass of $T_1$.
+Changing variables as above, using $1-\delta\le y\le1+\delta$, and
+restricting to $|v|\le1$ for the lower bound gives positive constants
+$c_i,C_i$ such that, for small $\eps$,
+\[
+ c_1\mathbb E e^{-C_1G^2/\eps^2}\le I_\eps/\eps
+ \le C_2\mathbb E e^{-c_2G^2/\eps^2}.
+\]
+Since $Z_{g,\eps}/\eps\to A_g+B_g^{\mathrm{br}}>0$, the lower bound makes the
+small-ball estimate necessary. Conversely, for $c>0$, Tonelli gives
+\[
+ \mathbb E e^{-cG^2/\eps^2}
+ =\int_0^\infty 2cs e^{-cs^2}\mathbb P(G\le\eps s)\,ds.
+\]
+The assumed small-ball estimate on $\eps s\le t_0$ and the Gaussian
+tail on the complement give $O(\eps)$, proving sufficiency.
+\end{proof}
+
+For example, $g_k(x)=x^k/\sqrt{1+x^{2k}}$ with integer $k\ge2$ has
+$\mathbb P(|g_k(X)|\le t)=\Theta(t^{1/k})$, whence the same bounds
+give $\mu_{g_k,\eps}(T_1)=\Theta(\eps^{1/k})$. These degenerate roots
+lie outside the original uniform simple-root hypotheses. Conversely, the
+root separation, common local linear lower bound, and exterior gap in
+Section~\ref{sec:profiles} imply the small-ball $O(t)$ condition by
+Gaussian packing, and hence the whole-band $O(\eps)$ bound.
+The zero set may even be empty without the linear rate: for
+$g(x)=e^{-x^2}$, Gaussian tail asymptotics give
+\[
+ \mathbb P(|g(X)|\le t)\sim
+ \sqrt{\frac{2}{\pi}}\,
+ \frac{t^{1/2}}{\sqrt{\log(1/t)}}\qquad(t\downarrow0).
+\]
+The qualitative limit selects $y=0$, while the entire $T_1$ mass is not
+$O(\eps)$. This example lies outside the main theorem, which assumes a
+nonempty root set as well as an exterior gap.
+
+\begin{proposition}[The local map does not determine the selected orbit law]
+\label{prop:local-global-comparison}
+There are two bounded admissible profiles whose maps agree near $(0,0)$
+and have the same full one-step preimage of $(0,0)$, but whose selected
+finite-time parabolic-flow laws differ. Their shrinking-target entrance
+limits also have different atoms at zero for all sufficiently small fixed
+positive target thresholds.
+\end{proposition}
+\begin{proof}
+Take $g_1(x)=\sin(\pi x)$ and $g_2(x)=(1+\chi(x))g_1(x)$, where
+$\chi\ge0$ is a nonzero smooth function with support contained in
+$[1/4,1/3]$.
+The maps agree near the origin and their root sets coincide. The stated
+profile hypotheses hold: the bump vanishes near every integer and
+$|g_2|\ge|g_1|$ preserves the exterior gap. Their coefficients satisfy
+$0<A_{g_2}<A_{g_1}$, because the inequality is strict on a nonempty open
+set. By Theorem~\ref{thm:normal-coordinate-law}, their limiting normal
+densities obey $f_i(0)=(\sqrt{2\pi}A_{g_i})^{-1}$, so continuity yields
+$\mathbb P(|U_2|\le a)>\mathbb P(|U_1|\le a)$ for sufficiently small
+$a>0$. For every finite $t$, the map $u\mapsto u/\sqrt{1+2tu^2}$
+is injective with continuous inverse on its image. Thus the normal
+marginals in Theorem~\ref{thm:selected-flow-paths} differ. Theorem~
+\ref{thm:shrinking-entrance} identifies the atom at zero of the
+limiting entrance time as $\mathbb P(|U_i|\le a)$, proving the last
+assertion.
+\end{proof}
+
+Figure~\ref{fig:branch-entrance-comparison} evaluates the limiting
+zero-time entrance atoms for one such pair of profiles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig3.pdf}
+\caption{Numerical evaluation of the limiting zero-time entrance atom for
+$g_1(x)=\sin(\pi x)$ and $g_2(x)=(1+10\chi(x))g_1(x)$, where
+$\chi(x)=\exp(1-1/(1-z^2))$ for $|z|<1$, zero otherwise, and
+$z=(x-7/24)/(1/24)$. Writing $T_a^{(i)}=h_a(U_i)$, the left panel shows
+$\mathbb P(T_a^{(i)}=0)=\mathbb P(|U_i|\le a)$; the right shows the
+second probability minus the first. These are numerically evaluated
+limiting-law formulas, not finite-noise simulations}
+\label{fig:branch-entrance-comparison}
+\end{figure}
