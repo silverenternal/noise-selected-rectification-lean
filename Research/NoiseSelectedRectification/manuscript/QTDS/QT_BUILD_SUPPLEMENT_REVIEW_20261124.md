@@ -296,3 +296,19 @@ all 45 page pairs matched; the preceding checksum, three-pass compilation,
 PDF text, two CSV and three 150-dpi figure checks also passed. This covers
 rendered page content in this environment, not cross-environment binary
 identity, mathematical correctness, or author approval.
+
+## Updated reader handoff for optional root-cell candidate
+
+The reader questions now explicitly cover scalar capture and, if time permits,
+the nonperiodic conditional root-cell candidate. The latter remains outside
+the manuscript, its novelty has not been established, and the reader is
+asked to compare RR-3675's relevant finite-root normal-coordinate results.
+Four candidate/audit/precedent documents were added to the review ZIP; the
+manuscript sources, PDF and figures were not changed. The 59-entry ZIP now
+has SHA-256
+`8a18d8c74db74aba7c322d0c5dbe075baf14bca44806df9b9da7033a6c3a357b`.
+The reusable checker passed on its fresh extraction, including eight source
+and twelve asset hashes, three LaTeX passes, PDF text and all 45 page renders
+at 85 dpi, both CSV files and the three figure renders at 150 dpi on this
+host. The reader handoff refers only to paths present in the ZIP; this is not
+independent human review or author approval.

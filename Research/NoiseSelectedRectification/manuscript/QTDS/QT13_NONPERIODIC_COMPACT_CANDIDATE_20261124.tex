@@ -1,0 +1,74 @@
+% Standalone integration candidate only: model-assisted proof, not in the manuscript.
+% References resolve when inserted after cor:quantitative-allocation's proof.
+% Related compact finite-root Gaussian/weight structure occurs in the 1999
+% Joannides--Le Gland report, Thm. 5.3 and Cor. 5.5. No novelty claim is made.
+\begin{proposition}[Conditional first image from physical root cells]
+\label{prop:conditional-root-first-image-candidate}
+Under the hypotheses of Theorem~\ref{thm:global-selection}, put
+$I=\bigcup_{z\in Z_g}I_z$ and let $Q_\eps=\mu_{g,\eps}(\,\cdot\mid I)$.
+Let $J_\eps=z$ on $I_z$, and give $Z_g$ the discrete topology. Set
+\[
+ b_z=\frac{e^{-(z^2+1)/2}}{|g'(z)|},\qquad
+ \mathcal{W}_g=\sum_{z\in Z_g} b_z,\qquad w_z=\frac{b_z}{\mathcal{W}_g}.
+\]
+Then $0<\mathcal{W}_g<\infty$ and, under $Q_\eps$,
+\[
+ \left(J_\eps,\frac{F_g(X_0,Y_0)}{\eps}\right)
+ \Longrightarrow (J,G),
+ \qquad \mathbb P(J=z)=w_z,\quad G\sim N(0,I_2),\quad J\perp G.
+\]
+The full-plane probability of the root-cell union satisfies
+$\mu_{g,\eps}(I)=\eps \mathcal{W}_g/A_g+o(\eps)$. For fixed $a>0$, let
+\[
+ T_{\eps,a}=\inf\{n\ge0:|\pi F_g^{\circ n}(X_0,Y_0)|\le a\eps\}.
+\]
+Then $T_{\eps,a}$ is finite on $I$, $Q_\eps(T_{\eps,a}=0)=0$ for
+sufficiently small $\eps$, and
+\[
+ Q_\eps(J_\eps=z,T_{\eps,a}=1)\to
+ w_z\,\mathbb P(|G_2|\le a),\qquad
+ Q_\eps(T_{\eps,a}=1)\to\mathbb P(|G_2|\le a).
+\]
+These statements condition on the physical root cells; they are not
+unconditional Gaussian or atomic limits.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:geometry} gives disjoint cells, the uniform inequality
+$|g(z+h)|\ge c|h|$ for $|h|\le\rho$, and
+$\sum_z e^{-z^2/4}<\infty$. Differentiating at a root gives
+$|g'(z)|\ge c$; hence $0<\mathcal{W}_g<\infty$. For a bounded continuous test
+$H$ on the discrete product $Z_g\times\R^2$, let $N_\eps(H)$ denote
+the unnormalized integral of $H(z,F_g(x,y)/\eps)$ over $I_z$, summed
+over $z$. In each cell put $x=z+\eps v$, $y=1+\eps w$ and extend the
+scaled integrand by zero outside the transformed cell. Since
+$1-\rho\ge3/4$, the absolute integrand of $\eps^{-2}N_\eps(H)$ is
+bounded by
+\[
+ \frac{\|H\|_\infty}{2\pi}
+ e^{-((|z|-\rho)_+)^2/2}
+ \exp\!\left[-\frac9{32}(c^2v^2+w^2)\right].
+\]
+This is integrable in $(v,w)$ and summable in $z$ because
+$e^{-((|z|-\rho)_+)^2/2}\le e^{\rho^2/2}e^{-z^2/4}$.
+For fixed $(z,v,w)$, the transformed residual converges to
+$(g'(z)v,w)$ and the prior to $(2\pi)^{-1}e^{-(z^2+1)/2}$.
+Dominated convergence over counting measure and Lebesgue measure,
+followed by the linear change of variables with absolute Jacobian
+$|g'(z)|$, gives
+\[
+ \eps^{-2}N_\eps(H)\longrightarrow
+ \sum_{z\in Z_g}b_z\,\mathbb E[H(z,G)].
+\]
+The case $H=1$ gives $\eps^{-2}N_\eps(1)\to \mathcal{W}_g>0$; division proves
+the joint conditional limit. Proposition~\ref{prop:posterior-assembly}
+gives $Z_{g,\eps}/\eps\to A_g$, yielding the displayed rare-cell mass.
+
+Every cell has $Y_0\in(3/4,5/4)\subset(-1,2)$. The scalar calculation in the proof of
+Proposition~\ref{prop:global-basin-strip} gives $p^n(Y_0)\to0$
+independently of $g$, so the stopping time is finite.
+If $a\eps<1-\rho$, $T_{\eps,a}\ne0$ and the event $T_{\eps,a}=1$ is
+exactly $|\pi F_g(X_0,Y_0)|/\eps\le a$. The joint limit and the
+Gaussian-null boundary $|G_2|=a$ give the asserted limits. The scalar
+argument here does not require $g$ to be globally bounded.
+\end{proof}

@@ -21,7 +21,7 @@
 | `QTDS_Online_Resource_1_Lean_Source_Candidate.zip` | 计划作为 Online Resource 1；正文相应引用及简明说明应与最终批准内容一致。 | 候选 SHA-256 `ee2b47cde0587a6319fffcae3b510f1aedbe3e81f7d0b9d92ffc3b6bb927278d`；选定的 Lean 证明覆盖范围有限，并非全文形式化。用户须核定精确附件、元数据（特别是邮箱）、范围、署名、日志访问方式并签核；修改附件必须重算哈希并重跑受影响验证。实际文件名/编号以投稿门户和指南为准。 |
 | `QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip` | 内部核验记录和可选交接证据。 | SHA-256 `cada1f66a938000deb9220fcb14813c2f508f367133bb38f967202fb37523cd7`；尚未获准作为投稿文件。冻结附件 README 所引日志不在源 ZIP 内；须由负责人选择并确认可长期访问的方案，不能把内部审阅 ZIP 自动当成已获准公开的补充材料。 |
 | `QTDS_Main_Manuscript_Source_Candidate.zip` | 先前冻结的底稿，仅供历史比较。 | SHA-256 `a5a7397371887fa6ef2240a2ecca30f72c2a302f0594be7494ddf6aaad0d9c21`，只对应旧稿及旧图；不可冒充当前三图工作稿源包。 |
-| `QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip` | 版本固定的内部审读材料，包含审计和图源。 | 当次检查 SHA-256 `dbb5968e6b11357f5e0878378d157957aed3d7618a687605121907550178f73e`；其中有内部审计、作者未确认稿件等，**不作为拟投文件上传**。新的修改可改变哈希，应以交接时实测与任务表为准。 |
+| `QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip` | 版本固定的内部审读材料，包含审计和图源。 | 当次检查 SHA-256 `8a18d8c74db74aba7c322d0c5dbe075baf14bca44806df9b9da7033a6c3a357b`；其中有内部审计、作者未确认稿件等，**不作为拟投文件上传**。新的修改可改变哈希，应以交接时实测与任务表为准。 |
 | `manuscript/submission/AUTHOR_METADATA_AND_DECLARATIONS_FORM.md`、`QTDS_AUTHOR_MUST_CONFIRM_20261124.md` | 供负责人填妥作者事实、声明及确认事项。 | 位于项目 `manuscript/submission/`；为内部表格，不自动上传或对外发布。现有默认邮箱与作者信息均未经最终确认。最终标题页、主稿声明及界面字段须与作者批准的事实一致。 |
 | `manuscript/submission/QTDS_READER_REVIEW_REQUEST_20261124.md` | 向独立数学读者提供的审读问题、版本信息和反馈交接。 | 尚未证明已发送或收到实质反馈；提交人须针对拟投版本闭环审读意见。用户已承担统筹，不因此替代独立读者。 |
 
