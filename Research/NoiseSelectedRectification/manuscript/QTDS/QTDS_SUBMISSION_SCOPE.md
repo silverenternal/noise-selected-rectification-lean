@@ -1,10 +1,21 @@
 # QTDS submission scope and ownership boundary
 
+> **Current scope correction (2026-11-25):** The user directed that all
+> project files may serve the present QTDS submission. The active task table
+> is [`../submission/todo.json`](../submission/todo.json); current review
+> materials are in `../../outputs/QTDS_Submission_Package/working-review-draft/`.
+> The former date-based and workstream exclusions below are historical and
+> do not restrict current reuse. Historical work must still be checked under
+> its actual hypotheses, provenance and overlap; Lean coverage, independent
+> review and author/owner sign-off remain explicit gates. Nothing here
+> authorizes submission or claims that the full paper is formalized.
+
+
 This directory records the QTDS revision of the first manuscript, including
 the recorded finite-time, local-basin, and elementary nonperiodic-profile
 consequences authorized for this submission.
 
-**Current authorization (updated 2026-10-23):** the author previously requested
+**Historical authorization (2026-10-23; superseded for current routing):** the author previously requested
 the v4 parabolic-dynamics proof program in `../submission/todo.json`. It permits
 the directly derived dynamical results already in the current manuscript. The
 user has now instructed that the frozen Lean proof companion be prepared for
@@ -16,7 +27,7 @@ are recorded in `QTDS_LEAN_SUPPLEMENT_DECISION.md` and
 `QTDS_UPLOAD_MANIFEST.md`. Coauthor and Lean-workstream-owner approval remain
 required before upload.
 
-## Permitted QTDS changes
+## Historical permitted QTDS changes
 
 - `../en/main.tex`: title, abstract, introduction, section and theorem
   presentation, terminology, figure and Online Resource captions, conclusion,
@@ -28,7 +39,7 @@ required before upload.
 - documents in this `QTDS/` directory: revision plan, review mirror, and
   submission checklist.
 
-## Mathematical and Lean boundary
+## Historical mathematical and Lean boundary
 
 - The mathematical content is fixed to the manuscript/result inventory
   available on or before **2026-08-24**.  Do not add later theorems, lemmas,

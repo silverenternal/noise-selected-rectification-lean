@@ -1,7 +1,17 @@
 # QTDS Lean-supplement consistency decision
 
-**Status (superseded record):** the 2026-09-24 editorial decision below recorded **Path B**. On 2026-10-23, the user instructed that the Lean proof companion must be prepared as part of the QTDS submission. The current staging path is therefore **Path A — prepare Online Resource 1**, with author and Lean-workstream-owner approval, contact metadata, and clean-checkout reproduction still pending. This instruction authorizes packaging work, not a claim that any coauthor or Lean owner has signed off.
-**Scope:** this is a submission-consistency record only. It neither changes Lean-owned sources nor authorizes a new formal claim, theorem, proof, or example.
+> **Historical snapshot, superseded for current routing (2026-11-25).** The
+> single-figure source, old archive names and completed checkboxes below do
+> not identify or approve the current manuscript. Use the active [QTDS task
+> table](../submission/todo.json), the current working-review draft under
+> `../../outputs/QTDS_Submission_Package/working-review-draft/`, and the
+> current author confirmation and portal-mapping records. The current review
+> package is not an upload package. No independent review, author approval or
+> Lean owner sign-off is implied. Historical evidence below remains intact.
+
+
+**Status (superseded record):** the 2026-09-24 editorial decision below recorded **Path B**. On 2026-10-23, the user instructed that the Lean proof companion must be prepared as part of the QTDS submission. The staging path at that time was **Path A — prepare Online Resource 1**, with author and Lean-workstream-owner approval, contact metadata, and clean-checkout reproduction still pending. This instruction authorizes packaging work, not a claim that any coauthor or Lean owner has signed off.
+**Historical scope:** this record described submission consistency and did not itself establish a new formal claim, theorem, proof, or example.
 
 ## Why this decision is required
 

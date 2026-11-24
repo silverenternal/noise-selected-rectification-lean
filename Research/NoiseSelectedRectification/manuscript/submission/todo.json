@@ -336,7 +336,7 @@
     "integrated_working_draft": "working-review-draft/main.tex 由冻结稿重建，加入连续 profile 分支判据、同局部轨道对照图、参数窗候选与标量捕获层；均待独立人工审读和作者批准，审阅 PDF 每次修改后重新构建。",
     "submission_candidate": "以 upload-candidate/main.tex 及冻结候选 ZIP 为实际基线，尚未完成本轮数学审读与放行。",
     "external_requests": "未向外部人员发送；已收到用户关于负责人和默认邮箱的指示。",
-    "scope": "所有项目文件均服务 QTDS 投稿；此前第二阶段排除规则由用户明确纠正。",
+    "scope": "所有项目文件均服务 QTDS 投稿；用户明确纠正此前第二阶段排除规则。根/子项目索引、工作记忆及旧稿上传入口已同步当前范围，历史研究证据保留并按实际假设、来源和重合关系核查。",
     "journal_recheck": "../QTDS/QT_JOURNAL_RECHECK_20261124.md",
     "author_confirmation": "用户负责统筹与 Lean 附件确认；邮箱暂用现稿默认值，后续确认。清单见 QTDS_AUTHOR_MUST_CONFIRM_20261124.md；独立数学审读人和记录仍待落实。",
     "review_pdf": "../../outputs/QTDS_Submission_Package/working-review-draft/QTDS_Working_Review_20261124.pdf",

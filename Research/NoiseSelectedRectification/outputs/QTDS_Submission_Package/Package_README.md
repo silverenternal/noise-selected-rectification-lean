@@ -1,5 +1,20 @@
 # QTDS candidate package — historical archives and upload path
 
+> **Historical 39-page baseline, not the current manuscript or an upload
+> instruction (2026-11-25).** The old `QTDS_Main_Manuscript_Source_Candidate.zip`
+> and `QTDS_Review.pdf` below do **not** represent the current review draft and
+> must not be used as the current submission. The present 46-page internal
+> source and PDF are in [`working-review-draft/`](working-review-draft/), and
+> `QTDS_WORKING_REVIEW_NOT_FOR_SUBMISSION_20261124.zip` is for internal review
+> only. Use the active [QTDS task table](../../manuscript/submission/todo.json)
+> and [portal mapping](../../manuscript/submission/QTDS_PORTAL_FILE_MAPPING_DRAFT_20261124.md)
+> for current hashes and open gates. Independent human review, author and Lean
+> owner sign-off remain outstanding; no candidate here is approved for upload.
+> Earlier blanket statements below excluding all DCT/integration from Lean are
+> superseded by the [scope audit](../../manuscript/QTDS/QT_LEAN_BL_TEST_SCOPE_20261124.md);
+> selected DCT and evidence interfaces exist, with the documented limitations.
+
+
 **Current route:** prepare the manuscript plus **Online Resource 1** Lean source companion, as instructed by Hugo on 2026-10-23. This is a staging instruction, not a record that all coauthors or the Lean-workstream owner approved the archive.
 
 ## Current candidate artifacts

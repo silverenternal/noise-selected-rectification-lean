@@ -4,6 +4,18 @@ This private repository contains Lean 4 proof artifacts, proof-boundary notes,
 and manuscript sources for the associated analysis research.  It is an
 independent Lean workspace; it does not contain the parent de-novo model.
 
+## Current project scope / 当前项目范围
+
+As directed by the user on 2026-11-24, all project files may serve the
+current QTDS submission. The active task table is
+[`Research/NoiseSelectedRectification/manuscript/submission/todo.json`](Research/NoiseSelectedRectification/manuscript/submission/todo.json).
+The current internal review source and PDF are in
+[`working-review-draft/`](Research/NoiseSelectedRectification/outputs/QTDS_Submission_Package/working-review-draft/).
+They are **not approved submission files**: independent mathematical review,
+author confirmations, the Lean supplement decision and final sign-off remain
+open. Evaluate reuse of earlier work by its exact hypotheses and provenance;
+no historical result automatically establishes QTDS readiness.
+
 ## Install and build / 安装与构建
 
 The project pins Lean **v4.32.1** in `lean-toolchain`.  Install the Lean toolchain
@@ -41,16 +53,15 @@ root in VS Code with the official Lean 4 extension; it detects `lean-toolchain`.
 
 ## Layout / 目录
 
-- `Research/NoiseSelectedRectification/` — active pure-analysis development,
+- `Research/NoiseSelectedRectification/` — QTDS preparation and reusable analysis development,
   theorem boundaries, Lean proofs, and manuscript sources.
 - `Research/CommutatorSafeChannelFreezing/`,
   `Research/FlowOEExpertAggregation/`, and
-  `Research/StratifiedChemicalTransport/` — separate formal research lines.
+  `Research/StratifiedChemicalTransport/` — historical formal research lines available for relevant, verified reuse.
 - `FlowA/` and `FlowAArchitectureProofs.lean` — architecture-contract proofs.
-- `todo.json` — active proof-order and claim gate; read it before extending a
-  theorem or promoting a result.
+- `todo.json` — project route index, pointing to the active QTDS submission task table.
 
-The active second-stage target and its strict non-conclusions are in
+A historical second-stage target and its strict non-conclusions are recorded in
 [`Research/NoiseSelectedRectification/P2_PHASE_II_ROADMAP.md`](Research/NoiseSelectedRectification/P2_PHASE_II_ROADMAP.md).
 Its standalone F-side class is fixed in
 [`P2_G0_EXACT_CLASS.md`](Research/NoiseSelectedRectification/P2_G0_EXACT_CLASS.md);
@@ -64,7 +75,7 @@ formal claim boundary is the theorem statements and their imports; Markdown
 notes and manuscript drafts may describe open analytic bridges and are not
 automatically certified by a build.
 
-## FlowA component boundary
+## Historical FlowA component boundary
 
 This repository is the formal-contract component of the FlowA system. The
 runtime model is governed by `flowa-denovo-core`; this project owns theorem

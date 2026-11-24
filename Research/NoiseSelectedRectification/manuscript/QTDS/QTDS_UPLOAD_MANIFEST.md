@@ -1,5 +1,15 @@
 # QTDS upload manifest
 
+> **Historical snapshot, superseded for current routing (2026-11-25).** The
+> single-figure source, old archive names and completed checkboxes below do
+> not identify or approve the current manuscript. Use the active [QTDS task
+> table](../submission/todo.json), the current working-review draft under
+> `../../outputs/QTDS_Submission_Package/working-review-draft/`, and the
+> current author confirmation and portal-mapping records. The current review
+> package is not an upload package. No independent review, author approval or
+> Lean owner sign-off is implied. Historical evidence below remains intact.
+
+
 **Status:** staging guide, not an assertion that the listed materials have
 been author-approved for upload.
 

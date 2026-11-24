@@ -1,16 +1,11 @@
 {
   "schema": "noise_selected_rectification_phase_ii",
-  "status": "active",
-  "active_scope": "Second-stage N1/N2/N3 only. QTDS, the rejected original JMAA submission, R4, and R7 are preceding-stage archives and contribute zero to current theorem, novelty, completion, and submission-readiness accounting.",
+  "status": "historical_phase_ii_research_index_reusable_for_qtds",
+  "active_scope": "Current project-wide submission target is QTDS. All project files, including this historical Phase II research index, may inform that submission when relevant and verified; the active task list is manuscript/submission/todo.json.",
   "scope_accounting": {
-    "current_work": "Only the active second-stage N1/N2/N3 dependency chain, its exact consumers, and their registered evidence count toward the active goal.",
-    "excluded_preceding_stage": [
-      "QTDS",
-      "original JMAA submission",
-      "R4",
-      "R7"
-    ],
-    "archival_reuse_rule": "A cited lemma or calibration from an excluded stage may be used as an input, but its proof, manuscript, editorial work, and completed status remain zero-weight in current progress."
+    "current_work": "QTDS pre-submission tasks in manuscript/submission/todo.json; all project evidence may be considered with exact provenance, hypotheses and overlap review.",
+    "excluded_preceding_stage": [],
+    "archival_reuse_rule": "Historical status and proofs are preserved, but relevance to QTDS and any claimed transfer must be verified; historical completion does not itself establish QTDS readiness."
   },
   "selected_independent_claim": {
     "id": "NSR-S",
@@ -26,7 +21,7 @@
   },
   "q2_submission_target": {
     "status": "in_progress",
-    "scope": "Second-stage independent paper only; QTDS and original JMAA transfer are excluded.",
+    "scope": "Historical Phase II target retained as research evidence; not the current project-wide submission route. Assess any reuse for QTDS under its actual hypotheses and provenance.",
     "mathematical_target": "A reusable two-scale small-noise theorem on noncompact countable mixed-codimension zero fibres, with positive first and second evidence coefficients, a rare isolated-posterior branch correction, and fully instantiated sine and transverse nonsine periodic nonlinear witnesses.",
     "evidence": "todo/SECOND_STAGE_Q2_SUBMISSION_TARGET_20260927.md",
     "unproved_gates": [
@@ -1340,7 +1335,7 @@
   ],
   "updated_at": "2026-09-27",
   "shortest_verified_path": {
-    "status": "active",
+    "status": "historical_phase_ii_reference",
     "document": "todo/SECOND_STAGE_SHORTEST_PATH_20260926.md",
     "scope": "Shortest literal-posterior Route-A dependency chain under explicit physical transport certificates; unrestricted NSR-S Route-B remains an open N6 gate.",
     "priority": [
@@ -1467,5 +1462,23 @@
       "evidence": "todo/AFFINE_CANONICAL_NONESCAPE_SEMANTIC_AUDIT_20260926.md",
       "countermodel": "todo/N2_AFFINE_CANONICAL_NONESCAPE_SELECTOR_AUDIT_20260926.md"
     }
-  }
+  },
+  "historical_scope_snapshot_20260927": {
+    "status": "active",
+    "active_scope": "Second-stage N1/N2/N3 only. QTDS, the rejected original JMAA submission, R4, and R7 are preceding-stage archives and contribute zero to current theorem, novelty, completion, and submission-readiness accounting.",
+    "scope_accounting": {
+      "current_work": "Only the active second-stage N1/N2/N3 dependency chain, its exact consumers, and their registered evidence count toward the active goal.",
+      "excluded_preceding_stage": [
+        "QTDS",
+        "original JMAA submission",
+        "R4",
+        "R7"
+      ],
+      "archival_reuse_rule": "A cited lemma or calibration from an excluded stage may be used as an input, but its proof, manuscript, editorial work, and completed status remain zero-weight in current progress."
+    },
+    "q2_submission_target_scope": "Second-stage independent paper only; QTDS and original JMAA transfer are excluded.",
+    "shortest_verified_path_status": "active",
+    "note": "The user superseded these former routing/exclusion instructions for the current QTDS submission; this snapshot does not alter historical mathematical evidence."
+  },
+  "project_scope_updated_at": "2026-11-25"
 }

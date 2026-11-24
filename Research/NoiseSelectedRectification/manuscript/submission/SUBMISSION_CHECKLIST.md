@@ -1,5 +1,15 @@
 # Submission checklist
 
+> **Historical snapshot, superseded for current routing (2026-11-25).** The
+> single-figure source, old archive names and completed checkboxes below do
+> not identify or approve the current manuscript. Use the active [QTDS task
+> table](todo.json), the current working-review draft under
+> `../../outputs/QTDS_Submission_Package/working-review-draft/`, and the
+> current author confirmation and portal-mapping records. The current review
+> package is not an upload package. No independent review, author approval or
+> Lean owner sign-off is implied. Historical evidence below remains intact.
+
+
 ## Inputs that require author confirmation
 
 Fill `AUTHOR_METADATA_AND_DECLARATIONS_FORM.md` before treating any template

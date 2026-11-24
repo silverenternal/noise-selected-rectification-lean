@@ -1,24 +1,47 @@
 {
   "schema": "lean_research_index",
-  "updated_at": "2026-08-05",
-  "status": "one_active_pure_mathematics_submission_route",
+  "updated_at": "2026-11-25",
+  "status": "qtds_submission_preparation_in_progress",
   "active_route": {
     "directory": "Research/NoiseSelectedRectification",
-    "todo": "Research/NoiseSelectedRectification/todo.json",
-    "scope": "A self-contained probability/analysis/transport theorem about conditional barycentric fields under OU regularization of a noninjective Gaussian transport. It is not an AI or application manuscript.",
-    "current_gate": "P2_G0_EXACT_GEOMETRIC_THEOREM_CLASS",
-    "current_state": "Phase I closed a profile-specific nonperiodic posterior-selection theorem and its formal boundary. Phase II now targets a genuinely derived nonproper countable mixed-codimension theorem: its nonlinear normal-volume identity, physical allocation/tails, and bounded-Lipschitz assembly are open. The radial positive-refresh calibration exists, but its full-branch zero-refresh quotient and terminal characteristic route also remain open.",
-    "promotion_rule": "No general Flow Theory, generator, nonlinear semigroup, Brenier-selection statement, RLF claim, or second publication claim may be promoted before the relevant Phase-II theorem closes with its stated hypotheses, theorem-level prior-art comparison, and any claimed dynamic consequence."
+    "todo": "Research/NoiseSelectedRectification/manuscript/submission/todo.json",
+    "scope": "Prepare the current manuscript and supporting materials for Qualitative Theory of Dynamical Systems; all project files may supply relevant results, proofs, counterexamples, numerical or formal evidence subject to exact provenance and claim-level verification.",
+    "current_gate": "QTDS_PRE_SUBMISSION_24H",
+    "current_state": "Working review manuscripts and supporting materials are in progress; independent human mathematical review, author facts and approval, Lean supplement selection/sign-off, actual portal checks and final handoff remain open.",
+    "promotion_rule": "Do not infer mathematical review, author approval, supplement coverage or submission readiness from model assistance or a successful build; use the current QTDS task table and documented exact-version gates."
   },
   "research_hygiene": [
-    "Completed lemmas are retained in their Lean files and supporting records, not duplicated as current tasks.",
-    "The other research directories are exploratory/calibration branches, not parallel submission claims. They may supply counterexamples or techniques only after theorem-level prior-art review.",
-    "Lean compilation validates proof terms. Each external analytic theorem remains a named source boundary with its hypotheses instantiated in the human proof.",
-    "All publication-facing material must use standalone mathematical definitions and must remain valid after removing all project, AI, and empirical terminology."
+    "Completed lemmas remain in their Lean files and supporting records, not duplicated as current tasks.",
+    "All project lines may provide evidence or techniques for QTDS, with precise assumptions, source provenance, relevance and overlap disclosure; do not automatically transfer conclusions between claims.",
+    "Lean compilation validates only the stated declarations and their trusted dependencies; external analytic inputs and coverage boundaries must remain explicit.",
+    "Publication-facing mathematics must be self-contained, and applicable author-approved AI-use disclosures must accurately describe actual work."
   ],
   "publication_decision": {
-    "first_paper": "Proceed only if M1--M4 yield a theorem that survives the prior-art gate as nonstandard. A deterministic RLF is optional only if M5 certifies it; it cannot be asserted otherwise.",
-    "second_paper": "Generator, dissipation, polar selection, and annealing belong to a later paper and require M6 plus a fresh operator-level comparison to established polar and viscosity flows.",
-    "journal_policy": "Choose journals only after the theorem is fixed and verify current scope and current JCR from primary sources; no quartile is stored as a project fact."
+    "target": "Qualitative Theory of Dynamical Systems",
+    "task_table": "Research/NoiseSelectedRectification/manuscript/submission/todo.json",
+    "submission_authority": "Prepare through final handoff; actual submission requires the authorized submitter and the author-approved gates recorded in the task table.",
+    "current_status": "Internal review only; no independent mathematical review, author release or Lean owner sign-off is implied."
+  },
+  "historical_scope_before_qtds_20260927": {
+    "active_route": {
+      "directory": "Research/NoiseSelectedRectification",
+      "todo": "Research/NoiseSelectedRectification/todo.json",
+      "scope": "A self-contained probability/analysis/transport theorem about conditional barycentric fields under OU regularization of a noninjective Gaussian transport. It is not an AI or application manuscript.",
+      "current_gate": "P2_G0_EXACT_GEOMETRIC_THEOREM_CLASS",
+      "current_state": "Phase I closed a profile-specific nonperiodic posterior-selection theorem and its formal boundary. Phase II now targets a genuinely derived nonproper countable mixed-codimension theorem: its nonlinear normal-volume identity, physical allocation/tails, and bounded-Lipschitz assembly are open. The radial positive-refresh calibration exists, but its full-branch zero-refresh quotient and terminal characteristic route also remain open.",
+      "promotion_rule": "No general Flow Theory, generator, nonlinear semigroup, Brenier-selection statement, RLF claim, or second publication claim may be promoted before the relevant Phase-II theorem closes with its stated hypotheses, theorem-level prior-art comparison, and any claimed dynamic consequence."
+    },
+    "research_hygiene": [
+      "Completed lemmas are retained in their Lean files and supporting records, not duplicated as current tasks.",
+      "The other research directories are exploratory/calibration branches, not parallel submission claims. They may supply counterexamples or techniques only after theorem-level prior-art review.",
+      "Lean compilation validates proof terms. Each external analytic theorem remains a named source boundary with its hypotheses instantiated in the human proof.",
+      "All publication-facing material must use standalone mathematical definitions and must remain valid after removing all project, AI, and empirical terminology."
+    ],
+    "publication_decision": {
+      "first_paper": "Proceed only if M1--M4 yield a theorem that survives the prior-art gate as nonstandard. A deterministic RLF is optional only if M5 certifies it; it cannot be asserted otherwise.",
+      "second_paper": "Generator, dissipation, polar selection, and annealing belong to a later paper and require M6 plus a fresh operator-level comparison to established polar and viscosity flows.",
+      "journal_policy": "Choose journals only after the theorem is fixed and verify current scope and current JCR from primary sources; no quartile is stored as a project fact."
+    },
+    "note": "Retained for historical provenance; user-directed QTDS scope above supersedes these former priorities, not their mathematical evidence."
   }
 }

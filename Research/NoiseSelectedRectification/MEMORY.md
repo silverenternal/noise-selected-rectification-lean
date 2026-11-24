@@ -1,5 +1,16 @@
 # Project Working Memory
 
+## Current scope: QTDS submission (user correction, 2026-11-24)
+
+All project files now serve the QTDS submission when relevant; the active task
+list is `manuscript/submission/todo.json`. The working review source and PDF
+are under `outputs/QTDS_Submission_Package/working-review-draft/`. They are
+not approved for submission: actual independent mathematical review, author
+facts and approval, Lean attachment sign-off and portal checks remain open.
+Prior Phase II, QTDS, R4/R7, numerical and Lean records are available for
+reuse with precise provenance, hypothesis and overlap checks. The historical
+scope exclusion below is superseded; it does not erase mathematical evidence.
+
 ## Tao/PFR proof workflow
 
 This project follows the repository-specific protocol in
@@ -9,8 +20,8 @@ This project follows the repository-specific protocol in
 2. Split a conceptual bridge into independently checkable proof or source
    atoms with explicit predecessors and retirement tests.
 3. Keep `in_progress`, `blocked`, `failed`, `retired`, and `passed` distinct.
-4. Parallelize independent atoms, but promote only in the global 00->05 gate
-   order and only after an independent audit.
+4. For historical Phase II atoms, parallelize independent work but promote only
+   in that programme's 00->05 gate order and after an independent audit.
 5. Treat Lean builds and trusted-boundary checks as evidence only for the
    exact local declaration they cover.
 6. Synchronize the blueprint, manuscript, audit record, and execution ledger
@@ -23,24 +34,17 @@ This project follows the repository-specific protocol in
 
 Do not infer general theorems, priority, novelty, journal quartile, or
 submission readiness from a local calculation, finite source comparison, or
-successful build. The current gate reconciliation and execution ledger in
-`todo/` remain authoritative.
+successful build. For historical Phase II atoms, the gate reconciliation and
+execution ledger in `todo/` record their own status; current submission routing
+follows the QTDS task table above.
 
-## Active second-stage scope
+## Historical second-stage scope (superseded for current routing)
 
-The current deliverable is the new N1/G2 programme: affine and then general
-noncompact geometry, intrinsic charge/reassembly, explicit normalized
-physical laws, and their exact interface to the live selected posterior.  The
-original JMAA manuscript and its later QTDS transfer belong to the preceding
-stage.  Preserve their records for provenance, but do not count their proofs,
-editorial readiness, or submission package toward completion of the active
-second-stage paper.
-
-QTDS is separately owned preceding-stage work.  Do not edit its manuscript,
-submission checklist, journal-fit material, or transfer package while
-executing the active goal unless the user explicitly opens a separate QTDS
-task.  Historical R4/R7/QTDS rows in the long ledgers are archival context,
-not active TODO items and not evidence for second-stage novelty or readiness.
+The following notes preserve the earlier N1/G2 programme and its evidence
+boundaries. Its former instruction to exclude QTDS and not edit QTDS files is
+superseded by the user's current project-wide QTDS scope above. Historical
+proofs and editorial records may be relevant inputs, but do not automatically
+prove another claim, establish priority, or pass a submission gate.
 
 As of 2026-09-24 the second-stage affine audit proves that the literal live
 correction is nonconstant on every actual aligned cell, for every noise

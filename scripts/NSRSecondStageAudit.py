@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Machine-check the active second-stage TODO/evidence boundary."""
+"""Check the historical second-stage TODO/evidence snapshot, not current QTDS readiness."""
 from __future__ import annotations
 
 import json
@@ -11,10 +11,12 @@ PROJECT = ROOT / "Research" / "NoiseSelectedRectification"
 TODO = PROJECT / "todo.json"
 
 data = json.loads(TODO.read_text())
-scope = data.get("active_scope", "")
+scope = data.get("historical_scope_snapshot_20260927", {}).get("active_scope", "")
 required_exclusions = ("QTDS", "JMAA", "R4", "R7")
-if not all(word in scope for word in required_exclusions):
-    raise SystemExit("active_scope does not explicitly exclude preceding-stage archives")
+if (not all(word in scope for word in required_exclusions)
+        or "Second-stage N1/N2/N3 only" not in scope
+        or "contribute zero" not in scope):
+    raise SystemExit("historical 2026-09-27 scope snapshot does not explicitly record its prior exclusions")
 
 allowed = {"completed", "in_progress", "blocked", "retired", "pending", "failed"}
 active_ids = {"N0", "N1", "N2", "N3", "N4", "N5", "N6"}
@@ -59,7 +61,8 @@ if malformed or pending_children or missing_paths or recursive_missing:
                                  "recursive_missing_paths": recursive_missing}, ensure_ascii=False))
 
 print(json.dumps({
-    "scope": "second-stage N1/N2/N3 with N0/N4/N5 checkpoints and N6 gate",
+    "scope": "historical second-stage N1/N2/N3 with N0/N4/N5 checkpoints and N6 gate; not current QTDS readiness",
+    "current_project_task_table": "Research/NoiseSelectedRectification/manuscript/submission/todo.json",
     "tasks": {key: tasks[key].get("status") for key in sorted(tasks)},
     "evidence_paths_checked": len(evidence_refs),
     "recursive_paths_checked": len(recursive_refs),
