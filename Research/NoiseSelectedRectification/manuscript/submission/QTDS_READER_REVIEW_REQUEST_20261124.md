@@ -3,8 +3,8 @@
 用途：供负责人转交实际的独立数学读者。此文件不是已发送的请求，也不是已完成的独立审读。工作稿仍可能修改；发送前请填写确切文件及 SHA-256，并附上对应的完整 TeX、图、参考文献和 PDF。
 
 - 审读人：待负责人确认
-- 当前内部审阅快照：`outputs/QTDS_Submission_Package/working-review-draft/`；`main.tex` 的 SHA-256 为 `d18ad0c34bb4edc6e86a3bc22866cbffe1d36c19c8f0a3e5b3989b914715c68b`。完整输入哈希见该目录 `SOURCE_SHA256.txt`。
-- 当前审阅 PDF：`QTDS_Working_Review_20261124.pdf`，SHA-256 `6bebb9fffbec71dc9f3065e6c9b3643c3a355b595db42b1a98aa90656912c828`。
+- 当前内部审阅快照：`outputs/QTDS_Submission_Package/working-review-draft/`；`main.tex` 的 SHA-256 为 `83c24c608c5ae7b89bc17df60c4dd6e34bfe6720397ee56d0cecd69cfa256c71`。完整输入哈希见该目录 `SOURCE_SHA256.txt`。
+- 当前审阅 PDF：`QTDS_Working_Review_20261124.pdf`，SHA-256 `45009dddf1b393898f253008ebe4784064a3c7d4e25695387eef89b41c467d51`。
 - 提交审读日期／约定反馈时间：待负责人填写
 - 审读记录／回复及问题关闭记录：待取得
 

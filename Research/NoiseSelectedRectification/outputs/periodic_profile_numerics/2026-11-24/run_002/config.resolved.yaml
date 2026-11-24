@@ -1,0 +1,18 @@
+experiment_id: periodic-profile-laplace-check-20261124-run-002
+status: post-hoc exploratory calculation; not independently pre-registered
+selection_reason: smaller epsilon values selected after original run failed its stated 5% composite gate
+models: [sin(pi*s), 'sin(pi*s) + sin(pi*s)^3']
+noise_levels: [0.00625, 0.003125]
+quadrature:
+  method: tensor Gauss-Legendre on direct original-coordinate integrands
+  orders: [48, 64, 96]
+  evidence_domain: {s: [-10, 10], y: [-8, 8]}
+  root_union_boxes: {labels: [-9, 9], s_radius: 0.25, y_interval: [0.5, 1.5]}
+  peak_splits: 8*epsilon around each integer root, y=0, y=1
+coefficient_oracles:
+  L: scipy.integrate.quad on [-10, 10]
+  A: Gaussian root series truncated to labels [-15, 15]
+reference_thresholds: 5% second-evidence and posterior deviations at order 64; <=1% evidence and root-mass changes from 48 to 64
+additional_exploratory_comparison: 64-to-96 evidence and root-mass changes
+thread_settings: {OPENBLAS_NUM_THREADS: 1, OMP_NUM_THREADS: 1}
+interpretation: threshold check applies only to this post-hoc run and is not an independent confirmation or a proof

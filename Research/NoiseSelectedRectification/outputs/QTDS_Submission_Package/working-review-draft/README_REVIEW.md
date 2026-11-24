@@ -2,7 +2,7 @@
 
 This is a working review snapshot, not an approved submission package. The source includes candidate branch, capture, and parameter-window results that require actual independent human mathematical review; author declarations and metadata remain unconfirmed. The frozen Lean companion does not formalize these new additions or the full dynamics.
 
-The PDF `QTDS_Working_Review_20261124.pdf` was built from the eight files named in `SOURCE_SHA256.txt`. To check and rebuild after extracting this ZIP, enter `review/` and run:
+The PDF `QTDS_Working_Review_20261124.pdf` was built from the eight files named in `SOURCE_SHA256.txt`, using a TeX installation that provides the standard `needspace` package. To check and rebuild after extracting this ZIP, enter `review/` and run:
 
 ```sh
 sha256sum -c SOURCE_SHA256.txt
@@ -21,3 +21,5 @@ snapshot must remain byte-for-byte unchanged.
 If any source or figure changes after review, rebuild the PDF, generate a new full input hash list, and obtain review of the affected claims. The current PDF is 46 pages; it has not yet received final page-by-page high-resolution inspection or final author approval.
 
 The `audit/` directory includes a conditional root-box dynamics proof candidate and its model-assisted audit. This candidate is not part of the manuscript and has not received independent human review.
+
+The optional `numerics/posthoc-periodic/` directory contains a separately labelled post-hoc smaller-noise quadrature exploration, not a proof or a passed original experiment. Its README explains scope and reproduction.

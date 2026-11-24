@@ -363,3 +363,29 @@ and all three figure renders at 150 dpi on this host. Pages 4, 39, 44 and 45
 were visually inspected at 90 dpi. Earlier full manual-page reviews apply to
 their stated previous hashes; final author approval, high-resolution display
 checks and independent mathematical review remain open.
+
+## Pagination correction and post-hoc quadrature archive
+
+After the 46-page visual review of PDF `6bebb9ff...12c828`, the introductory
+dynamics paragraph is kept together with the standard `needspace` package;
+it is no longer split by a figure page and two tables. The global-selection
+formula's formerly isolated “and” also moves alongside its display. A fresh
+three-pass build is still 46 pages. Pages 3, 5 and 13 were rendered and
+visually inspected; the previous full visual inspection applies to its prior
+hash. The current `main.tex` SHA-256 is
+`83c24c608c5ae7b89bc17df60c4dd6e34bfe6720397ee56d0cecd69cfa256c71`;
+the working PDF SHA-256 is
+`45009dddf1b393898f253008ebe4784064a3c7d4e25695387eef89b41c467d51`;
+the 70-entry internal review ZIP SHA-256 is
+`75863012c9ac417e0d19319de22c42bcca8c0711e5d7c6de567f6f4376a41c8d`.
+The standalone checker passed eight source and nineteen asset checksums,
+three LaTeX passes, PDF text, all 46 pages rendered at 85 dpi, two figure
+CSVs and three figure renders at 150 dpi on this host.
+
+The review ZIP also contains the separately labelled `numerics/posthoc-periodic/`
+run; extraction and rerun reproduced its CSV and threshold table byte for
+byte on this host. Its smaller epsilon values were chosen after the original
+run failed its stated 5% composite criterion. This is post-hoc exploratory
+corroboration, not a retroactive pass of the original criterion, an
+independently registered confirmation, a certified error bound, or proof.
+Independent human mathematics review and author approval remain outstanding.

@@ -1,0 +1,52 @@
+{
+  "scope": "post-hoc exploratory run chosen after original failure; original run acceptance is not changed",
+  "thresholds": "reused numerical thresholds only (not a pre-registered confirmation): both relative deviations <=0.05 and 48-to-64 evidence and root relative changes <=0.01",
+  "results": [
+    {
+      "profile": "sine",
+      "epsilon": 0.00625,
+      "order_64_relative_error_second": 0.02441175215760534,
+      "order_64_relative_error_posterior": 0.003133515114213802,
+      "relative_change_evidence_48_to_64": 1.6731696503121563e-14,
+      "relative_change_root_mass_48_to_64": 6.932216484136731e-14,
+      "relative_change_evidence_64_to_96": 7.454716263767089e-15,
+      "relative_change_root_mass_64_to_96": 2.471953164886027e-14,
+      "pass": true
+    },
+    {
+      "profile": "sine",
+      "epsilon": 0.003125,
+      "order_64_relative_error_second": 0.012056334068270351,
+      "order_64_relative_error_posterior": 0.0016890616871423653,
+      "relative_change_evidence_48_to_64": 1.7095012945165742e-14,
+      "relative_change_root_mass_48_to_64": 6.702202170667121e-14,
+      "relative_change_evidence_64_to_96": 7.13675297710808e-15,
+      "relative_change_root_mass_64_to_96": 3.315260432014595e-14,
+      "pass": true
+    },
+    {
+      "profile": "sine_plus_sine_cubed",
+      "epsilon": 0.00625,
+      "order_64_relative_error_second": 0.01830485139387814,
+      "order_64_relative_error_posterior": 0.0038870583909252107,
+      "relative_change_evidence_48_to_64": 2.2462978627532624e-14,
+      "relative_change_root_mass_48_to_64": 6.933028949212695e-14,
+      "relative_change_evidence_64_to_96": 8.98519145101313e-15,
+      "relative_change_root_mass_64_to_96": 2.4722428811146654e-14,
+      "pass": true
+    },
+    {
+      "profile": "sine_plus_sine_cubed",
+      "epsilon": 0.003125,
+      "order_64_relative_error_second": 0.009033188500563371,
+      "order_64_relative_error_posterior": 0.0020404149911200462,
+      "relative_change_evidence_48_to_64": 2.2512219369356015e-14,
+      "relative_change_root_mass_48_to_64": 6.720319381694827e-14,
+      "relative_change_evidence_64_to_96": 9.004887747742487e-15,
+      "relative_change_root_mass_64_to_96": 3.297436709951704e-14,
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "limitation": "finite-domain truncation bounds and quadrature-refinement changes are not certified quadrature-error bounds; numerical checks are not a proof"
+}
