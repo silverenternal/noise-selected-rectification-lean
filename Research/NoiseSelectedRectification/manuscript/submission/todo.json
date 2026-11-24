@@ -158,7 +158,7 @@
       ],
       "pass_gate": "H+6 前有自洽的完整候选证明，且论证、图和独立审读可在当前稿件时间窗内收口。",
       "fallback": "保留原模型和已通过的核心补强；参数展开仅记入内部记录。",
-      "progress": "参数窗候选证明和紧参数/全空间移动似然核查已纳入工作审阅稿；数学模型辅助复核通过，定向近邻文献对照完成，独立人工审读及最终取舍待完成。 补充对参数窗全空间似然、Euler、纤维对齐与量词的模型辅助核查；g≡0 反例说明随机结论不能省去原全局选择假设，见 QT12_WINDOW_QUANTIFIER_AUDIT_20261124.md。"
+      "progress": "参数窗候选证明和紧参数/全空间移动似然核查已纳入工作审阅稿；数学模型辅助复核通过，定向近邻文献对照完成，独立人工审读及最终取舍待完成。 补充对参数窗全空间似然、Euler、纤维对齐与量词的模型辅助核查；g≡0 反例说明随机结论不能省去原全局选择假设，见 QT12_WINDOW_QUANTIFIER_AUDIT_20261124.md。 已另备不含 QT12 的 44 页内部备用稿和带图源审阅包，独立解压重建通过；此备用稿尚未选用，当前主稿及范围未变，详见 QT12_FALLBACK_WORKING_DRAFT_20261124.md。"
     },
     {
       "id": "QT13",
@@ -348,6 +348,8 @@
     "lean_evidence_review_zip": "../../outputs/QTDS_Submission_Package/QTDS_LEAN_REPLAY_EVIDENCE_REVIEW_20261124.zip",
     "lean_evidence_review_sha256": "cada1f66a938000deb9220fcb14813c2f508f367133bb38f967202fb37523cd7",
     "lean_resource2_review_candidate": "../../outputs/QTDS_Submission_Package/QTDS_ONLINE_RESOURCE_2_LOGS_REVIEW_CANDIDATE_20261124.zip",
-    "lean_resource2_review_sha256": "6e434b541504fcbc179adef68c9947a7ede2a110b6ef53af00c52d139eac91a2"
+    "lean_resource2_review_sha256": "6e434b541504fcbc179adef68c9947a7ede2a110b6ef53af00c52d139eac91a2",
+    "qt12_fallback_review_zip": "../../outputs/QTDS_Submission_Package/QTDS_QT12_FALLBACK_WORKING_NOT_FOR_SUBMISSION_20261124.zip",
+    "qt12_fallback_review_sha256": "0aa84a03fa91b8adc7cd0be271f0b5ce7c6744300719030196c4ecd4b835cdba"
   }
 }

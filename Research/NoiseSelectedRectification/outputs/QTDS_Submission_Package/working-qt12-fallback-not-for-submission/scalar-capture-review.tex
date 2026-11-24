@@ -1,0 +1,111 @@
+% QT11 review fragment; incorporated in working review only, external review pending.
+% Requires amsmath, amssymb, amsthm and the manuscript macros \R and \eps.
+\begin{proposition}[Scalar capture layers and parity intervals]
+\label{prop:scalar-capture-review}
+Let $p(y)=y(y-1)$, set $r_0=1$ and
+\[
+ r_{j+1}=\frac{1+\sqrt{1+4r_j}}2\qquad(j\ge0).
+\]
+Then $r_j\uparrow2$, and the scalar points in $(-1,2)$ that reach
+zero in finitely many iterates are exactly
+\[
+ E=\{0\}\cup\{r_j,1-r_j:j\ge0\}.
+\]
+The only repetition in this display is $1-r_0=0$. The first scalar
+hitting time of $0$ is $j+1$ at $r_j$ for $j\ge0$ and at $1-r_j$
+for $j\ge1$; it is zero at $y=0$.
+
+For $y\in(-1,2)\setminus E$, the eventual even-iterate sign
+$\sigma(y)=\lim_{k\to\infty}\operatorname{sgn}(p^{2k}(y))$ is $+1$
+on $(0,1)$ and is $(-1)^{j+1}$ on each of
+\[
+ (r_j,r_{j+1})\quad\text{and}\quad(1-r_{j+1},1-r_j),
+ \qquad j\ge0.
+\]
+For the planar map $F_g(x,y)=(yg(x),p(y))$, a scalar first hit at time
+$k$ forces a planar hit at time $k+1$. The planar first hit is at time
+$k$ if its fibre coordinate is then zero and at time $k+1$ otherwise.
+\end{proposition}
+
+\begin{proof}
+The identity $p(r_{j+1})=r_j$ and $p(1-y)=p(y)$ are immediate.
+For $1\le r<2$, the positive inverse $(1+\sqrt{1+4r})/2$ lies in
+$(r,2)$; thus $r_j$ increases to the fixed point $2$ of this inverse.
+The preimages of $a\ge0$ are $(1\pm\sqrt{1+4a})/2$. The negative
+points $1-r_j$ for $j\ge1$ are below $-1/4$, the global minimum of $p$,
+so they have no real preimages. Starting from
+$p^{-1}(\{0\})=\{0,1\}$, the inverse-root recursion therefore proves
+that $p^{-n}(\{0\})$ is contained in the displayed set and every
+displayed point reaches $0$. The monotonicity of $r_j$ also gives the stated
+first hitting times and the single duplicate.
+
+On $(0,1)$ the identity
+$p^2(y)=y(1-2y^2+y^3)$ shows that all even iterates remain positive
+and converge to zero. By monotonicity of $p$ on $(1,2)$ and the
+symmetry $p(1-y)=p(y)$, each displayed pair of intervals maps under
+$p$ to $(0,1)$ when $j=0$, and to $(r_{j-1},r_j)$ when $j\ge1$.
+For a noncaptured orbit in the scalar basin, the signs of sufficiently
+late consecutive iterates alternate, so one application of $p$ flips
+the eventual even-time sign. Induction yields the formula. The given
+intervals, together with $(0,1)$ and $E$, partition $(-1,2)$.
+
+If the base coordinate first vanishes at time $k$, no earlier planar
+iterate equals $(0,0)$. At time $k$ the planar point is $(x_k,0)$, and
+$F_g(x_k,0)=(0,0)$, proving the last assertion.
+\end{proof}
+
+\begin{proposition}[Boundary delay for a scalar stopping set]
+\label{prop:scalar-capture-delay-review}
+For $1<y<2$ define
+\[
+ N(y)=\min\{n\ge0:p^n(y)\le1\}.
+\]
+Then, as $y\uparrow2$,
+\[
+ N(y)=\log_3\frac1{2-y}+O(1),\qquad
+ 2-r_j=\Theta(3^{-j}).
+\]
+Likewise, for $y\downarrow-1$ with $-1<y<0$, the first entry into
+$(-\infty,1]$ after the initial step, namely $1+N(p(y))$ for $y$
+sufficiently near $-1$, is $\log_3(1/(y+1))+O(1)$. \mbox{These are scalar stopping times;}
+they do not assert the same formula for first entry
+into an arbitrary planar neighborhood.
+\end{proposition}
+
+\begin{proof}
+Put $d_n=2-p^n(y)$. While $p^n(y)>1$ one has $0<d_n<1$ and
+\[
+ d_{n+1}=3d_n-d_n^2,\qquad 2d_n\le d_{n+1}\le3d_n.
+\]
+Thus $N(y)$ is finite, $1\le d_{N(y)}<3$, and
+$\sum_{n<N(y)}d_n<2$, by backward comparison with a geometric series.
+The exact product formula gives
+\[
+ d_{N(y)}=3^{N(y)}d_0\prod_{n<N(y)}(1-d_n/3).
+\]
+For $0\le x\le1/3$, $\log(1-x)\ge-3x/2$, so the product lies
+between $e^{-1}$ and $1$. The logarithmic stopping estimate follows
+with a uniform $O(1)$ constant. In particular $N(r_j)=j$ for $j\ge1$
+and $p^j(r_j)=1$, so the same estimate yields
+$2-r_j=\Theta(3^{-j})$. Finally,
+$2-p(-1+d)=3d-d^2$ for $d>0$, and the negative-endpoint statement
+follows after the first iterate.
+\end{proof}
+
+Figure~\ref{fig:capture-layers} illustrates the first capture layers and
+parity intervals, together with the base-coordinate projections of the two
+selection bands.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Fig2.pdf}
+\caption{Scalar capture geometry for $p(y)=y(y-1)$ in the basin
+$(-1,2)$. Solid points mark base values whose first hit of zero occurs at
+step $k$; open points mark the excluded basin endpoints, and dotted segments
+stand for omitted capture layers. The signs indicate the eventual even-step
+sign on open intervals. Shading shows the $y$-coordinate projections of
+$\{|y|<\delta\}$ and $\{|y-1|<\delta\}$ for $\delta=0.18$; these are
+not isolated-root boxes or posterior contours. A planar orbit whose base
+first hits zero at step $k$ first reaches $(0,0)$ at step $k$ or $k+1$}
+\label{fig:capture-layers}
+\end{figure}
+

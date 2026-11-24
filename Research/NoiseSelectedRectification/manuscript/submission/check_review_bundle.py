@@ -71,7 +71,13 @@ def main() -> None:
             output = run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', 'main.tex'], review)
         if re.search(r'LaTeX Warning|Overfull|undefined references', output, re.IGNORECASE):
             raise ValueError('Final LaTeX pass contains a warning, overfull box or undefined reference')
-        original_pdf = review / 'QTDS_Working_Review_20261124.pdf'
+        pdf_candidates = [review/name for name in (
+            'QTDS_Working_Review_20261124.pdf',
+            'QTDS_QT12_Fallback_Review_NOT_FOR_SUBMISSION_20261124.pdf',
+        ) if (review/name).is_file()]
+        if len(pdf_candidates) != 1:
+            raise ValueError('Expected exactly one recognized internal review PDF')
+        original_pdf = pdf_candidates[0]
         original_text = run(['pdftotext', '-layout', str(original_pdf), '-'], review)
         rebuilt_text = run(['pdftotext', '-layout', 'main.pdf', '-'], review)
         if original_text != rebuilt_text:

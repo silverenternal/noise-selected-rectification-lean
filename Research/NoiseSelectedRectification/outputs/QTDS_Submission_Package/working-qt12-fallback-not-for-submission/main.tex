@@ -1,0 +1,2659 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{needspace}
+\newtheoremstyle{qtdstheorem}%
+  {6pt}{6pt}{\itshape}{}{}{.}{.5em}{}
+\theoremstyle{qtdstheorem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BL}{\mathrm{BL}}
+\renewcommand{\figurename}{Fig.}
+\title[Preimage selection and parabolic dynamics]{Preimage Selection and Parabolic Dynamics on a Noncompact Hitting Layer}
+\author[1]{\fnm{Yuguo} \sur{Li}}
+\author[1]{\fnm{Geng} \sur{Bo}}
+\author[1]{\fnm{Jiajun} \sur{Xu}}
+\author*[1]{\fnm{Jiabin} \sur{Yu} (\href{https://orcid.org/0009-0009-9074-1665}{ORCID: 0009-0009-9074-1665})}\email{justin@cjlu.edu.cn}
+\affil*[1]{\orgdiv{Department of Artificial Intelligence}, \orgname{College of Information Engineering, China Jiliang University}, \orgaddress{\street{No. 258, Xueyuan Street}, \city{Qiantang District, Hangzhou}, \postcode{310018}, \state{Zhejiang}, \country{China}}}
+\hypersetup{
+  pdftitle={Preimage Selection and Parabolic Dynamics on a Noncompact Hitting Layer},
+  pdfauthor={Yuguo Li, Geng Bo, Jiajun Xu, Jiabin Yu},
+  pdfsubject={Preimage selection and parabolic dynamics in a planar skew-product map},
+  pdfkeywords={skew-product dynamical systems, noncompact preimage fibres, small-noise asymptotics, mixed codimension, weak convergence}
+}
+\begin{document}
+\abstract{
+\textbf{Internal QT12 fallback review copy --- not for submission.}\par\medskip
+We study the fixed-point hitting layer of the planar map
+$F_g(x,y)=(yg(x),y(y-1))$.  Its preimage has a noncompact
+codimension-one sheet and a finite or countable family of isolated
+codimension-two points.  For a class of $C^3$ profiles allowing
+nonperiodic zero sets, a Gaussian residual weighting at noise scale $\eps$
+selects the entire noncompact
+sheet globally: its normalized law converges to a density proportional
+to $e^{-x^2/2}/\sqrt{1+g(x)^2}$ on that sheet, while the isolated-root
+cell union has mass $O(\eps)$.
+For bounded profiles the exact basin is $\mathbb R\times(-1,2)$,
+and noncaptured orbits have sharp, opposite $n^{-1/2}$ parity vectors
+despite the neutral base multiplier $-1$.  We further identify the
+selected initial law jointly in tangential position and $\eps$-scaled
+normal displacement.  On each finite $n\eps^2$ window, its rescaled
+even and odd orbit paths converge to opposite trajectories of the
+parabolic flow $u/\sqrt{1+2tu^2}$ with the selected normal coordinate
+as initial state. For every $N\eps^2\to\infty$, a direct
+theorem gives entire supercritical even and odd paths on positive
+time windows with opposite inverse-square-root limits; their one-time
+marginal is a symmetric two-atom law.  We also
+derive first-entrance laws at the noise and sub-noise target scales.
+The path laws concern deterministic iterates of selected initial states.
+}
+\keywords{skew-product dynamical systems, noncompact preimage fibres, spatial preimage-component selection, small-noise asymptotics, mixed codimension, weak convergence}
+\pacs[MSC Classification]{37C05, 60B10, 41A60}
+\maketitle
+
+\section{Introduction}
+
+We consider the finite-dimensional skew-product discrete dynamical system
+\[
+ F_g(x,y)=\bigl(y g(x),y(y-1)\bigr).
+\]
+Its base coordinate evolves as $y_{n+1}=p(y_n)$ with
+$p(y)=y(y-1)$.  The base fixed point $0$ has the two one-step preimages $0$
+and $1$; this backward branching produces the exact decomposition of
+$F_g^{-1}(0,0)$ into a noncompact branch at $y=0$ and a root-indexed family
+at $y=1$.  The dynamical question addressed here is therefore global
+one-step preimage geometry: how a vanishing perturbation selects among these
+components of a fixed-point hitting layer of a concrete discrete map.
+
+The dynamical observable is the selected initial law on this hitting layer.
+We identify both its tangential position and its normal displacement at
+scale $\eps$, then follow its deterministic orbit on the parabolic time
+scale $n\eps^2$.  This gives a crossover law and a shrinking-target
+entrance-time law, in addition to the exact basin and sharp long-time
+parity limits.  The probability measure is an initial-state law for a
+deterministic map; no random transition mechanism is introduced.
+
+A supplementary branch criterion in Appendix~\ref{sec:branch-criterion-review}
+isolates the qualitative role of the profile's zero set and compares selected
+orbit laws for maps that agree locally.
+
+The two main conclusions have different roles.  Global selection on the
+noncompact preimage gives an explicit joint law $H_g$ for the tangential
+position and the $\eps$-scaled normal displacement.  For admissible
+bounded profiles, the selected normal coordinate then follows the
+parabolic flow
+\[
+ \Phi_t(u)=\frac{u}{\sqrt{1+2tu^2}},\qquad \dot u=-u^3,
+\]
+as an entire pair of even and odd orbit paths on each finite
+$n\eps^2$ window (Theorem~\ref{thm:selected-flow-paths}).
+Write $b_g=(-g(0),1)$ and $v_g=b_g/\sqrt2$.
+At the distinct supercritical scale $N_\eps\eps^2\to\infty$,
+Theorem~\ref{thm:supercritical-paths} gives an entire even--odd
+orbit pair on every positive rescaled-time window: its limit consists
+of the opposite curves $\pm\operatorname{sgn}(U)v_g/\sqrt t$.
+Theorem~\ref{thm:supercritical-diagonal} gives the corresponding
+single-time law, whose symmetric marginal needs no parity restriction.
+These are deterministic orbit laws
+for selected initial conditions, not invariant or stochastic laws.
+
+This is a global problem because one component of the fibre is noncompact and
+the isolated component may be finite or countably infinite.  A local normal
+calculation does not determine the contribution of the entire noncompact
+preimage, the summability needed when the isolated family is infinite, or the
+tightness of the selected law.
+We use a Gaussian residual measure as a perturbative selection mechanism for
+this preimage geometry; in Bayesian inverse-problem terminology, it is the
+likelihood-weighted law associated with the residual~\cite{stuart}.  It probes
+how the deterministic finite-time geometry of the map is selected, and
+geometric Laplace expansions provide a local benchmark~\cite{legervialard}.
+The issue resolved here is the global assembly of all dynamically defined
+components.
+
+We isolate a nonlinear skew-product family in which this inverse-dynamical
+question has a checkable sharp answer.  The two base preimages created by
+$y(y-1)$ produce a noncompact branch at $y=0$ and a root-indexed isolated
+branch at $y=1$, making the family an analyzable testbed for selection between
+preimage components of different normal codimension.  Fig.~\ref{fig:fibre-selection}
+links the base-map preimages to the exact geometry, the evidence-scale
+separation, and the parabolic time scale.  It is an analytical schematic
+of the identities and estimates proved below, not numerical evidence.  Let
+$g:\R\to\R$ be $C^{3}$, let $Z_g=g^{-1}(0)$ be nonempty, and, for $x\in\R$, write
+\(\operatorname{dist}(x,Z_g):=\inf_{r\in Z_g}|x-r|\).  Suppose that there
+are $d,c,\rho,\eta>0$ with $\rho<d/4$ and $\rho\leq1/4$, such that
+\begin{align*}
+ |r-s|&\ge d &&(r,s\in Z_g,\ r\ne s),\\
+ |g(r+u)|&\ge c|u| &&(r\in Z_g,\ |u|\le\rho),\\
+ \operatorname{dist}(x,Z_g)&\ge\rho\quad\Longrightarrow\quad |g(x)|\ge\eta
+ &&(x\in\R).
+\end{align*}
+These are map-side hypotheses: they mention neither a chart atlas
+nor a measure estimate.  The map $F_g$ has the exact one-step preimage
+\[
+ F_g^{-1}(0,0)=\{(x,0):x\in\R\}\ \cup\ \{(z,1):z\in Z_g\}.
+\]
+The displayed fibre and the physical allocation in the figure are the objects
+used throughout the proof below.
+
+The exterior-gap condition is a checkable residual exclusion, not a claim that
+every noncompact profile has this property.  For example, if
+$g(x)=a(x)\sin x$ with $0<m\le a(x)\le M$, then for any fixed
+$0<\rho<\pi/4$ one may take
+$\eta=m\sin\rho$ in the third condition, since
+$\operatorname{dist}(x,\pi\mathbb Z)\ge\rho$ implies
+$|\sin x|\ge\sin\rho$.  More general profiles require the same direct
+verification of a positive residual gap.  Thus the theorem gives a verifiable
+class of noncompact hitting layers, while deliberately making no universal
+assertion for arbitrary noncompact fibres.
+\begin{figure}[tp]
+\centering
+% Figure artwork was generated with the project Python/Matplotlib builder (Matplotlib 3.11.2); the submitted PDF is vector with embedded fonts.
+\includegraphics[width=\linewidth]{Fig1.pdf}
+\caption{Geometry, evidence orders, and selected trajectories.
+(a) Contours of the exact residual energy
+$|F_{g_a}(x,y)|^2=y^2[g_a(x)^2+(y-1)^2]$ for the admissible
+nonperiodic example $g_a(x)=(1+\tfrac14\tanh x)\sin x$.
+Its zero set is the noncompact sheet $S=\R\times\{0\}$ together
+with the isolated preimages $P_{g_a}=\{(z,1):z\in\pi\mathbb Z\}$.
+The contours are level sets of the formula, not posterior samples.
+(b) Log--log order guides for the proved unnormalised sheet
+$\asymp\eps$ and total root-cell $O(\eps^2)$ evidence.
+The line intercepts are illustrative, not estimates of constants;
+in particular the panel does not plot the exterior $o(\eps)$ bound.
+(c) Exact scalar flow
+$\Phi_t(u)=u/\sqrt{1+2tu^2}$ for three illustrative positive
+initial values $u$. Solid and dashed curves represent opposite
+parities; the selected vector paths are $\pm b_g\Phi_t(U)$ with
+$b_g=(-g(0),1)$ (Theorem~\ref{thm:selected-flow-paths}).
+These curves are analytical illustrations, not numerical orbit data}
+\label{fig:fibre-selection}
+\end{figure}
+Thus a noncompact codimension-one branch competes with a finite or
+countable codimension-two family, in a class where neither the profile
+nor its zero set need be periodic.  The selection proof is global rather
+than a codimension heuristic: it allocates the physical source space,
+derives the Gaussian packing weight of the isolated family, and controls
+both the continuous sheet tail and discrete root tail before dividing
+by the common normalizer.  This is precisely where noncompactness
+matters.  Boundedness of $g$ later rules out forward fibre escape within
+the basin, but does not make the initial selection problem compact.
+
+\Needspace{14\baselineskip}
+The dynamical chain is then explicit.  For bounded profiles the exact
+basin is $\R\times(-1,2)$, and for initial base coordinates outside a
+countable finite-capture set, orbits have opposite sharp $n^{-1/2}$ parity vectors
+(Theorem~\ref{thm:parabolic-basin}).  The selected normal law
+(Theorem~\ref{thm:normal-coordinate-law}) supplies the initial data
+for the whole-path flow theorem; its fixed-time marginal and
+$O(\eps)$ shrinking-target entrance consequences are recorded in
+Theorems~\ref{thm:selected-crossover} and
+\ref{thm:shrinking-entrance}.  The direct supercritical path theorem
+closes the scale gap that cannot be closed by exchanging the two
+iterated limits.  Theorem~\ref{thm:subnoise-entrance} identifies a
+smaller target scale: for $h_\eps/\eps\to0$, the first base-coordinate
+entrance time multiplied by $h_\eps^2$ tends to $1/2$ in probability.
+Earlier coarse basin-entry and neighbourhood bounds are preserved in
+Appendix~\ref{sec:supplementary-basin}, including
+Corollary~\ref{cor:eventual-entrance-law}, but are
+not used as substitutes for this trajectory-level statement.
+
+Table~\ref{tab:selected-orbit-regimes} summarizes the selected orbit limits
+at the three distinct time scales.
+\begin{table}[t]
+\centering
+\small
+\caption{Selected orbit limits across the three time regimes}
+\label{tab:selected-orbit-regimes}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Time regime & Vector scale & Selected orbit limit \\
+\midrule
+Fixed $n\ge1$ & unscaled $F_g^n$ & $0$ \\
+$n\to\infty$, $n\eps^2\to t<\infty$ & $\eps^{-1}F_g^n$ & parity paths $\pm b_g\Phi_t(U)$ \\
+$N\eps^2\to\infty$, $t\in[a,b]$ & $\sqrt N F_g^{2j+r}$ & parity paths $\pm\operatorname{sgn}(U)v_g/\sqrt t$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+In the last row $t=2j/N$ and $r\in\{0,1\}$, with the
+separate interpolations of Theorem~\ref{thm:supercritical-paths}; a raw
+$\lfloor Nt\rfloor$ path has no parity-stable continuous limit.
+
+\subsubsection*{Notation guide}
+Table~\ref{tab:notation-guide} collects recurring quantities with distinct
+roles; constants denoted by $C$ in estimates are not additional assumptions.
+\begin{table}[t]
+\centering
+\small
+\caption{Notation used repeatedly in the manuscript}
+\label{tab:notation-guide}
+\begin{tabular}{@{}p{.25\linewidth}p{.68\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$q_g,Q_g,A_g$ & Sheet density numerator, its integral, and the leading normalizer coefficient $A_g=Q_g/\sqrt{2\pi}$. \\
+$B_g,C_g,e_\rho$ & Gaussian root-packing sum, uniform root-cell bound, and positive exterior energy gap. \\
+$C_1,C_2,C_3$ & Profile-dependent constants in the three allocation bounds; $C_3$ is not the class $C^3$. \\
+$b_g,v_g$ & Parity direction $(-g(0),1)$ and its normalized version $v_g=b_g/\sqrt2$. \\
+$C_\infty,C_\infty^\partial$ & Bounded-profile orbit-rate constant and the separate boundary-tail constant in Appendix~\ref{sec:supplementary-basin}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Skew-product dynamics and one-step preimage geometry}
+\label{sec:dynamical-formulation}
+
+Use $y$ as the base coordinate and $x$ as the fibre coordinate.  After the
+coordinate reordering $(x,y)\mapsto(y,x)$, the map has the skew-product form
+\[
+ \widetilde F_g(y,x)=\bigl(p(y),y g(x)\bigr),
+ \qquad p(y)=y(y-1).
+\]
+Equivalently, for the projection $\pi(x,y)=y$ one has
+$\pi\circ F_g=p\circ\pi$.  Thus the base evolves independently and the
+profile-dependent fibre map is $x\mapsto y g(x)$.
+For standard base--fibre viewpoints in discrete dynamics, see
+Katok--Hasselblatt~\cite{katokhasselblatt} and Stark~\cite{stark}.  The base
+fixed point $y=0$ has
+the one-step preimages $0$ and $1$.  The factor $y$ in the first coordinate
+then gives the exact decomposition
+\[
+ F_g^{-1}(0,0)=S\cup P_g,
+ \qquad S=\R\times\{0\},
+ \qquad P_g=\{(z,1):z\in Z_g\}.
+\]
+The relevant dynamical object is the full one-step preimage of a base fixed
+point.  The perturbative question is whether the small-noise selection
+mechanism chooses one component of this preimage over the others after ambient
+normalization.
+
+The fixed point also has a genuine local forward-dynamical property.  The
+base multiplier is $p'(0)=-1$, so the fixed point is nonhyperbolic and the
+one-step linearization alone does not decide attraction.  Its two-step base
+map is parabolic at the origin, and the fibre equation is multiplied by the
+base coordinate.  The resulting stability statement is recorded next.
+
+\begin{proposition}[Local asymptotic stability of the fixed point]
+\label{prop:local-stability}
+For every continuous profile $g$, the fixed
+point $p_0=(0,0)$ of $F_g$ is locally asymptotically stable.  More precisely,
+there is a neighbourhood $U$ of $p_0$ such that every orbit starting in $U$
+converges to $p_0$; for every neighbourhood $W$ of $p_0$ there is a
+neighbourhood $V\subset W$ with $F_g^n(V)\subset W$ for all $n\ge0$.
+\end{proposition}
+
+\begin{proof}
+Write $p(y)=y(y-1)$ and observe the exact two-step identity
+\[
+ p^{\circ2}(y)=y-2y^3+y^4
+ =y\bigl(1-y^2(2-y)\bigr).
+\]
+Choose $0<\delta<1/2$.  For $0<|y|\le\delta$, the factor
+$1-y^2(2-y)$ lies strictly between $0$ and $1$, so
+$|p^{\circ2}(y)|<|y|$.  The even subsequence of every orbit with
+$|y_0|\leq\eta$ is therefore decreasing in absolute value, where $\eta>0$
+is chosen so that $\eta(1+\eta)\leq\delta$.  Its limit must be zero,
+because the only fixed point of $p^{\circ2}$ in $[-\delta,\delta]$ is zero;
+the odd subsequence then also tends to zero.
+
+Fix $r>0$ and let $M\ge1$ satisfy $|g(x)|\le M$ for $|x|\le r$, which is
+possible by continuity.  Decrease $\delta$ if necessary so that
+$\delta M\le r$, and then choose $\eta$ still smaller so that
+$\eta(1+\eta)\le\delta$ and $\eta M\le r$.  If
+$|x_0|\le r$ and $|y_0|\le\eta$, then
+$|y_1|\le\eta(1+\eta)\le\delta$ and $|x_1|\le r$.  The exact
+two-step contraction gives $|y_{2k}|\le\eta$ for every $k$, while
+$|y_{2k+1}|\le(1+\eta)|y_{2k}|\le\delta$; hence all base iterates
+remain in $[-\delta,\delta]$.  The fibre estimate
+$|x_{n+1}|\le M|y_n|\le r$ then gives $|x_n|\le r$ for every $n$.  Since $y_n\to0$,
+the fibre equation $x_{n+1}=y_n g(x_n)$ gives $x_n\to0$.  Thus the
+rectangle $[-r,r]\times[-\eta,\eta]$ is attracted to $p_0$.
+Choosing $r$ and then $\delta,\eta$ inside an arbitrary prescribed
+neighbourhood proves Lyapunov stability as well as local attraction.
+\end{proof}
+
+\begin{remark}[Explicit local decay rate]
+\label{rem:local-rate}
+The same calculation gives a quantitative local rate.  If the local
+rectangle is chosen with $\eta\leq\delta<1/2$ and
+$z_n=|y_{2n}|$, then
+\[
+ z_{n+1}\leq z_n-\frac32 z_n^3,\qquad
+ z_n\leq\bigl(z_0^{-2}+3n\bigr)^{-1/2}
+\]
+whenever $z_0\ne0$; the odd iterates satisfy
+$|y_{2n+1}|\leq(1+\delta)z_n$.  Since $|x_{n+1}|\leq M|y_n|$ in the
+same rectangle, both coordinates converge locally at the explicit
+$O(n^{-1/2})$ scale.
+\end{remark}
+
+\begin{proposition}[Uniform convergence on bounded controlled rectangles]
+\label{prop:uniform-rectangle-convergence}
+Assume that $g$ is continuous.
+Fix $R>0$, set
+$M_R=\max\{1,\sup_{|x|\le R}|g(x)|\}$,
+$\delta_R=\min\{1/4,R/(2M_R)\}$, and
+$\eta_R=\min\{\delta_R/(1+\delta_R),R/(2M_R)\}$, and let
+$V_R=(-R,R)\times(-\eta_R,\eta_R)$.  There is a constant
+$C_R<\infty$, depending only on $R$ and $g$, such that for every initial
+condition $(x_0,y_0)\in V_R$
+and every $n\ge1$,
+\[
+ |y_{2k}|\le (3k)^{-1/2}\quad(k\ge1),\qquad
+ |y_{2k+1}|\le (1+\delta_R)(3k)^{-1/2}\quad(k\ge1),
+\]
+and, consequently,
+\[
+\sup_{(x_0,y_0)\in V_R}\|F_g^n(x_0,y_0)-p_0\|
+ \le C_R(n+1)^{-1/2}.
+\]
+Here and below, $\|\cdot\|$ denotes the Euclidean norm on $\mathbb R^2$.
+In particular, deterministic convergence to $p_0$ is uniform on the whole
+rectangle $V_R$, not merely pointwise along each orbit.
+\end{proposition}
+
+\begin{proof}
+The parity bounds follow from the two-step estimate in
+Remark~\ref{rem:local-rate} and
+$(z_0^{-2}+3k)^{-1/2}\le(3k)^{-1/2}$; the case $z_0=0$ is immediate.
+The construction of $V_R$ keeps every fibre coordinate in $(-R,R)$, so
+$|g(x_j)|\le M_R$ for all $j$.  Hence, for $n\ge1$,
+$|x_n|\le M_R|y_{n-1}|$.  Combining this estimate with the two parity
+bounds, and enlarging the constant to cover the finitely many indices
+$n=1,2$, gives the displayed uniform estimate.
+\end{proof}
+
+\begin{proposition}[Exact basin for bounded profiles]
+\label{prop:global-basin-strip}
+Assume that $g$ is continuous and globally bounded, and write
+$M_\infty:=\sup_{x\in\mathbb R}|g(x)|<\infty$.  Then
+with $\mathcal A(p_0):=\{z\in\mathbb R^2:F_g^n(z)\to p_0\}$,
+\[
+ \mathcal A(p_0)=\mathbb R\times(-1,2).
+\]
+On the smaller strip $|y_0|<1/2$, the even base iterates satisfy
+\[
+ |y_{2k+2}|<|y_{2k}|\quad(y_{2k}\ne0),\qquad y_{2k}\longrightarrow0,
+\]
+and $|y_{2k+1}|\le(3/2)|y_{2k}|$.  Every fibre orbit is bounded after one
+iterate by $3M_\infty/4$ on this smaller strip and converges to zero.
+\end{proposition}
+
+\begin{proof}
+The scalar basin of $0$ for $p(y)=y(y-1)$ is exactly $(-1,2)$.
+Indeed, if $0<y<1$, then $p(y)\in[-1/4,0)$ and
+$p^{\circ2}(y)=y(1-y^2(2-y))\in(0,y)$; its even and odd iterates
+therefore tend to zero.  If $1<y<2$, then $0<p(y)<y$; the orbit must
+enter $(0,1)$ after finitely many steps, for otherwise it would decrease
+to a fixed point in $[1,2)$, whereas the only fixed points are $0$ and
+$2$.  The points $0$ and $1$ reach $0$ immediately, and any
+$y\in(-1,0)$ maps into $(0,2)$.  Conversely, $p(-1)=2$ and $p(2)=2$;
+$y>2$ has $p(y)>y$ and escapes to infinity, while $y<-1$ maps into
+$(2,\infty)$.  Thus no other initial base coordinate tends to zero.
+For bounded $g$, $|x_{n+1}|\le M_\infty|y_n|$, so $x_n\to0$ whenever
+$y_n\to0$.  Conversely, convergence of $F_g^n(x_0,y_0)$ to $p_0$
+forces $y_n\to0$.  This proves the basin identity.
+
+For $|y|<1/2$, the exact identity
+\[
+ p^{\circ2}(y)=y\bigl(1-y^2(2-y)\bigr)
+\]
+has a multiplier strictly between $0$ and $1$, because
+$0<y^2(2-y)<5/8$.  Thus the even subsequence remains in
+$(-1/2,1/2)$, decreases strictly in absolute value unless it is zero, and
+its limit must be the only fixed point of $p^{\circ2}$ in this interval,
+namely zero.  Also
+$|p(y)|=|y||1-y|\le(3/2)|y|$ there.  Hence
+$|y_n|\to0$ and, for any globally bounded $g$,
+$|x_{n+1}|\le M_\infty|y_n|$; in particular the fibre coordinate is bounded
+after the first iterate and tends to zero.
+\end{proof}
+
+\begin{theorem}[Sharp parabolic dynamics in the exact basin]
+\label{thm:parabolic-basin}
+Assume that $g$ is continuous and globally bounded.  Let
+$E:=\bigcup_{j\ge0}p^{-j}(\{0\})$, where $p(y)=y(y-1)$, and set
+\[
+ v_g:=\frac{1}{\sqrt2}\bigl(-g(0),1\bigr).
+\]
+The set $E$ is countable.  If $y_0\in(-1,2)\setminus E$, then the sign
+\[
+ \sigma(y_0):=\lim_{k\to\infty}\operatorname{sgn}(p^{\circ2k}(y_0))
+ \in\{-1,1\}
+\]
+is well defined and, for every $x_0\in\mathbb R$, writing
+$z_n:=F_g^n(x_0,y_0)$,
+\[
+ \lim_{n\to\infty}n y_n^2=\frac12,\qquad
+ \begin{gathered}
+ \sqrt{2k}\,z_{2k}\longrightarrow\sigma(y_0)v_g,\\
+ \sqrt{2k+1}\,z_{2k+1}\longrightarrow-\sigma(y_0)v_g.
+ \end{gathered}
+\]
+If $y_0\in E$, the orbit reaches $p_0$ after finitely many iterates.
+The sharp limits are pointwise on the nonexceptional basin; they are not
+uniform near $E$.
+\end{theorem}
+
+\begin{proof}
+Every set $p^{-j}(\{0\})$ is finite, so $E$ is countable.  By
+Proposition~\ref{prop:global-basin-strip}, $y_n\to0$ for
+$y_0\in(-1,2)$.  If $y_0\notin E$, no $y_n$ vanishes.  Write
+$z_k:=y_{2k}$ and choose $k_0$ so that $0<|z_k|<1/2$ for $k\ge k_0$.
+The exact identity
+\[
+ z_{k+1}=z_k\bigl(1-2z_k^2+z_k^3\bigr)
+\]
+has a positive multiplier on this interval, so the sign of $z_k$ is
+constant for $k\ge k_0$.  Moreover,
+\[
+ z_{k+1}^{-2}-z_k^{-2}
+ =z_k^{-2}\left[\bigl(1-2z_k^2+z_k^3\bigr)^{-2}-1\right]
+ \longrightarrow4.
+\]
+Cesaro averaging gives $z_k^{-2}/k\to4$, hence
+$\sqrt{2k}\,z_k\to\sigma(y_0)/\sqrt2$.  Since
+$y_{2k+1}=p(z_k)=z_k(z_k-1)$, the odd base limit is the negative
+of the even one, and both imply $n y_n^2\to1/2$.
+
+Global boundedness gives $x_n\to0$ on the exact basin.  For all late
+nonzero base iterates,
+\[
+ \frac{x_n}{y_n}
+ =\frac{y_{n-1}g(x_{n-1})}{y_{n-1}(y_{n-1}-1)}
+ =\frac{g(x_{n-1})}{y_{n-1}-1}
+ \longrightarrow-g(0).
+\]
+This yields the two vector limits.  Finally, if $y_j=0$ for some $j$,
+then $F_g^{j+1}(x_0,y_0)=p_0$.
+\end{proof}
+
+\begin{theorem}[Parabolic crossover for small base coordinates]
+\label{thm:parabolic-crossover}
+Assume that $g$ is continuous and globally bounded.  Let
+$N_\eps\to\infty$ be integers such that $N_\eps\eps^2\to\tau<\infty$.
+Along a subsequence of fixed parity $r\in\{0,1\}$, uniformly for
+$u$ in compact subsets of $\R$ and for all $x_0\in\R$,
+\[
+ \eps^{-1}F_g^{N_\eps}(x_0,\eps u)
+ \longrightarrow
+ (-1)^r\frac{u}{\sqrt{1+2\tau u^2}}\,(-g(0),1).
+\]
+The assertion includes $\tau=0$ with $N_\eps\to\infty$; it does not
+assert a fixed-time limit or a uniform result for unbounded $u$.
+\end{theorem}
+
+\begin{proof}
+Fix $R,T>0$, let $|u|\le R$, and take $\eps R<1/2$.
+Put $W_j=\eps^{-1}p^{2j}(\eps u)$.  Since
+$p^2(z)=z(1-2z^2+z^3)$ and $0<1-2z^2+z^3\le1$ for
+$0<|z|<1/2$, we have $|W_j|\le R$ for all $j$.
+The exact recursion is
+\[
+ W_{j+1}=W_j-2\eps^2 W_j^3+\eps^3 W_j^4.
+\]
+The solution of $\dot V=-2V^3$, $V(0)=u$, is
+$V_u(t)=u/\sqrt{1+4tu^2}$.  On $|w|\le R$ the cubic vector field
+is Lipschitz, while one Euler step of $V_u$ has a uniform
+$O_R(\eps^4)$ remainder.  The quartic term above is
+$O_R(\eps^3)$.  Discrete Gronwall therefore gives
+\[
+ \sup_{|u|\le R}\ \max_{0\le j\eps^2\le T}
+ |W_j-V_u(j\eps^2)|=O_{R,T}(\eps).
+\]
+For odd iterates,
+$\eps^{-1}p^{2j+1}(\eps u)=-W_j+\eps W_j^2$.
+Thus for either parity, uniformly on $|u|\le R$ and
+$n\eps^2\le2T$, the base coordinate divided by $\eps$ differs
+from $(-1)^n u/\sqrt{1+2n\eps^2u^2}$ by $O_{R,T}(\eps)$.
+
+Let $M=\|g\|_\infty$ and $B_\eps=R(1+\eps R)$.
+The even base iterates have magnitude at most $\eps R$, while
+$|p(z)|\le\eps R(1+\eps R)$ for $|z|\le\eps R$.
+Consequently $|y_n|\le\eps B_\eps$ for all $n$, and for every
+$x_0\in\R$ and $n\ge2$,
+$|x_{n-1}|\le M\eps B_\eps$.  Moreover,
+\[
+ \frac{x_n+g(0)y_n}{\eps}
+ =\frac{y_{n-1}}{\eps}\bigl(g(x_{n-1})-g(0)\bigr)
+   +g(0)\frac{y_{n-1}+y_n}{\eps}.
+\]
+The first term is bounded by $B_\eps$ times the modulus of continuity
+of $g$ at zero evaluated at $M\eps B_\eps$; the second is
+bounded by $|g(0)|\eps B_\eps^2$, because
+$y_{n-1}+y_n=y_{n-1}^2$.  Both tend uniformly to zero, including
+at $u=0$.  Substitution of $n=N_\eps$ proves the claim.
+\end{proof}
+
+\section{Verifiable profile hypotheses and their role}\label{sec:profiles}
+
+The hypotheses are imposed on the map profile itself, rather than on a chosen
+atlas or on a prospective limiting law.  They have three distinct roles.
+Separation bounds the number of roots per unit interval and hence controls the
+Gaussian root sum.  Uniform simplicity provides a common quadratic
+normal-energy bound in every isolated cell.  The exterior gap rules out mass
+away from the sheet and the selected root cells at an exponential small-noise
+scale.  None of these three conclusions is assumed separately.
+
+The inherited $C^3$ profile class is retained throughout in order to state one
+uniform theorem and verification lemma.  We do not claim it to be a sharp
+regularity threshold.  Once the three displayed map-side conditions have been
+verified, the global selection estimates invoke no unrecorded derivative
+bound: they use the physical cells, their common coercivity constant, the
+exterior gap, and Gaussian domination.  Identifying a minimal regularity class
+is outside the scope of this fixed theorem.
+More specifically, the local stability argument uses only continuity and
+local boundedness of \(g\), while the selection proof uses the three literal
+profile conditions together with the Gaussian prior.  The \(C^3\) label is
+therefore a uniform class convention, not a claim that third derivatives are
+needed in every estimate.
+
+\begin{lemma}[Periodic profiles are admissible]\label{lem:periodic-admissible}
+Let $L>0$ and let $g\in C^{3}(\R)$ be $L$-periodic. If $g$ has a finite nonempty set of
+zeros in $[0,L)$ and every such zero is simple, then $g$ satisfies the three
+map-side hypotheses for some $d,c,\rho,\eta>0$.
+\end{lemma}
+
+\begin{proof}
+Put $Z_0=Z_g\cap[0,L)$ and write $\bar x$ for the class of $x$ in
+$\R/L\mathbb Z$.  For this finite set, its circle distance is
+\[
+ \operatorname{dist}_{\mathbb R/L\mathbb Z}(\bar x,Z_0)
+ :=\min_{r\in Z_0,\,k\in\mathbb Z}|x-r-kL|
+ =\operatorname{dist}(x,Z_g),
+ \qquad Z_g=Z_0+L\mathbb Z.
+\]
+Choose $d>0$ smaller than $L$ and than every nonzero circle distance between
+elements of $Z_0$ (when there is more than one element).  Thus the periodic
+lift is uniformly separated on the real line.
+Since $g'$ is nonzero at every point of $Z_0$, continuity and the mean
+value theorem give a common radius $r_0>0$ and a constant $c>0$ such that
+\[
+ |g(r+u)|\ge c|u|
+ \qquad(r\in Z_0,\ |u|\le r_0).
+\]
+By periodicity the same inequality holds at every zero in $Z_g$.  Choose
+$0<\rho<\min\{r_0,d/4,1/4\}$.  On the circle, remove the open
+$\rho$-neighbourhoods of the points of $Z_0$.  The remaining compact set is
+disjoint from the zero set, so $|g|$ has a positive minimum $\eta$ there.
+The displayed identity of distances says that its periodic lift is exactly
+the set appearing in
+\[
+ \operatorname{dist}(x,Z_g)\ge\rho
+ \quad\Longrightarrow\quad |g(x)|\ge\eta
+ \qquad(x\in\R),
+\]
+which is the required exterior gap.  The use of the circle (rather than a
+closed interval with two separately represented endpoints) includes the
+periodic translate of every endpoint zero.
+\end{proof}
+
+\begin{remark}[Why periodicity is absent from the theorem]
+The preceding lemma is only a convenient verification device.  The proof
+below uses neither a period nor a fundamental domain: it uses only the three
+displayed map-side conditions.  Thus any nonperiodic profile for which those
+literal conditions can be checked belongs to the same theorem class.
+\end{remark}
+
+\section{Concrete nonperiodic profiles and the scope of the hypotheses}
+\label{sec:examples}
+
+The periodic verification lemma is useful, but it does not describe the
+whole class in the theorem.  The following elementary family makes the
+periodicity-free content explicit and also records why the three map-side
+conditions are natural global hypotheses rather than notation for a local
+implicit-function argument.
+
+\begin{proposition}[A nonperiodic admissible family]
+\label{prop:aperiodic-family}
+Let $a\in C^3(\R)$ satisfy $0<m\leq a(x)\leq M<\infty$ for every $x$, and
+set
+\[
+ g_a(x)=a(x)\sin x.
+\]
+Then $g_a$ satisfies the map-side hypotheses.  In particular,
+\[
+ a(x)=1+\tfrac14\tanh x
+\]
+produces an admissible nonperiodic profile.
+\end{proposition}
+
+\begin{proof}
+The zero set is $Z_{g_a}=\pi\mathbb Z$, hence it is separated by $d=\pi$.
+Choose $0<\rho<\min\{\pi/4,1/4\}$.  For $r\in\pi\mathbb Z$ and
+$|u|\leq\rho$, the elementary inequality
+$|\sin u|\geq(2/\pi)|u|$ gives
+\[
+ |g_a(r+u)|=a(r+u)|\sin(r+u)|
+ \geq \frac{2m}{\pi}|u|.
+\]
+If $\operatorname{dist}(x,\pi\mathbb Z)\geq\rho$, periodicity of the
+sine factor gives $|\sin x|\geq\sin\rho$, and hence
+\[
+ |g_a(x)|\geq m\sin\rho.
+\]
+Thus $c=2m/\pi$ and $\eta=m\sin\rho$ work. The displayed choice of $a$
+is smooth and bounded above and below by positive constants. Any period
+$P$ of $g_a$ would preserve its zero set $\pi\mathbb Z$, so
+$P=k\pi$ for some integer $k$. If $k$ is odd, the positivity of $a$
+and the sign reversal of $\sin$ contradict periodicity. If $k$ is a
+nonzero even integer, strict monotonicity of $a$ contradicts periodicity
+at any point where $\sin x\ne0$. Thus this $g_a$ is nonperiodic.
+\end{proof}
+
+\begin{proposition}[A genuinely nonperiodic zero set]
+\label{prop:genuinely-aperiodic}
+Let
+\[
+ \psi(x)=x+\tfrac14\tanh x,\qquad g_\ast(x)=\sin\psi(x).
+\]
+Then $g_\ast$ is a $C^\infty$ profile satisfying the three map-side
+hypotheses, and its zero set is not periodic.
+\end{proposition}
+
+\begin{proof}
+The map $\psi$ is an increasing $C^\infty$ diffeomorphism of $\R$ with
+$1\leq\psi'(x)\leq5/4$. The zeros of $g_\ast$ are the points
+$r_k=\psi^{-1}(k\pi)$, $k\in\mathbb Z$.  Hence
+\[
+ r_{k+1}-r_k\geq\frac{4\pi}{5},
+\]
+so the zero set is uniformly separated.  Take
+$\rho=\min\{1/4,\pi/8\}$.  If $|u|\leq\rho$, then
+$|\psi(r_k+u)-k\pi|\leq(5/4)\rho<\pi/2$ and
+$|\psi(r_k+u)-k\pi|\geq|u|$.  Therefore
+\[
+ |g_\ast(r_k+u)|\geq\frac{2}{\pi}|u|.
+\]
+If $\operatorname{dist}(x,\{r_k\})\geq\rho$, the nearest phase
+distance from $\psi(x)$ to $\pi\mathbb Z$ is at least $\rho$ because
+$\psi'\geq1$.  Thus $|g_\ast(x)|\geq\sin\rho$, giving the exterior gap.
+
+Finally, every spacing $r_{k+1}-r_k$ is strictly smaller than $\pi$, while
+these spacings tend to $\pi$ as $k\to\pm\infty$.  If the zero set were
+periodic, its ordered spacing sequence would be periodic; convergence to
+$\pi$ would then force every spacing to equal $\pi$, a contradiction.
+\end{proof}
+
+The amplitude-modulated example in Proposition~\ref{prop:aperiodic-family}
+has a nonperiodic profile but the lattice zero set $\pi\mathbb Z$; it is not
+offered as a nonlattice-root construction. The theorem itself assumes only
+the displayed uniform conditions, not periodic root placement.  The example
+isolates the genuinely relevant information: one
+physical radius which works at every root, plus a residual gap away from all
+of those root neighbourhoods.  Neither condition follows from the statement
+that each root is individually regular.  For example, a sequence of regular
+roots can have slopes tending to zero, leaving no shared coercivity constant;
+the escaping example in Appendix~\ref{sec:sharpness} exhibits exactly this
+phenomenon.  Likewise, a nonzero residual may become arbitrarily small far
+from its zero set, so a local chart calculation does not by itself control
+the normalized residual measure of the physical complement.
+
+For comparison, Proposition~\ref{prop:genuinely-aperiodic} gives the same
+uniform controls with a genuinely nonperiodic zero set.  Thus the
+periodicity-free wording is not supported only by amplitude modulation over
+a fixed lattice.
+
+There are two useful readings of the theorem class.  Dynamically, it is a
+class of noncompact fixed-point preimages with one globally spatially selected
+codimension-one component and a finite or countable family of competing
+codimension-two components.  Analytically, its map-side assumptions can be
+verified before any normalized measure is formed and contain neither a
+summable atlas weight, an enumeration of roots, nor a tightness conclusion.
+The standard Gaussian prior derives the summable weight for the isolated
+branches; replacing it by a different tail profile would require rechecking
+that derived summability step and the sheet-tail estimate.  No prior
+universality is claimed.
+
+\section{Global selection on a fixed-point hitting layer}\label{sec:theorem}
+
+Let $\varphi_2(x,y)=(2\pi)^{-1}\exp[-(x^{2}+y^{2})/2]$.  For $\eps>0$, define
+the normalized small-noise Gaussian perturbation measure on the phase space
+(equivalently, a posterior-style residual weighting)
+\[
+ \mu_{g,\eps}(A)=\frac{1}{Z_{g,\eps}}
+ \int_A \varphi_2(z)\exp\!\left[-\frac{|F_g(z)|^{2}}{2\eps^{2}}\right]dz,
+ \qquad
+ Z_{g,\eps}=\int_{\R^{2}}\varphi_2(z)e^{-|F_g(z)|^{2}/(2\eps^{2})}dz.
+\]
+The formula defines a probability law for every continuous $g$, without
+branch labels; Theorem~\ref{thm:global-selection} establishes a global
+selection limit under the map-side hypotheses.
+
+This ambient source weighting has the familiar prior-times-residual form,
+but is not a stochastic transition kernel or a separate Bayesian observation
+model. It selects deterministic one-step hitting geometry; no posterior
+universality is asserted.
+
+This distinction fixes the dynamical scope of the paper.  The measure
+\(\mu_{g,\eps}\) is an observation-weighted initial-state law, not the
+invariant law of a randomly forced map.  The dynamical statements concern
+deterministic iterates of this selected law: fixed-time images, basin
+membership, entrance estimates, and the joint time--noise crossover in
+Theorem~\ref{thm:selected-crossover}.  No random transition kernel or
+invariant probability is asserted.
+
+Set
+\[
+ q_g(x)=\frac{e^{-x^{2}/2}}{\sqrt{1+g(x)^{2}}},\qquad
+ Q_g=\int_\R q_g(x)\,dx,
+\]
+and define $\nu_g$ by
+\[
+ \int\phi\,d\nu_g=Q_g^{-1}\int_\R\phi(x,0)q_g(x)\,dx.
+\]
+The integral is finite and positive because $0<(1+g^{2})^{-1/2}\leq1$.
+
+Let $\rho$ be the common physical radius in the hypotheses and write
+$I_z=(z-\rho,z+\rho)\times(1-\rho,1+\rho)$ for $z\in Z_g$.
+Write throughout
+\[
+ p_\eps(z)=\varphi_2(z)\exp[-|F_g(z)|^2/(2\eps^2)].
+\]
+
+The $C^3$ class in the next theorem is a uniform presentation convention,
+not a claim that third derivatives enter its selection estimates.
+Those estimates use continuity and the three displayed map-side
+conditions. The complementary branch criterion in Appendix~\ref{sec:branch-criterion-review} addresses a weaker selection statement for continuous profiles.
+
+\begin{theorem}[Global selection on a noncompact one-step hitting layer]
+\label{thm:global-selection}
+For every $C^{3}$ profile $g$ satisfying the map-side hypotheses above (with no
+periodicity assumption), the normalized small-noise measures globally select
+in the spatial sense the noncompact branch: the associated cells can be chosen
+so that
+\[
+ \mu_{g,\eps}\xrightarrow[\eps\downarrow0]{\BL}\nu_g,
+\]
+and
+\[
+  \mu_{g,\eps}\!\left(\bigcup_{z\in Z_g} I_z\right)=O(\eps)
+  \qquad(\eps\downarrow0).
+\]
+Here the implicit constant and the small-noise threshold depend only on $g$.
+In particular, the finite or countable codimension-two part of the fibre receives
+vanishing mass.
+Equivalently, for every bounded Lipschitz $\phi$,
+\[
+ \int\phi\,d\mu_{g,\eps}\longrightarrow
+ Q_g^{-1}\int_\R\phi(x,0)
+ \frac{e^{-x^{2}/2}}{\sqrt{1+g(x)^{2}}}\,dx.
+\]
+\end{theorem}
+
+\begin{theorem}[Normal-coordinate law on the selected hitting layer]
+\label{thm:normal-coordinate-law}
+Under the hypotheses of Theorem~\ref{thm:global-selection},
+let $(X_0,Y_0)$ have law $\mu_{g,\eps}$.  Then
+$(X_0,Y_0/\eps)$ converges weakly as $\eps\downarrow0$ to the
+probability measure $H_g$ on $\R^2$ with density
+\[
+ h_g(s,u)=\frac{1}{2\pi A_g}
+ \exp\!\left[-\frac{s^2}{2}
+              -\frac{1+g(s)^2}{2}u^2\right],
+ \qquad
+ A_g=(2\pi)^{-1/2}\int_\R
+       \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds.
+\]
+If $g$ is also globally bounded, the same limit holds for
+$\mu_{g,\eps}^{A}=\mu_{g,\eps}(\,\cdot\mid
+\R\times(-1,2))$.  In particular, the limiting normal coordinate
+$U$ is symmetric and has no atom at zero.
+\end{theorem}
+
+\begin{proof}
+Let $\Phi$ be bounded and continuous on $\R^2$ and
+$T=\{|y|\le1/2\}$.  In the tube set $y=\eps u$.  Directly from the
+definition of $p_\eps$,
+\[
+ \begin{split}
+ \eps^{-1}\!\int_T\Phi(x,y/\eps)p_\eps(x,y)\,dx\,dy
+ =\frac1{2\pi}\int_\R\!\int_\R
+ &\mathbf1_{\{|\eps u|\le1/2\}}\Phi(s,u)e^{-s^2/2-\eps^2u^2/2}\\[-2pt]
+ &\quad\cdot e^{-u^2[g(s)^2+(\eps u-1)^2]/2}\,du\,ds.
+ \end{split}
+\]
+The integrand is dominated in absolute value by
+$\|\Phi\|_\infty(2\pi)^{-1}e^{-s^2/2-u^2/8}$,
+because $|\eps u-1|\ge1/2$ in $T$.
+Dominated convergence gives the integral of $\Phi h_g$ multiplied
+by $A_g$.  On $T^c$, the root-cell and physical-complement bounds
+in Lemmas~\ref{lem:root-cells} and
+\ref{lem:exterior-suppression} give total unnormalised mass
+$O(\eps^2)+o(\eps)$, also after multiplication by $\Phi$.
+Since $Z_{g,\eps}/\eps\to A_g$, this proves convergence for
+every bounded continuous $\Phi$ and verifies that $h_g$ integrates
+to one.  For bounded $g$, Theorem~\ref{thm:global-selection} and
+$\nu_g(\R\times(-1,2))=1$ give $\mu_{g,\eps}(A^c)\to0$;
+conditioning changes bounded-test expectations by $o(1)$.
+The displayed density is even in $u$ and absolutely continuous.
+\end{proof}
+
+\begin{remark}[Qualitative bounded-Lipschitz convergence]
+\label{rem:bl-rate-scope}
+The theorem gives bounded-Lipschitz convergence without a universal rate.
+Under the stated hypotheses, the sheet term is controlled by dominated
+convergence on an unbounded tangential coordinate, while no global bound on
+\(g'\), \(g''\), or a modulus of continuity is assumed.  The estimates that
+are uniform in the present class are the \(O(\eps)\) posterior mass of the
+root cells and the exponentially small physical-complement bound.  A
+bounded-Lipschitz rate would require additional global regularity or an
+explicit tail modulus and is outside the present theorem.
+\end{remark}
+
+\begin{corollary}[Finite-time forward-image selection]
+\label{cor:finite-time-forward-selection}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+Let $p=(0,0)$ and write
+\[
+ \mathcal H_1(p):=F_g^{-1}(\{p\})
+ =\bigl(\R\times\{0\}\bigr)\cup\{(z,1):z\in Z_g\}.
+\]
+Then \(\nu_g(\mathcal H_1(p)\setminus\{p\})=1\) and
+\[
+ (F_g)_\#\nu_g=\delta_p.
+\]
+Moreover, for every fixed integer $n\ge1$,
+\[
+ (F_g^n)_\#\mu_{g,\eps}\xrightarrow[\eps\downarrow0]{\mathrm{weak}}\delta_p.
+\]
+Equivalently, if $V$ is any open neighbourhood of $p$, then
+\[
+ \mu_{g,\eps}\bigl(F_g^{-n}(V)\bigr)\longrightarrow1
+ \qquad(\eps\downarrow0).
+\]
+\end{corollary}
+
+\begin{proof}
+The displayed description of \(\mathcal H_1(p)\) is the exact fibre identity.
+The law \(\nu_g\) is carried by \(\R\times\{0\}\) and gives its single point
+$p$ zero mass, so its first assertion and \((F_g)_\#\nu_g=\delta_p\) follow
+from \(F_g(x,0)=p\).  Since every iterate \(F_g^n\) is continuous,
+Theorem~\ref{thm:global-selection} and the continuous-mapping theorem give
+\[
+ (F_g^n)_\#\mu_{g,\eps}\Longrightarrow
+ (F_g^n)_\#\nu_g=\delta_p.
+\]
+The neighbourhood statement follows from the portmanteau theorem.
+\end{proof}
+
+\begin{theorem}[Two parity laws for selected initial conditions]
+\label{thm:selected-parabolic-laws}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}
+and that $g$ is globally bounded.  Let
+$A:=\mathbb R\times(-1,2)$, and for $\eps>0$ write
+$\mu_{g,\eps}^{A}:=\mu_{g,\eps}(\,\cdot\mid A)$.
+For the sign $\sigma$ of Theorem~\ref{thm:parabolic-basin}, define
+\[
+ w_{\eps,+}:=\mu_{g,\eps}^{A}
+ \bigl(\mathbb R\times\{y\in(-1,2)\setminus E:\sigma(y)=1\}\bigr),
+ \qquad w_{\eps,-}:=1-w_{\eps,+}.
+\]
+For each fixed $\eps>0$, with $v_g=(-g(0),1)/\sqrt2$,
+\[
+ (\sqrt{2k}\,F_g^{2k})_\#\mu_{g,\eps}^{A}
+ \Longrightarrow w_{\eps,+}\delta_{v_g}
+                  +w_{\eps,-}\delta_{-v_g},
+\]
+\[
+ (\sqrt{2k+1}\,F_g^{2k+1})_\#\mu_{g,\eps}^{A}
+ \Longrightarrow w_{\eps,+}\delta_{-v_g}
+                  +w_{\eps,-}\delta_{v_g}
+ \qquad(k\to\infty).
+\]
+The two weights satisfy $w_{\eps,+},w_{\eps,-}\to1/2$ as
+$\eps\downarrow0$.  Thus taking the long-time limit first and then
+the small-noise limit yields
+$(\delta_{v_g}+\delta_{-v_g})/2$ for either parity.  In the reverse
+order, each fixed positive-time scaled law tends to $\delta_{p_0}$,
+so the two iterated limits differ.  All limits here are iterated limits
+of basin-conditioned initial laws, not the joint limit proved separately
+in Theorem~\ref{thm:selected-crossover}.
+\end{theorem}
+
+\begin{proof}
+The density of $\mu_{g,\eps}$ is strictly positive and absolutely
+continuous.  Thus $\mu_{g,\eps}(A)>0$ and
+$\mu_{g,\eps}(\mathbb R\times E)=0$, since $E$ is countable.
+The sign $\sigma$ is Borel on $(-1,2)\setminus E$ as the eventual
+value of the signs of the continuous functions $p^{\circ2k}$.
+Theorem~\ref{thm:parabolic-basin} gives the two pointwise vector limits
+for $\mu_{g,\eps}^{A}$-almost every initial condition.  Applying bounded
+convergence to each bounded continuous test function proves both
+fixed-$\eps$ weak limits.
+
+It remains to identify the weights.  Let $T=\{|y|\le1/2\}$ and let
+$p_\eps$ be the unnormalised density used in the selection proof.
+The same substitution $y=\eps u$ as in
+Lemma~\ref{lem:sheet-scaling} gives, for either sign,
+\[
+ \begin{split}
+ \lim_{\eps\downarrow0}\frac{1}{\eps}
+ \int_{T\cap\{\pm y>0\}}p_\eps(x,y)\,dx\,dy
+ &=(2\pi)^{-1}\int_{\mathbb R}e^{-s^2/2}
+ \int_{\{\pm u>0\}}
+ e^{-u^2(1+g(s)^2)/2}\,du\,ds\\
+ &=\frac{A_g}{2}.
+ \end{split}
+\]
+Indeed, the rescaled integrand is dominated by
+$(2\pi)^{-1}e^{-s^2/2}e^{-u^2/8}$, and the limiting normal
+Gaussian is even in $u$.  The evidence asymptotic
+$Z_{g,\eps}/\eps\to A_g$ therefore assigns limiting mass $1/2$
+to each half of $T$.  On $T\setminus(\mathbb R\times E)$ the two-step multiplier
+is positive, so $\sigma(y)=\operatorname{sgn}(y)$.  By
+Theorem~\ref{thm:global-selection}, $\mu_{g,\eps}(T^c)\to0$;
+also $\mu_{g,\eps}(A)\to1$ by the exact basin and the same weak
+limit.  Hence both conditional weights tend to $1/2$.
+
+For fixed $n\ge1$, the continuous-mapping consequence
+$(F_g^n)_\#\mu_{g,\eps}\Rightarrow\delta_{p_0}$ remains valid
+after conditioning on $A$, because $\mu_{g,\eps}(A^c)\to0$.
+Multiplication by the fixed scalar $\sqrt n$ leaves this limit
+$\delta_{p_0}$.  The two iterated limits are distinct since
+$v_g$ has nonzero second coordinate.  Finally, conditioning is needed
+for the fixed-$\eps$ long-time statement: the positive density gives
+$\mu_{g,\eps}(A^c)>0$ for every $\eps>0$.
+\end{proof}
+
+\begin{theorem}[Selected even and odd trajectories converge to a parabolic flow]
+\label{thm:selected-flow-paths}
+Assume that $g$ is admissible for Theorem~\ref{thm:global-selection}
+and globally bounded.  Fix $0<T<\infty$ and set
+$\mathcal C_T=C([0,T],\R^2)$ with the uniform topology.
+For $(X_0,Y_0)$ with law $\mu_{g,\eps}^{A}$, put
+$U_\eps=Y_0/\eps$ and define continuous paths
+$\mathcal E_\eps,\mathcal O_\eps\in\mathcal C_T$ by linear
+interpolation of the values
+\[
+ \mathcal E_\eps(2j\eps^2)
+   =\eps^{-1}F_g^{2j+2}(X_0,Y_0),\qquad
+ \mathcal O_\eps(2j\eps^2)
+   =\eps^{-1}F_g^{2j+3}(X_0,Y_0)
+ \quad(j\ge0).
+\]
+At $T$ use the first mesh value beyond $T$ if needed for interpolation.
+If $(S,U)$ has law $H_g$ and
+$\Phi_t(u)=u/\sqrt{1+2tu^2}$, then jointly in
+$\R^2\times\mathcal C_T^2$,
+\[
+ (X_0,U_\eps,\mathcal E_\eps,\mathcal O_\eps)
+ \Longrightarrow
+ \bigl(S,U,\bigl((-g(0),1)\Phi_t(U)\bigr)_{0\le t\le T},
+              \bigl(-(-g(0),1)\Phi_t(U)\bigr)_{0\le t\le T}\bigr).
+\]
+The same simultaneous small-noise limit holds without conditioning
+on $A$.  The scalar maps $\Phi_t$ form the flow of
+$\dot u=-u^3$; randomness here is solely in the selected initial
+pair $(S,U)$, not in the dynamics.
+\end{theorem}
+
+\begin{proof}
+Fix $R,T>0$, put $B_\eps=R(1+\eps R)$, and write
+$y_0=\eps u$ with $|u|\le R$.
+The uniform two-step estimate in the proof of
+Theorem~\ref{thm:parabolic-crossover} gives, for every fixed
+$T'>T$,
+\[
+ \sup_{|u|\le R}\ \max_{0\le n\eps^2\le T'}
+ \left|\frac{y_n}{\eps}-(-1)^n\Phi_{n\eps^2}(u)\right|
+ =O_{R,T'}(\eps).
+\]
+For the even and odd mesh values, the physical times
+$(2j+2)\eps^2$ and $(2j+3)\eps^2$ differ from the
+declared mesh time $2j\eps^2$ by at most $3\eps^2$.
+Since $|\partial_t\Phi_t(u)|=|\Phi_t(u)|^3\le R^3$,
+this shift is uniformly negligible.  The division-free fibre
+estimate in the same proof gives, uniformly for all $x_0\in\R$
+and all $n\ge2$ in the mesh,
+\[
+ \left|\frac{x_n+g(0)y_n}{\eps}\right|
+ \le B_\eps\,\omega_g(\|g\|_\infty\eps B_\eps)
+       +|g(0)|\eps B_\eps^2\longrightarrow0,
+\]
+where $\omega_g$ is a modulus of continuity of $g$ at zero.
+Thus the even and odd mesh values converge uniformly on
+$|u|\le R$ to the stated opposite vector paths.  Their linear
+interpolations do as well: the target paths are uniformly
+Lipschitz in time on this compact $u$-set and the mesh size is
+$2\eps^2$.  This proves uniform convergence in $\mathcal C_T^2$
+on every bounded normal-data set, including $u=0$; no condition
+on $x_0$ is needed.  The start at iterates $2$ and $3$ is
+essential because $x_0/\eps$ need not be tight.
+
+By Theorem~\ref{thm:normal-coordinate-law},
+$(X_0,U_\eps)\Rightarrow(S,U)$ and these pairs are tight.
+Compact truncation and the continuous-mapping theorem for the
+uniformly converging path maps give the joint weak limit.
+The total-variation distance between the initial conditioned and
+unconditioned laws is at most $\mu_{g,\eps}(A^c)\to0$,
+and measurable pushforward cannot increase it.  Finally,
+$\partial_t\Phi_t(u)=-\Phi_t(u)^3$ and direct substitution
+gives $\Phi_{t+s}=\Phi_t\circ\Phi_s$.
+\end{proof}
+
+\begin{theorem}[Selected-law time--noise crossover]
+\label{thm:selected-crossover}
+Assume that $g$ satisfies Theorem~\ref{thm:global-selection} and
+is globally bounded.  Suppose $N_\eps\to\infty$ and
+$N_\eps\eps^2\to\tau\in[0,\infty)$.  If $N_\eps$ has fixed
+parity $r\in\{0,1\}$, then
+\[
+ (\eps^{-1}F_g^{N_\eps})_\#\mu_{g,\eps}^{A}
+ \Longrightarrow (D_{\tau,r})_\#H_g,
+ \qquad
+ D_{\tau,r}(s,u)=(-1)^r
+       \frac{u}{\sqrt{1+2\tau u^2}}(-g(0),1).
+\]
+The same simultaneous small-noise limit holds with
+$\mu_{g,\eps}$ in place of $\mu_{g,\eps}^{A}$.  Because
+$H_g$ is even in $u$, the two parity marginals on the right coincide;
+the signed coupling with the initial normal coordinate does not.
+If $\mathcal L_\tau=(D_{\tau,0})_\#H_g$, then
+\[
+ (z\mapsto\sqrt\tau z)_\#\mathcal L_\tau
+ \Longrightarrow \frac12\delta_{v_g}+\frac12\delta_{-v_g}
+ \quad(\tau\to\infty),
+ \qquad v_g=\frac{(-g(0),1)}{\sqrt2}.
+\]
+This last assertion concerns the finite-$\tau$ crossover family;
+the distinct direct diagonal regime $N_\eps\eps^2\to\infty$
+is proved in Theorem~\ref{thm:supercritical-diagonal}.
+\end{theorem}
+
+\begin{proof}
+For fixed parity $r$, the corresponding iterate $N_\eps$ is
+one of the mesh values defining the path in
+Theorem~\ref{thm:selected-flow-paths}.  Its mesh time differs from
+$N_\eps\eps^2$ by at most $3\eps^2$, hence tends to $\tau$.
+Evaluation at these varying times is continuous under convergence in
+$C([0,T],\R^2)$ for any $T>\tau$.  The path theorem therefore
+gives the finite-$\tau$ limit, including the unconditioned version.
+
+For $u\ne0$, $\sqrt\tau D_{\tau,0}(s,u)\to
+\operatorname{sgn}(u)v_g$.  The set $\{u=0\}$ has $H_g$-mass
+zero, and symmetry assigns mass $1/2$ to each sign.  Bounded
+convergence proves the final weak limit.
+\end{proof}
+
+\begin{theorem}[Direct supercritical time--noise parity law]
+\label{thm:supercritical-diagonal}
+Assume the hypotheses of Theorem~\ref{thm:selected-flow-paths}.
+Let $N_\eps$ be any integer sequence with
+$N_\eps\eps^2\to\infty$.  Then, without requiring a fixed
+parity,
+\[
+ (\sqrt{N_\eps}F_g^{N_\eps})_\#\mu_{g,\eps}^{A}
+ \Longrightarrow\frac12\delta_{v_g}+\frac12\delta_{-v_g},
+ \qquad v_g=\frac{(-g(0),1)}{\sqrt2}.
+\]
+The same simultaneous small-noise limit holds for the unconditioned
+$\mu_{g,\eps}$.  More precisely, along a fixed-parity sequence
+$N_\eps\equiv r\pmod2$,
+\[
+ \bigl(Y_0/\eps,\sqrt{N_\eps}F_g^{N_\eps}(X_0,Y_0)\bigr)
+ \Longrightarrow\bigl(U,(-1)^r\operatorname{sgn}(U)v_g\bigr)
+\]
+under $\mu_{g,\eps}^{A}$, where $U$ is the normal marginal of
+$H_g$.  The theorem is a direct diagonal limit, not an exchange of
+the two iterated limits in Theorem~\ref{thm:selected-parabolic-laws}.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\delta<R$ and first put $y_0=\eps u$ with
+$\delta\le|u|\le R$.  For small enough $\eps$ the even base
+iterates $z_j=p^{2j}(\eps u)$ keep the sign of $u$, never
+vanish, and satisfy $|z_j|\le\eps R$.  The exact two-step map
+gives the uniform reciprocal-square increment
+\[
+ z_{j+1}^{-2}-z_j^{-2}
+ =z_j^{-2}\bigl[(1-2z_j^2+z_j^3)^{-2}-1\bigr]
+ =4+O_R(\eps).
+\]
+The constant in $O_R(\eps)$ is independent of $j$, since
+$|z_j|\le\eps R$ holds for every $j$.
+For $N_\eps=2k$, summing and dividing by $N_\eps$ gives
+\[
+ \frac{z_k^{-2}}{N_\eps}
+ =\frac{1}{N_\eps\eps^2u^2}
+   +\frac{k}{N_\eps}\bigl(4+O_R(\eps)\bigr)
+ \longrightarrow2
+\]
+uniformly on the annulus.  Thus
+$\sqrt{N_\eps}y_{N_\eps}\to
+\operatorname{sgn}(u)/\sqrt2$.  For odd
+$N_\eps=2k+1$, the identity
+$p(z_k)=-z_k(1-z_k)$ gives the opposite sign and the same
+magnitude.  The odd base iterates have magnitude at most
+$\eps B_\eps$ with $B_\eps=R(1+\eps R)$.  Because $g$ is
+bounded, $|x_{n-1}|\le\|g\|_\infty\eps B_\eps$ for $n\ge2$, and
+\[
+ \frac{x_n}{y_n}
+ =\frac{g(x_{n-1})}{y_{n-1}-1}
+ \longrightarrow-g(0)
+\]
+uniformly on the annulus for the late nonzero iterates at hand.
+This proves the two vector limits there, with the stated signs.
+
+Theorem~\ref{thm:normal-coordinate-law} gives
+$U_\eps=Y_0/\eps\Rightarrow U$ under $\mu_{g,\eps}^{A}$.
+The law of $U$ has a continuous even density, so by first choosing
+$\delta$ small and $R$ large, the probabilities of
+$|U_\eps|<\delta$ and $|U_\eps|>R$ are arbitrarily small
+in the limit.  Annulus truncation therefore proves the signed
+joint limit for each fixed parity.  Its vector marginal is the
+same symmetric pair for $r=0$ and $r=1$, which proves the
+unqualified marginal convergence even when the parity of
+$N_\eps$ varies.  Finally,
+$\mu_{g,\eps}(A^c)\to0$ and the total-variation bound under
+pushforward remove conditioning only in this simultaneous
+small-noise regime.
+\end{proof}
+
+\begin{theorem}[Supercritical two-parity orbit paths]
+\label{thm:supercritical-paths}
+Assume the hypotheses of Theorem~\ref{thm:selected-flow-paths}, and let
+$N_\eps$ be any integer sequence with $N_\eps\eps^2\to\infty$.
+Fix $0<a<b<\infty$. On the grid $t_j=2j/N_\eps$, linearly
+interpolate the even and odd vectors
+\[
+ \mathcal E^{\mathrm{sc}}_\eps(t_j)
+    =\sqrt{N_\eps}\,F_g^{2j}(X_0,Y_0),\qquad
+ \mathcal O^{\mathrm{sc}}_\eps(t_j)
+    =\sqrt{N_\eps}\,F_g^{2j+1}(X_0,Y_0),
+\]
+using the adjacent grid points also at the endpoints of $[a,b]$.
+For $(X_0,Y_0)$ with law $\mu_{g,\eps}^{A}$, jointly in
+$\R^2\times C([a,b],\R^2)^2$,
+\[
+ (X_0,Y_0/\eps,\mathcal E^{\mathrm{sc}}_\eps,
+                   \mathcal O^{\mathrm{sc}}_\eps)
+ \Longrightarrow
+ \left(S,U,
+   \left(\frac{\operatorname{sgn}(U)v_g}{\sqrt t}\right)_{a\le t\le b},
+   \left(-\frac{\operatorname{sgn}(U)v_g}{\sqrt t}\right)_{a\le t\le b}
+ \right),
+\]
+where $(S,U)$ has law $H_g$ and $v_g=(-g(0),1)/\sqrt2$.
+The same simultaneous small-noise limit holds with the unconditioned
+$\mu_{g,\eps}$. There is no claim of convergence on a time interval
+containing $t=0$.
+\end{theorem}
+
+This endpoint restriction distinguishes the two path regimes.
+The finite-window flow in Theorem~\ref{thm:selected-flow-paths}
+includes $t=0$, where $\Phi_0(U)=U$; the supercritical limit
+$\operatorname{sgn}(U)v_g/\sqrt t$ is singular there and is stated
+only on intervals $[a,b]$ with $a>0$.
+
+\begin{proof}
+Fix $0<\delta<R$ and first take $y_0=\eps u$ with
+$\delta\le|u|\le R$. Put $z_j=p^{2j}(\eps u)$.
+The exact two-step map keeps the sign of $z_j$ and gives
+$|z_j|\le\eps R$ for all $j$. The reciprocal-square estimate
+from Theorem~\ref{thm:supercritical-diagonal} is uniform at every step:
+\[
+ z_j^{-2}=\eps^{-2}u^{-2}+4j+O_R(j\eps).
+\]
+For grid points $t_j=2j/N_\eps$ in a fixed slightly larger
+interval around $[a,b]$, division by $N_\eps$ yields
+\[
+ \sup_{\delta\le|u|\le R}
+ \left|\frac{z_j^{-2}}{N_\eps}-2t_j\right|
+ \le \frac{1}{N_\eps\eps^2\delta^2}+O_{R,b}(\eps)
+ \longrightarrow0.
+\]
+The lower bound $t_j\ge a/2$ for these grid points makes inversion
+uniformly continuous. Thus
+$\sqrt{N_\eps}z_j$ converges uniformly to
+$\operatorname{sgn}(u)/\sqrt{2t_j}$.
+The exact odd-step identity $p(z_j)=-z_j(1-z_j)$ gives the
+opposite base-coordinate limit. For both parities the previous base
+iterate has magnitude at most $\eps R(1+\eps R)$; hence
+$|x_{n-1}|\le\|g\|_\infty\eps R(1+\eps R)$ for all
+relevant $n\ge2$. Since no relevant base iterate vanishes,
+\[
+ \frac{x_n}{y_n}
+   =\frac{g(x_{n-1})}{y_{n-1}-1}\longrightarrow-g(0)
+\]
+uniformly on the annulus. The two vector limits at grid points
+are therefore $\pm\operatorname{sgn}(u)v_g/\sqrt{t_j}$.
+Their limits are uniformly continuous for $t\in[a/2,2b]$;
+linear interpolation and the mesh width $2/N_\eps\to0$
+give convergence in the supremum norm on $[a,b]$.
+
+Theorem~\ref{thm:normal-coordinate-law} gives
+$(X_0,Y_0/\eps)\Rightarrow(S,U)$ under the conditioned law.
+The normal marginal of $H_g$ is continuous, symmetric, and has no
+atom at zero. First choosing $\delta$ small and $R$ large makes
+$\{|U|<\delta\}\cup\{|U|>R\}$ arbitrarily unlikely; the
+same is true asymptotically before the limit. Compact truncation
+therefore promotes the uniform annulus estimate to the stated
+joint path-space limit. Finally, $\mu_{g,\eps}(A^c)\to0$,
+and pushforward cannot increase total variation, so conditioning
+may be removed in this simultaneous small-noise limit.
+\end{proof}
+
+\begin{theorem}[First entrance into a sub-noise target]
+\label{thm:subnoise-entrance}
+Under the hypotheses of Theorem~\ref{thm:selected-flow-paths},
+let $h_\eps>0$ satisfy $h_\eps/\eps\to0$, and set
+\[
+ T_{\eps,h_\eps}(x,y)
+   :=\inf\{n\ge0:|\pi(F_g^n(x,y))|\le h_\eps\}
+ \quad\text{on }A=\R\times(-1,2).
+\]
+For $(X_0,Y_0)$ with law $\mu_{g,\eps}^{A}$,
+\[
+ h_\eps^2T_{\eps,h_\eps}(X_0,Y_0)
+ \longrightarrow\frac12\qquad\text{in probability}.
+\]
+The same convergence in probability holds under $\mu_{g,\eps}$
+if the entrance time is extended to $A^c$ by any measurable convention. This is a
+different target regime from Theorem~\ref{thm:shrinking-entrance},
+whose target has radius $a\eps$.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\delta<R$ and restrict to $y_0=\eps u$ with
+$\delta\le|u|\le R$. For $0<\eta<1/2$, let
+$m_\eps^- =\lfloor(1/2-\eta)h_\eps^{-2}\rfloor$ and
+$m_\eps^+ =\lceil(1/2+\eta)h_\eps^{-2}\rceil$.
+Both times are supercritical because
+$m_\eps^\pm\eps^2\to\infty$.
+The uniform reciprocal-square estimate in the proof of
+Theorem~\ref{thm:supercritical-diagonal}, including its odd-step
+identity, gives
+\[
+ \sup_{\delta\le|u|\le R}
+ \left|h_\eps^{-1}|p^{m_\eps^\pm}(\eps u)|
+       -(1\pm2\eta)^{-1/2}\right|\longrightarrow0.
+\]
+For small $\eps$, the value at $m_\eps^+$ is below the target.
+The even magnitudes $|p^{2j}(\eps u)|$ decrease with $j$,
+and each odd magnitude is its preceding even magnitude times
+$|1-p^{2j}(\eps u)|\ge1-\eps R$.  Put
+$q_\eps=2\lceil m_\eps^-/2\rceil$, so
+$q_\eps\in\{m_\eps^-,m_\eps^-+1\}$: this is the first even
+index not smaller than $m_\eps^-$, rather than the preceding even
+index.  The same uniform
+reciprocal-square estimate at $q_\eps$ gives
+$|p^{q_\eps}(\eps u)|/h_\eps\to(1-2\eta)^{-1/2}>1$
+uniformly on the annulus.  Every even iterate at or before
+$m_\eps^-$ therefore has magnitude at least
+$|p^{q_\eps}(\eps u)|$, and every odd iterate at or before
+$m_\eps^-$ has magnitude at least
+$(1-\eps R)|p^{q_\eps}(\eps u)|$.  Both lower bounds exceed
+$h_\eps$ for small $\eps$, so no earlier iterate has entered.
+Consequently $m_\eps^-<T_{\eps,h_\eps}\le m_\eps^+$
+uniformly on the annulus for sufficiently small $\eps$.
+Multiplying by $h_\eps^2$ and then letting $\eta\downarrow0$
+proves the claimed uniform annulus limit.
+The law of $Y_0/\eps$ converges to the continuous normal marginal
+of $H_g$; annulus truncation gives convergence in probability under
+$\mu_{g,\eps}^{A}$. The basin-exterior mass tends to zero, so any
+measurable extension of the entrance time to $A^c$ has the same simultaneous
+limit in probability.
+\end{proof}
+
+\begin{theorem}[Entrance time to a shrinking base neighbourhood]
+\label{thm:shrinking-entrance}
+Under the hypotheses of Theorem~\ref{thm:selected-crossover},
+fix $a>0$ and let
+\[
+ T_{\eps,a}(x,y):=\inf\{n\ge0:|\pi(F_g^n(x,y))|\le a\eps\}
+ \quad\text{on } A=\R\times(-1,2).
+\]
+If $(X_0,Y_0)$ has law $\mu_{g,\eps}^{A}$ and $(S,U)$ has law
+$H_g$, then
+\[
+ \eps^2 T_{\eps,a}(X_0,Y_0)\Longrightarrow h_a(U),
+ \qquad
+ h_a(u)=\begin{cases}
+ 0,&|u|\le a,\\
+ \dfrac12(a^{-2}-u^{-2}),&|u|>a.
+ \end{cases}
+\]
+The limit has an atom at zero and is supported in
+$[0,(2a^2)^{-1}]$.
+\end{theorem}
+
+\begin{proof}
+For initial base coordinate $\eps u$ with $|u|\le R$, the
+uniform estimate in the proof of Theorem~\ref{thm:parabolic-crossover}
+also gives, for each finite $T$,
+\[
+ \sup_{0\le n\eps^2\le T}\left|
+ \frac{|p^n(\eps u)|}{\eps}
+ -\frac{|u|}{\sqrt{1+2n\eps^2u^2}}\right|
+ \longrightarrow0
+ \quad\text{uniformly for }|u|\le R.
+\]
+For each fixed $u$ with $|u|<a$ the entrance time is zero for all sufficiently close
+initial normal coordinates.  If $|u|>a$, the limiting scalar curve
+is strictly decreasing and crosses level $a$ at the unique time
+$h_a(u)$.  The uniform estimate bounds the first discrete crossing
+between $h_a(u)-\delta$ and $h_a(u)+\delta$ for every $\delta>0$,
+provided the initial normal coordinate tends to $u$.  The two
+boundary points $u=\pm a$ have zero $H_g$-mass; moreover
+$h_a$ is continuous there.  Tightness of the normal-coordinate
+laws and Theorem~\ref{thm:normal-coordinate-law}, followed by
+compact truncation, prove weak convergence of the entrance times.
+The stated atom and support follow directly from the density of
+$H_g$ and the formula for $h_a$.
+Moreover the finite-noise zero-time probabilities converge to that atom:
+$T_{\eps,a}=0$ exactly when $|Y_0/\eps|\le a$, and the boundary points
+$\pm a$ have zero limiting normal-coordinate mass.
+\end{proof}
+
+\subsection{Proof architecture}
+The proof separates into four estimates, each at the natural evidence scale
+$\eps$.  First, the sheet tube has a rescaled ambient integral converging to
+the coarea-weighted line integral in \eqref{eq:sheet-limit}.  Second, every root cell has mass
+$O(e^{-z^{2}/4}\eps^{2})$, uniformly in $z$, and Gaussian packing makes their
+sum $O(\eps^{2})$.  Third, the literal exterior gap makes the remaining
+physical complement exponentially small.  Fourth, the positive sheet limit
+normalizes the preceding estimates and yields both tightness and
+bounded-Lipschitz convergence.  The next two sections prove these statements
+in this order; recording the scale separation explicitly is essential because
+the fibre contains strata of different normal codimension.
+
+The four components are stated separately below so that the normalisation
+argument does not conceal a local or countable-family assumption.
+
+\begin{lemma}[Sheet-tube scaling]\label{lem:sheet-scaling}
+For every bounded continuous $\phi$ and $T=\{|y|\leq1/2\}$,
+\[
+ \eps^{-1}\int_T\phi\,p_\eps\longrightarrow
+ (2\pi)^{-1/2}\int_\R\phi(s,0)
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds.
+\]
+\end{lemma}
+
+\begin{lemma}[Countable root-cell contribution]\label{lem:root-cells}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+There is a constant $C_g>0$ such that, for every $z\in Z_g$ and every
+$\eps>0$,
+\[
+ \int_{I_z}p_\eps\leq C_g e^{-z^2/4}\eps^2.
+\]
+Consequently $\int_{\bigcup_{z\in Z_g}I_z}p_\eps=O(\eps^2)$.
+\end{lemma}
+
+\begin{lemma}[Physical-complement suppression]\label{lem:exterior-suppression}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+With $T=\{|y|\leq1/2\}$,
+\[
+ \int_{T^c\setminus\bigcup_{z\in Z_g}I_z}p_\eps
+ \leq e^{-e_\rho/(2\eps^2)}=o(\eps).
+\]
+The same estimate, up to multiplication by $\|\phi\|_\infty$, holds with a
+bounded test function in the integrand.
+\end{lemma}
+
+\begin{proposition}[Normalization, tightness, and measure assembly]
+\label{prop:posterior-assembly}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+The three preceding estimates imply
+\[
+ \eps^{-1}Z_{g,\eps}\longrightarrow
+ A_g=(2\pi)^{-1/2}\int_\R
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds>0,
+\]
+and $\mu_{g,\eps}\to\nu_g$ weakly, hence in bounded-Lipschitz distance.
+Moreover $\{\mu_{g,\eps}:0<\eps\leq\eps_0\}$ is uniformly tight for every
+sufficiently small $\eps_0$, and
+\[
+ \mu_{g,\eps}\!\left(\bigcup_{z\in Z_g}I_z\right)=O(\eps).
+\]
+\end{proposition}
+
+\section{Geometry supplied by literal profile hypotheses}\label{sec:geometry}
+
+The exact identities underlying the proof are
+\begin{align}
+ |F_g(s,h)|^{2}&=h^{2}\bigl(g(s)^{2}+(h-1)^{2}\bigr), \label{eq:sheetenergy}\\
+ |F_g(z+u,1+v)|^{2}&=(1+v)^{2}\bigl(g(z+u)^{2}+v^{2}\bigr),\quad z\in Z_g. \label{eq:rootenergy}
+\end{align}
+For $|h|\leq1/2$, \eqref{eq:sheetenergy} is at least $h^{2}/4$.  Hence the
+sheet has a uniform physical normal scale even though its Jacobian weight is
+not constant.
+
+The following lemma records all global information used later.  It is the
+point at which physical root separation and the literal exterior condition
+replace a separately assumed countable-atlas majorant.
+Set
+\[
+ e_\rho=\min\{\rho^{4},(1-\rho)^{2}\eta^{2}\}>0.
+\]
+
+\begin{lemma}[Uniform cells, Gaussian packing, and physical exterior gap]
+\label{lem:geometry}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+The shared radius $\rho$ makes the cells $I_z$ pairwise disjoint, disjoint
+from the sheet tube $S_\rho:=\R\times(-\rho,\rho)$, and
+\[
+ |g(z+u)|\geq c|u|\qquad(z\in Z_g,\ |u|\leq\rho).
+\]
+Moreover,
+\[
+ |F_g(x,y)|^{2}\geq e_\rho
+  \quad\text{for }(x,y)\notin S_\rho\cup\bigcup_{z\in Z_g}I_z.
+\]
+In addition, \(\sum_{z\in Z_g}e^{-z^{2}/4}<\infty\).
+\end{lemma}
+
+\begin{proof}
+The shared radius satisfies $\rho<d/4$, so the cells are disjoint, and the
+uniform coercivity is exactly the second map-side hypothesis.  Each interval $[k,k+1]$ contains at
+most $\lceil1/d\rceil+1$ roots.  Comparing root locations in that interval
+with $|k|$ yields
+\[
+ \sum_{z\in Z_g}e^{-z^{2}/4}
+ \leq (\lceil1/d\rceil+1)
+ \sum_{k\in\mathbb Z}e^{-((|k|-1)_+)^{2}/4}<\infty.
+\]
+This derives, rather than assumes, the only countable-family summability
+used below.
+For $(x,y)\in\bigl(S_\rho\cup\bigcup_{z\in Z_g}I_z\bigr)^{c}$, either
+ $|y-1|\ge\rho$, in which case $|y|\ge\rho$ because the point lies outside
+ $S_\rho$, and hence $|y(y-1)|^{2}\ge\rho^{4}$, or
+$|y-1|<\rho$.  In the latter case $|y|\ge1-\rho$, and membership in the
+displayed complement gives $|x-z|\ge\rho$ for every $z\in Z_g$; hence
+$|y g(x)|^{2}\ge(1-\rho)^{2}\eta^{2}$.  This proves the displayed exterior
+bound explicitly and produces a literal physical partition rather than a
+sum over overlapping charts.
+\end{proof}
+
+\subsubsection*{Role of uniform separation}
+Uniform separation is the geometric input that yields the Gaussian packing
+bound \(\sum_{z\in Z_g}e^{-z^{2}/4}<\infty\).  It is not sufficient by
+itself: the uniform local coercivity and the exterior residual gap are the
+other two ingredients used above.  Proposition~\ref{prop:escaping-sharpness}
+shows how global posterior tightness can fail when this uniform residual
+control is lost, even though its integer zero set remains separated.
+
+\section{Mixed-codimension preimage geometry and selection mechanism}
+\label{sec:selection-mechanism}
+
+The limiting density in Theorem~\ref{thm:global-selection} is not inserted
+by a heuristic coarea prescription.  Its normal factor can be read directly
+from the residual.  The derivative is
+\[
+ DF_g(x,y)=
+ \begin{pmatrix}
+   y g'(x) & g(x)\\
+   0 & 2y-1
+ \end{pmatrix}.
+\]
+At a point $(s,0)$ of the sheet, this has rank one and its nonzero singular
+value is
+\[
+ J_S(s)=\sqrt{1+g(s)^2}.
+\]
+Thus the standard normal-coordinate calculation would suggest the density
+``prior divided by $J_S$''.  The sheet-tube lemma below proves precisely this
+suggestion for the actual ambient normalized measure, including its normalizing
+constant and the treatment of all competing regions.  In particular, the
+factor $J_S^{-1}$ is a conclusion of the rescaled integral and not an
+additional weighting rule.
+
+At an isolated fibre point $(z,1)$, $z\in Z_g$, the derivative instead has
+rank two and
+\[
+ \det DF_g(z,1)=g'(z).
+\]
+Under the map-side coercivity condition this full-rank local geometry yields a
+two-dimensional normal Gaussian integral, hence evidence of order
+$\eps^2$.  The sheet has only one normal direction and has evidence of order
+$\eps$.  This difference of normal dimension is the selection mechanism:
+after common normalization, the entire isolated family can survive only if
+its countable accumulation defeats the extra factor of $\eps$.  The Gaussian
+packing estimate rules that out in the present class.
+
+\begin{remark}[A scale comparison, not a pointwise comparison]
+It would be incorrect to decide selection by comparing the energy at points
+of the two fibre components, since both energies vanish.  The relevant
+quantities are the integrals over physical normal neighbourhoods.  The
+sheet-tube substitution has one Jacobian factor $\eps$, whereas an isolated
+cell has two.  The proof below additionally shows that these local scales can
+be summed over the entire noncompact fibre without a hidden overlap or
+enumeration convention.
+\end{remark}
+
+For later reference, set
+\[
+ B_g:=\sum_{z\in Z_g}e^{-z^2/4}<\infty,
+ \qquad
+ A_g:=(2\pi)^{-1/2}\int_\R
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds.
+\]
+The first constant is derived in Lemma~\ref{lem:geometry}; the
+second is strictly positive because its integrand is strictly positive.  They
+separate the global countable geometry from the selected sheet contribution.
+
+\begin{corollary}[Quantitative allocation after normalization]
+\label{cor:quantitative-allocation}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+For sufficiently small $\eps$, there are constants $C_1,C_2,C_3>0$, depending
+only on $g$, such that
+\[
+ Z_{g,\eps}\geq C_1\eps,
+ \qquad
+ \mu_{g,\eps}\!\left(\bigcup_{z\in Z_g}I_z\right)\leq C_2\eps,
+\]
+and
+\[
+ \mu_{g,\eps}\!\left(T^c\setminus\bigcup_{z\in Z_g}I_z\right)
+ \leq C_3\eps^{-1}e^{-e_\rho/(2\eps^2)}.
+\]
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from the positive limit in
+Proposition~\ref{prop:posterior-assembly}.  The root-cell estimate and the
+definition of $B_g$ give unnormalised mass at most $C_gB_g\eps^2$; division
+by $C_1\eps$ gives the second assertion.  The exterior estimate is handled
+in exactly the same way.  This corollary records a posterior-level result;
+it is not used to prove the earlier unnormalised estimates.
+\end{proof}
+
+\section{Global selection proof and theorem assembly}\label{sec:proof}
+
+The map-side separation, coercivity and exterior-gap hypotheses have already
+supplied the constants and literal physical allocation in
+Lemma~\ref{lem:geometry}; the Gaussian root sum in that lemma is
+derived by packing, not assumed.
+
+\begin{proof}[Proof of Lemma~\ref{lem:sheet-scaling}]
+
+On $T=\{|y|\leq1/2\}$ use $x=s$, $y=\eps u$.  The exact change of variables
+gives, for a bounded continuous $\phi$,
+\begin{equation}
+\label{eq:sheet-rescaling}
+\eps^{-1}\int_T\phi\,p_\eps
+ =(2\pi)^{-1}\int_{\{|\eps u|\leq1/2\}}\phi(s,\eps u)e^{-(s^{2}+\eps^{2}u^{2})/2}
+ e^{-u^{2}[g(s)^{2}+(\eps u-1)^{2}]/2}\,ds\,du.
+\end{equation}
+The integrand converges pointwise to
+\[
+ \phi(s,0)e^{-s^{2}/2}e^{-u^{2}[1+g(s)^{2}]/2}
+\]
+and, after multiplying by $\|\phi\|_\infty$, is dominated by
+$\|\phi\|_\infty e^{-s^{2}/2}e^{-u^{2}/8}$.  Dominated convergence therefore
+yields
+\begin{equation}
+\label{eq:sheet-limit}
+ \eps^{-1}\int_T\phi\,p_\eps\longrightarrow
+ (2\pi)^{-1/2}\int_\R\phi(s,0)
+ \frac{e^{-s^{2}/2}}{\sqrt{1+g(s)^{2}}}\,ds.
+\end{equation}
+For clarity, the domination is uniform in the moving domain: on
+$|\eps u|\leq1/2$ one has $(\eps u-1)^{2}\geq1/4$ and
+$e^{-\eps^{2}u^{2}/2}\leq1$, while outside that domain the integrand is
+defined to be zero.  The displayed majorant is integrable on $\R^{2}$.
+Thus \eqref{eq:sheet-limit} is an ambient Lebesgue-integral limit, rather than a formal
+integration along the sheet.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:root-cells}]
+For a root $z$, write $(x,y)=(z+u,1+v)$.  Put
+$a=(1-\rho)^{2}\min\{c^{2},1\}>0$.  The second identity in
+\eqref{eq:rootenergy} gives
+\[
+ |F_g(z+u,1+v)|^{2}\geq
+ a(u^{2}+v^{2}).
+\]
+Moreover $(z+u)^{2}\geq z^{2}/2-u^{2}$.  For every $\eps>0$, the resulting
+Gaussian integral on $I_z$ is bounded by a constant $C_g$, independent of
+$z$ and $\eps$, times $e^{-z^{2}/4}\eps^{2}$:
+\begin{equation}
+\label{eq:root-cell-bound}
+ \int_{I_z}p_\eps\leq C_g e^{-z^{2}/4}\eps^{2}.
+\end{equation}
+Indeed, $|u|,|v|\leq\rho$ and $(z+u)^{2}\geq z^{2}/2-u^{2}$ give
+\[
+ \int_{I_z}p_\eps\leq (2\pi)^{-1}e^{-z^{2}/4}e^{\rho^{2}/2}
+ \int_{[-\rho,\rho]^{2}}e^{-a(u^{2}+v^{2})/(2\eps^{2})}\,du\,dv
+ \leq \frac{e^{\rho^{2}/2}}{a}e^{-z^{2}/4}\eps^{2}.
+\]
+Thus one may take $C_g=e^{\rho^{2}/2}/a$, which is independent of the physical
+root $z$ and of $\eps$.
+Lemma~\ref{lem:geometry} gives
+$\sum_{z\in Z_g}e^{-z^{2}/4}<\infty$, and the full isolated contribution is
+$O(\eps^{2})$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:exterior-suppression}]
+Since $T^{c}\subset S_\rho^{c}$, Lemma~\ref{lem:geometry}
+applies on the remaining physical complement and gives
+\begin{equation}
+\label{eq:exterior-bound}
+ \int_{T^{c}\setminus\bigcup_{z\in Z_g} I_z}p_\eps\leq
+ e^{-e_\rho/(2\eps^{2})}=o(\eps).
+\end{equation}
+The same bounds hold after multiplication by a bounded $\phi$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:posterior-assembly} and
+Theorem~\ref{thm:global-selection}]
+Taking $\phi\equiv1$ in \eqref{eq:sheet-limit}--\eqref{eq:exterior-bound} gives
+\begin{equation}
+\label{eq:evidence-asymptotic}
+ \eps^{-1}Z_{g,\eps}\longrightarrow
+ A_g:=(2\pi)^{-1/2}\int_\R
+ \frac{e^{-s^{2}/2}}{\sqrt{1+g(s)^{2}}}\,ds>0.
+\end{equation}
+Divide the corresponding numerator limit by \eqref{eq:evidence-asymptotic}.  This proves weak
+convergence against every bounded continuous $\phi$; the bounded-Lipschitz
+metric metrizes weak convergence on the Polish space $\R^{2}$ (the same
+estimates also give uniform tightness: after truncating $|x|$ and retaining
+finitely many $I_z$, the complement is uniformly controlled by Gaussian-tail
+bounds or an exponentially small physical-complement bound).  Finally
+\eqref{eq:root-cell-bound}, summed over $z$ and divided by the positive linear
+lower bound from \eqref{eq:evidence-asymptotic}, gives the asserted
+$O(\eps)$ posterior mass of the isolated-root cell union.
+
+Proposition~\ref{prop:compact-containment} and the subsequent fixed-interval
+argument give the explicit noncompact tail and uniform-tightness bounds. The convergence and
+root-cell mass conclusions are those of Theorem~\ref{thm:global-selection}.
+\end{proof}
+
+\section{Noncompact assembly: tails, tests, and constants}
+\label{sec:assembly-details}
+
+This section makes explicit the two places at which noncompactness enters the
+proof.  They are sometimes compressed into the phrase ``apply Laplace's
+method and normalize'', but that compression would be insufficient here:
+there is both an unbounded selected sheet and a countable collection of
+unselected cells.  The required controls come from different sources.
+
+First consider the sheet tail.  The same rescaling used in the proof of
+Lemma~\ref{lem:sheet-scaling} gives, for every $R>0$,
+\begin{align}
+ \int_{T\cap\{|x|>R\}}p_\eps
+ &\leq (2\pi)^{-1}\eps
+ \int_{|s|>R}e^{-s^2/2}\,ds
+ \int_\R e^{-u^2/8}\,du \notag\\
+ &=: C_S\eps\int_{|s|>R}e^{-s^2/2}\,ds. \label{eq:sheet-tail}
+\end{align}
+Indeed, extend the rescaled window by zero outside
+$|\eps u|\le1/2$ and use the same normal majorant as before.  This is a
+uniform estimate rather than a consequence of pointwise convergence.  It
+shows that the physical $x$-tail of the selected sheet is controlled directly
+by the Gaussian prior, independently of the behaviour of $g$ at infinity.
+
+The second control is the tail of the root family.  Let
+\[
+ B_g(N):=\sum_{\substack{z\in Z_g\\|z|>N}}e^{-z^2/4}.
+\]
+The packing argument proves $B_g(N)\downarrow0$ as $N\to\infty$, and the
+root-cell estimate gives
+\begin{equation}
+ \int_{\bigcup_{\substack{z\in Z_g\\|z|>N}} I_z}p_\eps\leq C_gB_g(N)\eps^2.
+ \label{eq:root-tail}
+\end{equation}
+These estimates are genuinely different.  Equation~\eqref{eq:sheet-tail}
+is an ambient Gaussian tail on a continuum; \eqref{eq:root-tail} is a
+Gaussian-weighted packing estimate on a discrete family.  Neither can replace
+the other.
+
+\begin{proposition}[Explicit compact containment]
+\label{prop:compact-containment}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+For every $\delta>0$ there are $R,N<\infty$ and $\eps_\delta>0$ such that
+the compact set
+\[
+ K_{R,N}:=([-R,R]\times[-1/2,1/2])
+ \cup\bigcup_{\substack{z\in Z_g\\|z|\le N}}\overline{I_z}
+\]
+satisfies
+\[
+ \mu_{g,\eps}(K_{R,N})\geq1-\delta
+ \qquad(0<\eps\leq\eps_\delta).
+\]
+\end{proposition}
+
+\begin{proof}
+By the positive limit for $\eps^{-1}Z_{g,\eps}$, choose
+$\eps_\delta\leq1$ sufficiently small so that
+\begin{equation}
+ Z_{g,\eps}\geq \tfrac12 A_g\eps
+ \qquad(0<\eps\leq\eps_\delta). \label{eq:evidence-lower}
+\end{equation}
+Choose $R$ so that the right-hand side of \eqref{eq:sheet-tail}, divided by
+$\tfrac12 A_g\eps$, is below $\delta/3$.  Next choose $N$ with
+$2C_gB_g(N)/A_g<\delta/3$.  The finitely many retained cells are contained
+in a compact rectangle because uniform separation makes $Z_g\cap[-N,N]$
+finite.  Equations~\eqref{eq:root-tail} and \eqref{eq:evidence-lower} bound
+the posterior mass of all other root cells by $\delta/3$.  Finally the
+exterior estimate divided by \eqref{eq:evidence-lower} tends to zero, so a
+further decrease of $\eps_\delta$ bounds the remainder by $\delta/3$.
+The three regions cover $K_{R,N}^{c}$, proving the claim.
+\end{proof}
+
+For the fixed-interval uniform-tightness assertion in
+Proposition~\ref{prop:posterior-assembly}, this argument covers
+$0<\eps\le\eps_\delta$. On the remaining interval
+$\eps_\delta\le\eps\le\eps_0$, the normalizer is nondecreasing in
+$\eps$, so each probability density is bounded by the Gaussian prior
+divided by $Z_{g,\eps_\delta}>0$. A sufficiently large compact rectangle
+controls this subfamily; its union with $K_{R,N}$ gives a single compact
+set for the whole interval.
+
+The order in this proof matters.  One first chooses spatial truncations
+$R,N$ from quantities which do not depend on $\eps$, and only then takes the
+small-noise threshold.  Reversing that order would permit an $\eps$-dependent
+compact set and would not prove tightness.  This explicit order is also why a
+summable envelope cannot simply be inserted as a hidden assumption: the
+envelope must be derived in a form that is uniform in the relevant noise
+range.
+
+\section{Global hypotheses for the skew-product preimage}
+\label{sec:assumption-boundaries}
+
+The theorem uses three profile conditions because they exclude three distinct
+ways in which a local calculation can fail to globalize.  We discuss these
+global roles in turn.  First, uniform separation
+does not merely make root labels convenient: it converts the root set into a
+uniformly locally finite physical set and produces the Gaussian packing sum.
+If roots are allowed to accumulate in a bounded interval, a family of
+disjoint root-centred cells with a common radius is impossible; if their
+number grows too quickly in the tails, the root-cell contributions need not
+be summable under a specified prior.
+
+Second, uniform local coercivity is equally indispensable.  A simple zero at each
+individual root supplies a root-dependent linear lower bound, but the proof
+requires one constant $c$ for all cells.  Without it, a sequence of flatter
+and flatter roots can have cell widths which compensate for the nominal
+codimension-two penalty.  The escaping residual in
+Proposition~\ref{prop:escaping-sharpness} is a concrete warning: its integer
+zeros remain separated and regular, but its slopes decay with the root index,
+so its normalized posterior can leave every compact set along a suitable
+noise sequence.
+
+Third, the exterior gap is a residual statement, not a posterior-tail
+statement.  It says that after the physically declared sheet strip and root
+cells have been removed, no low-energy channel remains.  This is what turns
+the complement into the exponential term in
+Lemma~\ref{lem:exterior-suppression}.  A weak condition such as ``the zero
+set is closed'' would not prevent a nonzero residual from becoming arbitrarily
+small far from the fibre, and could leave an additional competing
+near-minimizer family invisible to a local fibre description.
+
+These boundaries also explain the scope of the result.  The theorem is not a
+claim for arbitrary noncompact or stratified fibres, arbitrary priors,
+or arbitrary dimensions.  It is a complete selection theorem for a broad
+explicit residual class in which the physical allocation and all global tails
+can be derived.  The sharpness example shows that this is not a cosmetic
+restriction, while Proposition~\ref{prop:aperiodic-family} shows that it is
+not restricted to periodic models or to a single trigonometric witness.
+
+\section{Relation to existing results}\label{sec:relation}
+
+The nearest QTDS dynamical comparisons concern different orbit objects.
+Yang--Deng analyze a discrete predator--prey model near a degenerate
+fixed point with multipliers $\pm1$ by normal forms, an associated
+vector field, and blow-up~\cite{yangdeng}.  Our explicit two-step
+parabolic identity instead yields an exact basin, finite and
+supercritical whole-path scaling limits for initial states selected
+from a noncompact preimage, and two first-entrance regimes; our proofs
+claim neither a conjugacy nor a general normal-form theorem.
+Rabiee--Ghane--Zaj study attracting
+invariant multigraphs for open classes of skew products~\cite{rabieeghanezaj}.
+Here the dynamical input is a one-step fixed-point hitting layer and
+the orbit law of its selected initial states, not an invariant graph.
+
+For local flip crossover, Leonel--Ferreira--Oliveira discuss a
+phenomenological linear-plus-cubic flow near period doubling (2026 preprint,
+\url{https://arxiv.org/abs/2602.04091}). Martin--Tang--Chialvo also study
+finite-time scaling for polynomial period-doubling maps, including the
+scalar family \mbox{$y\mapsto y^2-(1+\lambda)y$}, whose $\lambda=0$ member is the base map used here
+\cite{martintangchialvo}. Earlier flip-crossover analysis includes an
+equivalent logistic family \cite{leonel2015addendum}. Neither this scalar map nor its finite-time scaling is claimed as new here;
+we make no priority claim about the local normal form.
+
+The selection mechanism has a separate analytical lineage. Joannides and
+Le Gland study small-noise Bayesian limits on a manifold of minima for
+nonidentifiable deterministic signals \cite{joannideslegland}. Their
+earlier author report \cite{joannidesleglandreport} states posterior and
+normal-rescaling limits under stated regularity, compact-parameter and constant-rank
+hypotheses, discusses different component dimensions, and includes a
+noncompact example; the precise relation to the present mixed-codimension
+setting remains to be checked against the published theorems. Stuart
+provides the Bayesian inverse-problem baseline~\cite{stuart};
+L\'eger--Vialard a regular geometric-Laplace benchmark~\cite{legervialard};
+Minea--P\u{a}lt\u{a}nea a countable-extrema tail warning~\cite{mineapaltanea};
+and manifold lifting studies regular constrained posterior
+geometry~\cite{manifoldlifting}.  Mohr's QTDS selection result concerns
+maximizing invariant probabilities on a compact lattice~\cite{mohr},
+not an ambient residual law on a noncompact hitting layer.
+
+Theorem~\ref{thm:global-selection} instead treats a fibre with a noncompact
+sheet, a finite or countably infinite competing family, and two normal
+codimensions.
+The map-side hypotheses give the common coercivity and exterior gap;
+physical allocation and Gaussian-tail control are then derived from them
+and root separation.  The result
+is established for this explicit, periodicity-free model class; it is not a
+theorem for every noncompact stratified preimage.
+
+Theorem~\ref{thm:selected-flow-paths} transports the selected normal
+law through the deterministic parabolic flow as two opposite orbit
+paths, while Theorem~\ref{thm:supercritical-paths} treats every
+supercritical diagonal time sequence as a pair of paths on positive
+rescaled-time windows. These are orbit-process limits, not a stationary
+distribution. The Gaussian
+tail assembly is indispensable: without it the initial $H_g$ law on
+the noncompact layer would not be available for either dynamical limit.
+
+The scalar counterexample which calibrates the sharpness boundary is placed
+separately in Appendix~\ref{sec:sharpness}.  It records why local regularity
+and root separation do not replace the global controls used here; it is not a
+second dynamical model.
+
+\section{Conclusion}
+
+We have analyzed the one-step preimage of the fixed point $(0,0)$ for the
+skew-product map
+\[
+F_g(x,y)=\bigl(yg(x),y(y-1)\bigr).
+\]
+Under uniform separation of the roots, uniform local coercivity, and an
+exterior residual gap, this preimage contains a globally selected noncompact
+codimension-one branch together with a finite or countable family of codimension-two
+preimages. The associated isolated-root cell union has posterior mass
+$O(\eps)$. The limiting law is
+therefore supported on the noncompact branch and is determined by the normal
+Jacobian factor produced by ambient rescaling.
+
+The Gaussian residual measure is the quantitative perturbation mechanism for
+comparing the preimage components.  The essential work is global: root-cell
+contributions must be summed, the physical complement must be excluded, and
+the normalized measures must be shown to be tight.  The escaping example
+shows that separation and pointwise regularity alone do not supply these
+controls.
+
+The dynamical outcome is stronger than a fixed-time pushforward of the
+selected sheet.  For bounded profiles the exact basin is
+$\R\times(-1,2)$; for each initial base coordinate outside the countable
+finite-capture set, every basin orbit has the sharp opposite $\sqrt n$-scaled parity vectors
+$\pm(-g(0),1)/\sqrt2$.  The global selection proof also resolves the
+initial tangential and $\eps$-normal coordinates jointly into $H_g$.
+On each finite $n\eps^2$ window, the selected even and odd orbit
+paths converge to opposite trajectories of the explicit parabolic
+flow $\dot u=-u^3$.  This gives the finite-time crossover and the
+$O(\eps)$-target first-entrance distribution. A separate reciprocal-
+square argument proves convergence of both parity paths on every
+positive rescaled-time interval along each supercritical diagonal
+$N\eps^2\to\infty$, with limit curves
+$\pm\operatorname{sgn}(U)v_g/\sqrt t$. The symmetric two-atom law
+is a one-time marginal, not an exchange of iterated limits. At the
+smaller target scale $h_\eps/\eps\to0$, the first entrance time
+obeys $h_\eps^2T_{\eps,h_\eps}\to1/2$ in probability.
+
+The appendix also isolates an exact branch-selection criterion for
+continuous profiles and shows that maps agreeing near the fixed point
+can nevertheless have different selected finite-window orbit laws.
+
+The older local staying-set, compact-base entrance, and post-entrance
+$O(n^{-1/2})$ estimates remain useful finite-noise controls, while
+the trajectory theorem identifies the dynamical scaling itself.
+Noncompactness is essential to constructing the selected initial law
+through both sheet-tail and packed-root estimates, even though a
+bounded profile prevents forward fibre escape within the basin.
+At fixed positive noise, conditioning on the basin remains necessary
+for the long-time statements because the ambient density charges its
+complement. The simultaneous small-noise path laws may be unconditioned
+as shown above. All path laws here are for deterministic iterates of a
+selected initial state, not invariant probabilities or a randomly forced map.
+
+\appendix
+\section{Supplementary basin-entry and neighbourhood estimates}
+\label{sec:supplementary-basin}
+
+\begin{proposition}[Uniform finite entry from compact base subsets]
+\label{prop:compact-base-entry}
+Assume that $g$ is continuous and globally bounded and fix $0<\alpha<1$.  Put
+$K_\alpha=[-1+\alpha,2-\alpha]$.  There are an
+$\eta_\alpha\in(0,1/2)$ and an integer $K_\alpha^*\ge0$, depending only on
+$\alpha$, such that for every $(x_0,y_0)\in\mathbb R\times K_\alpha$,
+\[
+ |y_{2K_\alpha^*}|\le \eta_\alpha,
+ \qquad |y_{2K_\alpha^*+2j}|\le\eta_\alpha,
+ \qquad |y_{2K_\alpha^*+2j+1}|
+ \le(1+\eta_\alpha)\eta_\alpha
+ \quad(j\ge0).
+\]
+Consequently, with $C_\infty=\sqrt3(1+2M_\infty)$,
+\[
+ \sup_{x_0\in\mathbb R,\,y_0\in K_\alpha}
+ \|F_g^{2K_\alpha^*+m}(x_0,y_0)-p_0\|_2
+ \le C_\infty(m+1)^{-1/2}
+ \qquad(m\ge1).
+\]
+Thus the compact substrip of the exact basin has a uniform finite entrance
+time, followed by the profile-uniform local rate; no bound on the initial
+fibre coordinate is required.
+\end{proposition}
+
+\begin{proof}
+Choose $0<\eta_\alpha<1/2$.  The two-step identity implies
+$|p^{\circ2}(y)|\le|y|$ for $|y|\le\eta_\alpha$, so the closed interval
+$[-\eta_\alpha,\eta_\alpha]$ is forward invariant under $p^{\circ2}$.
+By Proposition~\ref{prop:global-basin-strip}, every $y\in K_\alpha$ has
+$p^{\circ 2k}(y)\to0$.  For each such $y$ choose $k_y$ with
+$|p^{\circ2k_y}(y)|<\eta_\alpha$.  Continuity gives an open neighbourhood
+$U_y$ on which the same strict inequality holds.  A finite subcover of the
+compact set $K_\alpha$ yields finitely many $k_y$; let $K_\alpha^*$ be their
+maximum.  Forward invariance of the closed interval gives the first two
+bounds, and the one-step estimate
+$|p(y)|\le(1+\eta_\alpha)|y|$ gives the odd bound.
+The final estimate is Proposition~\ref{prop:uniform-bounded-family}, applied
+after time $2K_\alpha^*$; it is uniform in the fibre coordinate and in the
+profile singleton $\{g\}$.
+\end{proof}
+
+\begin{proposition}[Exponential suppression of compact-base boundary layers]
+\label{prop:compact-base-boundary}
+Assume that $g$ is continuous and globally bounded and write
+$M_\infty=\|g\|_\infty$.  For $0<\alpha<1/2$, set
+\[
+ K_\alpha=[-1+\alpha,2-\alpha],
+ \qquad b_\alpha=(1-\alpha)(2-\alpha).
+\]
+Then, for $0<\eps\le1$,
+\[
+ \mu_{g,\eps}\bigl(\mathbb R\times K_\alpha^c\bigr)
+ \le \frac{\pi}{2}e^{3+M_\infty^2/2}\,\eps^{-1}
+ \exp\!\left(-\frac{b_\alpha^2}{2\eps^2}\right).
+\]
+This estimate holds for every globally bounded continuous profile, whether or
+not it satisfies the map-side selection hypotheses.
+\end{proposition}
+
+\begin{proof}
+On $(-\infty,-1+\alpha]$ the function $p(y)=y(y-1)$ is decreasing, and on
+$[2-\alpha,\infty)$ it is increasing.  Hence
+$|p(y)|\ge b_\alpha$ whenever $y\notin K_\alpha$.  Since the second
+coordinate of $F_g$ is $p(y)$,
+\[
+ |F_g(x,y)|\ge b_\alpha
+ \qquad\bigl((x,y)\in\mathbb R\times K_\alpha^c\bigr).
+\]
+The unnormalised integral over this set is therefore at most
+$\exp[-b_\alpha^2/(2\eps^2)]$, because the Gaussian prior integrates to one.
+The normalizer lower bound from Corollary~\ref{cor:global-selected-basin},
+which uses only global boundedness, gives
+\[
+ Z_{g,\eps}\ge \frac{2}{\pi}e^{-3-M_\infty^2/2}\eps.
+\]
+Dividing the two estimates proves the claim.
+\end{proof}
+
+\begin{corollary}[Selected-law finite-time entry into the local regime]
+\label{cor:selected-finite-entry}
+Assume that $g$ is admissible and globally bounded.  Fix
+$0<\alpha<1/2$ and let $K_\alpha^*$ and $\eta_\alpha$ be supplied by
+Proposition~\ref{prop:compact-base-entry}.  Then
+\[
+ \mu_{g,\eps}\!\left(F_g^{-2K_\alpha^*}
+ \bigl(\mathbb R\times(-1/2,1/2)\bigr)\right)
+ \ge 1-C_\infty^\partial\eps^{-1}
+ \exp\!\left(-\frac{b_\alpha^2}{2\eps^2}\right),
+ \qquad 0<\eps\le1,
+\]
+where
+$C_\infty^\partial=(\pi/2)e^{3+M_\infty^2/2}$.
+Moreover, for every $\kappa>0$ and every integer $m\ge1$ satisfying
+\[
+ \sqrt3(1+2M_\infty)(m+1)^{-1/2}<\kappa,
+\]
+\[
+ \mu_{g,\eps}\!\left(F_g^{-(2K_\alpha^*+m)}
+ (B_\kappa(p_0))\right)
+ \ge 1-C_\infty^\partial\eps^{-1}
+ \exp\!\left(-\frac{b_\alpha^2}{2\eps^2}\right).
+\]
+In particular, for this fixed dynamical map and fixed finite times, the right
+side tends to one as $\eps\downarrow0$.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:compact-base-entry} sends every point with
+$y_0\in K_\alpha$ into $\mathbb R\times(-1/2,1/2)$ after
+$2K_\alpha^*$ iterates.  Thus the complement of this entry event is contained
+in $\mathbb R\times K_\alpha^c$, and the first estimate follows from
+Proposition~\ref{prop:compact-base-boundary}.  After the entry time, the
+profile-uniform rate gives
+\[
+ \|F_g^m(x,y)-p_0\|_2
+ \le \sqrt3(1+2M_\infty)(m+1)^{-1/2}
+ \qquad\bigl(|y|<1/2\bigr).
+\]
+The stated condition on $m$ therefore sends the entry event into
+$F_g^{-m}(B_\kappa(p_0))$, which proves the second estimate.
+\end{proof}
+
+\begin{corollary}[Eventual entrance time and post-entrance orbit-law bound]
+\label{cor:eventual-entrance-law}
+Assume that $g$ is admissible and globally bounded, and fix
+$0<\alpha<1/2$.  Let $T_\alpha:=2K_\alpha^*$ and
+
+\[
+ q_{\alpha,\eps}:=\frac{\pi}{2}e^{3+M_\infty^2/2}
+ \eps^{-1}\exp\left(-\frac{b_\alpha^2}{2\eps^2}\right),
+ \qquad
+ C_\infty:=\sqrt3(1+2M_\infty).
+\]
+For $\kappa>0$, put
+\[
+ m_\kappa:=\max\left\{1,\left\lceil
+ \frac{C_\infty^2}{\kappa^2}\right\rceil\right\},
+ \qquad N_{\alpha,\kappa}:=T_\alpha+m_\kappa.
+\]
+For $z\in\mathbb R^2$ define the eventual entrance time
+\[
+ \tau_\kappa(z):=\inf\left\{N\in\mathbb N:
+ F_g^n(z)\in B_\kappa(p_0)\text{ for every }n\ge N\right\},
+\]
+with $\tau_\kappa(z)=\infty$ when the set is empty.  Then
+$\tau_\kappa$ is Borel measurable and, for $0<\eps\le1$,
+\[
+ \mu_{g,\eps}\left(\tau_\kappa>N_{\alpha,\kappa}\right)
+ \le q_{\alpha,\eps}.
+\]
+In particular, for every integer $n\ge N_{\alpha,\kappa}$ and every
+bounded Lipschitz function $\phi$,
+\[
+ \left|\int \phi\mathrm d(F_g^n)_\sharp\mu_{g,\eps}
+       -\phi(p_0)\right|
+ \le
+ \operatorname{Lip}(\phi)C_\infty
+ (n-T_\alpha+1)^{-1/2}
+ +2\|\phi\|_\infty q_{\alpha,\eps}.
+\]
+Thus the time-decaying orbit error and the noncompact boundary-layer error
+are separated explicitly.  The estimate is for a fixed map and finite noise;
+this bound alone makes no joint $n,\eps$ limit claim.
+\end{corollary}
+
+\begin{proof}
+For $y_0\in K_\alpha$, Proposition~\ref{prop:compact-base-entry}
+gives entry into the local strip at time $T_\alpha$.  Its final estimate
+then gives, for every $m\ge1$,
+\[
+ \left\|F_g^{T_\alpha+m}(x_0,y_0)-p_0\right\|_2
+ \le C_\infty(m+1)^{-1/2}.
+\]
+The definition of $m_\kappa$ makes the right-hand side strictly smaller
+than $\kappa$ for every $m\ge m_\kappa$.  Hence
+\[
+ \mathbb R\times K_\alpha
+ \subset
+ \cap_{n\ge N_{\alpha,\kappa}}
+ F_g^{-n}(B_\kappa(p_0))
+ \subset
+ \left\{ z:\tau_\kappa(z)\le N_{\alpha,\kappa}\right\}.
+\]
+The complement of the first set is bounded by Proposition~\ref{prop:compact-base-boundary},
+which proves the entrance-time estimate.  Measurability follows because
+each set in the countable intersection defining the eventual event is a
+preimage of an open ball under a continuous iterate, and
+\[
+ \left\{\tau_\kappa\le N\right\}
+ =\cap_{n\ge N}F_g^{-n}(B_\kappa(p_0)).
+\]
+Finally split the integral of $\phi\circ F_g^n-\phi(p_0)$ over
+$\mathbb R\times K_\alpha$ and its complement.  On the first set use
+the displayed orbit estimate and the Lipschitz constant; on the complement
+use the bound $2\|\phi\|_\infty$ and the same boundary-layer estimate.
+\end{proof}
+
+\begin{remark}[Uniformity over bounded profile families]
+\label{rem:entry-family-uniformity}
+The entry time $K_\alpha^*$ in Proposition~\ref{prop:compact-base-entry}
+depends only on the scalar base map and $\alpha$.  Consequently, for a family
+of globally bounded profiles with $\|g\|_\infty\le M$, the deterministic entry
+time and the post-entry constant $\sqrt3(1+2M)$ are uniform over the family.
+If each member also satisfies the selection hypotheses, the finite-noise
+bounds in Corollaries~\ref{cor:selected-finite-entry} and
+\ref{cor:eventual-entrance-law} hold uniformly with $M$ in place of
+$M_\infty$; the weak selection-law convergence itself remains a
+member-by-member statement.
+\end{remark}
+
+Both explicit witnesses used in this paper belong to this bounded subclass:
+$g_a(x)=(1+\tfrac14\tanh x)\sin x$ and
+$g_*(x)=\sin(x+\tfrac14\tanh x)$ satisfy
+$\|g_a\|_\infty\le5/4$ and $\|g_*\|_\infty\le1$.  Thus the exact
+basin theorem applies to both periodicity-free examples used to illustrate
+the selection theorem.
+
+This bounded-profile strengthening also separates the two roles of
+noncompactness in the paper.  In the forward dynamics of this subclass, the
+entire fibre coordinate is slaved after one iterate whenever the base orbit
+converges, so no escape in $x$ occurs inside the basin.  Noncompactness remains essential instead
+in the selected-law theorem: it is the Gaussian tail assembly over the whole
+sheet and over the countable root family that determines the limiting initial
+law.
+
+\begin{proposition}[Profile-uniform basin and local rate]
+\label{prop:uniform-bounded-family}
+Fix $0\leq M<\infty$ and let $\mathcal G_M$ be any family of continuous profiles
+with
+$\sup_{g\in\mathcal G_M}\|g\|_\infty\le M$.  For this proposition, write
+\[
+ \mathcal A_g(p_0):=\{z\in\mathbb R^2:F_g^n(z)\longrightarrow p_0\}
+\]
+for the basin of the member $g$.  Then, simultaneously for every
+$g\in\mathcal G_M$,
+\[
+ \mathcal A_g(p_0)=\mathbb R\times(-1,2),
+\]
+and, with the Euclidean norm,
+\[
+ \sup_{g\in\mathcal G_M}\sup_{(x_0,y_0)\in
+ \mathbb R\times(-1/2,1/2)}
+ \|F_g^n(x_0,y_0)-p_0\|_2
+ \le \sqrt3(1+2M)(n+1)^{-1/2},\qquad n\ge1.
+\]
+The basin identity and local rate are deterministic and uniform in the
+profile family; the rate is asserted only on the smaller strip.  The result does
+not use root separation, coercivity, or an exterior gap, and it does not
+assert uniformity of the Gaussian selected-law limit in $g$.
+\end{proposition}
+
+\begin{proof}
+The scalar basin calculation in Proposition~\ref{prop:global-basin-strip}
+does not depend on $g$, and $|x_{n+1}|\le M|y_n|$ for every member of the
+family, proving the common basin identity.  For $|y_0|<1/2$, the two-step
+estimate gives $|y_{2k}|\le(3k)^{-1/2}$ for $k\ge1$ and
+$|y_{2k+1}|\le(3/2)(3k)^{-1/2}$ for $k\ge1$.  Consequently
+$|y_n|\le\sqrt3(n+1)^{-1/2}$ for $n\ge1$ (and the case $n=1$
+follows from $|y_1|<3/4$).  For $n\ge2$,
+$|x_n|\le M|y_{n-1}|\le2\sqrt3 M(n+1)^{-1/2}$;
+$|x_1|<M/2$ satisfies the same bound.  The Euclidean norm is at most
+the sum of the coordinate magnitudes, yielding the displayed, non-optimal
+constant.  Neither estimate uses the profile-side selection hypotheses.
+\end{proof}
+
+\begin{corollary}[Quantitative basin concentration and post-entrance law]
+\label{cor:global-selected-basin}
+Under the boundedness assumption of Proposition~\ref{prop:global-basin-strip},
+set $S_{1/2}:=\mathbb R\times(-1/2,1/2)$.  For $0<\eps\le1$,
+\[
+ \mu_{g,\eps}\bigl(\mathcal A(p_0)^c\bigr)
+ \le \frac{\pi}{2}e^{3+M_\infty^2/2}
+ \eps^{-1}e^{-2/\eps^2}.
+\]
+This finite-noise estimate holds for every globally bounded continuous
+profile, whether or not it satisfies the map-side selection hypotheses.
+For an admissible bounded profile, the selection theorem additionally gives
+\[
+ \lim_{\eps\downarrow0}\mu_{g,\eps}(S_{1/2})=1,
+ \qquad S_{1/2}\subsetneq\mathcal A(p_0).
+\]
+Writing $C_\infty:=\sqrt3(1+2M_\infty)$, for every $\kappa>0$ one may take
+$N_\kappa:=\max\{1,\lceil C_\infty^2/\kappa^2\rceil\}$, and then
+\[
+ \lim_{\eps\downarrow0}
+ \mu_{g,\eps}\!\left(\bigcap_{n\ge N_\kappa}
+ F_g^{-n}(B_\kappa(p_0))\right)=1.
+\]
+This explicit burn-in depends only on $\kappa$ and $M_\infty$, not on
+$\eps$ or on the initial fibre coordinate.
+\end{corollary}
+
+\begin{proof}
+For $\eps\le1$, integrate the unnormalised density over
+$[-1,1]\times[-\eps,\eps]$.  There
+$\varphi_2\ge(2\pi)^{-1}e^{-1}$ and
+$|F_g(x,y)|^2\le\eps^2(M_\infty^2+4)$, so the normalizer satisfies
+\[
+ Z_{g,\eps}\ge\frac{2}{\pi}e^{-3-M_\infty^2/2}\eps.
+\]
+On the complement of the exact basin, $y\le-1$ or $y\ge2$, hence
+$|p(y)|\ge2$ and the unnormalised integral is at most
+$e^{-2/\eps^2}\int\varphi_2=e^{-2/\eps^2}$.  Dividing proves the
+finite-noise bound, with no selection hypothesis.  For an admissible
+bounded profile, Theorem~\ref{thm:global-selection} gives
+$\mu_{g,\eps}(S_{1/2})\to1$, because $\nu_g$ is supported on
+$\mathbb R\times\{0\}$ and the strip boundary has zero $\nu_g$-mass.
+
+For initial points in $S_{1/2}$, Proposition~\ref{prop:uniform-bounded-family}
+with the singleton family $\{g\}$ gives the uniform bound
+\[
+ \|F_g^n(x_0,y_0)-p_0\|_2\le C_\infty(n+1)^{-1/2},
+\qquad((x_0,y_0)\in S_{1/2},\ n\ge1),
+\]
+where $C_\infty=\sqrt3(1+2M_\infty)$.  The displayed choice of
+$N_\kappa$ gives $C_\infty(n+1)^{-1/2}<\kappa$ for $n\ge N_\kappa$.  Then
+$S_{1/2}$ is contained in the displayed intersection, so its probability
+tends to one.
+\end{proof}
+
+\begin{corollary}[Selected mass in a locally attracting basin]
+\label{cor:selected-local-basin}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+Let $p_0=(0,0)$.  For every neighbourhood $W$ of $p_0$, there are
+$r,\eta>0$ and the rectangle
+\[
+ V_{r,\eta}=(-r,r)\times(-\eta,\eta)\subset W
+\]
+such that $F_g^n(V_{r,\eta})\subset W$ for all $n\geq0$ and every orbit
+starting in $V_{r,\eta}$ converges to $p_0$.  Moreover,
+\[
+ \lim_{\eps\downarrow0}\mu_{g,\eps}(V_{r,\eta})
+ =\nu_g(V_{r,\eta})
+ =Q_g^{-1}\int_{-r}^{r}\frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds>0.
+\]
+Writing
+\[
+ \mathcal B(W):=\bigcap_{n\geq0}F_g^{-n}(W),
+\]
+the same rectangle gives the genuinely uniform-in-time conclusion
+\[
+ \liminf_{\eps\downarrow0}\mu_{g,\eps}\bigl(\mathcal B(W)\bigr)
+ \geq \nu_g(V_{r,\eta})>0,
+ \qquad
+ \liminf_{\eps\downarrow0}\inf_{n\geq0}
+ \mu_{g,\eps}\bigl(F_g^{-n}(W)\bigr)
+ \geq \nu_g(V_{r,\eta})>0.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $U$ be the attracting neighbourhood from
+Proposition~\ref{prop:local-stability}, and choose the rectangle inside
+$W\cap U$ using its Lyapunov-stability assertion.
+Its boundary has zero $\nu_g$-mass because $\nu_g$ is carried by
+$\R\times\{0\}$ with a continuous one-dimensional density.  Hence it is a
+\(\nu_g\)-continuity set, and the weak convergence in
+Theorem~\ref{thm:global-selection} gives
+\(\mu_{g,\eps}(V_{r,\eta})\to\nu_g(V_{r,\eta})\).  The displayed integral is
+strictly positive.
+Since \(V_{r,\eta}\subset\mathcal B(W)\) and
+\(V_{r,\eta}\subset F_g^{-n}(W)\) for every \(n\), the two uniform-in-time
+lower bounds follow from this convergence.
+\end{proof}
+
+\begin{corollary}[Asymptotic basin capture by the selected law]
+\label{cor:basin-capture}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+Let
+\[
+ \mathcal A(p_0):=
+ \bigl\{z\in\mathbb R^2:\lim_{n\to\infty}F_g^n(z)=p_0\bigr\}
+\]
+be the basin of the locally asymptotically stable fixed point.  It is Borel,
+since, for any compatible metric and $m\ge1$,
+\[
+ \mathcal A(p_0)=\bigcap_{m\ge1}\bigcup_{N\ge0}
+ \bigcap_{n\ge N}F_g^{-n}\bigl(B_{1/m}(p_0)\bigr),
+\]
+where all sets on the right are Borel by continuity of $F_g$.  For
+every $\delta_0>0$ there are $R<\infty$, $\eta_R>0$, and
+$\eps_{\delta_0}>0$ such that
+\begin{gather*}
+ V_R:=(-R,R)\times(-\eta_R,\eta_R)\subset\mathcal A(p_0),\\
+ \mu_{g,\eps}(V_R)\geq1-\delta_0,\qquad
+ \mu_{g,\eps}\bigl(\mathcal A(p_0)\bigr)\geq1-\delta_0
+ \quad(0<\eps\leq\eps_{\delta_0}).
+\end{gather*}
+Consequently,
+\[
+ \lim_{\eps\downarrow0}\mu_{g,\eps}\bigl(\mathcal A(p_0)\bigr)=1,
+\qquad\text{and}\qquad
+ \lim_{\eps\downarrow0}\inf_{n\geq0}
+ \mu_{g,\eps}\bigl(F_g^{-n}(\mathcal A(p_0))\bigr)=1.
+\]
+\end{corollary}
+
+\begin{proof}
+For each $R>0$, set
+\[
+ \begin{gathered}
+ M_R:=\max\{1,\sup_{|x|\leq R}|g(x)|\},\\[-2pt]
+ \delta_R:=\min\{1/4,R/(2M_R)\},\\[-2pt]
+ \eta_R:=\min\{\delta_R/(1+\delta_R),R/(2M_R)\}.
+ \end{gathered}
+\]
+The rectangle construction in the proof of
+Proposition~\ref{prop:local-stability} then gives
+$V_R=(-R,R)\times(-\eta_R,\eta_R)\subset\mathcal A(p_0)$.  More explicitly,
+if $|y_0|<\eta_R$, then
+$|y_1|=|p(y_0)|\leq\eta_R(1+\eta_R)\leq\delta_R$; the exact two-step
+contraction gives $|y_{2k}|<\eta_R$ and hence
+$|y_{2k+1}|\leq(1+\delta_R)|y_{2k}|$ for all $k$.  Since
+$\eta_RM_R,\delta_RM_R\leq R$, induction in
+$x_{n+1}=y_ng(x_n)$ keeps $|x_n|<R$ for every $n$.  The local rate then
+gives $y_n\to0$, and the fibre equation gives $x_n\to0$.  Its boundary is
+$\nu_g$-null, and Theorem~\ref{thm:global-selection} gives
+\[
+ \lim_{\eps\downarrow0}\mu_{g,\eps}(V_R)
+ =Q_g^{-1}\int_{-R}^{R}
+ \frac{e^{-s^2/2}}{\sqrt{1+g(s)^2}}\,ds.
+\]
+The right-hand side increases to $1$ as $R\to\infty$.  Given $\delta_0>0$,
+choose $R$ so that this limit exceeds $1-\delta_0$, and then choose
+$\eps_{\delta_0}$ so that the same lower bound holds for
+$0<\eps\leq\eps_{\delta_0}$.  Since $V_R\subset\mathcal A(p_0)$, this proves
+the quantitative assertion and
+\[
+ \liminf_{\eps\downarrow0}\mu_{g,\eps}(\mathcal A(p_0))
+ \geq \lim_{R\to\infty}\nu_g(V_R)=1,
+\]
+which proves the first limit.  Finally, $\mathcal A(p_0)$ is forward
+invariant, so
+\(\mathcal A(p_0)\subset F_g^{-n}(\mathcal A(p_0))\) for every \(n\); this
+gives the uniform-in-time basin-event limit.
+\end{proof}
+
+\begin{corollary}[High-probability finite entrance into local rectangles]
+\label{cor:finite-entrance}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+Fix \(a,b>0\) and write
+\[
+ W_{a,b}:=(-a,a)\times(-b,b).
+\]
+For every \(\delta_0>0\), there are \(R<\infty\) and
+\(\eps_{\delta_0}>0\) such that, on setting
+\[
+ \begin{gathered}
+ M_R:=\max\{1,\sup_{|x|\leq R}|g(x)|\},\qquad
+ \delta_R:=\min\{1/4,R/(2M_R)\},\\[-2pt]
+ \eta_R:=\min\{\delta_R/(1+\delta_R),R/(2M_R)\},\qquad
+ V_R:=(-R,R)\times(-\eta_R,\eta_R),\\[-2pt]
+ m_{R,a,b}:=\frac12\min\{\eta_R,a/M_R,b/(1+\delta_R)\},\\
+ K_{R,a,b}:=\left\lceil\frac{m_{R,a,b}^{-2}-\eta_R^{-2}}{3}\right\rceil,\\
+ N:=2K_{R,a,b}+1,
+ \end{gathered}
+\]
+the integer \(N=N(R,a,b)\) satisfies
+\[
+ \mu_{g,\eps}\bigl(F_g^{-N}(W_{a,b})\bigr)\geq1-\delta_0
+ \qquad(0<\eps\leq\eps_{\delta_0}).
+\]
+The same construction gives \(F_g^N(V_R)\subset W_{a,b}\), and \(N\) is
+independent of \(\eps\).
+\end{corollary}
+
+\begin{proof}
+Choose \(R\) and \(\eps_{\delta_0}\) from
+Corollary~\ref{cor:basin-capture}, with the displayed definitions of
+\(M_R,\delta_R,\eta_R,V_R\), so that
+\(\mu_{g,\eps}(V_R)\geq1-\delta_0\) for the indicated noise range.
+For an orbit starting in \(V_R\), put \(z_k:=|y_{2k}|\).  The two-step
+identity and the choice of \(\eta_R,\delta_R\) give the invariant parity
+bounds
+\[
+ z_k\leq\eta_R,\qquad |y_{2k+1}|\leq(1+\delta_R)z_k,\qquad
+ |x_n|<R \quad(n\geq0).
+\]
+The local rate in Remark~\ref{rem:local-rate} gives
+\(z_k\leq(z_0^{-2}+3k)^{-1/2}\leq(\eta_R^{-2}+3k)^{-1/2}\)
+when \(z_0\ne0\), while the assertion is immediate for \(z_0=0\).
+The definition of \(K_{R,a,b}\) therefore gives \(z_K\leq m_{R,a,b}\).
+Since \(|g(x_{2K})|\leq M_R\),
+\[
+ |x_{2K+1}|\leq M_Rz_K\leq a,\qquad
+ |y_{2K+1}|\leq(1+\delta_R)z_K\leq b.
+\]
+Because \(m_{R,a,b}\leq a/(2M_R)\) and
+\(m_{R,a,b}\leq b/(2(1+\delta_R))\), the last two bounds are strict:
+\[
+ |x_{2K+1}|<a,\qquad |y_{2K+1}|<b.
+\]
+Thus \(F_g^N(V_R)\subset W_{a,b}\), and the mass bound follows from
+\(V_R\subset F_g^{-N}(W_{a,b})\).
+\end{proof}
+
+\begin{corollary}[Uniform post-entrance concentration of the selected law]
+\label{cor:uniform-post-entrance}
+Assume the map-side hypotheses of Theorem~\ref{thm:global-selection}.
+For every $\delta_0>0$ and $\kappa>0$, there are
+$\eps_{\delta_0}>0$ and an integer $N_{\delta_0,\kappa}$ such that
+\[
+ \mu_{g,\eps}\bigl(F_g^{-n}(B_\kappa(p_0))\bigr)\ge1-\delta_0
+ \qquad(n\ge N_{\delta_0,\kappa},\ 0<\eps\le\eps_{\delta_0}).
+\]
+Thus, after a deterministic burn-in time, the selected initial law is
+concentrated in every prescribed neighbourhood uniformly over all later
+integer times.  This is a probability statement for the selected initial
+law; it is not uniform-in-$n$ bounded--Lipschitz convergence on the whole
+ambient space.
+\end{corollary}
+
+\begin{proof}
+Choose $R$ and $\eps_{\delta_0}$ from
+Corollary~\ref{cor:basin-capture} so that
+$\mu_{g,\eps}(V_R)\ge1-\delta_0$ in the stated noise range.  Apply
+Proposition~\ref{prop:uniform-rectangle-convergence} and choose
+$N_{\delta_0,\kappa}$ so that
+$C_R(n+1)^{-1/2}<\kappa$ for all $n\ge N_{\delta_0,\kappa}$.  Then
+$F_g^n(V_R)\subset B_\kappa(p_0)$ for every such $n$, and the displayed
+probability bound follows.
+\end{proof}
+
+\begin{remark}[Scope of the entrance bound]
+The integer displayed above is an explicit bound after the order of
+quantifiers has been fixed: first $\delta_0$, $a$, and $b$, then the compact
+window $[-R,R]$, and finally the constants $M_R,\delta_R,\eta_R$ and
+$N=N(\delta_0,a,b,g)$.  For the resulting fixed map and target rectangle,
+$N$ is independent of $\eps$.  This is a finite entrance estimate for the
+selected initial law; it is not an $\eps$-dependent asymptotic, a mixing or
+metastability statement, and it gives no entrance-time control on the whole
+noncompact basin.
+\end{remark}
+
+\begin{remark}[Basin capture versus uniform neighbourhood convergence]
+\label{rem:basin-versus-neighbourhood}
+The basin-capture statement is uniform in the forward-time index for the
+event of remaining in $\mathcal A(p_0)$.  It does not assert uniform-in-$n$
+bounded--Lipschitz convergence of $(F_g^n)_\#\mu_{g,\eps}$ to
+$\delta_{p_0}$: this fails already at $n=0$, since
+$\mu_{g,\eps}\Rightarrow\nu_g\ne\delta_{p_0}$.  The valid post-entrance bound in
+Corollary~\ref{cor:uniform-post-entrance} requires a burn-in.
+The finite-entrance corollary has a different quantifier order: for fixed
+\(\delta_0,a,b\), it first selects a rectangle \(V_R\) and then gives a
+finite \(N(R,a,b)\) independent of \(\eps\).  It does not provide an
+\(\eps\)-dependent entrance-time asymptotic or a mixing statement.
+\end{remark}
+
+These auxiliary estimates retain the full finite-entrance and
+staying-set information for the selected law.  They are separate from
+the finite- and supercritical-window path limits in the main text and
+do not assert an invariant measure or a mixing property.
+
+\section{Scalar sharpness calibration for global preimage selection}
+\label{sec:sharpness}
+
+This auxiliary scalar calculation is not a second dynamical model.  It is
+included only to separate the theorem's global assumptions from the weaker
+assertion that every root is locally regular.  At the integer root $n$ of
+\[
+ H(x)=e^{-x^2/2}\sin(\pi x),
+\]
+one has $|H'(n)|=\pi e^{-n^2/2}$.  The standard local Laplace coefficient
+for the one-dimensional Gaussian prior is therefore
+\[
+ \frac{(2\pi)^{-1/2}e^{-n^2/2}}{|H'(n)|}
+ =\frac{(2\pi)^{-1/2}}{\pi},
+\]
+which does not decay with $|n|$.  This cancellation is the mechanism behind
+escape: the prior penalizes distant roots, but their increasingly small local
+slope cancels that penalty at the local evidence scale.
+
+For $\eps_N=e^{-N^2/2}/N^2$, the window radius
+$\eps_N/|H'(n)|$ is at most a constant multiple of $N^{-2}$ for
+$1\le n\le N$.  In particular, the windows used in
+Proposition~\ref{prop:escaping-sharpness} can be chosen disjoint.  On each
+such window Taylor's theorem keeps $|H|$ at noise scale while the Gaussian
+prior changes by a uniformly bounded factor: the relative displacement from
+$n$ is controlled by $n\eps_N/|H'(n)|\leq(\pi N)^{-1}$.  Hence every one of
+the $N$ windows contributes a common multiple of $\eps_N$ to the
+unnormalised evidence.  In contrast, a fixed compact set intersects only
+finitely many regular-root neighbourhoods, and its total evidence is at most
+a fixed multiple of $\eps_N$.
+
+After normalization, the fixed compact set has mass $O(N^{-1})$.  This is a
+posterior-level failure, not merely a failure of a formal series: the measures
+are actual normalized finite-noise Gaussian residual posteriors.  It also
+pinpoints the failed map-side assumptions.  Their roots remain uniformly
+separated, but neither a common local coercivity constant nor a positive
+exterior residual gap can persist because the amplitude $e^{-x^2/2}$ tends
+to zero.  The example therefore does not contradict
+Theorem~\ref{thm:global-selection}; it demonstrates why the theorem cannot
+be deduced from local regularity plus separation alone.
+
+\begin{proposition}[Local regularity versus posterior tightness]
+\label{prop:escaping-sharpness}
+Let $H(x)=e^{-x^{2}/2}\sin(\pi x)$ and, for $N\geq1$, set
+$\eps_N=e^{-N^{2}/2}/N^{2}$.  For $\eps>0$, set
+\[
+ Z^H_\eps:=\int_\R (2\pi)^{-1/2}e^{-x^{2}/2}
+ e^{-H(x)^{2}/(2\eps^{2})}\,dx.
+\]
+For a measurable set $A$, define
+\[
+ \mu_N^H(A):=(Z^H_{\eps_N})^{-1}
+ \int_A (2\pi)^{-1/2}e^{-x^{2}/2}
+ e^{-H(x)^{2}/(2\eps_N^{2})}\,dx.
+\]
+Then $\mu_N^H$ is the normalized Gaussian residual posterior on $\R$ with
+residual $H$ and noise $\eps_N$.  The function $H$ is smooth,
+every $n\in\mathbb Z$ is a regular zero, and
+\[
+  \lim_{N\to\infty}\mu_N^{H}(K)=0
+  \qquad\text{for every compact }K\subset\R.
+\]
+Consequently $\{\mu_N^{H}:N\geq1\}$ is not tight and cannot have a
+bounded-Lipschitz probability-law limit along $N\to\infty$.
+\end{proposition}
+
+\begin{proof}
+The derivative formula gives
+$H'(n)=\pi(-1)^{n} e^{-n^{2}/2}\neq0$.  Thus each integer root is locally
+regular, while its local Gaussian coefficient is independent of $n$:
+\[
+  \frac{(2\pi)^{-1/2}e^{-n^{2}/2}}{|H'(n)|}
+  =\frac{(2\pi)^{-1/2}}{\pi}.
+\]
+Fix $a>0$ small and, for $1\leq n\leq N$, use the disjoint windows
+$[n-a\eps_N/|H'(n)|,n+a\eps_N/|H'(n)|]$.  Taylor's theorem gives
+$|H(x)|\leq2a\eps_N$ on those windows for all sufficiently large $N$;
+the Gaussian prior changes by a bounded factor there because
+$n\eps_N/|H'(n)|\leq(\pi N)^{-1}$.  In the unnormalised convention used in
+this paper, every window contributes at least $c\eps_N$, so
+$Z^H_{\eps_N}\geq cN\eps_N$.  On the other hand, for a fixed compact $K$, a
+finite cover by neighbourhoods of the integer zeros, where $|H'|$ has a
+positive lower bound, and a compact complement where $|H|$ has a
+positive lower bound give
+\[
+ \int_K(2\pi)^{-1/2}e^{-x^{2}/2}e^{-H(x)^{2}/(2\eps_N^{2})}\,dx
+ \leq C_K\eps_N.
+\]
+Thus $\mu_N^{H}(K)\leq C_K/(cN)\to0$.  The example has uniformly separated
+roots but fails the common coercivity and exterior-gap hypotheses, so it is a
+sharpness boundary rather than a false
+counterexample to Theorem~\ref{thm:global-selection}.
+\end{proof}
+
+% AUTHOR ACTION REQUIRED BEFORE SUBMISSION: replace all bracketed fields below
+% with author-approved facts. The submission interface also requires author
+% contributions and competing-interest information.
+\section{Scalar capture geometry: working analysis}\label{sec:scalar-capture-review}
+\input{scalar-capture-review.tex}
+
+\input{branch-criterion-review.tex}
+
+\clearpage
+\section*{Statements and Declarations}
+
+\noindent\textbf{Author contributions.}\par
+[Author-approved contribution statement; currently pending.]
+
+\medskip\noindent\textbf{Funding.}\par
+[Author-approved funding statement; currently pending.]
+
+\medskip\noindent\textbf{Competing Interests.}\par
+[Author-approved declaration; currently pending.]
+
+\medskip\noindent\textbf{Data Availability.}\par
+[Author-approved data availability statement; currently pending.]
+
+\medskip\noindent\textbf{Code Availability.}\par
+A Lean 4 source companion is prepared as Online Resource 1. It checks selected fibre identities, cell geometry, Gaussian root packing, dominated convergence, whole-space evidence and posterior interfaces in its own conventions; it does not claim every displayed analytic derivation, constant or one-dimensional coefficient formula. It does not formalize the scalar capture results in Appendix~\ref{sec:scalar-capture-review}, the branch criterion or comparison in Appendix~\ref{sec:branch-criterion-review}, or the basin, parabolic orbit/path, crossover, and entrance-time theorems. The archive's README records exact claim boundaries and build instructions. Final inclusion, email metadata, and clean-checkout reproduction require author and Lean-workstream-owner approval.
+
+\medskip\noindent\textbf{Use of large language models.}\par
+[Author-approved disclosure required: identify the AI tool(s) and actual uses, confirm that the authors reviewed and edited any output, and accept responsibility for the final manuscript.]
+
+\section*{Supplementary Information}
+
+\noindent\textbf{Online Resource 1.} Lean 4 source archive checking selected identities, geometry, Gaussian packing, dominated-convergence, evidence and posterior interfaces. It does not formalize the full paper or its exact basin, local-stability, parabolic orbit/path, crossover, and entrance-time theorems. Some constants, tube conventions, and Gaussian normalization conventions differ from the displayed article; consult the archive README, module map, and coverage limits.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{stuart} A. M. Stuart, Inverse problems: a Bayesian perspective,
+\emph{Acta Numerica} \textbf{19} (2010), 451--559.
+\url{https://doi.org/10.1017/S0962492910000061}.
+\bibitem{mohr} J. Mohr, Product type potential on the one-dimensional lattice
+systems: Selection of maximizing probability and a large deviation principle,
+\emph{Qualitative Theory of Dynamical Systems} \textbf{21} (2022), Article
+44. \url{https://doi.org/10.1007/s12346-022-00576-z}.
+\bibitem{legervialard} F. L\'eger and F.-X. Vialard, A geometric Laplace
+method, \emph{Pure and Applied Analysis} \textbf{5} (2023), no.~4, 1041--1080.
+\url{https://doi.org/10.2140/paa.2023.5.1041}.
+\bibitem{katokhasselblatt} A. Katok and B. Hasselblatt,
+\emph{Introduction to the Modern Theory of Dynamical Systems}, Encyclopedia
+of Mathematics and its Applications 54, Cambridge University Press,
+Cambridge, 1995.
+\bibitem{stark} J. Stark, Invariant graphs for forced systems,
+\emph{Physica D: Nonlinear Phenomena} \textbf{109} (1997), 163--179.
+\url{https://doi.org/10.1016/S0167-2789(97)00167-X}.
+\bibitem{rabieeghanezaj} M. Rabiee, F. H. Ghane, and M. Zaj, An open set of
+skew products with invariant multi-graphs and bony multi-graphs,
+\emph{Qualitative Theory of Dynamical Systems} \textbf{21} (2022), Article
+147. \url{https://doi.org/10.1007/s12346-022-00670-2}.
+\bibitem{yangdeng} J. Yang and S. Deng, Qualitative structures near a
+degenerate fixed point of a discrete ratio-dependent predator--prey
+system, \emph{Qualitative Theory of Dynamical Systems} \textbf{23}
+(2024), Article 191.
+\url{https://doi.org/10.1007/s12346-024-01052-6}.
+\bibitem{mineapaltanea} B. Minea and E. P\u{a}lt\u{a}nea, Laplace's method
+for the case of a countably infinite set of global maximum points,
+\emph{Bulletin math\'ematique de la Soci\'et\'e des Sciences Math\'ematiques
+de Roumanie} \textbf{58(106)} (2015), no.~1, 81--94.
+\url{https://ssmr.ro/bulletin/volumes/58-1/node8.html}.
+\bibitem{manifoldlifting} K. X. Au, M. M. Graham, and A. H. Thiery,
+Manifold lifting: scaling Markov chain Monte Carlo to the vanishing noise
+regime, \emph{J. R. Stat. Soc. Ser. B} \textbf{85} (2023), 757--782.
+\url{https://doi.org/10.1093/jrsssb/qkad023}.
+\bibitem{martintangchialvo} D. A. Martin, Q.-Y. Tang and D. R. Chialvo,
+Finite-time scaling on low-dimensional map bifurcations, \emph{Physical
+Review Research} \textbf{7} (2025), 043241.
+\url{https://doi.org/10.1103/73cc-j6mx}.
+\bibitem{joannideslegland} M. Joannides and F. Le Gland,
+Small noise asymptotics of the Bayesian estimator in nonidentifiable models,
+\emph{Statistical Inference for Stochastic Processes} \textbf{5} (2002),
+95--130. \url{https://doi.org/10.1023/A:1013737907166}.
+\bibitem{joannidesleglandreport} M. Joannides and F. Le Gland,
+Small noise asymptotics of the Bayesian estimator in nonidentifiable models,
+INRIA Research Report RR-3675 (1999).
+\url{https://inria.hal.science/inria-00072997/file/RR-3675.pdf}.
+\bibitem{leonel2015addendum} E. D. Leonel, R. M. N. Teixeira,
+D. S. Rando, R. N. Costa Filho and J. A. de Oliveira, Addendum to:
+Convergence towards asymptotic state in 1-D mappings, \emph{Physics Letters A}
+\textbf{379} (2015), 1796--1798.
+\url{https://doi.org/10.1016/j.physleta.2015.05.002}.
+\end{thebibliography}
+\endgroup
+\end{document}
